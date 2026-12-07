@@ -157,6 +157,7 @@ def main():
         c_od = col(r"overdue")
         c_due = col(r"due\s*(on|date)")
         c_date = col(r"^date$|bill date")
+        c_ref = col(r"ref|bill\s*no|voucher\s*no|vch\s*no")
         used = (c_name, c_amt, c_dr, c_cr, c_od, c_due, c_date)
         region = re.sub(r'\s*receivables?$|\s*debtors$|^sheet\d*$', '', sheet, flags=re.I).strip()
         region = region if len(region) <= 3 else region.title()   # UAQ stays UAQ
@@ -186,7 +187,8 @@ def main():
                 continue
             pending.append((region, name, v, date_of(r[c_date]) if bill_row else None,
                             date_of(r[c_due]) if c_due is not None else None,
-                            txt(r[c_od]) if c_od is not None else ''))
+                            txt(r[c_od]) if c_od is not None else '',
+                            txt(r[c_ref]) if c_ref is not None and bill_row else ''))
     if head is None:
         sys.exit('Could not find the column titles (Particulars / Party name and an amount). Is this a Tally debtors report?')
     if as_of is None:                 # the day of the newest bill: Tally's "overdue by days" counts to the report's last day, often far ahead
@@ -194,9 +196,9 @@ def main():
         as_of = max(ds) if ds else dt.date.fromtimestamp(os.path.getmtime(path))
     # Tally often sets a bill's due date to the bill's own date (no credit days). Such a bill is overdue once it is
     # unpaid for more than OD_DAYS days; a bill with real credit days in Tally is overdue after its own due date.
-    for region, name, v, d, due, odtxt in pending:
+    for region, name, v, d, due, odtxt, ref in pending:
         if name not in acc:
-            acc[name] = {'v': 0.0, 'od': None, 'days': None, 'bills': 0, 'reg': region, 'age': [0.0] * 4, 'aged': False}
+            acc[name] = {'v': 0.0, 'od': None, 'days': None, 'bills': 0, 'reg': region, 'age': [0.0] * 4, 'aged': False, 'list': []}
             order.append(name)
         x = acc[name]
         x['v'] += v
@@ -214,6 +216,8 @@ def main():
         if age is not None and v > 0:
             x['days'] = max(x['days'] or 0, age)
         if d:
+            # one bill: date, bill number, amount, due date (only when Tally gives it credit days)
+            x['list'].append([d.isoformat(), ref, round(v, 2)] + ([due.isoformat()] if due and due != d else []))
             x['aged'] = True
             x['age'][0 if age <= 30 else 1 if age <= 60 else 2 if age <= 90 else 3] += v
     for x in acc.values():
@@ -232,7 +236,8 @@ def main():
         lines.append([n, round(x['v'], 2), None if x['od'] is None else round(x['od'], 2),
                       x['days'] if x['days'] and x['days'] > 0 else (0 if x['days'] is not None else None),
                       x['bills'] if bill_wise else None, x['reg'] or None,
-                      [round(z, 2) for z in x['age']] if x['aged'] else None])
+                      [round(z, 2) for z in x['age']] if x['aged'] else None,
+                      sorted(x['list']) or None])
     if not lines:
         sys.exit('No customer lines found under the column titles.')
 
@@ -243,7 +248,7 @@ def main():
             if m:
                 data = json.loads(m.group(1)); break
     data[shop] = {'at': as_of.isoformat(), 'l': lines}
-    js = ('/* Customer balances from Tally, per shop: [name, balance (above 0 = owes us), overdue, oldest bill in days, open bills, emirate/sheet, unpaid by age [0-30, 31-60, 61-90, 90+ days]].\n'
+    js = ('/* Customer balances from Tally, per shop: [name, balance (above 0 = owes us), overdue, oldest bill in days, open bills, emirate/sheet, unpaid by age [0-30, 31-60, 61-90, 90+ days], bills [[date, bill no, amount, due date if credit days]]].\n'
           '   PRIVATE: made by app/tools/acct_import.py, never committed. */\n'
           'window.ACCT = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

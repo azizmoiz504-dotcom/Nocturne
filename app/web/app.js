@@ -143,7 +143,7 @@
   let lang = store.get('app-lang', 'en') === 'ar' ? 'ar' : 'en';
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const AR = {
-    "Balances": "الأرصدة", "Emirate": "الإمارة", "All emirates": "كل الإمارات", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء", "1 bill": "فاتورة واحدة", "{n} bills": "{n} فواتير", "days": "يوم", "Unpaid by age, in days": "غير المدفوع حسب العمر، بالأيام", "Oldest first": "الأقدم أولاً", "Unpaid for more than 60 days": "غير مدفوع لأكثر من 60 يوماً",
+    "Balances": "الأرصدة", "Emirate": "الإمارة", "All emirates": "كل الإمارات", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء", "1 bill": "فاتورة واحدة", "{n} bills": "{n} فواتير", "days": "يوم", "credit": "دائن", "due {d}": "يستحق {d}", "Date · Bill no.": "التاريخ · رقم الفاتورة", "Age": "العمر", "Amount": "المبلغ", "Newest first": "الأحدث أولاً", "Unpaid by age, in days": "غير المدفوع حسب العمر، بالأيام", "Oldest first": "الأقدم أولاً", "Unpaid for more than 60 days": "غير مدفوع لأكثر من 60 يوماً",
     'Home': 'الرئيسية', 'Orders': 'الطلبات', 'PDFs': 'ملفات PDF', 'Cart': 'السلة', 'Settings': 'الإعدادات',
     'Product': 'فئات', 'Categories': 'المنتجات', 'TOOLS & MORE': 'أدوات وأكثر',
     'Search {n} products': 'ابحث في {n} منتج', 'Search products, sizes or part numbers': 'ابحث عن منتج أو مقاس أو رقم قطعة',
@@ -1554,7 +1554,7 @@
      { at: 'YYYY-MM-DD', l: [[name, owed, overdue, oldest bill in days, open bills, emirate, unpaid by age [0-30, 31-60, 61-90, 90+ days]]] }.  owed above 0 = they owe
      us, below 0 = they paid in advance.  Nothing here goes online: it is only what was packed in this app. */
   const ACCT_ = (window.ACCT && window.ACCT[brandId]) || null;
-  const BAL = ACCT_ && ACCT_.l ? ACCT_.l.map(r => ({ n: r[0], v: +r[1] || 0, od: r[2] == null ? null : +r[2], days: r[3] == null ? null : +r[3], bills: r[4] == null ? null : +r[4], reg: r[5] || '', age: r[6] || null })) : [];
+  const BAL = ACCT_ && ACCT_.l ? ACCT_.l.map(r => ({ n: r[0], v: +r[1] || 0, od: r[2] == null ? null : +r[2], days: r[3] == null ? null : +r[3], bills: r[4] == null ? null : +r[4], reg: r[5] || '', age: r[6] || null, bl: r[7] || null })) : [];
   const balKey = s => String(s || '').toUpperCase().replace(/&/g, ' AND ').replace(/\b(L\.?\s?L\.?\s?C|O\.?P\.?C|S\.?P\.?C|EST|CO|TRADING|TRAD|TR)\b\.?/g, ' ').replace(/[^A-Z0-9؀-ۿ]+/g, '');
   const BALMAP = {}; BAL.forEach(b => { const k = balKey(b.n); if (k && !BALMAP[k]) BALMAP[k] = b; });
   const balOf = name => { const k = balKey(name); return k && k.length > 2 ? BALMAP[k] || null : null; };
@@ -1562,13 +1562,17 @@
   const balAge = () => ACCT_ && ACCT_.at ? Math.floor((Date.now() - new Date(ACCT_.at + 'T12:00:00').getTime()) / 864e5) : 0;
   const amt = v => 'AED ' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const amt0 = v => 'AED ' + Math.round(Math.abs(v)).toLocaleString('en-US');   // whole dirhams, for the big totals
-  const amtK = v => { v = Math.abs(v); return v >= 1e6 ? (v / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'K' : String(Math.round(v)); };
+  const amtK = v => { v = Math.abs(v); return v >= 1e6 ? (v / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(Math.round(v)); };
   // money and its decimals, the decimals smaller
   const amtH = v => { const s = amt(v), i = s.lastIndexOf('.'); return '<span dir="ltr">' + s.slice(0, i) + '<i>' + s.slice(i) + '</i></span>'; };
   // Tally names are in capitals: shown as "Al Meydan Building Materials Trading LLC", short words like LLC kept
   const UPW = /^(L\.?L\.?C\.?|LLC|FZE|FZC|FZCO|FZ|UAE|WLL|SPC|OPC|DMCC|JLT|JAFZA|MEP|HVAC|GI|SS|MS|CS|PVC|PPR|UPVC|HDPE|AC|BR|FES|DIP|II|III|IV|ME|BAM|KSA|USA|UK)$/;
   const tidy = s => /[a-z]/.test(s) ? s : String(s).replace(/[A-Z0-9][A-Z0-9.'&]*/g, w => UPW.test(w) || /\..*\./.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase());
   const AGES = ['0–30', '31–60', '61–90', '90+'];
+  const fdate = iso => { const d = new Date(iso + 'T12:00:00'); try { return d.toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return iso; } };
+  const daysTo = iso => ACCT_ && ACCT_.at ? Math.round((new Date(ACCT_.at + 'T12:00:00') - new Date(iso + 'T12:00:00')) / 864e5) : 0;
+  // one unpaid bill: [date, bill no, amount, due date (only with credit days)] -> how old, and is it overdue (over 60 days, or past its own due date)
+  const billOf = x => { const days = daysTo(x[0]); return { d: x[0], ref: x[1] || '', v: +x[2] || 0, due: x[3] || '', days: days, od: x[3] ? daysTo(x[3]) > 0 : days > 60 }; };
   const ageTone = d => d == null ? 0 : d <= 30 ? 0 : d <= 60 ? 1 : d <= 90 ? 2 : 3;
   const ageBar = (a, cls) => { const s = a ? a.reduce((x, y) => x + y, 0) : 0; return s > 0 ? '<i class="abar ' + (cls || '') + '">' + a.map((x, i) => x > 0 ? '<i class="a' + i + '" style="width:' + (x / s * 100).toFixed(2) + '%"></i>' : '').join('') + '</i>' : ''; };
   const balShort = b => b.v > 0.004 ? t('owes {a}', { a: amt(b.v) }) : b.v < -0.004 ? t('advance {a}', { a: amt(b.v) }) : t('nothing due');
@@ -1580,19 +1584,30 @@
   }
   function balText(b) {
     return BR.full + '\n' + tidy(b.n) + '\n' + (b.v > 0.004 ? t('Balance due') + ': ' + amt(b.v) : b.v < -0.004 ? t('Advance with us') + ': ' + amt(b.v) : t('Nothing due')) +
-      (b.od > 0 ? '\n' + t('Overdue') + ': ' + amt(b.od) : '') + (b.bills ? '\n' + t('Unpaid bills') + ': ' + nfmt(b.bills) : '') + '\n' + t('As of {d}', { d: balAt() });
+      (b.od > 0 ? '\n' + t('Overdue') + ': ' + amt(b.od) : '') + (b.bills ? '\n' + t('Unpaid bills') + ': ' + nfmt(b.bills) : '') +
+      (b.bl ? '\n' + b.bl.map(billOf).map(x => '\n' + fdate(x.d) + (x.ref ? ' · ' + x.ref : '') + ' · ' + amt(x.v) + (x.v < 0 ? ' ' + t('credit') : '') + ' · ' + t('{n} days', { n: nfmt(x.days) })).join('') + '\n' : '') +
+      '\n' + t('As of {d}', { d: balAt() });
   }
   function balSheet(b) {
     const kv = [[t('Overdue'), b.od > 0 ? amt(b.od) : (b.od === 0 ? t('None') : '')], [t('Oldest unpaid bill'), b.days > 0 ? t('{n} days', { n: nfmt(b.days) }) : ''],
-      [t('Unpaid bills'), b.bills ? nfmt(b.bills) : ''], [t('As of'), balAt()]].filter(r => r[1]);
+      [t('Unpaid bills'), b.bills && !b.bl ? nfmt(b.bills) : ''], [t('As of'), balAt()]].filter(r => r[1]);
+    const BL = b.bl ? b.bl.map(billOf) : [];
+    let bsort = 'old';
+    const bills = () => (bsort === 'old' ? BL : BL.slice().reverse()).map(x => '<div class="bbill' + (x.od && x.v > 0 ? ' is-od' : '') + '"><span class="bbill__d"><b>' + bd(fdate(x.d)) + '</b><small dir="ltr">' + esc(x.ref) + '</small></span>' +
+      '<span class="bbill__age t' + ageTone(x.days) + '">' + esc(t('{n} days', { n: nfmt(x.days) })) + (x.due ? '<small>' + esc(t('due {d}', { d: fdate(x.due) })) + '</small>' : '') + '</span>' +
+      '<b class="bbill__v' + (x.v < 0 ? ' is-cr' : '') + '">' + amtH(x.v) + (x.v < 0 ? '<small>' + esc(t('credit')) + '</small>' : '') + '</b></div>').join('');
     const tone = b.v < -0.004 || b.v <= 0.004 ? ' is-ok' : ' t' + ageTone(b.days);
     const body = h('<div class="bsheet"><div class="bsheet__h"><span class="bav' + tone + '">' + esc(initials(b.n)) + '</span><div><h3>' + esc(tidy(b.n)) + '</h3>' + (b.reg ? '<span>' + esc(b.reg) + '</span>' : '') + '</div></div>' +
       '<div class="bsheet__big' + (b.od > 0 ? ' is-od' : b.v > 0.004 ? '' : ' is-ok') + '"><small>' + esc(t(b.v > 0.004 ? 'Balance due' : b.v < -0.004 ? 'Advance with us' : 'Nothing due')) + '</small><b>' + amtH(b.v) + '</b>' +
         (b.age && b.v > 0.004 ? '<p class="acap">' + esc(t('Unpaid by age, in days')) + '</p>' + ageBar(b.age, 'abar--big') + '<div class="aleg">' + b.age.map((x, i) => '<div class="' + (x > 0 ? '' : 'is-zero') + '"><span><i class="a' + i + '"></i>' + bd(AGES[i]) + '</span><b>' + bd(x > 0 ? amtK(x) : '0') + '</b></div>').join('') + '</div>' : '') + '</div>' +
       '<div class="kv2">' + kv.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + bd(r[1]) + '</b></div>').join('') + '</div>' +
+      (BL.length ? '<div class="bbills"><div class="bbills__h"><b>' + esc(t('Unpaid bills')) + ' <i>' + nfmt(BL.length) + '</i></b><button class="chip chip--sort" data-bk="sort">' + I.sort + '<span>' + esc(t('Oldest first')) + '</span></button></div>' +
+        '<div class="bbills__th"><span>' + esc(t('Date · Bill no.')) + '</span><span>' + esc(t('Age')) + '</span><span>' + esc(t('Amount')) + '</span></div>' +
+        '<div class="bbills__l">' + bills() + '</div><div class="bbills__tot"><span>' + esc(t('Total')) + '</span><b>' + amtH(b.v) + '</b></div></div>' : '') +
       '<button class="btn btn--wa btn--full" data-bk="wa">' + I.wa + esc(t('Send on WhatsApp')) + '</button>' +
       '<button class="btn btn--ghost btn--full" data-bk="copy">' + I.copy + esc(t('Copy balance')) + '</button></div>');
     body.addEventListener('click', e => { const k = e.target.closest('[data-bk]'); if (!k) return;
+      if (k.dataset.bk === 'sort') { bsort = bsort === 'old' ? 'new' : 'old'; $('span', k).textContent = t(bsort === 'old' ? 'Oldest first' : 'Newest first'); $('.bbills__l', body).innerHTML = bills(); return; }
       if (k.dataset.bk === 'wa') open(waLink('', balText(b))); else copy(balText(b), t('Balance copied')); });
     openSheet(body);
   }
@@ -1676,7 +1691,7 @@
         '<div class="pdfk tile" style="animation-delay:' + Math.min(i, 10) * 40 + 'ms">' +
           '<button class="pdfk__cv" data-pdf="' + i + '" data-how="open" aria-label="' + esc(t('Open')) + '">' + (p.cover ? '<img src="' + esc(p.cover) + '" alt="" loading="lazy">' : '<span class="pdfk__ph">' + I.pdf + '</span>') + '<i>PDF</i></button>' +
           '<b>' + esc(pdfTitle(p)) + '</b><span>' + esc(p.n ? cnt(p.n, 'product') + ' · ' + t('{n} pages', { n: p.pages }) : pdfMeta(p)) + '</span>' +
-          '<span class="pdfk__b"><button class="btn btn--wa" data-pdf="' + i + '" data-how="wa">' + I.wa + '<span>WhatsApp</span></button>' +
+          '<span class="pdfk__b"><button class="btn btn--wa" data-pdf="' + i + '" data-how="wa" aria-label="WhatsApp">' + I.wa + '<span>' + esc(t('Send')) + '</span></button>' +
           '<button class="btn btn--ghost" data-pdf="' + i + '" data-how="share" aria-label="' + esc(t('Other apps')) + '">' + I.share + '</button></span>' +
         '</div>').join('') + '</div></div></section>');
     el.addEventListener('click', e => { const b = e.target.closest('[data-pdf]'); if (!b) return; buzz(); pdfDo(list[+b.dataset.pdf], b.dataset.how); });
