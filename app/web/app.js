@@ -143,7 +143,7 @@
   let lang = store.get('app-lang', 'en') === 'ar' ? 'ar' : 'en';
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const AR = {
-    "Balances": "الأرصدة", "Emirate": "الإمارة", "All emirates": "كل الإمارات", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء",
+    "Balances": "الأرصدة", "Emirate": "الإمارة", "All emirates": "كل الإمارات", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء", "1 bill": "فاتورة واحدة", "{n} bills": "{n} فواتير", "days": "يوم", "Unpaid by age, in days": "غير المدفوع حسب العمر، بالأيام", "Oldest first": "الأقدم أولاً", "Unpaid for more than 60 days": "غير مدفوع لأكثر من 60 يوماً",
     'Home': 'الرئيسية', 'Orders': 'الطلبات', 'PDFs': 'ملفات PDF', 'Cart': 'السلة', 'Settings': 'الإعدادات',
     'Product': 'فئات', 'Categories': 'المنتجات', 'TOOLS & MORE': 'أدوات وأكثر',
     'Search {n} products': 'ابحث في {n} منتج', 'Search products, sizes or part numbers': 'ابحث عن منتج أو مقاس أو رقم قطعة',
@@ -243,6 +243,7 @@
     user: '<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
     copy: '<svg viewBox="0 0 24 24" class="ico"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
     trash: '<svg viewBox="0 0 24 24" class="ico"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+    sort: '<svg viewBox="0 0 24 24" class="ico"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg>',
     sync: '<svg viewBox="0 0 24 24" class="ico"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg>',
     gear: '<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     box: '<svg viewBox="0 0 24 24" class="ico"><path d="M3 7.5 12 3l9 7.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
@@ -1550,10 +1551,10 @@
 
   /* ================= BALANCES: what each customer owes the shop, from the office's Tally list =================
      app/acct/balances.js (private, made by app/tools/acct_import.py from a Tally export) holds, per shop:
-     { at: 'YYYY-MM-DD', l: [[name, owed, overdue, oldest bill in days, open bills]] }.  owed above 0 = they owe
+     { at: 'YYYY-MM-DD', l: [[name, owed, overdue, oldest bill in days, open bills, emirate, unpaid by age [0-30, 31-60, 61-90, 90+ days]]] }.  owed above 0 = they owe
      us, below 0 = they paid in advance.  Nothing here goes online: it is only what was packed in this app. */
   const ACCT_ = (window.ACCT && window.ACCT[brandId]) || null;
-  const BAL = ACCT_ && ACCT_.l ? ACCT_.l.map(r => ({ n: r[0], v: +r[1] || 0, od: r[2] == null ? null : +r[2], days: r[3] == null ? null : +r[3], bills: r[4] == null ? null : +r[4], reg: r[5] || '' })) : [];
+  const BAL = ACCT_ && ACCT_.l ? ACCT_.l.map(r => ({ n: r[0], v: +r[1] || 0, od: r[2] == null ? null : +r[2], days: r[3] == null ? null : +r[3], bills: r[4] == null ? null : +r[4], reg: r[5] || '', age: r[6] || null })) : [];
   const balKey = s => String(s || '').toUpperCase().replace(/&/g, ' AND ').replace(/\b(L\.?\s?L\.?\s?C|O\.?P\.?C|S\.?P\.?C|EST|CO|TRADING|TRAD|TR)\b\.?/g, ' ').replace(/[^A-Z0-9؀-ۿ]+/g, '');
   const BALMAP = {}; BAL.forEach(b => { const k = balKey(b.n); if (k && !BALMAP[k]) BALMAP[k] = b; });
   const balOf = name => { const k = balKey(name); return k && k.length > 2 ? BALMAP[k] || null : null; };
@@ -1561,6 +1562,15 @@
   const balAge = () => ACCT_ && ACCT_.at ? Math.floor((Date.now() - new Date(ACCT_.at + 'T12:00:00').getTime()) / 864e5) : 0;
   const amt = v => 'AED ' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const amt0 = v => 'AED ' + Math.round(Math.abs(v)).toLocaleString('en-US');   // whole dirhams, for the big totals
+  const amtK = v => { v = Math.abs(v); return v >= 1e6 ? (v / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'K' : String(Math.round(v)); };
+  // money and its decimals, the decimals smaller
+  const amtH = v => { const s = amt(v), i = s.lastIndexOf('.'); return '<span dir="ltr">' + s.slice(0, i) + '<i>' + s.slice(i) + '</i></span>'; };
+  // Tally names are in capitals: shown as "Al Meydan Building Materials Trading LLC", short words like LLC kept
+  const UPW = /^(L\.?L\.?C\.?|LLC|FZE|FZC|FZCO|FZ|UAE|WLL|SPC|OPC|DMCC|JLT|JAFZA|MEP|HVAC|GI|SS|MS|CS|PVC|PPR|UPVC|HDPE|AC|BR|FES|DIP|II|III|IV|ME|BAM|KSA|USA|UK)$/;
+  const tidy = s => /[a-z]/.test(s) ? s : String(s).replace(/[A-Z0-9][A-Z0-9.'&]*/g, w => UPW.test(w) || /\..*\./.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase());
+  const AGES = ['0–30', '31–60', '61–90', '90+'];
+  const ageTone = d => d == null ? 0 : d <= 30 ? 0 : d <= 60 ? 1 : d <= 90 ? 2 : 3;
+  const ageBar = (a, cls) => { const s = a ? a.reduce((x, y) => x + y, 0) : 0; return s > 0 ? '<i class="abar ' + (cls || '') + '">' + a.map((x, i) => x > 0 ? '<i class="a' + i + '" style="width:' + (x / s * 100).toFixed(2) + '%"></i>' : '').join('') + '</i>' : ''; };
   const balShort = b => b.v > 0.004 ? t('owes {a}', { a: amt(b.v) }) : b.v < -0.004 ? t('advance {a}', { a: amt(b.v) }) : t('nothing due');
   function balNote(name) {
     const b = balOf(name);
@@ -1569,14 +1579,16 @@
       (b.od > 0 ? ' · ' + esc(t('{a} overdue', { a: amt(b.od) })) : '') + '<small>' + esc(t('Balance as of {d}', { d: balAt() })) + '</small></span></p>';
   }
   function balText(b) {
-    return BR.full + '\n' + b.n + '\n' + (b.v > 0.004 ? t('Balance due') + ': ' + amt(b.v) : b.v < -0.004 ? t('Advance with us') + ': ' + amt(b.v) : t('Nothing due')) +
-      (b.od > 0 ? '\n' + t('Overdue') + ': ' + amt(b.od) : '') + '\n' + t('As of {d}', { d: balAt() });
+    return BR.full + '\n' + tidy(b.n) + '\n' + (b.v > 0.004 ? t('Balance due') + ': ' + amt(b.v) : b.v < -0.004 ? t('Advance with us') + ': ' + amt(b.v) : t('Nothing due')) +
+      (b.od > 0 ? '\n' + t('Overdue') + ': ' + amt(b.od) : '') + (b.bills ? '\n' + t('Unpaid bills') + ': ' + nfmt(b.bills) : '') + '\n' + t('As of {d}', { d: balAt() });
   }
   function balSheet(b) {
-    const kv = [[t('Emirate'), b.reg], [t('Overdue'), b.od > 0 ? amt(b.od) : (b.od === 0 ? t('None') : '')], [t('Oldest unpaid bill'), b.days > 0 ? t('{n} days', { n: nfmt(b.days) }) : ''],
+    const kv = [[t('Overdue'), b.od > 0 ? amt(b.od) : (b.od === 0 ? t('None') : '')], [t('Oldest unpaid bill'), b.days > 0 ? t('{n} days', { n: nfmt(b.days) }) : ''],
       [t('Unpaid bills'), b.bills ? nfmt(b.bills) : ''], [t('As of'), balAt()]].filter(r => r[1]);
-    const body = h('<div class="bsheet"><h3>' + esc(b.n) + '</h3>' +
-      '<div class="bsheet__big' + (b.od > 0 ? ' is-od' : b.v > 0.004 ? '' : ' is-ok') + '"><small>' + esc(t(b.v > 0.004 ? 'Balance due' : b.v < -0.004 ? 'Advance with us' : 'Nothing due')) + '</small><b>' + bd(amt(b.v)) + '</b></div>' +
+    const tone = b.v < -0.004 || b.v <= 0.004 ? ' is-ok' : ' t' + ageTone(b.days);
+    const body = h('<div class="bsheet"><div class="bsheet__h"><span class="bav' + tone + '">' + esc(initials(b.n)) + '</span><div><h3>' + esc(tidy(b.n)) + '</h3>' + (b.reg ? '<span>' + esc(b.reg) + '</span>' : '') + '</div></div>' +
+      '<div class="bsheet__big' + (b.od > 0 ? ' is-od' : b.v > 0.004 ? '' : ' is-ok') + '"><small>' + esc(t(b.v > 0.004 ? 'Balance due' : b.v < -0.004 ? 'Advance with us' : 'Nothing due')) + '</small><b>' + amtH(b.v) + '</b>' +
+        (b.age && b.v > 0.004 ? '<p class="acap">' + esc(t('Unpaid by age, in days')) + '</p>' + ageBar(b.age, 'abar--big') + '<div class="aleg">' + b.age.map((x, i) => '<div class="' + (x > 0 ? '' : 'is-zero') + '"><span><i class="a' + i + '"></i>' + bd(AGES[i]) + '</span><b>' + bd(x > 0 ? amtK(x) : '0') + '</b></div>').join('') + '</div>' : '') + '</div>' +
       '<div class="kv2">' + kv.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + bd(r[1]) + '</b></div>').join('') + '</div>' +
       '<button class="btn btn--wa btn--full" data-bk="wa">' + I.wa + esc(t('Send on WhatsApp')) + '</button>' +
       '<button class="btn btn--ghost btn--full" data-bk="copy">' + I.copy + esc(t('Copy balance')) + '</button></div>');
@@ -1584,10 +1596,14 @@
       if (k.dataset.bk === 'wa') open(waLink('', balText(b))); else copy(balText(b), t('Balance copied')); });
     openSheet(body);
   }
+  function initials(n) {
+    const w = String(n).replace(/[^A-Za-z0-9؀-ۿ ]+/g, ' ').split(/\s+/).filter(x => x && !/^(AL|EL|THE|AND|OF)$/i.test(x));
+    return ((w[0] || '?').charAt(0) + (w[1] ? w[1].charAt(0) : '')).toUpperCase();
+  }
   function viewBal() {
     const el = h('<section class="bal"></section>');
     const v = { el };
-    let q = '', f = 'all', rg = '', sort = store.get('bal-sort', 'big');
+    let q = '', f = 'all', rg = '', ag = -1, sort = store.get('bal-sort', 'big');
     if (!BAL.length) {
       el.innerHTML = pageHead(t('Balances')) + '<div class="view__pad"><div class="empty">' + I.bal.replace('<svg', '<svg width="60" height="60"') + '<b>' + esc(t('No balances yet')) + '</b>' +
         esc(t('The office loads them from Tally. Once they are in, every customer\'s balance shows here.')) + '</div></div>';
@@ -1595,36 +1611,47 @@
     }
     const due = BAL.filter(b => b.v > 0.004), od = BAL.filter(b => b.od > 0), adv = BAL.filter(b => b.v < -0.004);
     const sum = a => a.reduce((x, b) => x + b.v, 0), odSum = od.reduce((x, b) => x + b.od, 0);
+    const AG = [0, 1, 2, 3].map(i => BAL.reduce((x, b) => x + (b.age ? b.age[i] : 0), 0)), agSum = AG.reduce((x, y) => x + y, 0);
     const old = balAge();
     const REGS = [...new Set(BAL.map(b => b.reg).filter(Boolean))].sort();
-    const FIL = [['all', t('All'), BAL.length], ['od', t('Overdue'), od.length], ['due', t('Owe us'), due.length], ['adv', t('Advance'), adv.length]].filter(x => x[0] === 'all' || x[2]);
-    const row = b => '<button class="brow tile" data-bal="' + BAL.indexOf(b) + '"><span class="brow__t"><b>' + esc(b.n) + '</b>' +
-      '<span class="brow__s">' + (b.reg ? esc(b.reg) + ' · ' : '') + (b.od > 0 ? '<em>' + esc(t('{a} overdue', { a: amt(b.od) })) + '</em>' + (b.days > 0 ? ' · ' + esc(t('oldest {n} days', { n: nfmt(b.days) })) : '') :
-        b.v < -0.004 ? esc(t('Paid in advance')) : b.v > 0.004 ? esc(b.days > 0 ? t('oldest {n} days', { n: nfmt(b.days) }) : t('Not overdue')) : esc(t('Nothing due'))) + '</span></span>' +
-      '<span class="brow__v' + (b.od > 0 ? ' is-od' : b.v > 0.004 ? '' : ' is-ok') + '">' + bd(amt(b.v)) + (b.v < -0.004 ? '<small>' + esc(t('advance')) + '</small>' : '') + '</span></button>';
+    const FIL = [['all', t('All'), BAL.length], ['od', t('Overdue'), od.length], ['adv', t('Advance'), adv.length]].filter(x => x[0] === 'all' || x[2]);
+    const SORTS = { big: t('Biggest first'), old: t('Oldest first'), az: t('A to Z') };
+    const row = b => {
+      const ok = b.v <= 0.004, sub = [b.reg, b.bills ? cnt(b.bills, 'bill') : '', b.days > 0 && !ok ? t('{n} days', { n: nfmt(b.days) }) : ''].filter(Boolean);
+      return '<button class="brow" data-bal="' + BAL.indexOf(b) + '"><span class="bav' + (ok ? ' is-ok' : ' t' + ageTone(b.days)) + '">' + esc(initials(b.n)) + '</span>' +
+        '<span class="brow__t"><b dir="auto">' + esc(tidy(b.n)) + '</b><span class="brow__s">' + sub.map(x => bd(x)).join(' · ') + '</span>' + (ok ? '' : ageBar(b.age)) + '</span>' +
+        '<span class="brow__v' + (ok ? ' is-ok' : '') + '">' + amtH(b.v) + (b.od > 0 ? '<small class="is-od">' + esc(t('{a} overdue', { a: amtK(b.od) })) + '</small>' :
+          b.v < -0.004 ? '<small>' + esc(t('advance')) + '</small>' : ok ? '<small>' + esc(t('Nothing due')) + '</small>' : '<small class="is-fine">' + esc(t('Not overdue')) + '</small>') + '</span></button>';
+    };
     function list() {
       const qq = norm(q);
-      let a = BAL.filter(b => (!rg || b.reg === rg) && (f === 'all' || (f === 'od' ? b.od > 0 : f === 'due' ? b.v > 0.004 : b.v < -0.004)) && (!qq || norm(b.n + ' ' + b.reg).indexOf(qq) > -1));
-      a = a.slice().sort(sort === 'az' ? (x, y) => x.n.localeCompare(y.n) : f === 'od' ? (x, y) => y.od - x.od : (x, y) => Math.abs(y.v) - Math.abs(x.v));
-      return a.length ? a.slice(0, 400).map(row).join('') + (a.length > 400 ? '<p class="foot">' + esc(t('Search to find the rest')) + '</p>' : '') :
-        '<div class="empty"><b>' + esc(t('No customer found')) + '</b>' + esc(t('Try part of the name.')) + '</div>';
+      let a = BAL.filter(b => (!rg || b.reg === rg) && (ag < 0 || (b.age && b.age[ag] > 0)) && (f === 'all' || (f === 'od' ? b.od > 0 : b.v < -0.004)) && (!qq || norm(b.n + ' ' + b.reg).indexOf(qq) > -1));
+      a = a.slice().sort(sort === 'az' ? (x, y) => x.n.localeCompare(y.n) : sort === 'old' ? (x, y) => (y.days || 0) - (x.days || 0) || y.v - x.v :
+        ag >= 0 ? (x, y) => y.age[ag] - x.age[ag] : f === 'od' ? (x, y) => y.od - x.od : (x, y) => Math.abs(y.v) - Math.abs(x.v));
+      const tot = a.reduce((x, b) => x + b.v, 0);
+      return (a.length ? '<p class="balrows__n">' + esc(cnt(a.length, 'customer')) + '<b>' + bd(amt0(tot)) + '</b></p>' + a.slice(0, 400).map(row).join('') + (a.length > 400 ? '<p class="foot">' + esc(t('Search to find the rest')) + '</p>' : '') :
+        '<div class="empty"><b>' + esc(t('No customer found')) + '</b>' + esc(t('Try part of the name.')) + '</div>');
     }
+    const chip = (on, data, label, n) => '<button class="chip' + (on ? ' is-on' : '') + '" ' + data + '>' + esc(label) + ' <b>' + nfmt(n) + '</b></button>';
     el.innerHTML = pageHead(t('Balances')) + '<div class="view__pad">' +
-      '<p class="bal__at' + (old > 3 ? ' is-old' : '') + '">' + I.sync + '<span>' + esc(t('From Tally, as of {d}', { d: balAt() })) + (old > 3 ? ' · ' + esc(t('{n} days old', { n: nfmt(old) })) : '') + '</span></p>' +
-      '<div class="bal__sum card"><div><small>' + esc(t('To collect')) + '</small><b>' + bd(amt0(sum(due))) + '</b><span>' + esc(cnt(due.length, 'customer')) + '</span></div>' +
-        '<div class="is-od"><small>' + esc(t('Overdue')) + '</small><b>' + bd(amt0(odSum)) + '</b><span>' + esc(cnt(od.length, 'customer')) + '</span></div></div>' +
+      '<div class="baltot"><div class="baltot__top"><small>' + esc(t('To collect')) + '</small><b>' + bd(amt0(sum(due))) + '</b>' +
+        '<span>' + esc(cnt(due.length, 'customer')) + '</span></div>' +
+        (agSum > 0 ? '<p class="acap">' + esc(t('Unpaid by age, in days')) + '</p>' + ageBar(AG, 'abar--hero') + '<div class="aleg aleg--hero">' + AG.map((x, i) => '<button data-ag="' + i + '"' + (x > 0 ? '' : ' class="is-zero"') + '><span><i class="a' + i + '"></i>' + bd(AGES[i]) + '</span><b>' + bd(amtK(x)) + '</b></button>').join('') + '</div>' : '') +
+        (od.length ? '<div class="baltot__od">' + I.bal + '<span><b>' + bd(t('{a} overdue', { a: amt0(odSum) })) + '</b> · ' + esc(cnt(od.length, 'customer')) + (agSum > 0 ? '<small>' + esc(t('Unpaid for more than 60 days')) + '</small>' : '') + '</span></div>' : '') +
+        '<p class="baltot__at' + (old > 3 ? ' is-old' : '') + '">' + I.sync + '<span>' + esc(t('From Tally, as of {d}', { d: balAt() })) + (old > 3 ? ' · ' + esc(t('{n} days old', { n: nfmt(old) })) : '') + '</span></p></div>' +
       '<label class="sfield sfield--sm">' + I.search + '<input type="search" data-bq placeholder="' + esc(t('Find a customer')) + '"></label>' +
-      '<div class="bal__tools"><div class="chips chips--wrap">' + FIL.map(x => '<button class="chip' + (x[0] === f ? ' is-on' : '') + '" data-bf="' + x[0] + '">' + esc(x[1]) + ' <b>' + nfmt(x[2]) + '</b></button>').join('') + '</div>' +
-        '<button class="bal__sort" data-bs>' + esc(sort === 'az' ? t('A to Z') : t('Biggest first')) + '</button></div>' +
-      (REGS.length > 1 ? '<div class="chips chips--wrap bal__regs">' + [''].concat(REGS).map(x => '<button class="chip' + (x === rg ? ' is-on' : '') + '" data-br="' + esc(x) + '">' + esc(x || t('All emirates')) + ' <b>' + nfmt(x ? BAL.filter(b => b.reg === x).length : BAL.length) + '</b></button>').join('') + '</div>' : '') +
-      '<div class="blist" id="blist">' + list() + '</div></div>';
-    const redraw = () => { $('#blist', el).innerHTML = list(); };
+      '<div class="chips bal__chips">' + FIL.map(x => chip(x[0] === f, 'data-bf="' + x[0] + '"', x[1], x[2])).join('') +
+        '<button class="chip chip--sort" data-bs>' + I.sort + '<span>' + esc(SORTS[sort] || SORTS.big) + '</span></button></div>' +
+      (REGS.length > 1 ? '<div class="chips bal__chips">' + [''].concat(REGS).map(x => chip(x === rg, 'data-br="' + esc(x) + '"', x || t('All emirates'), x ? BAL.filter(b => b.reg === x).length : BAL.length)).join('') + '</div>' : '') +
+      '<div class="balrows" id="balrows">' + list() + '</div></div>';
+    const redraw = () => { $('#balrows', el).innerHTML = list(); };
     $('[data-bq]', el).addEventListener('input', e => { q = e.target.value; redraw(); });
     el.addEventListener('click', e => {
       const r = e.target.closest('[data-bal]'); if (r) { balSheet(BAL[+r.dataset.bal]); return; }
+      const a = e.target.closest('[data-ag]'); if (a) { const i = +a.dataset.ag; ag = ag === i ? -1 : i; $$('[data-ag]', el).forEach(x => x.classList.toggle('is-on', +x.dataset.ag === ag)); el.classList.toggle('is-ag', ag >= 0); redraw(); return; }
       const c = e.target.closest('[data-bf]'); if (c) { f = c.dataset.bf; $$('[data-bf]', el).forEach(x => x.classList.toggle('is-on', x === c)); redraw(); return; }
       const br = e.target.closest('[data-br]'); if (br) { rg = br.dataset.br; $$('[data-br]', el).forEach(x => x.classList.toggle('is-on', x === br)); redraw(); return; }
-      const s2 = e.target.closest('[data-bs]'); if (s2) { sort = sort === 'az' ? 'big' : 'az'; store.set('bal-sort', sort); s2.textContent = sort === 'az' ? t('A to Z') : t('Biggest first'); redraw(); }
+      const s2 = e.target.closest('[data-bs]'); if (s2) { sort = sort === 'big' ? 'old' : sort === 'old' ? 'az' : 'big'; store.set('bal-sort', sort); $('span', s2).textContent = SORTS[sort]; redraw(); }
     });
     return v;
   }

@@ -19,6 +19,7 @@ MASTER = '/mnt/project-files/fakhri/app/acct/balances.js'
 if os.environ.get('ACCT_OUT'):      # tests: write here and leave the real files alone
     OUT, MASTER = os.environ['ACCT_OUT'], ''
 SHOPS = ('fakhri', 'bam', 'mabrook', 'me')
+OD_DAYS = 60                         # unpaid longer than this = overdue (when Tally has no credit days)
 
 
 def rows_of(path):
@@ -191,15 +192,19 @@ def main():
     if as_of is None:                 # the day of the newest bill: Tally's "overdue by days" counts to the report's last day, often far ahead
         ds = [p[3] for p in pending if p[3]]
         as_of = max(ds) if ds else dt.date.fromtimestamp(os.path.getmtime(path))
+    # Tally often sets a bill's due date to the bill's own date (no credit days). Such a bill is overdue once it is
+    # unpaid for more than OD_DAYS days; a bill with real credit days in Tally is overdue after its own due date.
     for region, name, v, d, due, odtxt in pending:
         if name not in acc:
-            acc[name] = {'v': 0.0, 'od': None, 'days': None, 'bills': 0, 'reg': region}
+            acc[name] = {'v': 0.0, 'od': None, 'days': None, 'bills': 0, 'reg': region, 'age': [0.0] * 4, 'aged': False}
             order.append(name)
         x = acc[name]
         x['v'] += v
         x['bills'] += 1
         late = None
-        if due:
+        if d and (not due or due == d):
+            late = (as_of - d).days - OD_DAYS
+        elif due:
             late = (as_of - due).days
         elif odtxt and not d:
             m = re.search(r'-?\d+', odtxt); late = int(m.group()) if m else None
@@ -208,6 +213,16 @@ def main():
         age = (as_of - d).days if d else late
         if age is not None and v > 0:
             x['days'] = max(x['days'] or 0, age)
+        if d:
+            x['aged'] = True
+            x['age'][0 if age <= 30 else 1 if age <= 60 else 2 if age <= 90 else 3] += v
+    for x in acc.values():
+        # money paid on account / credit notes clear the oldest bills first
+        a = x['age']; neg = -sum(z for z in a if z < 0); a[:] = [max(z, 0.0) for z in a]
+        for i in (3, 2, 1, 0):
+            k = min(a[i], neg); a[i] -= k; neg -= k
+        if x['od'] is not None:
+            x['od'] = max(0.0, min(x['od'], x['v']))
     c_name, c_amt, c_dr, c_cr, c_od, c_due, c_date = used
 
     bill_wise = any(x['bills'] > 1 for x in acc.values()) or c_od is not None or c_due is not None
@@ -216,7 +231,8 @@ def main():
         x = acc[n]
         lines.append([n, round(x['v'], 2), None if x['od'] is None else round(x['od'], 2),
                       x['days'] if x['days'] and x['days'] > 0 else (0 if x['days'] is not None else None),
-                      x['bills'] if bill_wise else None, x['reg'] or None])
+                      x['bills'] if bill_wise else None, x['reg'] or None,
+                      [round(z, 2) for z in x['age']] if x['aged'] else None])
     if not lines:
         sys.exit('No customer lines found under the column titles.')
 
@@ -227,7 +243,7 @@ def main():
             if m:
                 data = json.loads(m.group(1)); break
     data[shop] = {'at': as_of.isoformat(), 'l': lines}
-    js = ('/* Customer balances from Tally, per shop: [name, balance (above 0 = owes us), overdue, oldest bill in days, open bills, emirate/sheet].\n'
+    js = ('/* Customer balances from Tally, per shop: [name, balance (above 0 = owes us), overdue, oldest bill in days, open bills, emirate/sheet, unpaid by age [0-30, 31-60, 61-90, 90+ days]].\n'
           '   PRIVATE: made by app/tools/acct_import.py, never committed. */\n'
           'window.ACCT = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
