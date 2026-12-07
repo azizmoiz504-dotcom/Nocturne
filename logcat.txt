@@ -1,0 +1,600 @@
+12-07 19:06:30.415 W/ActivityManager(  501): Slow operation: 75ms so far, now at startProcess: returned from zygote!
+12-07 19:06:30.432 W/ActivityManager(  501): Slow operation: 93ms so far, now at startProcess: done updating battery stats
+12-07 19:06:30.432 W/ActivityManager(  501): Slow operation: 93ms so far, now at startProcess: building log message
+12-07 19:06:30.432 I/ActivityManager(  501): Start proc 2421:com.android.printspooler/u0a110 for service {com.android.printspooler/com.android.printspooler.model.PrintSpoolerService}
+12-07 19:06:30.432 W/ActivityManager(  501): Slow operation: 93ms so far, now at startProcess: starting to update pids map
+12-07 19:06:30.432 W/ActivityManager(  501): Slow operation: 93ms so far, now at startProcess: done updating pids map
+12-07 19:06:30.480 I/ActivityManager(  501): Start proc 2446:com.android.localtransport/1000 for service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+12-07 19:06:30.493 I/GsaVoiceInteractionSrv( 1738): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 (has extras) }
+12-07 19:06:30.589 I/ActivityManager(  501): Start proc 2491:com.google.android.partnersetup/u0a116 for content provider {com.google.android.partnersetup/com.google.android.partnersetup.RlzAppProvider}
+12-07 19:06:31.159 W/ActivityManager(  501): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-07 19:06:31.174 W/ActivityManager(  501): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-07 19:06:31.193 W/ActivityManager(  501): Unable to start service Intent { act=android.service.contentsuggestions.ContentSuggestionsService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentSuggestionsService } U=0: not found
+12-07 19:06:31.198 W/ActivityManager(  501): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-07 19:06:31.198 W/ActivityManager(  501): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-07 19:06:31.201 W/ActivityManager(  501): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-07 19:06:31.494 W/ActivityManager(  501): Unable to start service Intent { act=android.service.systemcaptions.SystemCaptionsManagerService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.captions.SystemCaptionsManagerService } U=0: not found
+12-07 19:06:32.365 W/ActivityManager(  501): Foreground service started from background can not have location/camera/microphone access: service com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService
+12-07 19:06:32.367 W/ActivityManager(  501): Unable to start service Intent { act=android.service.contentcapture.ContentCaptureService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService } U=0: not found
+12-07 19:06:32.413 W/ActivityManager(  501): Unable to start service Intent { act=android.service.contentcapture.ContentCaptureService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService } U=0: not found
+12-07 19:06:32.768 W/ActivityManager(  501): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-07 19:06:32.772 I/ChromeSync( 1401): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-07 19:06:32.774 I/FontsPackageChangeOp( 1401): Package com.fakhritools.catalogue has no metadata
+12-07 19:06:32.789 W/ActivityManager(  501): Unbind failed: could not find connection for android.os.BinderProxy@8734738
+12-07 19:06:33.531 I/ActivityManager(  501): Start proc 2753:com.android.providers.calendar/u0a84 for broadcast {com.android.providers.calendar/com.android.providers.calendar.CalendarUpgradeReceiver}
+12-07 19:06:33.608 I/ChromeSync( 1401): [Persistence,AffiliationManager] One of affiliation or grouping data for android://-VDa5tIL0L1yyOF47pszjhpI0qQ6d5e8AFo0FpfVnF7a_aB3p8p9lk8p5B7PQ7JNRmJpDN-Bn8Dcg68ynRuCVA==@com.fakhritools.catalogue/ was not found. Marking affiliation data as stale...
+12-07 19:06:33.686 W/ActivityManager(  501): Unable to start service Intent { cmp=com.google.android.gm/com.android.email.service.AttachmentService } U=0: not found
+12-07 19:06:33.737 W/ActivityManager(  501): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-07 19:06:33.738 W/ActivityManager(  501): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-07 19:06:33.738 W/ActivityManager(  501): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-07 19:06:33.774 I/ActivityManager(  501): Start proc 2788:com.android.externalstorage/u0a86 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+12-07 19:06:33.856 W/GCM     ( 1167): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-07 19:06:33.857 W/GCM     ( 1167): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-07 19:06:34.334 I/ActivityManager(  501): Start proc 2833:com.google.android.apps.photos/u0a139 for broadcast {com.google.android.apps.photos/com.google.android.apps.photos.sdcard.envcache.ExternalStorageStateChangeBroadcastReceiver}
+12-07 19:06:34.470 W/system_server(  501): Long monitor contention with owner android.bg (543) at void com.android.server.am.ActivityManagerService$5.handleMessage(android.os.Message)(ActivityManagerService.java:2005) waiters=0 in boolean com.android.server.am.ActivityManagerService.refContentProvider(android.os.IBinder, int, int) for 120ms
+12-07 19:06:34.513 I/WebViewFactory( 1998): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-07 19:06:34.516 D/nativeloader( 1998): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-07 19:06:34.518 D/nativeloader( 1998): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-07 19:06:34.635 I/ActivityManager(  501): Start proc 2880:com.google.android.webview:webview_service/u0a145 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-07 19:06:34.637 W/webview_servic( 2880): Unexpected CPU variant for X86 using defaults: x86_64
+12-07 19:06:34.656 I/ActivityManager(  501): Start proc 2902:com.google.android.gms.unstable/u0a122 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-07 19:06:34.688 I/webview_servic( 2880): The ClassLoaderContext is a special shared library.
+12-07 19:06:34.689 D/nativeloader( 2880): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-07 19:06:34.689 I/webview_servic( 2880): The ClassLoaderContext is a special shared library.
+12-07 19:06:34.690 D/nativeloader( 2880): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-07 19:06:34.869 W/BroadcastQueue(  501): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-07 19:06:34.871 W/BroadcastQueue(  501): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-07 19:06:34.871 W/BroadcastQueue(  501): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-07 19:06:34.871 W/BroadcastQueue(  501): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-07 19:06:34.871 W/BroadcastQueue(  501): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-07 19:06:34.871 W/BroadcastQueue(  501): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.fakhritools.catalogue flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-07 19:06:34.880 I/ActivityManager(  501): Start proc 2947:com.google.android.packageinstaller/u0a90 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver}
+12-07 19:06:35.093 I/ActivityManager(  501): Killing 1086:com.android.settings:CryptKeeper/1000 (adj 985): empty #17
+12-07 19:06:35.420 I/ActivityManager(  501): Start proc 3009:com.google.android.documentsui/u0a91 for broadcast {com.google.android.documentsui/com.android.documentsui.PreBootReceiver}
+12-07 19:06:35.619 I/ActivityManager(  501): Posting BOOT_COMPLETED user #0
+12-07 19:06:35.620 I/SystemServerTimingAsync(  501): ssm.onUnlockedUser-0_com.android.server.am.ActivityManagerService$Lifecycle
+12-07 19:06:35.620 D/SystemServerTimingAsync(  501): ssm.onUnlockedUser-0_com.android.server.am.ActivityManagerService$Lifecycle took to complete: 0ms
+12-07 19:06:35.627 I/SystemServerTimingAsync(  501): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+12-07 19:06:35.644 D/SystemServerTimingAsync(  501): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-07 19:06:35.688 W/ActivityManager(  501): UserLifecycleEvent 6 received without an active userJourneySession.
+12-07 19:06:35.835 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{f14c596 com.google.android.youtube/10147} BLOCKED
+12-07 19:06:35.835 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{8100517 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-07 19:06:35.835 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{7295d04 com.google.android.apps.messaging/10146} BLOCKED
+12-07 19:06:35.835 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{c0c02ed com.google.android.gm/10134} BLOCKED
+12-07 19:06:35.835 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{a4fa522 com.google.android.apps.wellbeing/10113} BLOCKED
+12-07 19:06:35.835 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{285dbb3 com.google.android.partnersetup/10116} BLOCKED
+12-07 19:06:35.835 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{b614570 com.google.android.apps.youtube.music/10136} BLOCKED
+12-07 19:06:35.835 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{32e0e9 com.google.android.cellbroadcastreceiver/10163} BLOCKED
+12-07 19:06:35.835 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{366f16e com.google.android.inputmethod.latin/10132} BLOCKED
+12-07 19:06:35.861 W/ActivityManager(  501): Slow operation: 65ms so far, now at startProcess: returned from zygote!
+12-07 19:06:35.866 W/ActivityManager(  501): Slow operation: 70ms so far, now at startProcess: done updating battery stats
+12-07 19:06:35.866 W/ActivityManager(  501): Slow operation: 70ms so far, now at startProcess: building log message
+12-07 19:06:35.866 I/ActivityManager(  501): Start proc 3060:com.google.android.apps.docs/u0a143 for content provider {com.google.android.apps.docs/com.google.android.apps.docs.storagebackend.StorageBackendContentProvider}
+12-07 19:06:35.866 W/ActivityManager(  501): Slow operation: 70ms so far, now at startProcess: starting to update pids map
+12-07 19:06:35.866 W/ActivityManager(  501): Slow operation: 71ms so far, now at startProcess: done updating pids map
+12-07 19:06:35.906 I/ActivityManager(  501):   Force stopping service ServiceRecord{3438125 u0 com.google.android.apps.messaging/com.google.android.ims.binding.SystemBindingService}
+12-07 19:06:36.004 I/ActivityManager(  501): Killing 1512:com.android.carrierconfig/u0a156 (adj 975): empty #17
+12-07 19:06:36.004 I/ActivityManager(  501): Killing 1129:com.google.android.setupwizard/u0a114 (adj 925): empty #18
+12-07 19:06:36.343 W/ActivityManager(  501): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-07 19:06:36.344 W/ActivityManager(  501): Unbind failed: could not find connection for android.os.BinderProxy@be44c8c
+12-07 19:06:36.561 I/ActivityManager(  501): Killing 1536:com.android.dialer/u0a117 (adj 985): empty #17
+12-07 19:06:37.647 W/ActivityManager(  501): Slow operation: 149ms so far, now at startProcess: returned from zygote!
+12-07 19:06:37.760 W/ActivityManager(  501): Slow operation: 261ms so far, now at startProcess: done updating battery stats
+12-07 19:06:37.760 W/ActivityManager(  501): Slow operation: 262ms so far, now at startProcess: building log message
+12-07 19:06:37.760 I/ActivityManager(  501): Start proc 3231:com.android.dialer/u0a117 for broadcast {com.android.dialer/com.android.dialer.app.calllog.CallLogReceiver}
+12-07 19:06:37.760 W/ActivityManager(  501): Slow operation: 262ms so far, now at startProcess: starting to update pids map
+12-07 19:06:37.760 W/ActivityManager(  501): Slow operation: 262ms so far, now at startProcess: done updating pids map
+12-07 19:06:38.214 I/ActivityManager(  501): Killing 1368:com.google.android.deskclock/u0a129 (adj 985): empty #17
+12-07 19:06:38.260 I/ActivityManager(  501): Start proc 3290:com.google.android.calendar/u0a142 for broadcast {com.google.android.calendar/com.google.android.calendar.SyncUpgradeReceiver}
+12-07 19:06:38.432 I/ActivityManager(  501): Start proc 3322:com.google.android.ims/u0a115 for broadcast {com.google.android.ims/com.google.android.ims.receivers.CarrierConfigChangedReceiver}
+12-07 19:06:38.838 I/ActivityManager(  501): Killing 2153:com.android.managedprovisioning/u0a92 (adj 985): empty #17
+12-07 19:06:38.847 I/ActivityManager(  501): Start proc 3395:com.android.camera2/u0a133 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
+12-07 19:06:38.929 I/ActivityManager(  501): Start proc 3419:com.google.android.gms.ui/u0a122 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+12-07 19:06:38.994 I/ActivityManager(  501): Start proc 3449:com.google.android.apps.messaging/u0a146 for service {com.google.android.apps.messaging/com.google.android.apps.messaging.rcsmigration.RcsMigrationService}
+12-07 19:06:39.051 I/ActivityManager(  501): Killing 1878:com.android.keychain/1000 (adj 985): empty #17
+12-07 19:06:39.062 I/ActivityManager(  501): Start proc 3477:com.android.contacts/u0a121 for broadcast {com.android.contacts/com.android.contacts.interactions.OnBootOrUpgradeReceiver}
+12-07 19:06:39.070 I/ActivityManager(  501): Killing 2446:com.android.localtransport/1000 (adj 985): empty #17
+12-07 19:06:39.251 I/ActivityManager(  501): Killing 1990:com.google.android.apps.youtube.music/u0a136 (adj 935): empty #17
+12-07 19:06:39.254 I/ActivityManager(  501): Start proc 3524:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+12-07 19:06:39.321 I/ActivityManager(  501): Killing 2045:com.google.android.youtube/u0a147 (adj 985): empty #17
+12-07 19:06:39.330 I/ActivityManager(  501): Start proc 3555:com.android.managedprovisioning/u0a92 for broadcast {com.android.managedprovisioning/com.android.managedprovisioning.BootReminder}
+12-07 19:06:39.477 I/ActivityManager(  501): Killing 2788:com.android.externalstorage/u0a86 (adj 985): empty #17
+12-07 19:06:39.501 I/ActivityManager(  501): Start proc 3587:com.android.nfc/1027 for broadcast {com.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
+12-07 19:06:39.734 I/ActivityManager(  501): Killing 2833:com.google.android.apps.photos/u0a139 (adj 925): empty #17
+12-07 19:06:39.741 I/ActivityManager(  501): Killing 3587:com.android.nfc/1027 (adj 0): change com.android.nfc
+12-07 19:06:39.891 I/ActivityManager(  501): Start proc 3631:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+12-07 19:06:39.947 I/ActivityManager(  501): Killing 2947:com.google.android.packageinstaller/u0a90 (adj 985): empty #17
+12-07 19:06:39.989 I/ActivityManager(  501): Start proc 3659:com.android.traceur/u0a102 for broadcast {com.android.traceur/com.android.traceur.Receiver}
+12-07 19:06:40.570 I/ActivityManager(  501): Start proc 3716:com.google.android.apps.maps/u0a138 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.navigation.service.detection.StartDetectionReceiver}
+12-07 19:06:40.615 W/ActivityManager(  501): Unable to start service Intent { act=com.google.android.ims.SIM_LOADED cmp=com.google.android.ims/eew (has extras) } U=0: not found
+12-07 19:06:40.629 W/ActivityManager(  501): Receiver with filter android.content.IntentFilter@befcbb already registered for pid 3322, callerPackage is com.google.android.ims
+12-07 19:06:41.495 I/ActivityManager(  501): Start proc 3795:com.google.android.apps.photos/u0a139 for service {com.google.android.apps.photos/com.google.android.apps.photos.dbprocessor.impl.DatabaseProcessorJobService}
+12-07 19:06:41.717 I/ActivityManager(  501): Force stopping com.fakhritools.catalogue appid=10167 user=0: from pid 3852
+12-07 19:06:41.904 D/AndroidRuntime( 3858): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:06:41.906 I/AndroidRuntime( 3858): Using default boot image
+12-07 19:06:41.906 I/AndroidRuntime( 3858): Leaving lock profiling enabled
+12-07 19:06:42.069 D/AndroidRuntime( 3858): Calling main entry com.android.commands.monkey.Monkey
+12-07 19:06:42.070 W/Monkey  ( 3858): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-07 19:06:42.070 W/Monkey  ( 3858):  arg: "com.fakhritools.catalogue"
+12-07 19:06:42.070 W/Monkey  ( 3858): data="com.fakhritools.catalogue"
+12-07 19:06:42.086 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.MainActivity} from uid 2000
+12-07 19:06:42.337 I/AndroidRuntime( 3858): VM exiting with result code 0.
+12-07 19:06:42.353 W/ActivityManager(  501): Slow operation: 243ms so far, now at startProcess: returned from zygote!
+12-07 19:06:42.363 W/system_server(  501): Long monitor contention with owner android.bg (543) at int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], int, android.os.Bundle, boolean, boolean, int)(ActivityManagerService.java:16749) waiters=0 in void com.android.server.am.ActivityManagerService.unregisterReceiver(android.content.IIntentReceiver) for 154ms
+12-07 19:06:42.366 W/ActivityManager(  501): Slow operation: 256ms so far, now at startProcess: done updating battery stats
+12-07 19:06:42.366 W/ActivityManager(  501): Slow operation: 256ms so far, now at startProcess: building log message
+12-07 19:06:42.366 I/ActivityManager(  501): Start proc 3899:com.fakhritools.catalogue/u0a167 for pre-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}
+12-07 19:06:42.366 W/ActivityManager(  501): Slow operation: 256ms so far, now at startProcess: starting to update pids map
+12-07 19:06:42.366 W/ActivityManager(  501): Slow operation: 256ms so far, now at startProcess: done updating pids map
+12-07 19:06:42.917 I/WebViewFactory( 3899): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-07 19:06:42.928 D/nativeloader( 3899): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:06:42.962 D/nativeloader( 3899): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:06:42.999 I/TetheringManager( 3899): registerTetheringEventCallback:com.fakhritools.catalogue
+12-07 19:06:43.230 E/chromium( 3899): [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.fakhritools.catalogue/cache/WebView/Crashpad: No such file or directory (2)
+12-07 19:06:43.248 I/ActivityManager(  501): Start proc 3957:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-07 19:06:43.302 D/ConnectivityService(  501): requestNetwork for uid/pid:10167/3899 NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ]
+12-07 19:06:43.303 D/WifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 60 and providerId 3
+12-07 19:06:43.303 D/UntrustedWifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 60 and providerId 3
+12-07 19:06:43.303 D/PhoneSwitcherNetworkRequstListener( 1058): got request NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 60 and providerId 3
+12-07 19:06:43.712 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.fakhritools.catalogue/24/com.fakhritools.catalogue.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-07 19:06:43.713 I/ActivityTaskManager(  501): Displayed com.fakhritools.catalogue/.MainActivity: +1s624ms
+12-07 19:06:44.321 I/chromium( 3899): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:06:45.319 I/ActivityManager(  501): Killing 3009:com.google.android.documentsui/u0a91 (adj 975): empty #17
+12-07 19:06:45.960 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{8100517 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-07 19:06:45.960 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{7295d04 com.google.android.apps.messaging/10146} BLOCKED
+12-07 19:06:45.960 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{4fe6faf com.android.camera2/10133} BLOCKED
+12-07 19:06:45.960 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{6b70fbc com.google.android.apps.docs/10143} BLOCKED
+12-07 19:06:45.960 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{2edbf58 com.google.android.apps.maps/10138} BLOCKED
+12-07 19:06:45.961 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{ba548bd com.google.android.calendar/10142} BLOCKED
+12-07 19:06:46.488 I/ActivityManager(  501): Start proc 4087:com.google.android.apps.wallpaper/u0a149 for broadcast {com.google.android.apps.wallpaper/com.android.wallpaper.module.RotationWallpaperUpdateReceiver}
+12-07 19:06:46.803 I/ActivityManager(  501): Killing 2421:com.android.printspooler/u0a110 (adj 985): empty #17
+12-07 19:06:46.834 I/ActivityManager(  501): Killing 1616:com.android.cellbroadcastreceiver/u0a80 (adj 985): empty #17
+12-07 19:06:47.523 I/ActivityManager(  501): Killing 1567:com.google.android.cellbroadcastreceiver/u0a163 (adj 975): empty #17
+12-07 19:06:47.857 I/ActivityManager(  501): Start proc 4204:com.google.android.apps.youtube.music/u0a136 for broadcast {com.google.android.apps.youtube.music/com.google.android.libraries.youtube.mdx.background.MdxBackgroundScanBootReceiver}
+12-07 19:06:48.317 I/ActivityManager(  501): Start proc 4317:com.google.android.configupdater/u0a118 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-07 19:06:48.586 I/ActivityManager(  501): Killing 3395:com.android.camera2/u0a133 (adj 985): empty #17
+12-07 19:06:48.594 I/ActivityManager(  501): Start proc 4366:com.google.android.deskclock/u0a129 for broadcast {com.google.android.deskclock/com.android.deskclock.AlarmInitReceiver}
+12-07 19:06:48.800 I/ActivityManager(  501): Killing 3419:com.google.android.gms.ui/u0a122 (adj 985): empty #17
+12-07 19:06:48.845 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{c0c02ed com.google.android.gm/10134} BLOCKED
+12-07 19:06:48.846 I/ActivityManager(  501): Killing 2293:com.google.android.gm/u0a134 (adj 0): change com.google.android.gm
+12-07 19:06:48.847 W/ActivityManager(  501): Scheduling restart of crashed service com.google.android.gm/.job.GmailInitialSetupJob$GmailInitialSetupJobService in 1000ms for connection
+12-07 19:06:48.870 I/ActivityManager(  501): Start proc 4402:com.google.android.gm/u0a134 for content provider {com.google.android.gm/com.android.exchange.provider.ExchangeDirectoryProvider}
+12-07 19:06:49.296 I/ActivityManager(  501): Start proc 4435:com.android.chrome/u0a131 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-07 19:06:49.416 I/chromium( 3899): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:06:49.501 I/ActivityManager(  501): Killing 3477:com.android.contacts/u0a121 (adj 975): empty #17
+12-07 19:06:49.624 I/ActivityManager(  501): Start proc 4483:com.google.android.onetimeinitializer/u0a151 for broadcast {com.google.android.onetimeinitializer/com.google.android.onetimeinitializer.OneTimeInitializerReceiver}
+12-07 19:06:49.625 I/ActivityManager(  501): Killing 3231:com.android.dialer/u0a117 (adj 975): empty #17
+12-07 19:06:49.681 I/ActivityManager(  501): Killing 3524:com.android.dynsystem/1000 (adj 985): empty #17
+12-07 19:06:49.687 I/chromium( 3899): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-07 19:06:49.696 I/ActivityManager(  501): Start proc 4506:com.google.android.packageinstaller/u0a90 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.TemporaryFileManager}
+12-07 19:06:49.734 I/ActivityManager(  501): Killing 3555:com.android.managedprovisioning/u0a92 (adj 985): empty #17
+12-07 19:06:49.991 W/ActivityManager(  501): Unable to start service Intent { cmp=com.google.android.gm/com.android.email.service.AttachmentService } U=0: not found
+12-07 19:06:50.167 I/ActivityManager(  501): Killing 1201:com.android.settings/1000 (adj 975): empty #17
+12-07 19:06:50.186 I/ActivityManager(  501): Start proc 4549:com.google.android.projection.gearhead:shared/u0a119 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.components.app.fzero.FzeroReceiver}
+12-07 19:06:50.317 W/ActivityManager(  501): setHasOverlayUi called on unknown pid: 1201
+12-07 19:06:50.726 I/ActivityManager(  501): Killing 3631:com.android.shell/2000 (adj 985): empty #17
+12-07 19:06:50.743 W/.android.chrom( 4435): Long monitor contention with owner Binder:4435_2 (4455) at boolean hj.g(java.lang.String)(chromium-TrichromeChromeGoogle.aab-stable-410410686:13) waiters=0 in boolean hj.g(java.lang.String) for 1.058s
+12-07 19:06:50.749 I/ActivityManager(  501): Start proc 4643:com.google.android.projection.gearhead:car/u0a119 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.frx.FrxReceiver}
+12-07 19:06:50.906 I/ActivityManager(  501): Killing 3659:com.android.traceur/u0a102 (adj 985): empty #17
+12-07 19:06:50.920 I/ActivityManager(  501): Start proc 4671:com.google.android.setupwizard/u0a114 for broadcast {com.google.android.setupwizard/com.google.android.setupwizard.deferred.ComponentStateMitigationReceiver}
+12-07 19:06:51.045 I/ActivityManager(  501): Killing 2124:com.google.android.syncadapters.contacts/u0a144 (adj 985): empty #17
+12-07 19:06:51.066 I/ActivityManager(  501): Killing 3060:com.google.android.apps.docs/u0a143 (adj 985): empty #17
+12-07 19:06:51.076 I/ActivityManager(  501): Start proc 4695:com.google.android.syncadapters.contacts/u0a144 for broadcast {com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterBroadcastReceiver}
+12-07 19:06:51.161 I/ActivityManager(  501): Killing 3716:com.google.android.apps.maps/u0a138 (adj 985): empty #17
+12-07 19:06:51.170 I/ActivityManager(  501): Start proc 4717:com.google.android.videos/u0a140 for broadcast {com.google.android.videos/com.google.android.apps.play.movies.common.service.pinning.TransferService$Receiver}
+12-07 19:06:51.439 W/ActivityManager(  501): Unable to start service Intent { act=com.android.vending.contentfilters.IContentFiltersService.BIND pkg=com.android.vending } U=0: not found
+12-07 19:06:51.766 W/ActivityManager(  501): Foreground service started from background can not have location/camera/microphone access: service com.google.android.videos/com.google.android.apps.play.movies.common.service.pinning.TransferService
+12-07 19:06:51.827 I/ActivityManager(  501): Start proc 4806:com.google.android.youtube/u0a147 for broadcast {com.google.android.youtube/com.google.android.libraries.youtube.mdx.background.MdxBackgroundScanBootReceiver}
+12-07 19:06:52.111 I/ActivityManager(  501): Killing 2880:com.google.android.webview:webview_service/u0a145 (adj 975): empty #17
+12-07 19:06:52.773 I/ActivityManager(  501): Finished processing BOOT_COMPLETED for u0
+12-07 19:06:52.775 I/ActivityManager(  501): Killing 1784:com.google.android.apps.messaging:rcs/u0a146 (adj 985): empty #17
+12-07 19:06:53.708 I/anhw    ( 1167): Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-07 19:06:54.086 I/ActivityManager(  501): Start proc 4970:com.google.android.gms.ui/u0a122 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+12-07 19:06:55.046 I/ActivityManager(  501): Start proc 5037:com.android.dialer/u0a117 for broadcast {com.android.dialer/com.android.voicemail.impl.scheduling.TaskReceiver}
+12-07 19:06:55.579 I/ActivityManager(  501): Start proc 5068:com.google.android.cellbroadcastreceiver/u0a163 for broadcast {com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver}
+12-07 19:06:55.667 I/ActivityManager(  501): Killing 4087:com.google.android.apps.wallpaper/u0a149 (adj 985): empty #17
+12-07 19:06:55.679 I/ActivityManager(  501): Start proc 5088:com.google.android.apps.messaging:rcs/u0a146 for broadcast {com.google.android.apps.messaging/com.google.android.ims.receiver.ProvisioningEventReceiver}
+12-07 19:06:55.914 I/ActivityManager(  501): Killing 4204:com.google.android.apps.youtube.music/u0a136 (adj 985): empty #17
+12-07 19:06:56.093 I/ActivityManager(  501): Start proc 5124:com.google.android.apps.maps/u0a138 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.ugc.ataplace.AtAPlaceService}
+12-07 19:06:56.454 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{f14c596 com.google.android.youtube/10147} BLOCKED
+12-07 19:06:56.454 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{c0c02ed com.google.android.gm/10134} BLOCKED
+12-07 19:06:56.454 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{5f079be com.google.android.setupwizard/10114} BLOCKED
+12-07 19:06:56.454 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{a4fa522 com.google.android.apps.wellbeing/10113} BLOCKED
+12-07 19:06:56.454 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{2edbf58 com.google.android.apps.maps/10138} BLOCKED
+12-07 19:06:56.454 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{36fea1f com.google.android.videos/10140} BLOCKED
+12-07 19:06:56.454 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{2f6516c com.google.android.apps.photos/10139} BLOCKED
+12-07 19:06:56.454 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{48bb14f com.google.android.projection.gearhead/10119} BLOCKED
+12-07 19:06:57.133 I/ActivityManager(  501): Waited long enough for: ServiceRecord{1486a33 u0 com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService}
+12-07 19:06:57.290 I/ActivityManager(  501): Killing 4317:com.google.android.configupdater/u0a118 (adj 985): empty #17
+12-07 19:06:57.552 I/ActivityManager(  501): Killing 4366:com.google.android.deskclock/u0a129 (adj 985): empty #17
+12-07 19:06:58.871 W/ActivityManager(  501): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-07 19:06:58.876 W/ActivityManager(  501): Unbind failed: could not find connection for android.os.BinderProxy@d454c49
+12-07 19:06:59.153 D/AndroidRuntime( 5244): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:06:59.154 I/AndroidRuntime( 5244): Using default boot image
+12-07 19:06:59.154 I/AndroidRuntime( 5244): Leaving lock profiling enabled
+12-07 19:06:59.243 W/ActivityManager(  501): Slow operation: 62ms so far, now at startProcess: returned from zygote!
+12-07 19:06:59.243 W/ActivityManager(  501): Slow operation: 62ms so far, now at startProcess: done updating battery stats
+12-07 19:06:59.243 W/ActivityManager(  501): Slow operation: 62ms so far, now at startProcess: building log message
+12-07 19:06:59.243 I/ActivityManager(  501): Start proc 5247:com.google.android.apps.youtube.music/u0a136 for broadcast {com.google.android.apps.youtube.music/com.google.firebase.iid.FirebaseInstanceIdReceiver}
+12-07 19:06:59.243 W/ActivityManager(  501): Slow operation: 62ms so far, now at startProcess: starting to update pids map
+12-07 19:06:59.243 W/ActivityManager(  501): Slow operation: 62ms so far, now at startProcess: done updating pids map
+12-07 19:06:59.295 D/AndroidRuntime( 5244): Calling main entry com.android.commands.input.Input
+12-07 19:06:59.301 D/AndroidRuntime( 5244): Shutting down VM
+12-07 19:06:59.881 W/system_server(  501): Long monitor contention with owner Binder:501_15 (1966) at java.lang.String com.android.server.am.ActivityManagerService.checkContentProviderAccess(java.lang.String, int)(ActivityManagerService.java:6828) waiters=0 in void com.android.server.am.ActivityManagerService.addPackageDependency(java.lang.String) for 121ms
+12-07 19:07:00.846 I/ActivityManager(  501): Killing 4435:com.android.chrome/u0a131 (adj 975): empty #17
+12-07 19:07:01.386 W/ActivityManager(  501): Unable to start service Intent { act=com.google.android.c2dm.intent.REGISTRATION pkg=com.google.android.apps.maps } U=0: not found
+12-07 19:07:01.387 I/ActivityManager(  501): Killing 3795:com.google.android.apps.photos/u0a139 (adj 985): empty #17
+12-07 19:07:01.933 I/ActivityManager(  501): Start proc 5463:com.google.android.configupdater/u0a118 for service {com.google.android.configupdater/com.google.android.configupdater.MainJobService}
+12-07 19:07:02.001 I/ActivityManager(  501): Killing 4483:com.google.android.onetimeinitializer/u0a151 (adj 985): empty #17
+12-07 19:07:02.487 I/ActivityManager(  501): Start proc 5506:com.google.android.apps.photos/u0a139 for broadcast {com.google.android.apps.photos/com.google.android.apps.photos.experiments.phenotype.full.PhenotypeUpdateBroadcastReceiver}
+12-07 19:07:02.613 I/ActivityManager(  501): Start proc 5532:com.google.android.apps.pixelmigrate/u0a112 for broadcast {com.google.android.apps.pixelmigrate/com.google.android.apps.pixelmigrate.component.PhenotypeUpdateReceiver}
+12-07 19:07:02.696 I/ActivityManager(  501): Killing 4506:com.google.android.packageinstaller/u0a90 (adj 985): empty #17
+12-07 19:07:02.709 I/ActivityManager(  501): Start proc 5563:com.google.android.apps.docs/u0a143 for broadcast {com.google.android.apps.docs/com.google.android.libraries.internal.growth.growthkit.internal.experiments.impl.PhenotypeBroadcastReceiver}
+12-07 19:07:03.091 I/ActivityManager(  501): Killing 4671:com.google.android.setupwizard/u0a114 (adj 985): empty #17
+12-07 19:07:03.105 I/ActivityManager(  501): Start proc 5661:com.google.android.apps.restore/u0a120 for broadcast {com.google.android.apps.restore/com.google.android.apps.pixelmigrate.component.PhenotypeUpdateReceiver}
+12-07 19:07:03.321 I/ActivityManager(  501): Killing 4695:com.google.android.syncadapters.contacts/u0a144 (adj 985): empty #17
+12-07 19:07:03.380 W/ActivityManager(  501): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-07 19:07:03.381 W/ActivityManager(  501): Unbind failed: could not find connection for android.os.BinderProxy@851b2ed
+12-07 19:07:04.040 I/ActivityManager(  501): Force stopping com.fakhritools.catalogue appid=10167 user=0: from pid 5766
+12-07 19:07:04.041 I/ActivityManager(  501): Killing 3899:com.fakhritools.catalogue/u0a167 (adj 700): stop com.fakhritools.catalogue due to from pid 5766
+12-07 19:07:04.041 W/ActivityTaskManager(  501): Force removing ActivityRecord{52410c6 u0 com.fakhritools.catalogue/.MainActivity t9 f}}: app died, no saved state
+12-07 19:07:04.043 I/ActivityManager(  501): Killing 3957:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i0 (adj 0): isolated not needed
+12-07 19:07:04.125 D/ConnectivityService(  501): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=29, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ], android.os.BinderProxy@5ff1578)
+12-07 19:07:04.127 D/ConnectivityService(  501): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ], android.os.BinderProxy@8f6e451)
+12-07 19:07:04.128 D/ConnectivityService(  501): releasing NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] (release request)
+12-07 19:07:04.143 W/ActivityManager(  501): setHasOverlayUi called on unknown pid: 3899
+12-07 19:07:04.239 D/AndroidRuntime( 5774): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:07:04.256 I/AndroidRuntime( 5774): Using default boot image
+12-07 19:07:04.256 I/AndroidRuntime( 5774): Leaving lock profiling enabled
+12-07 19:07:04.407 D/AndroidRuntime( 5774): Calling main entry com.android.commands.monkey.Monkey
+12-07 19:07:04.409 W/Monkey  ( 5774): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-07 19:07:04.410 W/Monkey  ( 5774):  arg: "com.fakhritools.catalogue"
+12-07 19:07:04.412 W/Monkey  ( 5774): data="com.fakhritools.catalogue"
+12-07 19:07:04.431 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.BrandBam} from uid 2000
+12-07 19:07:04.439 I/AndroidRuntime( 5774): VM exiting with result code 0.
+12-07 19:07:04.460 I/ActivityManager(  501): Start proc 5797:com.fakhritools.catalogue/u0a167 for pre-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.BrandBam}
+12-07 19:07:04.744 I/WebViewFactory( 5797): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-07 19:07:04.789 D/nativeloader( 5797): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:07:04.805 D/nativeloader( 5797): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:07:04.918 I/TetheringManager( 5797): registerTetheringEventCallback:com.fakhritools.catalogue
+12-07 19:07:04.959 I/ActivityManager(  501): Start proc 5831:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-07 19:07:05.065 D/ConnectivityService(  501): requestNetwork for uid/pid:10167/5797 NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ]
+12-07 19:07:05.066 D/PhoneSwitcherNetworkRequstListener( 1058): got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 60 and providerId 3
+12-07 19:07:05.066 D/WifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 60 and providerId 3
+12-07 19:07:05.066 D/UntrustedWifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 60 and providerId 3
+12-07 19:07:05.427 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.fakhritools.catalogue/24/com.fakhritools.catalogue.BrandBam/compiled_traces/compiled_trace.pb doesn't exist
+12-07 19:07:05.455 I/ActivityTaskManager(  501): Displayed com.fakhritools.catalogue/.BrandBam: +990ms
+12-07 19:07:05.832 I/chromium( 5797): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:07:06.188 I/chromium( 5797): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-07 19:07:09.019 D/AvrcpMediaPlayerList(  718): Name of package changed: com.fakhritools.catalogue
+12-07 19:07:09.051 I/Fitness ( 1167): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.fakhritools.catalogue flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-07 19:07:13.614 I/PackageDexOptimizer(  501): Running dexopt (dexoptNeeded=1) on: /data/app/~~a2SXgrYB4EjuzK86P0zlmA==/com.fakhritools.catalogue-1u-jsKmFnCMJiVnd0CQAYQ==/base.apk pkg=com.fakhritools.catalogue isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=null classLoaderContext=PCL[]{}
+12-07 19:07:13.614 V/installd(  438): DexInv: --- BEGIN '/data/app/~~a2SXgrYB4EjuzK86P0zlmA==/com.fakhritools.catalogue-1u-jsKmFnCMJiVnd0CQAYQ==/base.apk' ---
+12-07 19:07:13.893 I/dex2oat32( 5958): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~a2SXgrYB4EjuzK86P0zlmA==/com.fakhritools.catalogue-1u-jsKmFnCMJiVnd0CQAYQ== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-07 19:07:14.043 I/ActivityManager(  501): Killing 4970:com.google.android.gms.ui/u0a122 (adj 975): empty #17
+12-07 19:07:14.351 V/installd(  438): DexInv: --- END '/data/app/~~a2SXgrYB4EjuzK86P0zlmA==/com.fakhritools.catalogue-1u-jsKmFnCMJiVnd0CQAYQ==/base.apk' (success) ---
+12-07 19:07:14.878 I/BackgroundDexOptService(  501): Pinning optimized code {com.fakhritools.catalogue, android}
+12-07 19:07:14.879 D/IorapForwardingService(  501): onPackagesUpdated: com.fakhritools.catalogue
+12-07 19:07:16.536 I/ActivityManager(  501): Killing 1586:android.process.acore/u0a79 (adj 985): empty #17
+12-07 19:07:17.423 I/ActivityManager(  501): Start proc 5975:com.google.android.setupwizard/u0a114 for service {com.google.android.setupwizard/com.google.android.setupwizard.logging.ClearcutLogsUploaderService}
+12-07 19:07:17.656 I/ActivityManager(  501): Killing 5068:com.google.android.cellbroadcastreceiver/u0a163 (adj 975): empty #17
+12-07 19:07:20.414 I/ActivityManager(  501): Killing 5088:com.google.android.apps.messaging:rcs/u0a146 (adj 985): empty #17
+12-07 19:07:20.420 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{c0c02ed com.google.android.gm/10134} BLOCKED
+12-07 19:07:22.251 I/ActivityManager(  501): Killing 5247:com.google.android.apps.youtube.music/u0a136 (adj 985): empty #17
+12-07 19:07:23.541 I/ActivityManager(  501): Killing 2753:com.android.providers.calendar/u0a84 (adj 985): empty #17
+12-07 19:07:29.386 I/ActivityManager(  501): Killing 2491:com.google.android.partnersetup/u0a116 (adj 985): empty #17
+12-07 19:07:31.541 I/ActivityManager(  501): Killing 4717:com.google.android.videos/u0a140 (adj 985): empty #17
+12-07 19:07:32.112 I/ActivityManager(  501): Start proc 6046:com.google.android.apps.youtube.music/u0a136 for service {com.google.android.apps.youtube.music/androidx.work.impl.background.systemjob.SystemJobService}
+12-07 19:07:32.341 I/ActivityManager(  501): Killing 4806:com.google.android.youtube/u0a147 (adj 975): empty #17
+12-07 19:07:35.560 I/ActivityManager(  501): Killing 2902:com.google.android.gms.unstable/u0a122 (adj 975): empty #17
+12-07 19:07:37.036 D/AndroidRuntime( 6199): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:07:37.038 I/AndroidRuntime( 6199): Using default boot image
+12-07 19:07:37.038 I/AndroidRuntime( 6199): Leaving lock profiling enabled
+12-07 19:07:37.111 D/AndroidRuntime( 6199): Calling main entry com.android.commands.input.Input
+12-07 19:07:37.116 D/AndroidRuntime( 6199): Shutting down VM
+12-07 19:07:49.170 I/ActivityManager(  501): Killing 5124:com.google.android.apps.maps/u0a138 (adj 975): empty #17
+12-07 19:07:49.520 I/ActivityManager(  501): Killing 1325:com.google.android.apps.wellbeing/u0a113 (adj 985): empty #17
+12-07 19:07:49.590 I/ActivityManager(  501): Start proc 6257:android.process.acore/u0a79 for content provider {com.android.providers.contacts/com.android.providers.contacts.ContactsProvider2}
+12-07 19:07:49.718 I/ActivityManager(  501): Start proc 6283:com.google.android.syncadapters.contacts/u0a144 for content provider {com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-07 19:07:50.079 I/ActivityManager(  501): Start proc 6329:com.google.android.gms.unstable/u0a122 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-07 19:07:50.639 I/AppsFilter(  501): interaction: PackageSetting{e704cb1 com.fakhritools.catalogue/10167} -> PackageSetting{8100517 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-07 19:07:50.740 I/ActivityManager(  501): Start proc 6386:com.android.providers.calendar/u0a84 for content provider {com.android.providers.calendar/com.android.providers.calendar.CalendarProvider2}
+12-07 19:07:50.814 W/ActivityManager(  501): Slow operation: 53ms so far, now at startProcess: returned from zygote!
+12-07 19:07:50.814 W/ActivityManager(  501): Slow operation: 53ms so far, now at startProcess: done updating battery stats
+12-07 19:07:50.814 W/ActivityManager(  501): Slow operation: 53ms so far, now at startProcess: building log message
+12-07 19:07:50.814 I/ActivityManager(  501): Start proc 6404:com.google.android.partnersetup/u0a116 for content provider {com.google.android.partnersetup/com.google.android.partnersetup.RlzAppProvider}
+12-07 19:07:50.814 W/ActivityManager(  501): Slow operation: 53ms so far, now at startProcess: starting to update pids map
+12-07 19:07:50.814 W/ActivityManager(  501): Slow operation: 53ms so far, now at startProcess: done updating pids map
+12-07 19:07:51.630 I/ActivityManager(  501): Start proc 6432:android:ui/1000 for pre-top-activity {android/com.android.internal.app.ChooserActivity}
+12-07 19:07:52.127 W/ActivityManager(  501): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-07 19:07:52.149 I/ActivityManager(  501): Start proc 6462:com.google.android.apps.wallpaper/u0a149 for broadcast {com.google.android.apps.wallpaper/com.android.wallpaper.module.DailyLoggingAlarmReceiver}
+12-07 19:07:52.660 W/ActivityManager(  501): Slow operation: 103ms so far, now at startProcess: returned from zygote!
+12-07 19:07:52.666 W/ActivityManager(  501): Slow operation: 109ms so far, now at startProcess: done updating battery stats
+12-07 19:07:52.666 W/ActivityManager(  501): Slow operation: 109ms so far, now at startProcess: building log message
+12-07 19:07:52.666 I/ActivityManager(  501): Start proc 6488:com.google.android.apps.docs:UploadToFolder/u0a143 for service {com.google.android.apps.docs/com.google.android.apps.docs.drive.directsharing.ChooserTargetService}
+12-07 19:07:52.666 W/ActivityManager(  501): Slow operation: 109ms so far, now at startProcess: starting to update pids map
+12-07 19:07:52.666 W/ActivityManager(  501): Slow operation: 109ms so far, now at startProcess: done updating pids map
+12-07 19:07:56.478 D/AndroidRuntime( 6531): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:07:56.479 I/AndroidRuntime( 6531): Using default boot image
+12-07 19:07:56.479 I/AndroidRuntime( 6531): Leaving lock profiling enabled
+12-07 19:07:56.534 D/AndroidRuntime( 6531): Calling main entry com.android.commands.input.Input
+12-07 19:07:56.587 D/AndroidRuntime( 6531): Shutting down VM
+12-07 19:07:56.625 I/ActivityManager(  501): Killing 3449:com.google.android.apps.messaging/u0a146 (adj 935): empty #17
+12-07 19:08:05.877 I/ActivityManager(  501): Killing 5532:com.google.android.apps.pixelmigrate/u0a112 (adj 975): empty #17
+12-07 19:08:12.145 I/ActivityManager(  501): Killing 5661:com.google.android.apps.restore/u0a120 (adj 985): empty #17
+12-07 19:08:12.145 I/ActivityManager(  501): Killing 4643:com.google.android.projection.gearhead:car/u0a119 (adj 985): empty #18
+12-07 19:08:12.145 I/ActivityManager(  501): Killing 4549:com.google.android.projection.gearhead:shared/u0a119 (adj 995): empty #19
+12-07 19:08:12.156 W/ActivityManager(  501): Scheduling restart of crashed service com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.service.impl.GearheadCarStartupService in 1000ms for connection
+12-07 19:08:13.034 D/AndroidRuntime( 6582): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:08:13.036 I/AndroidRuntime( 6582): Using default boot image
+12-07 19:08:13.036 I/AndroidRuntime( 6582): Leaving lock profiling enabled
+12-07 19:08:13.094 D/AndroidRuntime( 6582): Calling main entry com.android.commands.input.Input
+12-07 19:08:13.137 I/ActivityManager(  501): Killing 3290:com.google.android.calendar/u0a142 (adj 975): empty #17
+12-07 19:08:13.138 D/AndroidRuntime( 6582): Shutting down VM
+12-07 19:08:16.113 D/AndroidRuntime( 6602): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:08:16.115 I/AndroidRuntime( 6602): Using default boot image
+12-07 19:08:16.115 I/AndroidRuntime( 6602): Leaving lock profiling enabled
+12-07 19:08:16.174 D/AndroidRuntime( 6602): Calling main entry com.android.commands.input.Input
+12-07 19:08:16.178 D/AndroidRuntime( 6602): Shutting down VM
+12-07 19:08:17.549 D/AndroidRuntime( 6615): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:08:17.551 I/AndroidRuntime( 6615): Using default boot image
+12-07 19:08:17.551 I/AndroidRuntime( 6615): Leaving lock profiling enabled
+12-07 19:08:17.606 D/AndroidRuntime( 6615): Calling main entry com.android.commands.input.Input
+12-07 19:08:17.609 D/AndroidRuntime( 6615): Shutting down VM
+12-07 19:08:19.197 I/ActivityManager(  501): Killing 5563:com.google.android.apps.docs/u0a143 (adj 975): empty #17
+12-07 19:08:24.314 D/AndroidRuntime( 6648): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:08:24.316 I/AndroidRuntime( 6648): Using default boot image
+12-07 19:08:24.316 I/AndroidRuntime( 6648): Leaving lock profiling enabled
+12-07 19:08:24.375 D/AndroidRuntime( 6648): Calling main entry com.android.commands.input.Input
+12-07 19:08:24.379 D/AndroidRuntime( 6648): Shutting down VM
+12-07 19:08:25.757 D/AndroidRuntime( 6661): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:08:25.758 I/AndroidRuntime( 6661): Using default boot image
+12-07 19:08:25.758 I/AndroidRuntime( 6661): Leaving lock profiling enabled
+12-07 19:08:25.811 D/AndroidRuntime( 6661): Calling main entry com.android.commands.input.Input
+12-07 19:08:25.814 D/AndroidRuntime( 6661): Shutting down VM
+12-07 19:08:33.413 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.VIEW dat=content://com.fakhritools.catalogue.photos/share/Order-form-BAM-20261207-001.pdf typ=application/pdf flg=0x1 cmp=com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity clip={text/uri-list {...}}} from uid 10167
+12-07 19:08:33.466 I/ActivityManager(  501): Start proc 6703:com.google.android.apps.docs/u0a143 for pre-top-activity {com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity}
+12-07 19:08:34.493 W/ActivityManager(  501): Slow operation: 60ms so far, now at startProcess: returned from zygote!
+12-07 19:08:34.493 W/ActivityManager(  501): Slow operation: 60ms so far, now at startProcess: done updating battery stats
+12-07 19:08:34.493 W/ActivityManager(  501): Slow operation: 60ms so far, now at startProcess: building log message
+12-07 19:08:34.493 I/ActivityManager(  501): Start proc 6783:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0i2 for service {com.google.android.apps.docs/com.google.android.apps.viewer.pdflib.PdfDocumentService}
+12-07 19:08:34.493 W/ActivityManager(  501): Slow operation: 60ms so far, now at startProcess: starting to update pids map
+12-07 19:08:34.493 W/ActivityManager(  501): Slow operation: 61ms so far, now at startProcess: done updating pids map
+12-07 19:08:38.565 D/AndroidRuntime( 6818): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:08:38.567 I/AndroidRuntime( 6818): Using default boot image
+12-07 19:08:38.567 I/AndroidRuntime( 6818): Leaving lock profiling enabled
+12-07 19:08:38.623 D/AndroidRuntime( 6818): Calling main entry com.android.commands.input.Input
+12-07 19:08:38.628 D/AndroidRuntime( 6818): Shutting down VM
+12-07 19:08:39.478 I/ActivityManager(  501): Killing 6783:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0a143i2 (adj 0): isolated not needed
+12-07 19:08:41.833 I/ActivityManager(  501): Killing 5463:com.google.android.configupdater/u0a118 (adj 985): empty #17
+12-07 19:08:45.847 D/AndroidRuntime( 6857): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:08:45.848 I/AndroidRuntime( 6857): Using default boot image
+12-07 19:08:45.848 I/AndroidRuntime( 6857): Leaving lock profiling enabled
+12-07 19:08:45.911 D/AndroidRuntime( 6857): Calling main entry com.android.commands.input.Input
+12-07 19:08:45.935 D/AndroidRuntime( 6857): Shutting down VM
+12-07 19:08:50.289 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.VIEW dat=content://com.fakhritools.catalogue.photos/bam/pdf/castor-catalogue.pdf typ=application/pdf flg=0x1 cmp=com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity clip={text/uri-list {...}}} from uid 10167
+12-07 19:08:50.417 I/ActivityManager(  501): Start proc 6885:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0i3 for service {com.google.android.apps.docs/com.google.android.apps.viewer.pdflib.PdfDocumentService}
+12-07 19:08:55.559 D/AndroidRuntime( 6921): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:08:55.560 I/AndroidRuntime( 6921): Using default boot image
+12-07 19:08:55.560 I/AndroidRuntime( 6921): Leaving lock profiling enabled
+12-07 19:08:55.616 D/AndroidRuntime( 6921): Calling main entry com.android.commands.input.Input
+12-07 19:08:55.620 D/AndroidRuntime( 6921): Shutting down VM
+12-07 19:08:56.419 I/ActivityManager(  501): Killing 6885:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0a143i3 (adj 0): isolated not needed
+12-07 19:08:59.257 I/ActivityManager(  501): Killing 5975:com.google.android.setupwizard/u0a114 (adj 975): empty #17
+12-07 19:09:01.320 D/AndroidRuntime( 6951): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:09:01.322 I/AndroidRuntime( 6951): Using default boot image
+12-07 19:09:01.322 I/AndroidRuntime( 6951): Leaving lock profiling enabled
+12-07 19:09:01.392 D/AndroidRuntime( 6951): Calling main entry com.android.commands.input.Input
+12-07 19:09:01.396 D/AndroidRuntime( 6951): Shutting down VM
+12-07 19:09:04.167 I/chromium( 5797): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:09:04.229 I/chromium( 5797): [INFO:CONSOLE(2458)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/app.js (2458)
+12-07 19:09:08.479 I/chromium( 5797): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:09:08.524 I/chromium( 5797): [INFO:CONSOLE(2458)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/app.js (2458)
+12-07 19:09:17.818 I/chromium( 5797): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:09:17.885 I/chromium( 5797): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-07 19:09:23.970 D/AndroidRuntime( 7026): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:09:23.972 I/AndroidRuntime( 7026): Using default boot image
+12-07 19:09:23.972 I/AndroidRuntime( 7026): Leaving lock profiling enabled
+12-07 19:09:24.029 D/AndroidRuntime( 7026): Calling main entry com.android.commands.input.Input
+12-07 19:09:24.036 D/AndroidRuntime( 7026): Shutting down VM
+12-07 19:09:26.048 I/ActivityManager(  501): Killing 5506:com.google.android.apps.photos/u0a139 (adj 975): empty #17
+12-07 19:09:26.054 D/AvrcpMediaPlayerList(  718): Name of package changed: com.fakhritools.catalogue
+12-07 19:09:26.108 I/Fitness ( 1167): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.fakhritools.catalogue flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-07 19:09:28.509 I/ActivityManager(  501): Force stopping com.fakhritools.catalogue appid=10167 user=0: from pid 7075
+12-07 19:09:28.509 I/ActivityManager(  501): Killing 5797:com.fakhritools.catalogue/u0a167 (adj 915): stop com.fakhritools.catalogue due to from pid 7075
+12-07 19:09:28.511 I/ActivityManager(  501): Killing 5831:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i1 (adj 0): isolated not needed
+12-07 19:09:28.522 D/ConnectivityService(  501): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=43, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ], android.os.BinderProxy@28608b)
+12-07 19:09:28.522 D/ConnectivityService(  501): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ], android.os.BinderProxy@51da568)
+12-07 19:09:28.522 D/ConnectivityService(  501): releasing NetworkRequest [ TRACK_DEFAULT id=42, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] (release request)
+12-07 19:09:28.523 W/ActivityManager(  501): setHasOverlayUi called on unknown pid: 5797
+12-07 19:09:28.574 D/AndroidRuntime( 7080): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:09:28.575 I/AndroidRuntime( 7080): Using default boot image
+12-07 19:09:28.575 I/AndroidRuntime( 7080): Leaving lock profiling enabled
+12-07 19:09:28.628 D/AndroidRuntime( 7080): Calling main entry com.android.commands.monkey.Monkey
+12-07 19:09:28.629 W/Monkey  ( 7080): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-07 19:09:28.629 W/Monkey  ( 7080):  arg: "com.fakhritools.catalogue"
+12-07 19:09:28.629 W/Monkey  ( 7080): data="com.fakhritools.catalogue"
+12-07 19:09:28.639 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.MainActivity} from uid 2000
+12-07 19:09:28.705 W/ActivityManager(  501): Slow operation: 61ms so far, now at startProcess: returned from zygote!
+12-07 19:09:28.705 W/ActivityManager(  501): Slow operation: 61ms so far, now at startProcess: done updating battery stats
+12-07 19:09:28.705 W/ActivityManager(  501): Slow operation: 62ms so far, now at startProcess: building log message
+12-07 19:09:28.705 I/ActivityManager(  501): Start proc 7099:com.fakhritools.catalogue/u0a167 for pre-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}
+12-07 19:09:28.705 W/ActivityManager(  501): Slow operation: 62ms so far, now at startProcess: starting to update pids map
+12-07 19:09:28.705 W/ActivityManager(  501): Slow operation: 62ms so far, now at startProcess: done updating pids map
+12-07 19:09:28.736 I/AndroidRuntime( 7080): VM exiting with result code 0.
+12-07 19:09:28.818 I/WebViewFactory( 7099): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-07 19:09:28.820 D/nativeloader( 7099): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:09:28.828 D/nativeloader( 7099): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:09:28.928 I/TetheringManager( 7099): registerTetheringEventCallback:com.fakhritools.catalogue
+12-07 19:09:28.947 I/ActivityManager(  501): Start proc 7131:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-07 19:09:29.163 W/ActivityManager(  501): Slow operation: 79ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-07 19:09:29.168 W/ActivityManager(  501): Slow operation: 83ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-07 19:09:29.168 W/ActivityManager(  501): Slow operation: 83ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-07 19:09:29.170 W/ActivityManager(  501): Slow operation: 85ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-07 19:09:29.202 D/ConnectivityService(  501): requestNetwork for uid/pid:10167/7099 NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ]
+12-07 19:09:29.207 D/WifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 60 and providerId 3
+12-07 19:09:29.207 D/UntrustedWifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 60 and providerId 3
+12-07 19:09:29.208 D/PhoneSwitcherNetworkRequstListener( 1058): got request NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 60 and providerId 3
+12-07 19:09:29.549 I/chromium( 7099): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:09:29.551 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.fakhritools.catalogue/24/com.fakhritools.catalogue.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-07 19:09:29.603 I/ActivityTaskManager(  501): Displayed com.fakhritools.catalogue/.MainActivity: +911ms
+12-07 19:09:29.944 I/chromium( 7099): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-07 19:09:43.350 D/AndroidRuntime( 7228): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:09:43.351 I/AndroidRuntime( 7228): Using default boot image
+12-07 19:09:43.351 I/AndroidRuntime( 7228): Leaving lock profiling enabled
+12-07 19:09:43.406 D/AndroidRuntime( 7228): Calling main entry com.android.commands.input.Input
+12-07 19:09:43.411 D/AndroidRuntime( 7228): Shutting down VM
+12-07 19:09:44.772 D/AndroidRuntime( 7246): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:09:44.773 I/AndroidRuntime( 7246): Using default boot image
+12-07 19:09:44.773 I/AndroidRuntime( 7246): Leaving lock profiling enabled
+12-07 19:09:44.832 D/AndroidRuntime( 7246): Calling main entry com.android.commands.input.Input
+12-07 19:09:44.836 D/AndroidRuntime( 7246): Shutting down VM
+12-07 19:09:46.313 D/AndroidRuntime( 7259): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:09:46.314 I/AndroidRuntime( 7259): Using default boot image
+12-07 19:09:46.315 I/AndroidRuntime( 7259): Leaving lock profiling enabled
+12-07 19:09:46.374 D/AndroidRuntime( 7259): Calling main entry com.android.commands.input.Input
+12-07 19:09:46.377 D/AndroidRuntime( 7259): Shutting down VM
+12-07 19:10:02.547 D/AndroidRuntime( 7307): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:10:02.549 I/AndroidRuntime( 7307): Using default boot image
+12-07 19:10:02.549 I/AndroidRuntime( 7307): Leaving lock profiling enabled
+12-07 19:10:02.603 D/AndroidRuntime( 7307): Calling main entry com.android.commands.input.Input
+12-07 19:10:02.607 D/AndroidRuntime( 7307): Shutting down VM
+12-07 19:10:04.031 D/AndroidRuntime( 7322): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:10:04.033 I/AndroidRuntime( 7322): Using default boot image
+12-07 19:10:04.033 I/AndroidRuntime( 7322): Leaving lock profiling enabled
+12-07 19:10:04.086 D/AndroidRuntime( 7322): Calling main entry com.android.commands.input.Input
+12-07 19:10:04.090 D/AndroidRuntime( 7322): Shutting down VM
+12-07 19:10:05.443 D/AndroidRuntime( 7340): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:10:05.445 I/AndroidRuntime( 7340): Using default boot image
+12-07 19:10:05.445 I/AndroidRuntime( 7340): Leaving lock profiling enabled
+12-07 19:10:05.498 D/AndroidRuntime( 7340): Calling main entry com.android.commands.input.Input
+12-07 19:10:05.500 D/AndroidRuntime( 7340): Shutting down VM
+12-07 19:10:06.853 D/AndroidRuntime( 7353): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:10:06.854 I/AndroidRuntime( 7353): Using default boot image
+12-07 19:10:06.854 I/AndroidRuntime( 7353): Leaving lock profiling enabled
+12-07 19:10:06.904 D/AndroidRuntime( 7353): Calling main entry com.android.commands.input.Input
+12-07 19:10:06.906 D/AndroidRuntime( 7353): Shutting down VM
+12-07 19:10:07.653 D/ConnectivityService(  501): releasing NetworkRequest [ TRACK_DEFAULT id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] (release request)
+12-07 19:10:07.654 E/chromium( 7099): [ERROR:aw_browser_terminator.cc(125)] Renderer process (7131) crash detected (code -1).
+12-07 19:10:07.655 I/ActivityManager(  501): Killing 7131:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i4 (adj 0): isolated not needed
+12-07 19:10:08.304 I/ActivityManager(  501): Start proc 7381:com.android.carrierdefaultapp/u0a95 for broadcast {com.android.carrierdefaultapp/com.android.carrierdefaultapp.CarrierDefaultBroadcastReceiver}
+12-07 19:10:10.322 I/ActivityManager(  501): Force stopping com.fakhritools.catalogue appid=10167 user=0: from pid 7432
+12-07 19:10:10.322 I/ActivityManager(  501): Killing 7099:com.fakhritools.catalogue/u0a167 (adj 900): stop com.fakhritools.catalogue due to from pid 7432
+12-07 19:10:10.331 W/ActivityManager(  501): setHasOverlayUi called on unknown pid: 7099
+12-07 19:10:10.373 D/AndroidRuntime( 7435): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:10:10.375 I/AndroidRuntime( 7435): Using default boot image
+12-07 19:10:10.375 I/AndroidRuntime( 7435): Leaving lock profiling enabled
+12-07 19:10:10.432 D/AndroidRuntime( 7435): Calling main entry com.android.commands.monkey.Monkey
+12-07 19:10:10.432 W/Monkey  ( 7435): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-07 19:10:10.433 W/Monkey  ( 7435):  arg: "com.fakhritools.catalogue"
+12-07 19:10:10.433 W/Monkey  ( 7435): data="com.fakhritools.catalogue"
+12-07 19:10:10.442 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.MainActivity} from uid 2000
+12-07 19:10:10.483 I/AndroidRuntime( 7435): VM exiting with result code 0.
+12-07 19:10:10.513 I/ActivityManager(  501): Start proc 7454:com.fakhritools.catalogue/u0a167 for pre-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}
+12-07 19:10:10.588 I/WebViewFactory( 7454): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-07 19:10:10.591 D/nativeloader( 7454): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:10:10.603 D/nativeloader( 7454): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:10:10.641 I/TetheringManager( 7454): registerTetheringEventCallback:com.fakhritools.catalogue
+12-07 19:10:10.673 I/ActivityManager(  501): Start proc 7484:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-07 19:10:10.744 W/chromium( 7454): [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-07 19:10:10.838 D/ConnectivityService(  501): requestNetwork for uid/pid:10167/7454 NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ]
+12-07 19:10:10.859 D/WifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 0 and providerId 0
+12-07 19:10:10.859 D/UntrustedWifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 0 and providerId 0
+12-07 19:10:10.859 D/PhoneSwitcherNetworkRequstListener( 1058): got request NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 0 and providerId 0
+12-07 19:10:11.408 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.fakhritools.catalogue/24/com.fakhritools.catalogue.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-07 19:10:11.409 I/ActivityTaskManager(  501): Displayed com.fakhritools.catalogue/.MainActivity: +894ms
+12-07 19:10:11.487 I/chromium( 7454): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:10:11.947 I/chromium( 7454): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-07 19:10:20.024 D/AndroidRuntime( 7564): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:10:20.026 I/AndroidRuntime( 7564): Using default boot image
+12-07 19:10:20.026 I/AndroidRuntime( 7564): Leaving lock profiling enabled
+12-07 19:10:20.085 D/AndroidRuntime( 7564): Calling main entry com.android.commands.input.Input
+12-07 19:10:20.091 D/AndroidRuntime( 7564): Shutting down VM
+12-07 19:10:26.219 I/chromium( 7454): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:10:26.306 I/chromium( 7454): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-07 19:10:34.702 D/AndroidRuntime( 7598): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:10:34.704 I/AndroidRuntime( 7598): Using default boot image
+12-07 19:10:34.704 I/AndroidRuntime( 7598): Leaving lock profiling enabled
+12-07 19:10:34.759 D/AndroidRuntime( 7598): Calling main entry com.android.commands.input.Input
+12-07 19:10:34.763 D/AndroidRuntime( 7598): Shutting down VM
+12-07 19:10:40.872 I/chromium( 7454): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:10:40.957 I/chromium( 7454): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-07 19:10:45.509 I/ActivityManager(  501): Killing 6046:com.google.android.apps.youtube.music/u0a136 (adj 975): empty #17
+12-07 19:10:45.815 D/AndroidRuntime( 7637): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:10:45.817 I/AndroidRuntime( 7637): Using default boot image
+12-07 19:10:45.817 I/AndroidRuntime( 7637): Leaving lock profiling enabled
+12-07 19:10:45.877 D/AndroidRuntime( 7637): Calling main entry com.android.commands.input.Input
+12-07 19:10:45.879 D/AndroidRuntime( 7637): Shutting down VM
+12-07 19:10:47.875 D/AvrcpMediaPlayerList(  718): Name of package changed: com.fakhritools.catalogue
+12-07 19:10:47.907 I/Fitness ( 1167): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.fakhritools.catalogue flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-07 19:10:50.431 I/ActivityManager(  501): Force stopping com.fakhritools.catalogue appid=10167 user=0: from pid 7685
+12-07 19:10:50.431 I/ActivityManager(  501): Killing 7454:com.fakhritools.catalogue/u0a167 (adj 915): stop com.fakhritools.catalogue due to from pid 7685
+12-07 19:10:50.437 I/ActivityManager(  501): Killing 7484:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i5 (adj 0): isolated not needed
+12-07 19:10:50.439 D/ConnectivityService(  501): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ], android.os.BinderProxy@9a50472)
+12-07 19:10:50.439 D/ConnectivityService(  501): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=49, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ], android.os.BinderProxy@4c9d0c3)
+12-07 19:10:50.439 D/ConnectivityService(  501): releasing NetworkRequest [ TRACK_DEFAULT id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] (release request)
+12-07 19:10:50.441 W/ActivityManager(  501): setHasOverlayUi called on unknown pid: 7454
+12-07 19:10:50.492 D/AndroidRuntime( 7690): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:10:50.493 I/AndroidRuntime( 7690): Using default boot image
+12-07 19:10:50.493 I/AndroidRuntime( 7690): Leaving lock profiling enabled
+12-07 19:10:50.546 D/AndroidRuntime( 7690): Calling main entry com.android.commands.monkey.Monkey
+12-07 19:10:50.546 W/Monkey  ( 7690): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-07 19:10:50.546 W/Monkey  ( 7690):  arg: "com.fakhritools.catalogue"
+12-07 19:10:50.546 W/Monkey  ( 7690): data="com.fakhritools.catalogue"
+12-07 19:10:50.556 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.BrandModern} from uid 2000
+12-07 19:10:50.589 I/AndroidRuntime( 7690): VM exiting with result code 0.
+12-07 19:10:50.613 I/ActivityManager(  501): Start proc 7709:com.fakhritools.catalogue/u0a167 for pre-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.BrandModern}
+12-07 19:10:50.720 I/WebViewFactory( 7709): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-07 19:10:50.722 D/nativeloader( 7709): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:10:50.734 D/nativeloader( 7709): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:10:50.776 I/TetheringManager( 7709): registerTetheringEventCallback:com.fakhritools.catalogue
+12-07 19:10:50.815 I/ActivityManager(  501): Start proc 7737:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-07 19:10:51.030 W/chromium( 7709): [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-07 19:10:51.129 D/ConnectivityService(  501): requestNetwork for uid/pid:10167/7709 NetworkRequest [ TRACK_DEFAULT id=50, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ]
+12-07 19:10:51.129 D/WifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=50, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 0 and providerId 0
+12-07 19:10:51.129 D/UntrustedWifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=50, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 0 and providerId 0
+12-07 19:10:51.129 D/PhoneSwitcherNetworkRequstListener( 1058): got request NetworkRequest [ TRACK_DEFAULT id=50, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 0 and providerId 0
+12-07 19:10:51.418 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.fakhritools.catalogue/24/com.fakhritools.catalogue.BrandModern/compiled_traces/compiled_trace.pb doesn't exist
+12-07 19:10:51.470 I/ActivityTaskManager(  501): Displayed com.fakhritools.catalogue/.BrandModern: +861ms
+12-07 19:10:51.655 I/chromium( 7709): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:10:51.879 I/chromium( 7709): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-07 19:10:58.693 I/chromium( 7709): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:10:58.842 I/chromium( 7709): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-07 19:11:03.620 D/AndroidRuntime( 7812): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:11:03.622 I/AndroidRuntime( 7812): Using default boot image
+12-07 19:11:03.622 I/AndroidRuntime( 7812): Leaving lock profiling enabled
+12-07 19:11:03.679 D/AndroidRuntime( 7812): Calling main entry com.android.commands.input.Input
+12-07 19:11:03.686 D/AndroidRuntime( 7812): Shutting down VM
+12-07 19:11:05.578 D/AvrcpMediaPlayerList(  718): Name of package changed: com.fakhritools.catalogue
+12-07 19:11:05.658 I/Fitness ( 1167): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.fakhritools.catalogue flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-07 19:11:08.118 I/ActivityManager(  501): Force stopping com.fakhritools.catalogue appid=10167 user=0: from pid 7859
+12-07 19:11:08.119 I/ActivityManager(  501): Killing 7709:com.fakhritools.catalogue/u0a167 (adj 915): stop com.fakhritools.catalogue due to from pid 7859
+12-07 19:11:08.120 I/ActivityManager(  501): Killing 7737:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i6 (adj 0): isolated not needed
+12-07 19:11:08.129 D/ConnectivityService(  501): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=51, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ], android.os.BinderProxy@75bcd9e)
+12-07 19:11:08.130 D/ConnectivityService(  501): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=50, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ], android.os.BinderProxy@f0e07f)
+12-07 19:11:08.130 D/ConnectivityService(  501): releasing NetworkRequest [ TRACK_DEFAULT id=50, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] (release request)
+12-07 19:11:08.131 W/ActivityManager(  501): setHasOverlayUi called on unknown pid: 7709
+12-07 19:11:08.181 D/AndroidRuntime( 7863): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 19:11:08.183 I/AndroidRuntime( 7863): Using default boot image
+12-07 19:11:08.183 I/AndroidRuntime( 7863): Leaving lock profiling enabled
+12-07 19:11:08.239 D/AndroidRuntime( 7863): Calling main entry com.android.commands.monkey.Monkey
+12-07 19:11:08.239 W/Monkey  ( 7863): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-07 19:11:08.240 W/Monkey  ( 7863):  arg: "com.fakhritools.catalogue"
+12-07 19:11:08.240 W/Monkey  ( 7863): data="com.fakhritools.catalogue"
+12-07 19:11:08.251 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.BrandMabrook} from uid 2000
+12-07 19:11:08.263 I/ActivityManager(  501): Start proc 7881:com.fakhritools.catalogue/u0a167 for pre-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.BrandMabrook}
+12-07 19:11:08.339 I/AndroidRuntime( 7863): VM exiting with result code 0.
+12-07 19:11:08.379 I/WebViewFactory( 7881): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-07 19:11:08.382 D/nativeloader( 7881): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:11:08.387 D/nativeloader( 7881): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-07 19:11:08.437 I/TetheringManager( 7881): registerTetheringEventCallback:com.fakhritools.catalogue
+12-07 19:11:08.473 I/ActivityManager(  501): Start proc 7911:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-07 19:11:08.514 W/chromium( 7881): [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-07 19:11:08.550 D/ConnectivityService(  501): requestNetwork for uid/pid:10167/7881 NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ]
+12-07 19:11:08.550 D/WifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 0 and providerId 0
+12-07 19:11:08.550 D/UntrustedWifiNetworkFactory(  501): got request NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 0 and providerId 0
+12-07 19:11:08.550 D/PhoneSwitcherNetworkRequstListener( 1058): got request NetworkRequest [ TRACK_DEFAULT id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.fakhritools.catalogue] ] with score 0 and providerId 0
+12-07 19:11:09.103 D/ArtManagerInternalImpl(  501): /data/misc/iorapd/com.fakhritools.catalogue/24/com.fakhritools.catalogue.BrandMabrook/compiled_traces/compiled_trace.pb doesn't exist
+12-07 19:11:09.242 I/chromium( 7881): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-07 19:11:09.313 I/ActivityTaskManager(  501): Displayed com.fakhritools.catalogue/.BrandMabrook: +843ms
+12-07 19:11:09.680 I/chromium( 7881): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
