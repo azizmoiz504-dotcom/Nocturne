@@ -259,4 +259,157 @@
     }
     return btoa(doc.output());
   };
+
+  /* =========================================================
+     Statement of account (A4): what one customer still owes, from the office's Tally list
+     FT_STATEMENT_PDF(st) -> Promise<base64 PDF>
+     st = { shop:{...}, accent, dark, no, at (as-of, YYYY-MM-DD), period ('' = every month), cust:{ name, reg },
+            bills:[{ d, ref, v, due, days, od }], ages:[0-30, 31-60, 61-90, 90+], total, overdue, all (whole balance, when a month is shown) }
+     ========================================================= */
+  window.FT_STATEMENT_PDF = async function (st) {
+    await loadLib();
+    const J = window.jspdf && window.jspdf.jsPDF; if (!J) throw new Error('PDF maker missing');
+    const doc = new J({ unit: 'pt', format: 'a4', compress: true });
+    const shop = st.shop, acc = st.accent || C.red, dark = st.dark || C.navy;
+    const accT = (acc[0] * .3 + acc[1] * .59 + acc[2] * .11) > 140 ? acc.map(v => Math.round(v * .78)) : acc;
+    const AGE = [[34, 163, 90], [205, 145, 0], [232, 104, 22], [211, 47, 37]];
+    const lg = await logo(shop.logo);
+    const cur = { st: 'normal', sz: 10, col: C.ink };
+    const font = (s2, sz, col) => { cur.st = s2; cur.sz = sz; cur.col = col || C.ink; doc.setFont('helvetica', s2); doc.setFontSize(sz); doc.setTextColor.apply(doc, cur.col); };
+    const fill = col => doc.setFillColor.apply(doc, col);
+    const stroke = (col, w) => { doc.setDrawColor.apply(doc, col); doc.setLineWidth(w || 0.6); };
+    function text(s, xx, yy, o) {
+      if (!foreign(s)) return doc.text(clean(s), xx, yy, o);
+      const p = picture(String(s), cur.sz, cur.st === 'bold', cur.col), al = o && o.align;
+      doc.addImage(p.url, 'PNG', al === 'right' ? xx - p.w + 1 : al === 'center' ? xx - p.w / 2 : xx - 1, yy - cur.sz * 1.1, p.w, p.h);
+    }
+    const wrap = (s, w) => foreign(s) ? wrapForeign(s, cur.sz, cur.st === 'bold', w) : doc.splitTextToSize(clean(s), w);
+    const lines = (ls, xx, yy) => ls.forEach((l, i) => text(l, xx, yy + i * cur.sz * 1.18));
+    const dt = (iso, long) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: long ? 'long' : 'short', year: 'numeric' });
+    const asOf = dt(st.at, true), made = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    const period = st.period || 'All unpaid bills';
+
+    function header(first) {
+      fill(acc); doc.rect(0, 0, W, 5, 'F');
+      fill(dark); doc.rect(0, 5, W, 1.6, 'F');
+      const top = first ? 24 : 20, maxW = first ? 205 : 150, maxH = first ? 72 : 46;
+      let lb = top + 34;
+      if (lg) { const lw = Math.min(maxW, maxH / lg.r), lh = lw * lg.r; doc.addImage(lg.url, 'JPEG', M, top, lw, lh); lb = top + lh; }
+      font('bold', first ? 20 : 14, C.ink); text('STATEMENT OF ACCOUNT', W - M, first ? 44 : 36, { align: 'right' });
+      font('bold', first ? 11 : 9.5, accT); text(period, W - M, first ? 60 : 50, { align: 'right' });
+      font('normal', 8.5, C.mute); text(first ? 'As of ' + asOf : 'continued', W - M, first ? 73 : 61, { align: 'right' });
+      if (!first) { const ly = Math.max(74, lb + 8); stroke(C.line, 0.8); doc.line(M, ly, W - M, ly); return ly + 14; }
+      const ay = Math.max(88, lb + 12);
+      font('normal', 8.2, C.mute);
+      text(shop.address, M, ay);
+      text([shop.phone && 'Tel ' + shop.phone, shop.mobile && 'Mobile ' + shop.mobile, shop.wa && 'WhatsApp ' + shop.wa, shop.email].filter(Boolean).join('   ·   '), M, ay + 11);
+      stroke(C.line, 0.8); doc.line(M, ay + 22, W - M, ay + 22);
+      return ay + 36;
+    }
+    let y = header(true);
+
+    /* ---------- to, and the account summary ---------- */
+    const bw = (W - 2 * M - 12) / 2, pad = 12;
+    font('bold', 13); const nameLines = wrap(st.cust.name || '-', bw - 2 * pad);
+    const sum = [['Statement no.', st.no], ['Period', period], ['As of', asOf], ['Unpaid bills', String(st.bills.length)]];
+    const bh = Math.max(52 + nameLines.length * 16 + 30, 34 + sum.length * 15 + 8);
+    fill(C.light); doc.roundedRect(M, y, bw, bh, 7, 7, 'F'); fill(acc); doc.rect(M, y + 10, 3, 12, 'F');
+    font('bold', 7.5, C.mute); doc.setCharSpace(1.2); text('TO', M + pad, y + 19); doc.setCharSpace(0);
+    font('bold', 13, C.ink); lines(nameLines, M + pad, y + 38);
+    let cy = y + 38 + nameLines.length * 15.5 + 2;
+    if (st.cust.reg) { font('normal', 9, C.mute); text(st.cust.reg + ', UAE', M + pad, cy); cy += 12; }
+    const bx = M + bw + 12;
+    fill(C.light); doc.roundedRect(bx, y, bw, bh, 7, 7, 'F'); fill(dark); doc.rect(bx, y + 10, 3, 12, 'F');
+    font('bold', 7.5, C.mute); doc.setCharSpace(1.2); text('ACCOUNT SUMMARY', bx + pad, y + 19); doc.setCharSpace(0);
+    sum.forEach((r, i) => {
+      font('normal', 8.6, C.mute); text(r[0], bx + pad, y + 38 + i * 15);
+      font('bold', 9, C.ink); text(r[1], bx + bw - pad, y + 38 + i * 15, { align: 'right' });
+    });
+    y += bh + 14;
+
+    /* ---------- the amount due, and how old it is ---------- */
+    const dueW = 168, ag = st.ages || [0, 0, 0, 0];
+    fill(dark); doc.roundedRect(M, y, dueW, 62, 7, 7, 'F');
+    font('bold', 7.5, C.white); doc.setCharSpace(1.2); text(st.period ? 'DUE FOR ' + st.period.toUpperCase() : 'BALANCE DUE', M + 12, y + 18); doc.setCharSpace(0);
+    font('bold', 17, C.white); text('AED ' + num(st.total), M + 12, y + 42);
+    if (st.all != null) { font('normal', 7.5, [210, 215, 222]); text('Whole account: AED ' + num(st.all), M + 12, y + 54); }
+    const gx = M + dueW + 10, gw = (W - M - gx - 3 * 6) / 4, lab = ['0 - 30 days', '31 - 60 days', '61 - 90 days', 'Over 90 days'];
+    ag.forEach((v, i) => {
+      const x0 = gx + i * (gw + 6);
+      fill(C.light); doc.roundedRect(x0, y, gw, 62, 7, 7, 'F');
+      fill(AGE[i]); doc.rect(x0 + 10, y + 11, 18, 3, 'F');
+      font('normal', 7.6, C.mute); text(lab[i], x0 + 10, y + 27);
+      font('bold', 10.5, v > 0 ? C.ink : C.mute); text(num(v), x0 + 10, y + 45);
+    });
+    y += 62 + 8;
+    if (st.overdue > 0) {
+      fill([253, 238, 236]); doc.roundedRect(M, y, W - 2 * M, 24, 6, 6, 'F');
+      font('bold', 8.8, AGE[3]); text('Overdue: AED ' + num(st.overdue), M + 12, y + 15.5);
+      font('normal', 8.3, C.mute); text('bills unpaid for more than 60 days, or past their due date', M + 12 + doc.getTextWidth('Overdue: AED ' + num(st.overdue)) + 10, y + 15.5);
+      y += 24 + 14;
+    } else y += 6;
+
+    /* ---------- the bills ---------- */
+    const hasDue = st.bills.some(b => b.due);
+    const col = hasDue ? { n: M + 10, d: M + 30, r: M + 104, du: M + 220, a: M + 318, am: W - M - 98, b: W - M - 10 } : { n: M + 10, d: M + 34, r: M + 124, a: M + 262, am: W - M - 110, b: W - M - 10 };
+    function thead() {
+      fill(C.ink); doc.roundedRect(M, y, W - 2 * M, 22, 4, 4, 'F');
+      font('bold', 7.4, C.white); doc.setCharSpace(0.9);
+      text('#', col.n, y + 14.5); text('DATE', col.d, y + 14.5); text('BILL NO.', col.r, y + 14.5); if (hasDue) text('DUE DATE', col.du, y + 14.5);
+      text('AGE', col.a, y + 14.5); text('AMOUNT', col.am, y + 14.5, { align: 'right' }); text('BALANCE', col.b, y + 14.5, { align: 'right' });
+      doc.setCharSpace(0);
+      y += 22;
+    }
+    const FOOT = 60;
+    function newPage(table) { doc.addPage(); y = header(false); if (table) thead(); }
+    thead();
+    let run = 0;
+    st.bills.forEach((b, i) => {
+      const rh = 24;
+      if (y + rh > H - FOOT) newPage(true);
+      if (b.od && b.v > 0) { fill([253, 243, 242]); doc.rect(M, y, W - 2 * M, rh, 'F'); }
+      else if (i % 2) { fill(C.zebra); doc.rect(M, y, W - 2 * M, rh, 'F'); }
+      run += b.v;
+      const ty = y + 15.5, t = b.days <= 30 ? 0 : b.days <= 60 ? 1 : b.days <= 90 ? 2 : 3;
+      font('normal', 8, C.mute); text(String(i + 1), col.n, ty);
+      font('bold', 8.8, C.ink); text(dt(b.d), col.d, ty);
+      font('normal', 8.8, C.ink); text(b.ref || '-', col.r, ty);
+      if (hasDue) { font('normal', 8.8, b.due ? C.ink : C.mute); text(b.due ? dt(b.due) : 'On bill date', col.du, ty); }
+      fill(AGE[t]); doc.circle(col.a + 3, ty - 3, 2.6, 'F');
+      font('bold', 8.6, AGE[t]); text(b.days + (b.days === 1 ? ' day' : ' days'), col.a + 10, ty);
+      font('bold', 9, b.v < 0 ? AGE[0] : C.ink); text((b.v < 0 ? '-' : '') + num(Math.abs(b.v)) + (b.v < 0 ? ' CR' : ''), col.am, ty, { align: 'right' });
+      font('normal', 9, C.mute); text(num(run), col.b, ty, { align: 'right' });
+      y += rh;
+      stroke(C.line, 0.4); doc.line(M, y, W - M, y);
+    });
+
+    /* ---------- total, notes ---------- */
+    if (y + 70 > H - FOOT) newPage();
+    y += 10;
+    const tw = 250, tx = W - M - tw;
+    fill(C.light); doc.roundedRect(tx, y, tw, 52, 5, 5, 'F');
+    font('normal', 8.5, C.mute); text(st.bills.length + (st.bills.length === 1 ? ' unpaid bill' : ' unpaid bills'), tx + 12, y + 17);
+    fill(dark); doc.roundedRect(tx, y + 24, tw, 28, 5, 5, 'F');
+    font('bold', 7.8, C.white); doc.setCharSpace(1); text('TOTAL DUE (AED)', tx + 12, y + 42); doc.setCharSpace(0);
+    font('bold', 13, C.white); text(num(st.total), W - M - 12, y + 43, { align: 'right' });
+    font('normal', 8.2, C.mute);
+    const note = wrap('This statement lists the bills still unpaid in our books on ' + asOf + '. Payments made after that date are not shown yet. ' +
+      'If any amount does not match your records, please contact ' + shop.short + (shop.phone ? ' on ' + shop.phone : '') + '.', tx - M - 20);
+    lines(note, M, y + 12);
+    y += Math.max(52, note.length * 10 + 14) + 46;
+    if (y + 18 < H - FOOT) {
+      stroke(C.ink, 0.7); doc.line(M, y, M + 190, y); doc.line(W - M - 190, y, W - M, y);
+      font('bold', 8, C.ink); text('Received by (name, signature & stamp)', M, y + 13); text('For ' + shop.name, W - M - 190, y + 13);
+    }
+
+    const n = doc.getNumberOfPages();
+    for (let p = 1; p <= n; p++) {
+      doc.setPage(p);
+      stroke(C.line, 0.6); doc.line(M, H - 40, W - M, H - 40);
+      font('normal', 7.5, C.mute);
+      text(shop.name + '  ·  Statement of account  ·  made ' + made, M, H - 27);
+      text(st.no + '  ·  Page ' + p + ' of ' + n, W - M, H - 27, { align: 'right' });
+    }
+    return btoa(doc.output());
+  };
 })();
