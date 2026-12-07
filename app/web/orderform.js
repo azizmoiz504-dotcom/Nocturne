@@ -412,4 +412,215 @@
     }
     return btoa(doc.output());
   };
+
+  /* =========================================================
+     Payment receipt (A4) for money a salesman collected, and the day's collection report for the office
+     FT_RECEIPT_PDF(r) -> base64 PDF; FT_COLLECT_PDF({ shop, accent, dark, title, sub, by, list:[r] }) -> base64 PDF
+     r = { no, at (ISO time), shop, accent, dark, cust:{ name, reg }, method: 'cash'|'cheque'|'transfer', amount, full,
+           bills:[{ d, ref, amt, paid, left }], onAccount, cheque:{ no, bank, date }, ref, by, note, photo:{ url, w, h },
+           before, after }
+     ========================================================= */
+  const ONES = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+  function words999(n) {
+    const h = Math.floor(n / 100), r = n % 100, out = [];
+    if (h) out.push(ONES[h] + ' Hundred');
+    if (r) out.push(r < 20 ? ONES[r] : TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : ''));
+    return out.join(' ');
+  }
+  function inWords(v) {
+    const whole = Math.floor(Math.round(v * 100) / 100), fils = Math.round((v - whole) * 100);
+    const parts = [], units = [[1e9, 'Billion'], [1e6, 'Million'], [1e3, 'Thousand']];
+    let n = whole;
+    units.forEach(([u, name]) => { if (n >= u) { parts.push(words999(Math.floor(n / u)) + ' ' + name); n %= u; } });
+    if (n) parts.push(words999(n));
+    return 'UAE Dirhams ' + (parts.join(' ') || 'Zero') + (fils ? ' and Fils ' + words999(fils) : '') + ' Only';
+  }
+  window.FT_IN_WORDS = inWords;
+  const METHOD = { cash: 'Cash', cheque: 'Cheque', transfer: 'Bank transfer' };
+
+  function pen(doc) {
+    const cur = { st: 'normal', sz: 10, col: C.ink };
+    const font = (st, sz, col) => { cur.st = st; cur.sz = sz; cur.col = col || C.ink; doc.setFont('helvetica', st); doc.setFontSize(sz); doc.setTextColor.apply(doc, cur.col); };
+    const fill = col => doc.setFillColor.apply(doc, col);
+    const stroke = (col, w) => { doc.setDrawColor.apply(doc, col); doc.setLineWidth(w || 0.6); };
+    function text(s, xx, yy, o) {
+      if (!foreign(s)) return doc.text(clean(s), xx, yy, o);
+      const p = picture(String(s), cur.sz, cur.st === 'bold', cur.col), al = o && o.align;
+      doc.addImage(p.url, 'PNG', al === 'right' ? xx - p.w + 1 : al === 'center' ? xx - p.w / 2 : xx - 1, yy - cur.sz * 1.1, p.w, p.h);
+    }
+    const wrap = (s, w) => foreign(s) ? wrapForeign(s, cur.sz, cur.st === 'bold', w) : doc.splitTextToSize(clean(s), w);
+    const lines = (ls, xx, yy, lh) => ls.forEach((l, i) => text(l, xx, yy + i * (lh || cur.sz * 1.18)));
+    return { font, fill, stroke, text, wrap, lines };
+  }
+  const dmy = (iso, long) => new Date(iso.length > 10 ? iso : iso + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: long ? 'long' : 'short', year: 'numeric' });
+  const hm = iso => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+  function shopHead(doc, P, x, lg, title, right1, right2, first) {
+    const { font, fill, stroke, text } = P, shop = x.shop, acc = x.accent || C.red, dark = x.dark || C.navy;
+    const accT = (acc[0] * .3 + acc[1] * .59 + acc[2] * .11) > 140 ? acc.map(v => Math.round(v * .78)) : acc;
+    fill(acc); doc.rect(0, 0, W, 5, 'F'); fill(dark); doc.rect(0, 5, W, 1.6, 'F');
+    const top = first ? 24 : 20, maxW = first ? 205 : 150, maxH = first ? 72 : 46;
+    let lb = top + 34;
+    if (lg) { const lw = Math.min(maxW, maxH / lg.r), lh = lw * lg.r; doc.addImage(lg.url, 'JPEG', M, top, lw, lh); lb = top + lh; }
+    font('bold', first ? 20 : 14, C.ink); text(title, W - M, first ? 44 : 36, { align: 'right' });
+    font('bold', first ? 11 : 9.5, accT); text(right1, W - M, first ? 60 : 50, { align: 'right' });
+    font('normal', 8.5, C.mute); text(right2, W - M, first ? 73 : 61, { align: 'right' });
+    if (!first) { const ly = Math.max(74, lb + 8); stroke(C.line, 0.8); doc.line(M, ly, W - M, ly); return ly + 14; }
+    const ay = Math.max(88, lb + 12);
+    font('normal', 8.2, C.mute);
+    text(shop.address, M, ay);
+    text([shop.phone && 'Tel ' + shop.phone, shop.mobile && 'Mobile ' + shop.mobile, shop.wa && 'WhatsApp ' + shop.wa, shop.email].filter(Boolean).join('   ·   '), M, ay + 11);
+    stroke(C.line, 0.8); doc.line(M, ay + 22, W - M, ay + 22);
+    return ay + 36;
+  }
+
+  // one receipt, starting on the current page
+  function drawReceipt(doc, P, r, lg) {
+    const { font, fill, stroke, text, wrap, lines } = P, acc = r.accent || C.red, dark = r.dark || C.navy, GREEN = [24, 140, 76];
+    let y = shopHead(doc, P, r, lg, 'PAYMENT RECEIPT', r.no, dmy(r.at, true) + ', ' + hm(r.at), true);
+    const bw = (W - 2 * M - 12) / 2, pad = 12;
+    // received from / amount
+    font('bold', 13); const nl = wrap(r.cust.name, bw - 2 * pad);
+    const bh = Math.max(46 + nl.length * 15.5 + (r.cust.reg ? 12 : 0), 96);
+    fill(C.light); doc.roundedRect(M, y, bw, bh, 7, 7, 'F'); fill(acc); doc.rect(M, y + 10, 3, 12, 'F');
+    font('bold', 7.5, C.mute); doc.setCharSpace(1.2); text('RECEIVED FROM', M + pad, y + 19); doc.setCharSpace(0);
+    font('bold', 13, C.ink); lines(nl, M + pad, y + 38, 15.5);
+    if (r.cust.reg) { font('normal', 9, C.mute); text(r.cust.reg + ', UAE', M + pad, y + 38 + nl.length * 15.5); }
+    const bx = M + bw + 12;
+    fill(dark); doc.roundedRect(bx, y, bw, bh, 7, 7, 'F');
+    font('bold', 7.5, [210, 215, 222]); doc.setCharSpace(1.2); text('AMOUNT RECEIVED', bx + pad, y + 19); doc.setCharSpace(0);
+    font('bold', 22, C.white); text('AED ' + num(r.amount), bx + pad, y + 46);
+    font('normal', 8.2, [215, 220, 228]); lines(wrap(inWords(r.amount), bw - 2 * pad).slice(0, 3), bx + pad, y + 62, 10);
+    y += bh + 12;
+    // how it was paid
+    const det = [['Paid by', METHOD[r.method] + (r.full ? ' · full payment' : ' · part payment')]];
+    if (r.method === 'cheque') {
+      det.push(['Cheque no.', r.cheque.no || 'See the photo below'], ['Bank', r.cheque.bank || '-'], ['Cheque date', r.cheque.date ? dmy(r.cheque.date) + (r.cheque.date > r.at.slice(0, 10) ? '  (post-dated)' : '') : '-']);
+    }
+    if (r.method === 'transfer' && r.ref) det.push(['Transfer ref.', r.ref]);
+    det.push(['Received by', r.by || '-']);
+    const dh = 16 + Math.ceil(det.length / 2) * 30;
+    fill(C.light); doc.roundedRect(M, y, W - 2 * M, dh, 7, 7, 'F');
+    det.forEach((d, i) => {
+      const cx = M + pad + (i % 2) * ((W - 2 * M) / 2), cy = y + 20 + Math.floor(i / 2) * 30;
+      font('normal', 7.6, C.mute); doc.setCharSpace(0.6); text(d[0].toUpperCase(), cx, cy); doc.setCharSpace(0);
+      font('bold', 10, C.ink); text(d[1], cx, cy + 13);
+    });
+    y += dh + 14;
+    // the bills it pays
+    if (r.bills && r.bills.length) {
+      font('bold', 10.5, C.ink); text('Bills paid with this payment', M, y + 4); y += 12;
+      const col = { d: M + 10, r: M + 100, a: W - M - 210, p: W - M - 110, l: W - M - 10 };
+      fill(C.ink); doc.roundedRect(M, y, W - 2 * M, 20, 4, 4, 'F');
+      font('bold', 7.2, C.white); doc.setCharSpace(0.9);
+      text('BILL DATE', col.d, y + 13.5); text('BILL NO.', col.r, y + 13.5); text('BILL AMOUNT', col.a, y + 13.5, { align: 'right' }); text('PAID NOW', col.p, y + 13.5, { align: 'right' }); text('STILL DUE', col.l, y + 13.5, { align: 'right' });
+      doc.setCharSpace(0); y += 20;
+      r.bills.forEach((b, i) => {
+        if (y + 22 > H - 120) { doc.addPage(); y = shopHead(doc, P, r, lg, 'PAYMENT RECEIPT', r.no, 'continued', false); }
+        if (i % 2) { fill(C.zebra); doc.rect(M, y, W - 2 * M, 21, 'F'); }
+        const ty = y + 14;
+        font('bold', 8.8, C.ink); text(dmy(b.d), col.d, ty);
+        font('normal', 8.8, C.ink); text(b.ref || '-', col.r, ty);
+        font('normal', 8.8, C.mute); text(num(b.amt), col.a, ty, { align: 'right' });
+        font('bold', 9, GREEN); text(num(b.paid), col.p, ty, { align: 'right' });
+        font(b.left > 0.004 ? 'bold' : 'normal', 9, b.left > 0.004 ? C.ink : C.mute); text(b.left > 0.004 ? num(b.left) : 'Paid', col.l, ty, { align: 'right' });
+        y += 21; stroke(C.line, 0.4); doc.line(M, y, W - M, y);
+      });
+      if (r.onAccount > 0.004) { font('normal', 8.5, C.mute); text('On account (not set against a bill): AED ' + num(r.onAccount), M + 10, y + 14); y += 18; }
+      y += 12;
+    }
+    // balance before / after
+    if (r.before != null) {
+      if (y + 40 > H - 110) { doc.addPage(); y = shopHead(doc, P, r, lg, 'PAYMENT RECEIPT', r.no, 'continued', false); }
+      const cw = (W - 2 * M - 16) / 3, cells = [['Balance before', r.before], ['This payment', -r.amount], ['Balance after', r.after]];
+      cells.forEach((c, i) => {
+        const cx = M + i * (cw + 8);
+        fill(i === 2 ? [234, 246, 239] : C.light); doc.roundedRect(cx, y, cw, 40, 6, 6, 'F');
+        font('normal', 7.6, C.mute); text(c[0], cx + 10, y + 15);
+        font('bold', 11, i === 1 ? GREEN : C.ink); text((c[1] < 0 ? '- ' : '') + 'AED ' + num(Math.abs(c[1])), cx + 10, y + 31);
+      });
+      y += 52;
+    }
+    if (r.note) { font('normal', 8.8); const nn = wrap('Note: ' + r.note, W - 2 * M); font('normal', 8.8, C.ink); lines(nn, M, y + 4); y += nn.length * 11 + 8; }
+    // the cheque (or slip) photo
+    if (r.photo && r.photo.url) {
+      const maxW = W - 2 * M, room = H - 160 - y - 18;
+      let pw = maxW, ph = pw * r.photo.h / r.photo.w;
+      if (ph > room) { if (room > 150) { ph = room; pw = ph * r.photo.w / r.photo.h; } else { doc.addPage(); y = shopHead(doc, P, r, lg, 'PAYMENT RECEIPT', r.no, 'continued', false); ph = Math.min(pw * r.photo.h / r.photo.w, H - 160 - y - 18); pw = ph * r.photo.w / r.photo.h; } }
+      font('bold', 7.5, C.mute); doc.setCharSpace(1.2); text(r.method === 'cheque' ? 'CHEQUE' : 'PAYMENT SLIP', M, y + 6); doc.setCharSpace(0);
+      stroke(C.line, 0.8); doc.roundedRect(M - 1, y + 11, pw + 2, ph + 2, 4, 4, 'S');
+      doc.addImage(r.photo.url, 'JPEG', M, y + 12, pw, ph);
+      y += ph + 24;
+    }
+    // small print and signature
+    const say = [];
+    if (r.method === 'cheque') say.push('Cheque payments are subject to realisation.');
+    say.push('This receipt is for the amount shown above. Balances are from our books and are updated once the payment is posted.');
+    if (y + 70 > H - 46) { doc.addPage(); y = shopHead(doc, P, r, lg, 'PAYMENT RECEIPT', r.no, 'continued', false); }
+    font('normal', 8); const sl = wrap(say.join(' '), W - 2 * M); font('normal', 8, C.mute); lines(sl, M, y + 4, 10);
+    y += sl.length * 10 + 40;
+    if (y < H - 50) {
+      stroke(C.ink, 0.7); doc.line(M, y, M + 190, y); doc.line(W - M - 190, y, W - M, y);
+      font('bold', 8, C.ink); text('Customer signature', M, y + 13); text('Received by ' + (r.by || '') + ' for ' + r.shop.short, W - M - 190, y + 13);
+    }
+  }
+  function pageFeet(doc, P, label) {
+    const n = doc.getNumberOfPages();
+    for (let p = 1; p <= n; p++) {
+      doc.setPage(p);
+      P.stroke(C.line, 0.6); doc.line(M, H - 40, W - M, H - 40);
+      P.font('normal', 7.5, C.mute);
+      P.text(label, M, H - 27);
+      P.text('Page ' + p + ' of ' + n, W - M, H - 27, { align: 'right' });
+    }
+  }
+  window.FT_RECEIPT_PDF = async function (r) {
+    await loadLib();
+    const J = window.jspdf && window.jspdf.jsPDF; if (!J) throw new Error('PDF maker missing');
+    const doc = new J({ unit: 'pt', format: 'a4', compress: true }), P = pen(doc), lg = await logo(r.shop.logo);
+    drawReceipt(doc, P, r, lg);
+    pageFeet(doc, P, r.shop.name + '  ·  Payment receipt ' + r.no);
+    return btoa(doc.output());
+  };
+  window.FT_COLLECT_PDF = async function (x) {
+    await loadLib();
+    const J = window.jspdf && window.jspdf.jsPDF; if (!J) throw new Error('PDF maker missing');
+    const doc = new J({ unit: 'pt', format: 'a4', compress: true }), P = pen(doc), lg = await logo(x.shop.logo);
+    const { font, fill, stroke, text } = P;
+    let y = shopHead(doc, P, x, lg, 'COLLECTION REPORT', x.title, x.sub, true);
+    const tot = { cash: 0, cheque: 0, transfer: 0 }, cnt = { cash: 0, cheque: 0, transfer: 0 };
+    x.list.forEach(r => { tot[r.method] += r.amount; cnt[r.method]++; });
+    const all = x.list.reduce((s, r) => s + r.amount, 0);
+    const cw = (W - 2 * M - 24) / 4, cells = [['Total collected', all, x.list.length], ['Cash', tot.cash, cnt.cash], ['Cheques', tot.cheque, cnt.cheque], ['Bank transfer', tot.transfer, cnt.transfer]];
+    cells.forEach((c, i) => {
+      const cx = M + i * (cw + 8);
+      fill(i ? C.light : x.dark || C.navy); doc.roundedRect(cx, y, cw, 52, 6, 6, 'F');
+      font('normal', 7.8, i ? C.mute : [210, 215, 222]); text(c[0] + '  (' + c[2] + ')', cx + 10, y + 16);
+      font('bold', 12, i ? C.ink : C.white); text('AED ' + num(c[1]), cx + 10, y + 36);
+    });
+    y += 66;
+    if (x.by) { font('normal', 9, C.mute); text('Collected by ' + x.by, M, y); y += 14; }
+    const col = { t: M + 8, n: M + 50, c: M + 128, m: M + 318, a: W - M - 10 };
+    fill(C.ink); doc.roundedRect(M, y, W - 2 * M, 20, 4, 4, 'F');
+    font('bold', 7.2, C.white); doc.setCharSpace(0.9);
+    text('TIME', col.t, y + 13.5); text('RECEIPT', col.n, y + 13.5); text('CUSTOMER', col.c, y + 13.5); text('PAID BY', col.m, y + 13.5); text('AMOUNT', col.a, y + 13.5, { align: 'right' });
+    doc.setCharSpace(0); y += 20;
+    x.list.forEach((r, i) => {
+      if (y + 30 > H - 60) { doc.addPage(); y = shopHead(doc, P, x, lg, 'COLLECTION REPORT', x.title, 'continued', false); }
+      if (i % 2) { fill(C.zebra); doc.rect(M, y, W - 2 * M, 28, 'F'); }
+      font('normal', 8.4, C.mute); text((x.days ? dmy(r.at).slice(0, 6) + ' ' : '') + hm(r.at), col.t, y + 12);
+      font('normal', 8.4, C.ink); text(r.no.split('-').slice(-2).join('-'), col.n, y + 12);
+      font('bold', 8.6, C.ink); const cn = P.wrap(r.cust.name, col.m - col.c - 10); text(cn[0] + (cn.length > 1 ? '...' : ''), col.c, y + 12);
+      font('normal', 7.8, C.mute); text(r.cust.reg || '', col.c, y + 22);
+      font('bold', 8.6, C.ink); text(METHOD[r.method], col.m, y + 12);
+      font('normal', 7.8, C.mute); text(r.method === 'cheque' ? ((r.cheque.no ? 'No. ' + r.cheque.no : 'photo') + (r.cheque.date ? ' · ' + dmy(r.cheque.date) : '')) : r.method === 'transfer' ? (r.ref || '') : (r.full ? 'full' : 'part'), col.m, y + 22);
+      font('bold', 9.4, C.ink); text(num(r.amount), col.a, y + 15, { align: 'right' });
+      y += 28; stroke(C.line, 0.4); doc.line(M, y, W - M, y);
+    });
+    font('normal', 8, C.mute); text('Each receipt follows on its own page, with the cheque photos.', M, y + 16);
+    x.list.forEach(r => { doc.addPage(); drawReceipt(doc, P, r, lg); });
+    pageFeet(doc, P, x.shop.name + '  ·  Collection report  ·  ' + x.title);
+    return btoa(doc.output());
+  };
 })();

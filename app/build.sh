@@ -28,7 +28,7 @@ rm -rf "$STAGE/apk" "$STAGE/classes" "$STAGE/gen" "$STAGE/res.zip"; mkdir -p "$S
 W=$STAGE/apk/assets/www
 
 # 1. the app's pages, the product list and the shop details
-cp web/index.html web/app.css web/app.js web/orderform.js web/jspdf.umd.min.js "$W/"
+cp web/index.html web/app.css web/app.js web/orderform.js web/scan.js web/jspdf.umd.min.js "$W/"
 cp "$SITE/js/data.js" "$W/data.js"
 cp "$SITE/js/config.js" "$W/config.js"
 cp "$SITE/js/choices.js" "$W/choices.js"

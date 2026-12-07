@@ -143,6 +143,7 @@
   let lang = store.get('app-lang', 'en') === 'ar' ? 'ar' : 'en';
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const AR = {
+    "A photo of the transfer slip (optional)": "صورة إيصال التحويل (اختياري)", "All in Tally": "الكل مسجّل في تالي", "Anything the office should know": "أي شيء يجب أن يعرفه المكتب", "Back to the customer": "العودة إلى العميل", "Balance after this payment": "الرصيد بعد هذه الدفعة", "Balance now {a}": "الرصيد الآن {a}", "Bank": "البنك", "Bills paid": "الفواتير المدفوعة", "Cheque date": "تاريخ الشيك", "Cheque no.": "رقم الشيك", "Choose full or part payment.": "اختر دفعة كاملة أو جزئية.", "Choose how they paid.": "اختر طريقة الدفع.", "Collected": "تم التحصيل", "Collection report": "تقرير التحصيل", "Could not make the receipt. Try again.": "تعذّر إعداد الإيصال. حاول مرة أخرى.", "Could not make the report. Try again.": "تعذّر إعداد التقرير. حاول مرة أخرى.", "Date": "التاريخ", "Day report": "تقرير اليوم", "Delete this payment": "حذف هذه الدفعة", "Delete this payment?": "حذف هذه الدفعة؟", "Full amount": "المبلغ كاملاً", "Hold the phone flat over it, in good light": "ثبّت الهاتف فوقه في إضاءة جيدة", "How did they pay?": "كيف دفعوا؟", "How much?": "كم المبلغ؟", "In Tally": "في تالي", "Making the receipt…": "جارٍ إعداد الإيصال…", "Making the report…": "جارٍ إعداد التقرير…", "No bill ticked: the payment goes to the oldest bills first.": "لم تحدد فاتورة: تُخصم الدفعة من أقدم الفواتير أولاً.", "No payments yet": "لا توجد دفعات بعد", "Not in Tally yet": "لم تُسجّل في تالي بعد", "Oldest bill": "أقدم فاتورة", "Only if it was saved by mistake. The balance goes back up by {a}.": "فقط إذا حُفظت بالخطأ. سيرتفع الرصيد مرة أخرى بمقدار {a}.", "Open a customer, tick the bills they paid and tap Record payment.": "افتح عميلاً، حدد الفواتير المدفوعة واضغط تسجيل دفعة.", "Paid by": "طريقة الدفع", "Part payment": "دفعة جزئية", "Payment deleted": "تم حذف الدفعة", "Payment receipt": "إيصال دفع", "Payment saved": "تم حفظ الدفعة", "Payments collected": "الدفعات المحصّلة", "Post-dated cheque: it can be cashed from {d}": "شيك مؤجل: يمكن صرفه من {d}", "Put the date written on the cheque.": "أدخل التاريخ المكتوب على الشيك.", "Receipt": "إيصال", "Receipt copied": "تم نسخ الإيصال", "Receipt for the customer": "إيصال للعميل", "Receipt ready": "الإيصال جاهز", "Receipt {n}": "إيصال {n}", "Received by": "استلمها", "Received from": "استُلم من", "Record a payment": "تسجيل دفعة", "Record payment": "تسجيل دفعة", "Report ready": "التقرير جاهز", "Save payment": "حفظ الدفعة", "Saved on this phone. Send the report to the office so they can post them in Tally.": "محفوظة على هذا الهاتف. أرسل التقرير إلى المكتب ليسجلوها في تالي.", "Send receipt on WhatsApp": "إرسال الإيصال عبر واتساب", "Send report to the office": "إرسال التقرير إلى المكتب", "Start typing the bank": "ابدأ بكتابة اسم البنك", "Take a photo of the cheque, or type its number.": "صوّر الشيك أو اكتب رقمه.", "Take again": "إعادة التصوير", "That is more than the ticked bills ({a}). Tick more bills first.": "هذا أكثر من الفواتير المحددة ({a}). حدد فواتير أكثر أولاً.", "The cheque": "الشيك", "The phone is full. Delete old payments, then try again.": "ذاكرة الهاتف ممتلئة. احذف دفعات قديمة ثم حاول مرة أخرى.", "The transfer": "التحويل", "Tick the bills they are paying, then tap Record payment.": "حدد الفواتير التي يدفعونها، ثم اضغط تسجيل دفعة.", "Transfer ref.": "مرجع التحويل", "Transfer reference (optional)": "مرجع التحويل (اختياري)", "Type how much": "اكتب المبلغ", "Type the amount they paid.": "اكتب المبلغ المدفوع.", "Type the details as well, or instead of the photo": "اكتب التفاصيل أيضاً، أو بدلاً من الصورة", "Whole balance": "الرصيد كاملاً", "Write who received the payment.": "اكتب اسم من استلم الدفعة.", "Your name": "اسمك", "or choose a photo from the gallery": "أو اختر صورة من المعرض", "part payment": "دفعة جزئية", "ticked": "محددة", "{a} collected": "تم تحصيل {a}", "{a} collected by you, not in Tally yet": "حصّلت {a}، لم تُسجّل في تالي بعد", "{a} not in Tally yet": "{a} لم تُسجّل في تالي بعد", "{a} still due": "يتبقى {a}", "{a} will still be due": "سيتبقى {a}", "{n} oldest bills": "أقدم {n} فواتير", "1 payment": "دفعة واحدة", "{n} payments": "{n} دفعات", "Notes and coins": "أوراق وعملات", "Photo or details": "صورة أو تفاصيل", "To our account": "إلى حسابنا", "Adjust the corners": "اضبط الزوايا", "Black & white": "أبيض وأسود", "Check it is clear": "تأكد أنه واضح", "Drag the green dots to the corners of the cheque": "اسحب النقاط الخضراء إلى زوايا الشيك", "Find edges": "إيجاد الحواف", "Next": "التالي", "Original": "الأصلي", "Turn": "تدوير", "Use it": "استخدمها", "Whole photo": "الصورة كاملة", "Scan the cheque": "مسح الشيك", "Scan the slip": "مسح الإيصال",
     "Balances": "الأرصدة", "Emirate": "الإمارة", "All emirates": "كل الإمارات", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء", "1 bill": "فاتورة واحدة", "{n} bills": "{n} فواتير", "days": "يوم", "Statement of account": "كشف حساب", "Due for {m}": "المستحق عن {m}", "Whole account": "الحساب كاملاً", "Making the statement…": "جارٍ إعداد الكشف…", "Statement ready": "الكشف جاهز", "Could not make the statement. Try again.": "تعذّر إعداد الكشف. حاول مرة أخرى.", "Total for {m}": "إجمالي {m}", "Statement for {m}": "كشف حساب {m}", "Statement, all unpaid bills": "كشف حساب، كل الفواتير غير المدفوعة", "All months": "كل الأشهر", "Send statement on WhatsApp": "إرسال الكشف عبر واتساب", "View PDF": "عرض PDF", "Share PDF": "مشاركة PDF", "Copy text": "نسخ النص", "Or send it as a WhatsApp message": "أو أرسله كرسالة واتساب", "credit": "دائن", "due {d}": "يستحق {d}", "Date · Bill no.": "التاريخ · رقم الفاتورة", "Age": "العمر", "Amount": "المبلغ", "Newest first": "الأحدث أولاً", "Unpaid by age, in days": "غير المدفوع حسب العمر، بالأيام", "Oldest first": "الأقدم أولاً", "Unpaid for more than 60 days": "غير مدفوع لأكثر من 60 يوماً",
     'Home': 'الرئيسية', 'Orders': 'الطلبات', 'PDFs': 'ملفات PDF', 'Cart': 'السلة', 'Settings': 'الإعدادات',
     'Product': 'فئات', 'Categories': 'المنتجات', 'TOOLS & MORE': 'أدوات وأكثر',
@@ -216,6 +217,7 @@
   const BLOW = {}; Object.keys(BAR_).forEach(k => { BLOW[k.toLowerCase()] = BAR_[k]; });
   // screen words: t('Search {n} products', { n: 597 })
   const t = (s, v) => { let x = lang === 'ar' ? (AR[s] || BAR_[s] || s) : s; if (v) Object.keys(v).forEach(k => { x = x.split('{' + k + '}').join(v[k]); }); return x; };
+  window.FT_T = s => t(s);   // the cheque scanner's words
   // Bait Al Maqdis names and sizes in Arabic from their own word list (only used on their products; Fakhri Tools names stay as written)
   const tn = s => lang === 'ar' && s ? (BAR_[s] || BLOW[String(s).toLowerCase().replace(/\s+/g, ' ').trim()] || s) : s;
   const ts = s => lang === 'ar' && s ? String(s).replace(/[A-Za-z]+/g, w => SPECW[w.toUpperCase()] || w) : (s || '');
@@ -848,8 +850,9 @@
 
   // Android back button: close what is open, then step back, then go Home; false = leave the app
   function back() {
+    if (window.FT_SCAN_BACK && window.FT_SCAN_BACK()) return true;
     if (!$('#zoom').hidden) { closeZoom(); return true; }
-    if (!$('#sheet').hidden) { closeSheet(); return true; }
+    if (!$('#sheet').hidden) { if (sheetBack) { const f = sheetBack; sheetBack = null; f(); } else closeSheet(); return true; }
     if (busy) return true;
     const fl = $('.flip.is-flipped', top() && top().el); if (fl) { flipTo(fl, false); return true; }
     if (selecting || SEL.size) { endSelect(); return true; }
@@ -1572,10 +1575,293 @@
   const fdate = iso => { const d = new Date(iso + 'T12:00:00'); try { return d.toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return iso; } };
   const daysTo = iso => ACCT_ && ACCT_.at ? Math.round((new Date(ACCT_.at + 'T12:00:00') - new Date(iso + 'T12:00:00')) / 864e5) : 0;
   // one unpaid bill: [date, bill no, amount, due date (only with credit days)] -> how old, and is it overdue (over 60 days, or past its own due date)
-  const billOf = x => { const days = daysTo(x[0]); return { d: x[0], ref: x[1] || '', v: +x[2] || 0, due: x[3] || '', days: days, od: x[3] ? daysTo(x[3]) > 0 : days > 60 }; };
+  const billOf = (x, b) => {
+    const days = daysTo(x[0]), v = +x[2] || 0, paid = b && b.paid ? b.paid[(x[0] + '|' + (x[1] || ''))] || 0 : 0;   // paid: collected on this phone, not in Tally yet
+    return { d: x[0], ref: x[1] || '', v, due: x[3] || '', days, od: x[3] ? daysTo(x[3]) > 0 : days > 60, paid, left: Math.round((v - paid) * 100) / 100 };
+  };
   const ageTone = d => d == null ? 0 : d <= 30 ? 0 : d <= 60 ? 1 : d <= 90 ? 2 : 3;
   const ageBar = (a, cls) => { const s = a ? a.reduce((x, y) => x + y, 0) : 0; return s > 0 ? '<i class="abar ' + (cls || '') + '">' + a.map((x, i) => x > 0 ? '<i class="a' + i + '" style="width:' + (x / s * 100).toFixed(2) + '%"></i>' : '').join('') + '</i>' : ''; };
   const balShort = b => b.v > 0.004 ? t('owes {a}', { a: amt(b.v) }) : b.v < -0.004 ? t('advance {a}', { a: amt(b.v) }) : t('nothing due');
+  /* ================= PAYMENTS a salesman collects (cash, cheque, bank transfer) =================
+     Kept on this phone until the office posts them in Tally. Until then they lower the balances shown here. A payment counts
+     as posted once the Tally list is newer than its day, or once a bill it paid has changed in Tally. Cheque photos are kept
+     in the phone's own storage (IndexedDB), the payments in localStorage. Nothing goes online. */
+  const PK = BR.keys.list.split('-')[0] + '-pays';
+  let PAYS = store.get(PK, []);
+  const payKey = (d, ref) => d + '|' + (ref || '');
+  const PDB = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((res, rej) => {
+      try { const r = indexedDB.open('ft-pay', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); }
+    }));
+    const tx = (mode, fn) => open().then(db => new Promise((res, rej) => { const x = db.transaction('photos', mode), q = fn(x.objectStore('photos')); x.oncomplete = () => res(q && q.result); x.onerror = () => rej(x.error); }));
+    return { put: (k, v) => tx('readwrite', s => s.put(v, k)).then(() => true), get: k => tx('readonly', s => s.get(k)).then(v => v || null).catch(() => null), del: k => tx('readwrite', s => s.delete(k)).catch(() => null) };
+  })();
+  function payPending(p) {
+    if (!ACCT_ || !ACCT_.at) return true;
+    if (ACCT_.at > p.at.slice(0, 10)) return false;
+    const b = BAL.find(z => z.n === p.cust); if (!b) return false;
+    return (p.bills || []).every(x => (b.bl || []).some(y => y[0] === x.d && (y[1] || '') === x.ref && Math.abs(+y[2] - x.amt) < 0.01));
+  }
+  // the balances as they stand after the payments not yet in Tally
+  function applyPays() {
+    BAL.forEach(b => {
+      if (!b.raw) b.raw = { v: b.v, od: b.od, age: b.age ? b.age.slice() : null, days: b.days };
+      const ps = PAYS.filter(p => p.cust === b.n && payPending(p));
+      b.paid = {}; b.pend = 0; b.pendN = ps.length;
+      ps.forEach(p => { b.pend += p.amount; (p.bills || []).forEach(x => { const k = payKey(x.d, x.ref); b.paid[k] = (b.paid[k] || 0) + x.paid; }); });
+      b.pend = round2(b.pend); b.v = round2(b.raw.v - b.pend);
+      if (b.bl && ps.length) {
+        let od = 0, days = 0; const age = [0, 0, 0, 0];
+        b.bl.forEach(y => { const x = billOf(y, b); if (x.left > 0.004) { if (x.od) od += x.left; age[ageTone(x.days)] += x.left; days = Math.max(days, x.days); } });
+        b.od = round2(Math.min(od, Math.max(0, b.v))); b.age = age.map(round2); b.days = days;
+      } else { b.od = b.raw.od == null ? null : round2(Math.max(0, Math.min(b.raw.od, Math.max(0, b.v)))); b.age = b.raw.age; b.days = b.raw.days; }
+    });
+  }
+  applyPays();
+  const pendAll = () => PAYS.filter(payPending);
+  const METH = { cash: 'Cash', cheque: 'Cheque', transfer: 'Bank transfer' };
+  const BANKS = ['Emirates NBD', 'First Abu Dhabi Bank (FAB)', 'Abu Dhabi Commercial Bank (ADCB)', 'Mashreq', 'Dubai Islamic Bank', 'Abu Dhabi Islamic Bank (ADIB)', 'Emirates Islamic',
+    'RAKBANK', 'Commercial Bank of Dubai (CBD)', 'National Bank of Fujairah (NBF)', 'Sharjah Islamic Bank', 'Bank of Sharjah', 'Ajman Bank', 'Al Hilal Bank', 'United Arab Bank',
+    'Commercial Bank International (CBI)', 'National Bank of Umm Al Qaiwain', 'Invest Bank', 'HSBC', 'Standard Chartered', 'Citibank', 'Habib Bank AG Zurich', 'Bank of Baroda', 'Arab Bank', 'Wio Bank'];
+  const todayIso = () => { const d = new Date(), z = n => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
+  function payNo() {
+    let dev = store.get('pay-dev', ''); if (!dev) { dev = 'ABCDEFGHJKLMNPQRSTUVWXYZ'.charAt(Math.random() * 24 | 0) + 'ABCDEFGHJKLMNPQRSTUVWXYZ'.charAt(Math.random() * 24 | 0); store.set('pay-dev', dev); }
+    const k = PK + '-seq', n = (store.get(k, 0) || 0) + 1; store.set(k, n);
+    return 'RCV-' + todayIso().slice(2).replace(/-/g, '') + '-' + dev + '-' + ('00' + n).slice(-3);
+  }
+  // a photo from the phone's camera (or gallery), cleaned up by the scanner
+  let photoN = 0; const photoWait = {};
+  window.FT_PHOTO = (id, b64) => { const f = photoWait[id]; delete photoWait[id]; if (f) f(b64 ? 'data:image/jpeg;base64,' + b64 : null); };
+  function getPhoto(camera) {
+    if (N && N.takePhoto) return new Promise(res => { const id = 'ph' + (++photoN); photoWait[id] = res; N.takePhoto(id, !!camera); });
+    return new Promise(res => {
+      const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; if (camera) i.setAttribute('capture', 'environment');
+      i.onchange = () => { const f = i.files && i.files[0]; if (!f) return res(null); const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(f); };
+      i.click();
+    });
+  }
+  async function scanPhoto(camera) {
+    for (;;) {
+      const raw = await getPhoto(camera); if (!raw) return null;
+      const r = await window.FT_SCAN(raw, getComputedStyle(root).getPropertyValue('--wa').trim() || '#1fa855');
+      if (r === 'retake') { camera = true; continue; }
+      return r;
+    }
+  }
+  const shopOf = () => ({ name: BR.full, short: BR.name, address: BR.address, city: BR.city, phone: BR.phone, mobile: BR.mobile || '', wa: BR.waShow, email: BR.email, logo: BR.pdfLogo });
+  async function recData(p) {
+    const ph = p.photo ? await PDB.get(p.id) : null;
+    return { no: p.no, at: p.at, shop: shopOf(), accent: BR.pdfAccent, dark: BR.pdfDark, cust: { name: tidy(p.cust), reg: p.reg }, method: p.method, amount: p.amount, full: p.full,
+      bills: p.bills, onAccount: p.onAccount, cheque: p.cheque || {}, ref: p.ref, by: p.by, note: p.note, photo: ph || (p.photoUrl ? { url: p.photoUrl, w: p.photoW, h: p.photoH } : null), before: p.before, after: p.after };
+  }
+  function payLine(p) {
+    return '*' + BR.full + '*\n' + t('Payment receipt') + ' ' + p.no + '\n\n' + t('Received from') + ': *' + tidy(p.cust) + '*\n' + t('Amount') + ': *' + amt(p.amount) + '*\n' + t('Paid by') + ': ' + t(METH[p.method]) +
+      (p.method === 'cheque' ? (p.cheque.no ? '\n' + t('Cheque no.') + ': ' + p.cheque.no : '') + (p.cheque.bank ? '\n' + t('Bank') + ': ' + p.cheque.bank : '') + (p.cheque.date ? '\n' + t('Cheque date') + ': ' + fdate(p.cheque.date) : '') : '') +
+      (p.method === 'transfer' && p.ref ? '\n' + t('Transfer ref.') + ': ' + p.ref : '') +
+      (p.bills.length ? '\n\n' + t('Bills paid') + ':' + p.bills.map(x => '\n' + fdate(x.d) + (x.ref ? ' · ' + x.ref : '') + ' · ' + amt(x.paid) + (x.left > 0.004 ? ' (' + t('{a} still due', { a: amt(x.left) }) + ')' : '')).join('') : '') +
+      '\n\n' + t('Balance after this payment') + ': ' + amt(p.after) + '\n' + t('Received by') + ': ' + p.by + '\n' + new Date(p.at).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+  async function recPdf(p, how) {
+    if (pdfBusy) return; pdfBusy = true;
+    toast(t('Making the receipt…'));
+    try {
+      const b64 = await window.FT_RECEIPT_PDF(await recData(p));
+      const name = 'Receipt-' + p.no + '.pdf', cap = BR.name + ' · ' + t('Payment receipt') + ' ' + p.no + ' · ' + tidy(p.cust) + ' · ' + amt(p.amount);
+      window.__lastPdf = b64;
+      if (N && how === 'view' && N.viewFile) N.viewFile(b64, name, 'application/pdf');
+      else if (N && N.shareFile) N.shareFile(b64, name, 'application/pdf', cap, how === 'wa' ? 'wa' : '');
+      else webPdf(b64, name, cap, how === 'view');
+      toast(t('Receipt ready'));
+    } catch (e) { toast(t('Could not make the receipt. Try again.')); }
+    pdfBusy = false;
+  }
+  async function reportPdf(list, title, how) {
+    if (pdfBusy || !list.length) return; pdfBusy = true;
+    toast(t('Making the report…'));
+    try {
+      const recs = []; for (const p of list) recs.push(await recData(p));
+      const bys = [...new Set(list.map(p => p.by).filter(Boolean))];
+      const b64 = await window.FT_COLLECT_PDF({ shop: shopOf(), accent: BR.pdfAccent, dark: BR.pdfDark, title, sub: cnt(list.length, 'payment') + ' · AED ' + list.reduce((s, p) => s + p.amount, 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), by: bys.join(', '), days: new Set(list.map(p => p.at.slice(0, 10))).size > 1, list: recs });
+      const name = 'Collections-' + title.replace(/[^A-Za-z0-9]+/g, '-') + '.pdf', cap = BR.name + ' · ' + t('Collection report') + ' · ' + title;
+      window.__lastPdf = b64;
+      if (N && how === 'view' && N.viewFile) N.viewFile(b64, name, 'application/pdf');
+      else if (N && N.shareFile) N.shareFile(b64, name, 'application/pdf', cap, how === 'wa' ? 'wa' : '');
+      else webPdf(b64, name, cap, how === 'view');
+      toast(t('Report ready'));
+    } catch (e) { toast(t('Could not make the report. Try again.')); }
+    pdfBusy = false;
+  }
+  function refreshBal() { applyPays(); const v = stacks.bal && stacks.bal[0]; if (v && v.refresh) v.refresh(); }
+
+  /* ---- the payment, step by step: how they paid, how much, the cheque, who received it ---- */
+  function payFlow(b, keys) {
+    const ALLB = (b.bl || []).map(y => billOf(y, b)).filter(x => x.left > 0.004);
+    const chosen = keys.length ? ALLB.filter(x => keys.indexOf(payKey(x.d, x.ref)) > -1) : [];
+    const free = !chosen.length;                       // nothing ticked: it pays the oldest bills first
+    const total = round2(free ? Math.max(0, b.v) : chosen.reduce((s, x) => s + x.left, 0));
+    const S = { m: '', full: null, a: 0, chq: { no: '', bank: '', date: todayIso() }, ref: '', photo: null, by: store.get('pay-by', ''), note: '' };
+    const OPT = (k, ic, lab, sub) => '<button class="popt" data-pm="' + k + '">' + ic + '<b>' + esc(t(lab)) + '</b><small>' + esc(t(sub)) + '</small></button>';
+    const IC = {
+      cash: '<svg viewBox="0 0 24 24" class="ico"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
+      cheque: '<svg viewBox="0 0 24 24" class="ico"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 10h7M6 14h4M14.5 14.5c1-1.6 2-1.6 2.6 0s1.5 1.6 2.4 0"/></svg>',
+      transfer: '<svg viewBox="0 0 24 24" class="ico"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>',
+      cam: '<svg viewBox="0 0 24 24" class="ico"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'
+    };
+    const cumul = []; let run = 0; (free ? ALLB : chosen).slice(0, 3).forEach((x, i) => { run += x.left; if (run < total - 0.004) cumul.push([i ? t('{n} oldest bills', { n: i + 1 }) : t('Oldest bill'), round2(run)]); });
+    if (total > 100) cumul.push(['50%', round2(total / 2)]);
+    const body = h('<div class="pay">' +
+      '<button class="pay__back" data-p="back">' + I.back + esc(t('Back')) + '</button>' +
+      '<h3>' + esc(t('Record a payment')) + '</h3><p class="pay__who" dir="auto">' + esc(tidy(b.n)) + (b.reg ? ' · ' + esc(b.reg) : '') + '</p>' +
+      '<div class="pay__bills">' + (free ? '<p class="pay__free">' + esc(t('No bill ticked: the payment goes to the oldest bills first.')) + '</p>' :
+        chosen.map(x => '<div><span>' + bd(fdate(x.d)) + ' <small dir="ltr">' + esc(x.ref) + '</small></span><b>' + amtH(x.left) + '</b></div>').join('')) +
+        '<div class="pay__sum"><span>' + esc(free ? t('Whole balance') : cnt(chosen.length, 'bill')) + '</span><b>' + amtH(total) + '</b></div></div>' +
+      '<h4>' + esc(t('How did they pay?')) + '</h4><div class="popts popts--3">' + OPT('cash', IC.cash, 'Cash', 'Notes and coins') + OPT('cheque', IC.cheque, 'Cheque', 'Photo or details') + OPT('transfer', IC.transfer, 'Bank transfer', 'To our account') + '</div>' +
+      '<div data-sec="amt" hidden><h4>' + esc(t('How much?')) + '</h4><div class="popts popts--2">' +
+        '<button class="popt" data-pf="1"><b>' + esc(t('Full amount')) + '</b><small>' + bd(amt(total)) + '</small></button>' +
+        '<button class="popt" data-pf="0"><b>' + esc(t('Part payment')) + '</b><small>' + esc(t('Type how much')) + '</small></button></div>' +
+        '<div data-sec="part" hidden><label class="pay__amt"><span>AED</span><input data-pa inputmode="decimal" placeholder="0.00" autocomplete="off"></label>' +
+          (cumul.length ? '<div class="chips pay__quick">' + cumul.map(c => '<button class="chip" data-pq="' + c[1] + '">' + esc(c[0]) + ' <b>' + bd(amtK(c[1])) + '</b></button>').join('') + '</div>' : '') +
+          '<p class="pay__left" data-pl></p></div></div>' +
+      '<div data-sec="chq" hidden><h4>' + esc(t('The cheque')) + '</h4><div class="pay__ph" data-ph></div>' +
+        '<p class="pay__or">' + esc(t('Type the details as well, or instead of the photo')) + '</p>' +
+        '<div class="pay__f2"><label class="fld"><span>' + esc(t('Cheque no.')) + '</span><input data-cn inputmode="numeric" autocomplete="off" placeholder="000123"></label>' +
+          '<label class="fld"><span>' + esc(t('Cheque date')) + '</span><input data-cd type="date" value="' + S.chq.date + '"></label></div>' +
+        '<label class="fld"><span>' + esc(t('Bank')) + '</span><input data-cb list="payBanks" autocomplete="off" placeholder="' + esc(t('Start typing the bank')) + '"></label>' +
+        '<datalist id="payBanks">' + BANKS.map(x => '<option value="' + esc(x) + '">').join('') + '</datalist><p class="pay__pdc" data-pdc hidden></p></div>' +
+      '<div data-sec="trf" hidden><h4>' + esc(t('The transfer')) + '</h4><label class="fld"><span>' + esc(t('Transfer reference (optional)')) + '</span><input data-tr autocomplete="off"></label>' +
+        '<p class="pay__or">' + esc(t('A photo of the transfer slip (optional)')) + '</p><div class="pay__ph" data-ph2></div></div>' +
+      '<div data-sec="end" hidden><label class="fld"><span>' + esc(t('Received by')) + '</span><input data-by autocomplete="name" placeholder="' + esc(t('Your name')) + '" value="' + esc(S.by) + '"></label>' +
+        '<label class="fld"><span>' + esc(t('Note (optional)')) + '</span><textarea data-nt rows="2" placeholder="' + esc(t('Anything the office should know')) + '"></textarea></label>' +
+        '<p class="pay__err" data-err hidden></p><button class="btn btn--main btn--full btn--big pay__save" data-p="save"></button></div></div>');
+    const sec = k => $('[data-sec="' + k + '"]', body);
+    const amount = () => S.full ? total : S.a;
+    function photoBox(box) {
+      box.innerHTML = S.photo ? '<div class="pay__shot"><img src="' + S.photo.url + '" alt=""><div><button class="btn btn--ghost" data-p="cam">' + IC.cam + esc(t('Take again')) + '</button><button class="btn btn--ghost" data-p="rmph">' + I.x + esc(t('Remove')) + '</button></div></div>' :
+        '<button class="pay__scan" data-p="cam">' + IC.cam + '<b>' + esc(t(S.m === 'cheque' ? 'Scan the cheque' : 'Scan the slip')) + '</b><small>' + esc(t('Hold the phone flat over it, in good light')) + '</small></button>' +
+        '<button class="pay__gal" data-p="gal">' + esc(t('or choose a photo from the gallery')) + '</button>';
+    }
+    function paint() {
+      $$('[data-pm]', body).forEach(x => x.classList.toggle('is-on', x.dataset.pm === S.m));
+      $$('[data-pf]', body).forEach(x => x.classList.toggle('is-on', S.full !== null && (x.dataset.pf === '1') === S.full));
+      sec('amt').hidden = !S.m; sec('part').hidden = S.full !== false;
+      sec('chq').hidden = S.m !== 'cheque'; sec('trf').hidden = S.m !== 'transfer';
+      sec('end').hidden = !S.m || S.full === null;
+      if (S.m === 'cheque') photoBox($('[data-ph]', body)); if (S.m === 'transfer') photoBox($('[data-ph2]', body));
+      const a = amount(), left = round2(total - a);
+      $('[data-pl]', body).innerHTML = S.full === false && a > 0 ? (a > total + 0.004 && !free ? '<em>' + esc(t('That is more than the ticked bills ({a}). Tick more bills first.', { a: amt(total) })) + '</em>' :
+        esc(t('{a} will still be due', { a: amt(Math.max(0, left)) }))) : '';
+      const pd = $('[data-pdc]', body); const d = S.chq.date; pd.hidden = !(S.m === 'cheque' && d && d > todayIso()); if (!pd.hidden) pd.textContent = t('Post-dated cheque: it can be cashed from {d}', { d: fdate(d) });
+      $('[data-p="save"]', body).innerHTML = I.check + esc(t('Save payment')) + (a > 0 ? ' · ' + bd(amt(a)) : '');
+    }
+    function problem() {
+      const a = amount();
+      if (!S.m) return t('Choose how they paid.');
+      if (S.full === null) return t('Choose full or part payment.');
+      if (!(a > 0)) return t('Type the amount they paid.');
+      if (!free && a > total + 0.004) return t('That is more than the ticked bills ({a}). Tick more bills first.', { a: amt(total) });
+      if (S.m === 'cheque' && !S.photo && !S.chq.no.trim()) return t('Take a photo of the cheque, or type its number.');
+      if (S.m === 'cheque' && !S.chq.date) return t('Put the date written on the cheque.');
+      if (!S.by.trim()) return t('Write who received the payment.');
+      return '';
+    }
+    async function save() {
+      const err = problem(), eb = $('[data-err]', body);
+      if (err) { eb.textContent = err; eb.hidden = false; buzz(); return; }
+      eb.hidden = true;
+      const a = round2(amount()), list = free ? ALLB : chosen;
+      let rest = a; const bills = [];
+      list.forEach(x => { if (rest <= 0.004) return; const pd = round2(Math.min(x.left, rest)); rest = round2(rest - pd); bills.push({ d: x.d, ref: x.ref, amt: x.v, paid: pd, left: round2(x.left - pd) }); });
+      const p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), no: payNo(), at: new Date().toISOString(), cust: b.n, reg: b.reg, method: S.m, amount: a,
+        full: S.full && !free ? true : a >= total - 0.004, bills, onAccount: round2(rest), cheque: S.m === 'cheque' ? { no: S.chq.no.trim(), bank: S.chq.bank.trim(), date: S.chq.date } : null,
+        ref: S.m === 'transfer' ? S.ref.trim() : '', by: S.by.trim(), note: S.note.trim(), photo: !!S.photo, before: b.v, after: round2(b.v - a) };
+      if (S.photo) {
+        const ok = await PDB.put(p.id, S.photo).catch(() => false);
+        if (!ok) { p.photoUrl = S.photo.url; p.photoW = S.photo.w; p.photoH = S.photo.h; }
+      }
+      PAYS.push(p);
+      if (!store.set(PK, PAYS)) { PAYS.pop(); eb.textContent = t('The phone is full. Delete old payments, then try again.'); eb.hidden = false; return; }
+      store.set('pay-by', p.by);
+      buzz(); refreshBal();
+      payDone(b, p);
+    }
+    body.addEventListener('input', e => {
+      const x = e.target;
+      if (x.matches('[data-pa]')) { S.a = Math.max(0, parseFloat(String(x.value).replace(/[^\d.]/g, '')) || 0); paint(); }
+      else if (x.matches('[data-cn]')) S.chq.no = x.value;
+      else if (x.matches('[data-cb]')) S.chq.bank = x.value;
+      else if (x.matches('[data-cd]')) { S.chq.date = x.value; paint(); }
+      else if (x.matches('[data-tr]')) S.ref = x.value;
+      else if (x.matches('[data-by]')) S.by = x.value;
+      else if (x.matches('[data-nt]')) S.note = x.value;
+    });
+    body.addEventListener('click', async e => {
+      const m = e.target.closest('[data-pm]'); if (m) { S.m = m.dataset.pm; paint(); return; }
+      const f = e.target.closest('[data-pf]');
+      if (f) { S.full = f.dataset.pf === '1'; paint(); if (!S.full) { const i = $('[data-pa]', body); setTimeout(() => i.focus(), 60); } return; }
+      const qk = e.target.closest('[data-pq]'); if (qk) { S.a = +qk.dataset.pq; $('[data-pa]', body).value = S.a.toFixed(2); paint(); return; }
+      const k = e.target.closest('[data-p]'); if (!k) return;
+      const w = k.dataset.p;
+      if (w === 'back') balSheet(b, keys);
+      else if (w === 'cam' || w === 'gal') { const r = await scanPhoto(w === 'cam'); if (r && r.url) { S.photo = r; paint(); } }
+      else if (w === 'rmph') { S.photo = null; paint(); }
+      else if (w === 'save') save();
+    });
+    openSheet(body); sheetBack = () => balSheet(b, keys);
+    paint();
+  }
+  function payDone(b, p) {
+    const body = h('<div class="paydone"><div class="paydone__ok">' + I.check + '</div><h3>' + esc(t('Payment saved')) + '</h3>' +
+      '<p class="paydone__a">' + amtH(p.amount) + '</p><p class="paydone__s" dir="auto">' + esc(t(METH[p.method])) + ' · ' + esc(tidy(p.cust)) + '</p>' +
+      '<p class="paydone__no">' + esc(t('Receipt {n}', { n: p.no })) + '<br>' + esc(t('Balance now {a}', { a: amt(p.after) })) + '</p>' +
+      '<div class="bstate"><p class="bstate__t">' + I.pdf + '<b>' + esc(t('Receipt for the customer')) + '</b></p>' +
+        '<button class="btn btn--wa btn--full btn--big" data-r="wa">' + I.wa + esc(t('Send receipt on WhatsApp')) + '</button>' +
+        '<div class="bstate__row"><button class="btn btn--ghost" data-r="view">' + I.pdf + '<span>' + esc(t('View PDF')) + '</span></button><button class="btn btn--ghost" data-r="share">' + I.share + '<span>' + esc(t('Share PDF')) + '</span></button><button class="btn btn--ghost" data-r="copy">' + I.copy + '<span>' + esc(t('Copy text')) + '</span></button></div></div>' +
+      '<button class="btn btn--ghost btn--full" data-r="cust">' + esc(t('Back to the customer')) + '</button></div>');
+    body.addEventListener('click', e => { const k = e.target.closest('[data-r]'); if (!k) return; const w = k.dataset.r;
+      if (w === 'cust') balSheet(BAL.find(z => z.n === p.cust) || b); else if (w === 'copy') copy(payLine(p), t('Receipt copied')); else recPdf(p, w); });
+    openSheet(body); sheetBack = () => balSheet(BAL.find(z => z.n === p.cust) || b);
+  }
+  /* ---- everything collected on this phone, day by day, with the report for the office ---- */
+  function paysSheet() {
+    const list = PAYS.slice().sort((x, y) => y.at < x.at ? -1 : 1), days = [...new Set(list.map(p => p.at.slice(0, 10)))];
+    const pend = pendAll(), pt = pend.reduce((s, p) => s + p.amount, 0);
+    const row = p => { const ok = payPending(p); return '<button class="prow" data-py="' + p.id + '"><span class="prow__i prow__i--' + p.method + '">' + esc(t(METH[p.method]).charAt(0)) + '</span><span class="prow__t"><b dir="auto">' + esc(tidy(p.cust)) + '</b><small>' +
+      esc(new Date(p.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(t(METH[p.method])) + (p.method === 'cheque' && p.cheque && p.cheque.no ? ' ' + esc(p.cheque.no) : '') + ' · ' + esc(p.by) + '</small></span>' +
+      '<span class="prow__v">' + amtH(p.amount) + '<small class="' + (ok ? 'is-pend' : 'is-in') + '">' + esc(t(ok ? 'Not in Tally yet' : 'In Tally')) + '</small></span></button>'; };
+    const body = h('<div class="pays"><h3>' + esc(t('Payments collected')) + '</h3><p class="sub">' + esc(t('Saved on this phone. Send the report to the office so they can post them in Tally.')) + '</p>' +
+      (pend.length ? '<div class="pays__sum"><small>' + esc(t('Not in Tally yet')) + '</small><b>' + amtH(pt) + '</b><span>' + esc(cnt(pend.length, 'payment')) + '</span>' +
+        '<button class="btn btn--wa btn--full" data-rp="pend">' + I.wa + esc(t('Send report to the office')) + '</button></div>' : '') +
+      (days.length ? days.map(d => { const L = list.filter(p => p.at.slice(0, 10) === d); return '<div class="pays__day"><div class="pays__dh"><b>' + bd(fdate(d)) + '</b><span>' + bd(amt(L.reduce((s, p) => s + p.amount, 0))) + '</span>' +
+        '<button class="chip" data-rp="' + d + '">' + I.pdf + esc(t('Day report')) + '</button></div>' + L.map(row).join('') + '</div>'; }).join('') :
+        '<div class="empty"><b>' + esc(t('No payments yet')) + '</b>' + esc(t('Open a customer, tick the bills they paid and tap Record payment.')) + '</div>') + '</div>');
+    body.addEventListener('click', e => {
+      const r = e.target.closest('[data-rp]');
+      if (r) { const d = r.dataset.rp; if (d === 'pend') reportPdf(pendAll().sort((x, y) => x.at < y.at ? -1 : 1), t('Not in Tally yet') + ', ' + new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }), 'wa'); else reportPdf(list.filter(p => p.at.slice(0, 10) === d).reverse(), new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }), 'wa'); return; }
+      const y = e.target.closest('[data-py]'); if (y) payDetail(PAYS.find(p => p.id === y.dataset.py));
+    });
+    openSheet(body);
+  }
+  function payDetail(p) {
+    if (!p) return;
+    const kv = [[t('Amount'), amt(p.amount)], [t('Paid by'), t(METH[p.method]) + (p.full ? '' : ' · ' + t('part payment'))], [t('Customer'), tidy(p.cust)],
+      p.cheque && p.cheque.no ? [t('Cheque no.'), p.cheque.no] : null, p.cheque && p.cheque.bank ? [t('Bank'), p.cheque.bank] : null, p.cheque && p.cheque.date ? [t('Cheque date'), fdate(p.cheque.date)] : null,
+      p.ref ? [t('Transfer ref.'), p.ref] : null, [t('Received by'), p.by], [t('Date'), new Date(p.at).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })],
+      [t('Receipt'), p.no], [t('In Tally'), t(payPending(p) ? 'Not yet' : 'Yes')], p.note ? [t('Note'), p.note] : null].filter(Boolean);
+    const body = h('<div class="bsheet"><h3>' + esc(t('Payment')) + ' · ' + bd(amt(p.amount)) + '</h3><div class="kv2">' + kv.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + bd(r[1]) + '</b></div>').join('') + '</div>' +
+      '<div class="pay__shot" data-im hidden><img alt=""></div>' +
+      '<div class="bstate"><button class="btn btn--wa btn--full btn--big" data-r="wa">' + I.wa + esc(t('Send receipt on WhatsApp')) + '</button>' +
+      '<div class="bstate__row"><button class="btn btn--ghost" data-r="view">' + I.pdf + '<span>' + esc(t('View PDF')) + '</span></button><button class="btn btn--ghost" data-r="share">' + I.share + '<span>' + esc(t('Share PDF')) + '</span></button><button class="btn btn--ghost" data-r="copy">' + I.copy + '<span>' + esc(t('Copy text')) + '</span></button></div></div>' +
+      '<button class="pay__del" data-r="del">' + esc(t('Delete this payment')) + '</button></div>');
+    if (p.photo) PDB.get(p.id).then(ph => { const u = ph ? ph.url : p.photoUrl; if (u) { const w = $('[data-im]', body); $('img', w).src = u; w.hidden = false; } });
+    body.addEventListener('click', e => { const k = e.target.closest('[data-r]'); if (!k) return; const w = k.dataset.r;
+      if (w === 'copy') copy(payLine(p), t('Receipt copied'));
+      else if (w === 'del') confirmSheet(t('Delete this payment?'), t('Only if it was saved by mistake. The balance goes back up by {a}.', { a: amt(p.amount) }), t('Delete'), () => {
+        PAYS = PAYS.filter(z => z.id !== p.id); store.set(PK, PAYS); PDB.del(p.id); refreshBal(); toast(t('Payment deleted')); });
+      else recPdf(p, w); });
+    openSheet(body); sheetBack = paysSheet;
+  }
+
   function balNote(name) {
     const b = balOf(name);
     if (!b) return '';
@@ -1587,9 +1873,9 @@
   const monEn = ym => new Date(ym + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
   // the bills of one month ('' = all), with their total, overdue part and ages
   function balPart(b, mon) {
-    const L = (b.bl || []).map(billOf).filter(x => !mon || x.d.slice(0, 7) === mon);
-    const tot = L.reduce((s, x) => s + x.v, 0), od = L.reduce((s, x) => s + (x.od && x.v > 0 ? x.v : 0), 0);
-    const ages = [0, 0, 0, 0]; L.forEach(x => { if (x.v > 0) ages[ageTone(x.days)] += x.v; });
+    const L = (b.bl || []).map(y => billOf(y, b)).filter(x => (!mon || x.d.slice(0, 7) === mon) && (x.left > 0.004 || x.v < 0));
+    const tot = L.reduce((s, x) => s + x.left, 0), od = L.reduce((s, x) => s + (x.od && x.left > 0 ? x.left : 0), 0);
+    const ages = [0, 0, 0, 0]; L.forEach(x => { if (x.left > 0) ages[ageTone(x.days)] += x.left; });
     return { L, tot: mon ? tot : b.v, od: mon ? Math.min(od, Math.max(tot, 0)) : (b.od || 0), ages: mon || !b.age ? ages : b.age };
   }
   function balText(b, mon) {
@@ -1597,7 +1883,7 @@
     return '*' + BR.full + '*\n' + t('Statement of account') + (mon ? ' · ' + monName(mon) : '') + '\n\n*' + tidy(b.n) + '*' + (b.reg ? '\n' + b.reg : '') + '\n\n' +
       (P.tot > 0.004 ? t(mon ? 'Due for {m}' : 'Balance due', { m: monName(mon) }) + ': *' + amt(P.tot) + '*' : P.tot < -0.004 ? t('Advance with us') + ': ' + amt(P.tot) : t('Nothing due')) +
       (P.od > 0 ? '\n' + t('Overdue') + ': ' + amt(P.od) : '') + (mon ? '\n' + t('Whole account') + ': ' + amt(b.v) : '') +
-      (P.L.length ? '\n\n' + t('Unpaid bills') + ' (' + nfmt(P.L.length) + '):' + P.L.map(x => '\n' + fdate(x.d) + (x.ref ? ' · ' + x.ref : '') + ' · ' + amt(x.v) + (x.v < 0 ? ' ' + t('credit') : '') + ' · ' + t('{n} days', { n: nfmt(x.days) })).join('') : '') +
+      (P.L.length ? '\n\n' + t('Unpaid bills') + ' (' + nfmt(P.L.length) + '):' + P.L.map(x => '\n' + fdate(x.d) + (x.ref ? ' · ' + x.ref : '') + ' · ' + amt(x.left) + (x.v < 0 ? ' ' + t('credit') : '') + (x.paid > 0.004 ? ' (' + t('{a} collected', { a: amt(x.paid) }) + ')' : '') + ' · ' + t('{n} days', { n: nfmt(x.days) })).join('') : '') +
       '\n\n' + t('As of {d}', { d: balAt() });
   }
   // the statement as an A4 PDF: view it, send it to a WhatsApp chat, or to any app
@@ -1608,7 +1894,7 @@
       const P = balPart(b, mon), no = 'SOA-' + (ACCT_.at || '').replace(/-/g, '') + (mon ? '-' + mon.replace('-', '') : '');
       const b64 = await window.FT_STATEMENT_PDF({
         no, at: ACCT_.at, period: mon ? monEn(mon) : '', accent: BR.pdfAccent, dark: BR.pdfDark, cust: { name: tidy(b.n), reg: b.reg },
-        bills: P.L, ages: P.ages, total: P.tot, overdue: P.od, all: mon ? b.v : null,
+        bills: P.L.map(x => ({ d: x.d, ref: x.ref + (x.paid > 0.004 ? ' (part paid)' : ''), v: x.left, due: x.due, days: x.days, od: x.od })), ages: P.ages, total: P.tot, overdue: P.od, all: mon ? b.v : null,
         shop: { name: BR.full, short: BR.name, address: BR.address, city: BR.city, phone: BR.phone, mobile: BR.mobile || '', wa: BR.waShow, email: BR.email, logo: BR.pdfLogo }
       });
       const name = 'Statement-' + tidy(b.n).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + (mon ? '-' + monEn(mon).replace(' ', '-') : '') + '.pdf';
@@ -1621,41 +1907,56 @@
     } catch (e) { toast(t('Could not make the statement. Try again.')); }
     pdfBusy = false;
   }
-  function balSheet(b) {
+  function balSheet(b, keep) {
     const kv = [[t('Overdue'), b.od > 0 ? amt(b.od) : (b.od === 0 ? t('None') : '')], [t('Oldest unpaid bill'), b.days > 0 ? t('{n} days', { n: nfmt(b.days) }) : ''],
       [t('Unpaid bills'), b.bills && !b.bl ? nfmt(b.bills) : ''], [t('As of'), balAt()]].filter(r => r[1]);
-    const ALL = b.bl ? b.bl.map(billOf) : [];
+    const ALL = b.bl ? b.bl.map(y => billOf(y, b)) : [];
     const MONS = [...new Set(ALL.map(x => x.d.slice(0, 7)))].sort().reverse();
+    const sel = new Set((keep || []).filter(k => ALL.some(x => payKey(x.d, x.ref) === k && x.left > 0.004)));
     let bsort = 'old', mon = '';
-    const bills = () => { const L = balPart(b, mon).L; return (bsort === 'old' ? L : L.slice().reverse()).map(x => '<div class="bbill' + (x.od && x.v > 0 ? ' is-od' : '') + '"><span class="bbill__d"><b>' + bd(fdate(x.d)) + '</b><small dir="ltr">' + esc(x.ref) + '</small></span>' +
-      '<span class="bbill__age t' + ageTone(x.days) + '">' + esc(t('{n} days', { n: nfmt(x.days) })) + (x.due ? '<small>' + esc(t('due {d}', { d: fdate(x.due) })) + '</small>' : '') + '</span>' +
-      '<b class="bbill__v' + (x.v < 0 ? ' is-cr' : '') + '">' + amtH(x.v) + (x.v < 0 ? '<small>' + esc(t('credit')) + '</small>' : '') + '</b></div>').join(''); };
+    const bills = () => { const L = ALL.filter(x => !mon || x.d.slice(0, 7) === mon); return (bsort === 'old' ? L : L.slice().reverse()).map(x => {
+      const k = payKey(x.d, x.ref), done = x.left <= 0.004 && x.v > 0, on = sel.has(k);
+      return '<div class="bbill' + (x.od && x.left > 0.004 ? ' is-od' : '') + (done ? ' is-paid' : '') + (on ? ' is-sel' : '') + '"' + (done || x.v <= 0 ? '' : ' data-tick="' + esc(k) + '"') + '>' +
+        '<span class="bbill__ck">' + (done ? I.check : on ? I.check : '') + '</span><span class="bbill__d"><b>' + bd(fdate(x.d)) + '</b><small dir="ltr">' + esc(x.ref) + '</small></span>' +
+        '<span class="bbill__age t' + ageTone(x.days) + '">' + (done ? esc(t('Collected')) : esc(t('{n} days', { n: nfmt(x.days) })) + (x.due ? '<small>' + esc(t('due {d}', { d: fdate(x.due) })) + '</small>' : '')) + '</span>' +
+        '<b class="bbill__v' + (x.v < 0 ? ' is-cr' : '') + '">' + amtH(done ? x.v : x.left) + (x.v < 0 ? '<small>' + esc(t('credit')) + '</small>' : x.paid > 0.004 && !done ? '<small>' + esc(t('{a} collected', { a: amtK(x.paid) })) + '</small>' : '') + '</b></div>'; }).join(''); };
     const foot = () => { const P = balPart(b, mon); return '<span>' + esc(mon ? t('Total for {m}', { m: monName(mon) }) : t('Total')) + (P.od > 0 ? '<small>' + esc(t('{a} overdue', { a: amt(P.od) })) + '</small>' : '') + '</span><b>' + amtH(P.tot) + '</b>'; };
     const stLabel = () => mon ? t('Statement for {m}', { m: monName(mon) }) : t('Statement, all unpaid bills');
+    const selSum = () => round2(ALL.filter(x => sel.has(payKey(x.d, x.ref))).reduce((s, x) => s + x.left, 0));
+    const bar = () => sel.size ? '<span><b>' + esc(cnt(sel.size, 'bill') + ' ' + t('ticked')) + '</b>' + bd(amt(selSum())) + '</span><button class="btn btn--main" data-bk="pay">' + esc(t('Record payment')) + '</button>' : '';
     const tone = b.v <= 0.004 ? ' is-ok' : ' t' + ageTone(b.days);
     const body = h('<div class="bsheet"><div class="bsheet__h"><span class="bav' + tone + '">' + esc(initials(b.n)) + '</span><div><h3 dir="auto">' + esc(tidy(b.n)) + '</h3>' + (b.reg ? '<span>' + esc(b.reg) + '</span>' : '') + '</div></div>' +
       '<div class="bsheet__big' + (b.od > 0 ? ' is-od' : b.v > 0.004 ? '' : ' is-ok') + '"><small>' + esc(t(b.v > 0.004 ? 'Balance due' : b.v < -0.004 ? 'Advance with us' : 'Nothing due')) + '</small><b>' + amtH(b.v) + '</b>' +
+        (b.pend > 0.004 ? '<p class="bsheet__pend">' + I.check + esc(t('{a} collected by you, not in Tally yet', { a: amt(b.pend) })) + '</p>' : '') +
         (b.age && b.v > 0.004 ? '<p class="acap">' + esc(t('Unpaid by age, in days')) + '</p>' + ageBar(b.age, 'abar--big') + '<div class="aleg">' + b.age.map((x, i) => '<div class="' + (x > 0 ? '' : 'is-zero') + '"><span><i class="a' + i + '"></i>' + bd(AGES[i]) + '</span><b>' + bd(x > 0 ? amtK(x) : '0') + '</b></div>').join('') + '</div>' : '') + '</div>' +
+      '<button class="btn btn--main btn--full btn--big bpaybtn" data-bk="pay">' + I.check + esc(t('Record a payment')) + '</button>' +
       '<div class="kv2">' + kv.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + bd(r[1]) + '</b></div>').join('') + '</div>' +
       (ALL.length ? '<div class="bbills"><div class="bbills__h"><b>' + esc(t('Unpaid bills')) + ' <i data-bn>' + nfmt(ALL.length) + '</i></b><button class="chip chip--sort" data-bk="sort">' + I.sort + '<span>' + esc(t('Oldest first')) + '</span></button></div>' +
+        '<p class="bbills__tip">' + esc(t('Tick the bills they are paying, then tap Record payment.')) + '</p>' +
         (MONS.length > 1 ? '<div class="chips bmons">' + [''].concat(MONS).map(m => '<button class="chip' + (m === mon ? ' is-on' : '') + '" data-bm="' + m + '">' + esc(m ? monShort(m) : t('All months')) + (m ? ' <b>' + nfmt(ALL.filter(x => x.d.slice(0, 7) === m).length) + '</b>' : '') + '</button>').join('') + '</div>' : '') +
-        '<div class="bbills__th"><span>' + esc(t('Date · Bill no.')) + '</span><span>' + esc(t('Age')) + '</span><span>' + esc(t('Amount')) + '</span></div>' +
+        '<div class="bbills__th"><span></span><span>' + esc(t('Date · Bill no.')) + '</span><span>' + esc(t('Age')) + '</span><span>' + esc(t('Amount')) + '</span></div>' +
         '<div class="bbills__l">' + bills() + '</div><div class="bbills__tot">' + foot() + '</div></div>' : '') +
       '<div class="bstate"><p class="bstate__t">' + I.pdf + '<b data-bst>' + esc(stLabel()) + '</b></p>' +
         '<button class="btn btn--wa btn--full btn--big" data-bk="pwa">' + I.wa + esc(t('Send statement on WhatsApp')) + '</button>' +
         '<div class="bstate__row"><button class="btn btn--ghost" data-bk="pview">' + I.pdf + '<span>' + esc(t('View PDF')) + '</span></button><button class="btn btn--ghost" data-bk="pshare">' + I.share + '<span>' + esc(t('Share PDF')) + '</span></button><button class="btn btn--ghost" data-bk="copy">' + I.copy + '<span>' + esc(t('Copy text')) + '</span></button></div>' +
-        '<button class="bstate__txt" data-bk="wa">' + esc(t('Or send it as a WhatsApp message')) + '</button></div></div>');
+        '<button class="bstate__txt" data-bk="wa">' + esc(t('Or send it as a WhatsApp message')) + '</button></div>' +
+      '<div class="paybar" data-pbar>' + bar() + '</div></div>');
+    const repaint = () => { $('.bbills__l', body).innerHTML = bills(); const pb = $('[data-pbar]', body); pb.innerHTML = bar(); pb.classList.toggle('is-on', sel.size > 0); };
     body.addEventListener('click', e => {
+      const tk = e.target.closest('[data-tick]');
+      if (tk) { const k = tk.dataset.tick; if (sel.has(k)) sel.delete(k); else sel.add(k); buzz(); repaint(); return; }
       const m = e.target.closest('[data-bm]');
-      if (m) { mon = m.dataset.bm; $$('[data-bm]', body).forEach(x => x.classList.toggle('is-on', x === m)); $('.bbills__l', body).innerHTML = bills(); $('.bbills__tot', body).innerHTML = foot();
-        $('[data-bn]', body).textContent = nfmt(balPart(b, mon).L.length); $('[data-bst]', body).textContent = stLabel(); return; }
+      if (m) { mon = m.dataset.bm; $$('[data-bm]', body).forEach(x => x.classList.toggle('is-on', x === m)); $('.bbills__tot', body).innerHTML = foot();
+        $('[data-bn]', body).textContent = nfmt(balPart(b, mon).L.length); $('[data-bst]', body).textContent = stLabel(); repaint(); return; }
       const k = e.target.closest('[data-bk]'); if (!k) return;
       const w = k.dataset.bk;
-      if (w === 'sort') { bsort = bsort === 'old' ? 'new' : 'old'; $('span', k).textContent = t(bsort === 'old' ? 'Oldest first' : 'Newest first'); $('.bbills__l', body).innerHTML = bills(); return; }
-      if (w === 'pwa') balPdf(b, mon, 'wa'); else if (w === 'pview') balPdf(b, mon, 'view'); else if (w === 'pshare') balPdf(b, mon, 'share');
+      if (w === 'sort') { bsort = bsort === 'old' ? 'new' : 'old'; $('span', k).textContent = t(bsort === 'old' ? 'Oldest first' : 'Newest first'); repaint(); return; }
+      if (w === 'pay') payFlow(b, ALL.filter(x => sel.has(payKey(x.d, x.ref))).map(x => payKey(x.d, x.ref)));
+      else if (w === 'pwa') balPdf(b, mon, 'wa'); else if (w === 'pview') balPdf(b, mon, 'view'); else if (w === 'pshare') balPdf(b, mon, 'share');
       else if (w === 'wa') open(waLink('', balText(b, mon))); else copy(balText(b, mon), t('Balance copied'));
     });
     openSheet(body);
+    if (sel.size) repaint();
   }
   function initials(n) {
     const w = String(n).replace(/[^A-Za-z0-9؀-ۿ ]+/g, ' ').split(/\s+/).filter(x => x && !/^(AL|EL|THE|AND|OF)$/i.test(x));
@@ -1670,6 +1971,7 @@
         esc(t('The office loads them from Tally. Once they are in, every customer\'s balance shows here.')) + '</div></div>';
       return v;
     }
+    function draw() {
     const due = BAL.filter(b => b.v > 0.004), od = BAL.filter(b => b.od > 0), adv = BAL.filter(b => b.v < -0.004);
     const sum = a => a.reduce((x, b) => x + b.v, 0), odSum = od.reduce((x, b) => x + b.od, 0);
     const AG = [0, 1, 2, 3].map(i => BAL.reduce((x, b) => x + (b.age ? b.age[i] : 0), 0)), agSum = AG.reduce((x, y) => x + y, 0);
@@ -1693,21 +1995,30 @@
       return (a.length ? '<p class="balrows__n">' + esc(cnt(a.length, 'customer')) + '<b>' + bd(amt0(tot)) + '</b></p>' + a.slice(0, 400).map(row).join('') + (a.length > 400 ? '<p class="foot">' + esc(t('Search to find the rest')) + '</p>' : '') :
         '<div class="empty"><b>' + esc(t('No customer found')) + '</b>' + esc(t('Try part of the name.')) + '</div>');
     }
+    v.list = list;
     const chip = (on, data, label, n) => '<button class="chip' + (on ? ' is-on' : '') + '" ' + data + '>' + esc(label) + ' <b>' + nfmt(n) + '</b></button>';
+    const P = pendAll(), pt = P.reduce((s, p) => s + p.amount, 0);
     el.innerHTML = pageHead(t('Balances')) + '<div class="view__pad">' +
       '<div class="baltot"><div class="baltot__top"><small>' + esc(t('To collect')) + '</small><b>' + bd(amt0(sum(due))) + '</b>' +
         '<span>' + esc(cnt(due.length, 'customer')) + '</span></div>' +
         (agSum > 0 ? '<p class="acap">' + esc(t('Unpaid by age, in days')) + '</p>' + ageBar(AG, 'abar--hero') + '<div class="aleg aleg--hero">' + AG.map((x, i) => '<button data-ag="' + i + '"' + (x > 0 ? '' : ' class="is-zero"') + '><span><i class="a' + i + '"></i>' + bd(AGES[i]) + '</span><b>' + bd(amtK(x)) + '</b></button>').join('') + '</div>' : '') +
         (od.length ? '<div class="baltot__od">' + I.bal + '<span><b>' + bd(t('{a} overdue', { a: amt0(odSum) })) + '</b> · ' + esc(cnt(od.length, 'customer')) + (agSum > 0 ? '<small>' + esc(t('Unpaid for more than 60 days')) + '</small>' : '') + '</span></div>' : '') +
         '<p class="baltot__at' + (old > 3 ? ' is-old' : '') + '">' + I.sync + '<span>' + esc(t('From Tally, as of {d}', { d: balAt() })) + (old > 3 ? ' · ' + esc(t('{n} days old', { n: nfmt(old) })) : '') + '</span></p></div>' +
-      '<label class="sfield sfield--sm">' + I.search + '<input type="search" data-bq placeholder="' + esc(t('Find a customer')) + '"></label>' +
+      (PAYS.length ? '<button class="bcoll" data-coll><span class="bcoll__i">' + I.check + '</span><span class="bcoll__t"><b>' + esc(t('Payments collected')) + '</b><small>' +
+        esc(P.length ? t('{a} not in Tally yet', { a: amt(pt) }) + ' · ' + cnt(P.length, 'payment') : t('All in Tally')) + '</small></span>' + I.chev + '</button>' : '') +
+      '<label class="sfield sfield--sm">' + I.search + '<input type="search" data-bq placeholder="' + esc(t('Find a customer')) + '" value="' + esc(q) + '"></label>' +
       '<div class="chips bal__chips">' + FIL.map(x => chip(x[0] === f, 'data-bf="' + x[0] + '"', x[1], x[2])).join('') +
         '<button class="chip chip--sort" data-bs>' + I.sort + '<span>' + esc(SORTS[sort] || SORTS.big) + '</span></button></div>' +
       (REGS.length > 1 ? '<div class="chips bal__chips">' + [''].concat(REGS).map(x => chip(x === rg, 'data-br="' + esc(x) + '"', x || t('All emirates'), x ? BAL.filter(b => b.reg === x).length : BAL.length)).join('') + '</div>' : '') +
       '<div class="balrows" id="balrows">' + list() + '</div></div>';
-    const redraw = () => { $('#balrows', el).innerHTML = list(); };
     $('[data-bq]', el).addEventListener('input', e => { q = e.target.value; redraw(); });
+    if (ag >= 0) { $$('[data-ag]', el).forEach(x => x.classList.toggle('is-on', +x.dataset.ag === ag)); }
+    }
+    const redraw = () => { $('#balrows', el).innerHTML = v.list(); };
+    draw();
+    v.refresh = () => { const sc = el.scrollTop; draw(); el.scrollTop = sc; v.dirty = false; };
     el.addEventListener('click', e => {
+      if (e.target.closest('[data-coll]')) { paysSheet(); return; }
       const r = e.target.closest('[data-bal]'); if (r) { balSheet(BAL[+r.dataset.bal]); return; }
       const a = e.target.closest('[data-ag]'); if (a) { const i = +a.dataset.ag; ag = ag === i ? -1 : i; $$('[data-ag]', el).forEach(x => x.classList.toggle('is-on', +x.dataset.ag === ag)); el.classList.toggle('is-ag', ag >= 0); redraw(); return; }
       const c = e.target.closest('[data-bf]'); if (c) { f = c.dataset.bf; $$('[data-bf]', el).forEach(x => x.classList.toggle('is-on', x === c)); redraw(); return; }
@@ -2048,7 +2359,9 @@
   }
 
   /* ================= sheet ================= */
+  let sheetBack = null;   // what the phone's back button does in a sheet with steps (payments)
   function openSheet(body) {
+    sheetBack = null;
     const s = $('#sheet');
     $('#toast').classList.remove('is-on');
     $('#sheetBody').innerHTML = ''; $('#sheetBody').appendChild(body); wirePhotos(body);
@@ -2056,7 +2369,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add('is-open')));
   }
   function closeSheet() {
-    const s = $('#sheet'); if (s.hidden) return;
+    const s = $('#sheet'); sheetBack = null; if (s.hidden) return;
     s.classList.remove('is-open');
     if (document.activeElement && s.contains(document.activeElement)) document.activeElement.blur();
     setTimeout(() => { if (!s.classList.contains('is-open')) s.hidden = true; }, 420);

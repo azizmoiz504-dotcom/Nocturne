@@ -17,8 +17,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/** Hands a product photo, an order form PDF the app made, or a packed Bait Al Maqdis catalogue PDF
- *  to WhatsApp, a PDF viewer or any app. Read-only. */
+/** Takes the camera app's photo of a cheque (cam/, writable). Hands a product photo, an order form PDF the app made, or a packed Bait Al Maqdis catalogue PDF
+ *  to WhatsApp, a PDF viewer or any app (read-only). */
 public class PhotoProvider extends ContentProvider {
     // "<package>.photos": the main app and the Mabrook-only app each have their own (two apps cannot share one)
     static Uri uriFor(Context c, String rel) { return Uri.parse("content://" + c.getPackageName() + ".photos/" + rel); }
@@ -27,7 +27,7 @@ public class PhotoProvider extends ContentProvider {
 
     String rel(Uri u) throws FileNotFoundException {
         String p = u.getPath();
-        if (p == null || p.contains("..") || !(p.startsWith("/p/") || p.startsWith("/share/") || p.startsWith("/bam/"))) throw new FileNotFoundException(String.valueOf(p));
+        if (p == null || p.contains("..") || !(p.startsWith("/p/") || p.startsWith("/share/") || p.startsWith("/bam/") || p.startsWith("/cam/"))) throw new FileNotFoundException(String.valueOf(p));
         return p.substring(1);
     }
 
@@ -40,6 +40,12 @@ public class PhotoProvider extends ContentProvider {
     @Override
     public AssetFileDescriptor openAssetFile(Uri u, String mode) throws FileNotFoundException {
         String rel = rel(u);
+        if (rel.startsWith("cam/")) {   // the camera app writes the cheque photo here
+            File f = new File(getContext().getCacheDir(), rel);
+            f.getParentFile().mkdirs();
+            int m = mode != null && mode.contains("w") ? ParcelFileDescriptor.MODE_READ_WRITE | ParcelFileDescriptor.MODE_CREATE | ParcelFileDescriptor.MODE_TRUNCATE : ParcelFileDescriptor.MODE_READ_ONLY;
+            return new AssetFileDescriptor(ParcelFileDescriptor.open(f, m), 0, AssetFileDescriptor.UNKNOWN_LENGTH);
+        }
         if (rel.startsWith("share/")) {
             File s = new File(getContext().getCacheDir(), rel);
             if (!s.isFile()) throw new FileNotFoundException(rel);

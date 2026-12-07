@@ -14,6 +14,10 @@ import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Matrix;
+import android.media.ExifInterface;
+import android.provider.MediaStore;
+import org.json.JSONObject;
 import android.graphics.drawable.ColorDrawable;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -445,9 +449,100 @@ public class CatalogueActivity extends Activity {
         }
     }
 
+    /* ---------------- a photo for the page (a cheque or a transfer slip): the phone's own camera app, or the gallery ----------------
+       No camera permission is needed: the camera app takes the picture and writes it to our provider (cam/).
+       The page gets it back as a JPEG (longest side up to 2600 px, turned upright) through FT_PHOTO(id, base64). */
+    static final int REQ_CAM = 41, REQ_PICK = 42;
+    String photoCb = null; File camFile = null;
+
+    void startPhoto(String cb, boolean camera) {
+        photoCb = cb;
+        try {
+            if (camera) {
+                File dir = new File(getCacheDir(), "cam"); dir.mkdirs();
+                File[] old = dir.listFiles(); if (old != null) for (File f : old) f.delete();
+                camFile = new File(dir, "shot-" + System.currentTimeMillis() + ".jpg");
+                Uri u = PhotoProvider.uriFor(this, "cam/" + camFile.getName());
+                Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                i.putExtra(MediaStore.EXTRA_OUTPUT, u);
+                i.setClipData(ClipData.newRawUri("photo", u));
+                i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivityForResult(i, REQ_CAM);
+            } else {
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.setType("image/*"); i.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(Intent.createChooser(i, "Choose a photo"), REQ_PICK);
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, camera ? "No camera app on this phone" : "No app on this phone can pick a photo", Toast.LENGTH_LONG).show();
+            photoDone(null);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, final Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != REQ_CAM && req != REQ_PICK) return;
+        if (res != RESULT_OK) { photoDone(null); return; }
+        final boolean cam = req == REQ_CAM;
+        new Thread(new Runnable() { public void run() {
+            String b64 = null;
+            try { b64 = readPhoto(cam ? null : data == null ? null : data.getData()); } catch (Throwable e) { b64 = null; }
+            final String out = b64;
+            ui.post(new Runnable() { public void run() { photoDone(out); } });
+        } }).start();
+    }
+
+    InputStream photoIn(Uri u) throws IOException { return u == null ? new FileInputStream(camFile) : getContentResolver().openInputStream(u); }
+
+    String readPhoto(Uri u) throws IOException {
+        if (u == null && (camFile == null || camFile.length() == 0)) return null;
+        BitmapFactory.Options o = new BitmapFactory.Options(); o.inJustDecodeBounds = true;
+        InputStream in = photoIn(u); BitmapFactory.decodeStream(in, null, o); in.close();
+        if (o.outWidth <= 0) return null;
+        int big = Math.max(o.outWidth, o.outHeight), k = 1;
+        while (big / (k * 2) >= 2600) k *= 2;
+        BitmapFactory.Options o2 = new BitmapFactory.Options(); o2.inSampleSize = k;
+        in = photoIn(u); Bitmap b = BitmapFactory.decodeStream(in, null, o2); in.close();
+        if (b == null) return null;
+        int turn = 0;
+        try {
+            ExifInterface ex = null;
+            if (u == null) ex = new ExifInterface(camFile.getAbsolutePath());
+            else if (Build.VERSION.SDK_INT >= 24) { in = photoIn(u); ex = new ExifInterface(in); }
+            if (ex != null) {
+                int or = ex.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+                turn = or == ExifInterface.ORIENTATION_ROTATE_90 ? 90 : or == ExifInterface.ORIENTATION_ROTATE_180 ? 180 : or == ExifInterface.ORIENTATION_ROTATE_270 ? 270 : 0;
+            }
+        } catch (Exception e) { turn = 0; } finally { try { if (u != null && in != null) in.close(); } catch (IOException e) { /* closed */ } }
+        float sc = Math.min(1f, 2600f / Math.max(b.getWidth(), b.getHeight()));
+        if (turn != 0 || sc < 1f) {
+            Matrix m = new Matrix(); m.postScale(sc, sc); m.postRotate(turn);
+            Bitmap r = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+            if (r != b) b.recycle();
+            b = r;
+        }
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        b.compress(Bitmap.CompressFormat.JPEG, 90, bo); b.recycle();
+        if (camFile != null) camFile.delete();
+        return Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);
+    }
+
+    void photoDone(String b64) {
+        String cb = photoCb; photoCb = null;
+        if (cb == null) return;
+        web.evaluateJavascript("window.FT_PHOTO && window.FT_PHOTO(" + JSONObject.quote(cb) + "," + (b64 == null ? "null" : "'" + b64 + "'") + ")", null);
+    }
+
     /* ---------------- what the pages can ask the phone to do ---------------- */
 
     class Bridge {
+        /** camera: true = the camera app, false = a photo from the gallery; the answer comes to window.FT_PHOTO(id, base64 or null) */
+        @JavascriptInterface
+        public void takePhoto(final String id, final boolean camera) {
+            ui.post(new Runnable() { public void run() { startPhoto(id, camera); } });
+        }
+
         @JavascriptInterface
         public void share(final String title, final String text) {
             ui.post(new Runnable() {

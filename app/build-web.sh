@@ -12,7 +12,7 @@ VERSION_NAME=$(sed -n 's/.*versionName=\([^ ]*\).*/\1/p' version.txt)
 STAMP=$VERSION_NAME-$(git rev-parse --short HEAD 2>/dev/null || date +%s)-$(cat web/*.js web/*.css web/index.html | md5sum | cut -c1-8)
 
 rm -rf "$W"; mkdir -p "$W/fonts" "$W/brands" "$W/img"
-cp web/app.css web/app.js web/orderform.js web/jspdf.umd.min.js "$W/"
+cp web/app.css web/app.js web/orderform.js web/scan.js web/jspdf.umd.min.js "$W/"
 for f in barlow-400-latin barlow-500-latin barlow-600-latin barlow-700-latin barlow-condensed-600-latin barlow-condensed-700-latin barlow-condensed-800-latin barlow-semi-condensed-500-latin barlow-semi-condensed-600-latin; do cp "$SITE/fonts/$f.woff2" "$W/fonts/"; done
 cp "$SITE"/assets/brands/*.png "$W/brands/"
 cp "$SITE/assets/logo-lockup.png" "$SITE/assets/logo-stacked.png" "$SITE/assets/emblem.png" "$SITE/assets/icon-192.png" "$SITE/assets/icon-512.png" "$SITE/assets/apple-touch-icon.png" "$W/img/"

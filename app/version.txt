@@ -1,1 +1,1 @@
-versionCode=23 versionName=2.15
+versionCode=24 versionName=2.16
