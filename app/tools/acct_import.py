@@ -117,6 +117,20 @@ def as_of_from(rows):
     return None
 
 
+def sheets_of(path):
+    """every sheet of an Excel export (Tally puts one emirate or group per sheet), or the one table of a csv/xls"""
+    if os.path.splitext(path)[1].lower() != '.xlsx':
+        return [('', rows_of(path))]
+    import openpyxl
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    out = []
+    for ws in wb.worksheets:
+        rs = [list(r) for r in ws.iter_rows(values_only=True)]
+        if any(any(c not in (None, '') for c in r) for r in rs):
+            out.append((ws.title, rs))
+    return out
+
+
 def main():
     a = sys.argv[1:]
     as_of = None
@@ -125,54 +139,76 @@ def main():
     if len(a) != 2 or a[0] not in SHOPS:
         sys.exit(__doc__)
     shop, path = a
-    rows = rows_of(path)
-    hi, head = find_header(rows)
-    low = [h.lower() for h in head]
-    col = lambda pat: next((j for j, h in enumerate(low) if re.search(pat, h)), None)
-    c_name = col(r"party|particulars|customer|ledger|name|account")
-    c_dr = col(r"\bdebit\b|\bdr\b")
-    c_cr = col(r"\bcredit\b|\bcr\b")
-    c_amt = col(r"pending|closing|balance|outstanding|amount") if c_dr is None else None
-    c_od = col(r"overdue")
-    c_due = col(r"due\s*(on|date)")
-    c_date = col(r"^date$|bill date")
-    if as_of is None:
-        as_of = as_of_from(rows[:hi]) or dt.date.fromtimestamp(os.path.getmtime(path))
 
-    acc = {}
-    order = []
-    for r in rows[hi + 1:]:
-        r = list(r) + [None] * len(head)
-        name = txt(r[c_name])
-        if not name or SKIP.search(name):
+    acc, order, head, used = {}, [], None, None
+    pending = []                      # (sheet, name, amount, bill date, due date, Tally's overdue days)
+    for sheet, rows in sheets_of(path):
+        try:
+            hi, head = find_header(rows)
+        except SystemExit:
             continue
-        if c_dr is not None:
-            dr, cr = money(r[c_dr]) or 0.0, money(r[c_cr]) if c_cr is not None else 0.0
-            v = abs(dr) - abs(cr or 0.0)
-            if money(r[c_dr]) is None and (c_cr is None or money(r[c_cr]) is None):
+        low = [h.lower() for h in head]
+        col = lambda pat: next((j for j, h in enumerate(low) if re.search(pat, h)), None)
+        c_name = col(r"party|particulars|customer|ledger|name|account")
+        c_dr = col(r"\bdebit\b|\bdr\b")
+        c_cr = col(r"\bcredit\b|\bcr\b")
+        c_amt = col(r"pending|closing|balance|outstanding|amount") if c_dr is None else None
+        c_od = col(r"overdue")
+        c_due = col(r"due\s*(on|date)")
+        c_date = col(r"^date$|bill date")
+        used = (c_name, c_amt, c_dr, c_cr, c_od, c_due, c_date)
+        region = re.sub(r'\s*receivables?$|\s*debtors$|^sheet\d*$', '', sheet, flags=re.I).strip()
+        region = region if len(region) <= 3 else region.title()   # UAQ stays UAQ
+        party = ''
+        for r in rows[hi + 1:]:
+            r = list(r) + [None] * len(head)
+            name = txt(r[c_name])
+            bill_row = c_date is not None and date_of(r[c_date]) is not None
+            if name and SKIP.search(name):
+                party = ''; continue
+            if c_dr is not None:
+                if money(r[c_dr]) is None and (c_cr is None or money(r[c_cr]) is None):
+                    if name: party = name          # a party heading with its bills under it
+                    continue
+                v = abs(money(r[c_dr]) or 0.0) - abs((money(r[c_cr]) if c_cr is not None else 0.0) or 0.0)
+            else:
+                v = money(r[c_amt])
+                if v is None:
+                    if name: party = name
+                    continue
+            if not name:
+                # Tally's bill-wise layout: party heading, its bills (no name), then a subtotal line (no date)
+                if not bill_row or not party:
+                    continue
+                name = party
+            elif c_date is not None and not bill_row and party == name:
                 continue
-        else:
-            v = money(r[c_amt])
-            if v is None:
-                continue
-        days = None
-        if c_od is not None and r[c_od] not in (None, ''):
-            m = re.search(r'-?\d+', txt(r[c_od]))
-            days = int(m.group()) if m else None
-        elif c_due is not None and date_of(r[c_due]):
-            days = (as_of - date_of(r[c_due])).days
-        elif c_date is not None and date_of(r[c_date]):
-            days = (as_of - date_of(r[c_date])).days    # no due date: how old the bill is
-            days = days if days > 30 else 0          # treat bills over 30 days as overdue
+            pending.append((region, name, v, date_of(r[c_date]) if bill_row else None,
+                            date_of(r[c_due]) if c_due is not None else None,
+                            txt(r[c_od]) if c_od is not None else ''))
+    if head is None:
+        sys.exit('Could not find the column titles (Particulars / Party name and an amount). Is this a Tally debtors report?')
+    if as_of is None:                 # the day of the newest bill: Tally's "overdue by days" counts to the report's last day, often far ahead
+        ds = [p[3] for p in pending if p[3]]
+        as_of = max(ds) if ds else dt.date.fromtimestamp(os.path.getmtime(path))
+    for region, name, v, d, due, odtxt in pending:
         if name not in acc:
-            acc[name] = {'v': 0.0, 'od': None, 'days': None, 'bills': 0}
+            acc[name] = {'v': 0.0, 'od': None, 'days': None, 'bills': 0, 'reg': region}
             order.append(name)
         x = acc[name]
         x['v'] += v
         x['bills'] += 1
-        if days is not None:
-            x['od'] = (x['od'] or 0.0) + (v if days > 0 and v > 0 else 0.0)
-            x['days'] = max(x['days'] or 0, days)
+        late = None
+        if due:
+            late = (as_of - due).days
+        elif odtxt and not d:
+            m = re.search(r'-?\d+', odtxt); late = int(m.group()) if m else None
+        if late is not None:
+            x['od'] = (x['od'] or 0.0) + (v if late > 0 and v > 0 else 0.0)
+        age = (as_of - d).days if d else late
+        if age is not None and v > 0:
+            x['days'] = max(x['days'] or 0, age)
+    c_name, c_amt, c_dr, c_cr, c_od, c_due, c_date = used
 
     bill_wise = any(x['bills'] > 1 for x in acc.values()) or c_od is not None or c_due is not None
     lines = []
@@ -180,7 +216,7 @@ def main():
         x = acc[n]
         lines.append([n, round(x['v'], 2), None if x['od'] is None else round(x['od'], 2),
                       x['days'] if x['days'] and x['days'] > 0 else (0 if x['days'] is not None else None),
-                      x['bills'] if bill_wise else None])
+                      x['bills'] if bill_wise else None, x['reg'] or None])
     if not lines:
         sys.exit('No customer lines found under the column titles.')
 
@@ -191,7 +227,7 @@ def main():
             if m:
                 data = json.loads(m.group(1)); break
     data[shop] = {'at': as_of.isoformat(), 'l': lines}
-    js = ('/* Customer balances from Tally, per shop: [name, balance (above 0 = owes us), overdue, oldest bill in days, open bills].\n'
+    js = ('/* Customer balances from Tally, per shop: [name, balance (above 0 = owes us), overdue, oldest bill in days, open bills, emirate/sheet].\n'
           '   PRIVATE: made by app/tools/acct_import.py, never committed. */\n'
           'window.ACCT = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

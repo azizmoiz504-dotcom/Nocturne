@@ -143,7 +143,7 @@
   let lang = store.get('app-lang', 'en') === 'ar' ? 'ar' : 'en';
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const AR = {
-    "Balances": "الأرصدة", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء",
+    "Balances": "الأرصدة", "Emirate": "الإمارة", "All emirates": "كل الإمارات", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء",
     'Home': 'الرئيسية', 'Orders': 'الطلبات', 'PDFs': 'ملفات PDF', 'Cart': 'السلة', 'Settings': 'الإعدادات',
     'Product': 'فئات', 'Categories': 'المنتجات', 'TOOLS & MORE': 'أدوات وأكثر',
     'Search {n} products': 'ابحث في {n} منتج', 'Search products, sizes or part numbers': 'ابحث عن منتج أو مقاس أو رقم قطعة',
@@ -1553,13 +1553,14 @@
      { at: 'YYYY-MM-DD', l: [[name, owed, overdue, oldest bill in days, open bills]] }.  owed above 0 = they owe
      us, below 0 = they paid in advance.  Nothing here goes online: it is only what was packed in this app. */
   const ACCT_ = (window.ACCT && window.ACCT[brandId]) || null;
-  const BAL = ACCT_ && ACCT_.l ? ACCT_.l.map(r => ({ n: r[0], v: +r[1] || 0, od: r[2] == null ? null : +r[2], days: r[3] == null ? null : +r[3], bills: r[4] == null ? null : +r[4] })) : [];
+  const BAL = ACCT_ && ACCT_.l ? ACCT_.l.map(r => ({ n: r[0], v: +r[1] || 0, od: r[2] == null ? null : +r[2], days: r[3] == null ? null : +r[3], bills: r[4] == null ? null : +r[4], reg: r[5] || '' })) : [];
   const balKey = s => String(s || '').toUpperCase().replace(/&/g, ' AND ').replace(/\b(L\.?\s?L\.?\s?C|O\.?P\.?C|S\.?P\.?C|EST|CO|TRADING|TRAD|TR)\b\.?/g, ' ').replace(/[^A-Z0-9؀-ۿ]+/g, '');
   const BALMAP = {}; BAL.forEach(b => { const k = balKey(b.n); if (k && !BALMAP[k]) BALMAP[k] = b; });
   const balOf = name => { const k = balKey(name); return k && k.length > 2 ? BALMAP[k] || null : null; };
   const balAt = () => { if (!ACCT_ || !ACCT_.at) return ''; const d = new Date(ACCT_.at + 'T12:00:00'); try { return d.toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ACCT_.at; } };
   const balAge = () => ACCT_ && ACCT_.at ? Math.floor((Date.now() - new Date(ACCT_.at + 'T12:00:00').getTime()) / 864e5) : 0;
   const amt = v => 'AED ' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const amt0 = v => 'AED ' + Math.round(Math.abs(v)).toLocaleString('en-US');   // whole dirhams, for the big totals
   const balShort = b => b.v > 0.004 ? t('owes {a}', { a: amt(b.v) }) : b.v < -0.004 ? t('advance {a}', { a: amt(b.v) }) : t('nothing due');
   function balNote(name) {
     const b = balOf(name);
@@ -1572,7 +1573,7 @@
       (b.od > 0 ? '\n' + t('Overdue') + ': ' + amt(b.od) : '') + '\n' + t('As of {d}', { d: balAt() });
   }
   function balSheet(b) {
-    const kv = [[t('Overdue'), b.od > 0 ? amt(b.od) : (b.od === 0 ? t('None') : '')], [t('Oldest unpaid bill'), b.days > 0 ? t('{n} days', { n: nfmt(b.days) }) : ''],
+    const kv = [[t('Emirate'), b.reg], [t('Overdue'), b.od > 0 ? amt(b.od) : (b.od === 0 ? t('None') : '')], [t('Oldest unpaid bill'), b.days > 0 ? t('{n} days', { n: nfmt(b.days) }) : ''],
       [t('Unpaid bills'), b.bills ? nfmt(b.bills) : ''], [t('As of'), balAt()]].filter(r => r[1]);
     const body = h('<div class="bsheet"><h3>' + esc(b.n) + '</h3>' +
       '<div class="bsheet__big' + (b.od > 0 ? ' is-od' : b.v > 0.004 ? '' : ' is-ok') + '"><small>' + esc(t(b.v > 0.004 ? 'Balance due' : b.v < -0.004 ? 'Advance with us' : 'Nothing due')) + '</small><b>' + bd(amt(b.v)) + '</b></div>' +
@@ -1586,7 +1587,7 @@
   function viewBal() {
     const el = h('<section class="bal"></section>');
     const v = { el };
-    let q = '', f = 'all', sort = store.get('bal-sort', 'big');
+    let q = '', f = 'all', rg = '', sort = store.get('bal-sort', 'big');
     if (!BAL.length) {
       el.innerHTML = pageHead(t('Balances')) + '<div class="view__pad"><div class="empty">' + I.bal.replace('<svg', '<svg width="60" height="60"') + '<b>' + esc(t('No balances yet')) + '</b>' +
         esc(t('The office loads them from Tally. Once they are in, every customer\'s balance shows here.')) + '</div></div>';
@@ -1595,31 +1596,34 @@
     const due = BAL.filter(b => b.v > 0.004), od = BAL.filter(b => b.od > 0), adv = BAL.filter(b => b.v < -0.004);
     const sum = a => a.reduce((x, b) => x + b.v, 0), odSum = od.reduce((x, b) => x + b.od, 0);
     const old = balAge();
+    const REGS = [...new Set(BAL.map(b => b.reg).filter(Boolean))].sort();
     const FIL = [['all', t('All'), BAL.length], ['od', t('Overdue'), od.length], ['due', t('Owe us'), due.length], ['adv', t('Advance'), adv.length]].filter(x => x[0] === 'all' || x[2]);
     const row = b => '<button class="brow tile" data-bal="' + BAL.indexOf(b) + '"><span class="brow__t"><b>' + esc(b.n) + '</b>' +
-      '<span class="brow__s">' + (b.od > 0 ? '<em>' + esc(t('{a} overdue', { a: amt(b.od) })) + '</em>' + (b.days > 0 ? ' · ' + esc(t('oldest {n} days', { n: nfmt(b.days) })) : '') :
+      '<span class="brow__s">' + (b.reg ? esc(b.reg) + ' · ' : '') + (b.od > 0 ? '<em>' + esc(t('{a} overdue', { a: amt(b.od) })) + '</em>' + (b.days > 0 ? ' · ' + esc(t('oldest {n} days', { n: nfmt(b.days) })) : '') :
         b.v < -0.004 ? esc(t('Paid in advance')) : b.v > 0.004 ? esc(b.days > 0 ? t('oldest {n} days', { n: nfmt(b.days) }) : t('Not overdue')) : esc(t('Nothing due'))) + '</span></span>' +
       '<span class="brow__v' + (b.od > 0 ? ' is-od' : b.v > 0.004 ? '' : ' is-ok') + '">' + bd(amt(b.v)) + (b.v < -0.004 ? '<small>' + esc(t('advance')) + '</small>' : '') + '</span></button>';
     function list() {
       const qq = norm(q);
-      let a = BAL.filter(b => (f === 'all' || (f === 'od' ? b.od > 0 : f === 'due' ? b.v > 0.004 : b.v < -0.004)) && (!qq || norm(b.n).indexOf(qq) > -1));
+      let a = BAL.filter(b => (!rg || b.reg === rg) && (f === 'all' || (f === 'od' ? b.od > 0 : f === 'due' ? b.v > 0.004 : b.v < -0.004)) && (!qq || norm(b.n + ' ' + b.reg).indexOf(qq) > -1));
       a = a.slice().sort(sort === 'az' ? (x, y) => x.n.localeCompare(y.n) : f === 'od' ? (x, y) => y.od - x.od : (x, y) => Math.abs(y.v) - Math.abs(x.v));
       return a.length ? a.slice(0, 400).map(row).join('') + (a.length > 400 ? '<p class="foot">' + esc(t('Search to find the rest')) + '</p>' : '') :
         '<div class="empty"><b>' + esc(t('No customer found')) + '</b>' + esc(t('Try part of the name.')) + '</div>';
     }
     el.innerHTML = pageHead(t('Balances')) + '<div class="view__pad">' +
       '<p class="bal__at' + (old > 3 ? ' is-old' : '') + '">' + I.sync + '<span>' + esc(t('From Tally, as of {d}', { d: balAt() })) + (old > 3 ? ' · ' + esc(t('{n} days old', { n: nfmt(old) })) : '') + '</span></p>' +
-      '<div class="bal__sum card"><div><small>' + esc(t('To collect')) + '</small><b>' + bd(amt(sum(due))) + '</b><span>' + esc(cnt(due.length, 'customer')) + '</span></div>' +
-        '<div class="is-od"><small>' + esc(t('Overdue')) + '</small><b>' + bd(amt(odSum)) + '</b><span>' + esc(cnt(od.length, 'customer')) + '</span></div></div>' +
+      '<div class="bal__sum card"><div><small>' + esc(t('To collect')) + '</small><b>' + bd(amt0(sum(due))) + '</b><span>' + esc(cnt(due.length, 'customer')) + '</span></div>' +
+        '<div class="is-od"><small>' + esc(t('Overdue')) + '</small><b>' + bd(amt0(odSum)) + '</b><span>' + esc(cnt(od.length, 'customer')) + '</span></div></div>' +
       '<label class="sfield sfield--sm">' + I.search + '<input type="search" data-bq placeholder="' + esc(t('Find a customer')) + '"></label>' +
       '<div class="bal__tools"><div class="chips chips--wrap">' + FIL.map(x => '<button class="chip' + (x[0] === f ? ' is-on' : '') + '" data-bf="' + x[0] + '">' + esc(x[1]) + ' <b>' + nfmt(x[2]) + '</b></button>').join('') + '</div>' +
         '<button class="bal__sort" data-bs>' + esc(sort === 'az' ? t('A to Z') : t('Biggest first')) + '</button></div>' +
+      (REGS.length > 1 ? '<div class="chips chips--wrap bal__regs">' + [''].concat(REGS).map(x => '<button class="chip' + (x === rg ? ' is-on' : '') + '" data-br="' + esc(x) + '">' + esc(x || t('All emirates')) + ' <b>' + nfmt(x ? BAL.filter(b => b.reg === x).length : BAL.length) + '</b></button>').join('') + '</div>' : '') +
       '<div class="blist" id="blist">' + list() + '</div></div>';
     const redraw = () => { $('#blist', el).innerHTML = list(); };
     $('[data-bq]', el).addEventListener('input', e => { q = e.target.value; redraw(); });
     el.addEventListener('click', e => {
       const r = e.target.closest('[data-bal]'); if (r) { balSheet(BAL[+r.dataset.bal]); return; }
       const c = e.target.closest('[data-bf]'); if (c) { f = c.dataset.bf; $$('[data-bf]', el).forEach(x => x.classList.toggle('is-on', x === c)); redraw(); return; }
+      const br = e.target.closest('[data-br]'); if (br) { rg = br.dataset.br; $$('[data-br]', el).forEach(x => x.classList.toggle('is-on', x === br)); redraw(); return; }
       const s2 = e.target.closest('[data-bs]'); if (s2) { sort = sort === 'az' ? 'big' : 'az'; store.set('bal-sort', sort); s2.textContent = sort === 'az' ? t('A to Z') : t('Biggest first'); redraw(); }
     });
     return v;
