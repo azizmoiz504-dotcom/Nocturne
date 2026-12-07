@@ -509,7 +509,7 @@ public class CatalogueActivity extends Activity {
         try {
             ExifInterface ex = null;
             if (u == null) ex = new ExifInterface(camFile.getAbsolutePath());
-            else if (Build.VERSION.SDK_INT >= 24) { in = photoIn(u); ex = new ExifInterface(in); }
+            else if (Build.VERSION.SDK_INT >= 24) { in = photoIn(u); ex = (ExifInterface) ExifInterface.class.getConstructor(InputStream.class).newInstance(in); }
             if (ex != null) {
                 int or = ex.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
                 turn = or == ExifInterface.ORIENTATION_ROTATE_90 ? 90 : or == ExifInterface.ORIENTATION_ROTATE_180 ? 180 : or == ExifInterface.ORIENTATION_ROTATE_270 ? 270 : 0;
