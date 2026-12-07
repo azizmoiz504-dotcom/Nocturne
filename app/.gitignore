@@ -5,3 +5,6 @@ ci/out/
 bam/
 __pycache__/
 me/
+
+# customer balances (who owes how much): private, never in this public repository
+acct/

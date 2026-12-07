@@ -57,6 +57,15 @@ else
   if [ -d bam/fonts ]; then mkdir -p "$W/bam"; cp -r bam/fonts "$W/bam/fonts"; fi   # the Poppins font the other shops' pages use (app.css), no list
 fi
 
+# customer balances from the office's Tally list (app/acct/balances.js, private, tools/acct_import.py): a one-shop app
+# gets only its own shop's balances, and an app without the file shows "No balances yet"
+mkdir -p "$W/acct"
+if [ -f acct/balances.js ]; then
+  python3 -I tools/acct_pick.py acct/balances.js "${SHOP:-}" > "$W/acct/balances.js" || { echo "could not read app/acct/balances.js" >&2; exit 1; }
+else
+  echo 'window.ACCT = {};' > "$W/acct/balances.js"
+fi
+
 # 2. every photo the list uses, made lighter for phones (cached between builds)
 node -e '
   global.window = {}; require(process.argv[1]);

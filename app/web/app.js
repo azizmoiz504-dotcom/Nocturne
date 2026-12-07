@@ -143,6 +143,7 @@
   let lang = store.get('app-lang', 'en') === 'ar' ? 'ar' : 'en';
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const AR = {
+    "Balances": "الأرصدة", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء",
     'Home': 'الرئيسية', 'Orders': 'الطلبات', 'PDFs': 'ملفات PDF', 'Cart': 'السلة', 'Settings': 'الإعدادات',
     'Product': 'فئات', 'Categories': 'المنتجات', 'TOOLS & MORE': 'أدوات وأكثر',
     'Search {n} products': 'ابحث في {n} منتج', 'Search products, sizes or part numbers': 'ابحث عن منتج أو مقاس أو رقم قطعة',
@@ -245,6 +246,7 @@
     sync: '<svg viewBox="0 0 24 24" class="ico"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg>',
     gear: '<svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     box: '<svg viewBox="0 0 24 24" class="ico"><path d="M3 7.5 12 3l9 7.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
+    bal: '<svg viewBox="0 0 24 24" class="ico"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V18a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 5.5"/><circle cx="16" cy="14" r="1.3"/></svg>',
     cartBig: '<svg viewBox="0 0 24 24" class="ico"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
     doc: '<svg viewBox="0 0 24 24" class="ico"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>',
     select: '<svg viewBox="0 0 24 24" class="ico"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 12.2l2.8 2.8L16.2 9.5"/></svg>',
@@ -720,14 +722,15 @@
     id: p.id || '', file: p.file, cover: p.cover ? DIR + p.cover : '', title: p.title, n: p.n || 0, pages: p.pages || 0, mb: p.mb, sub: p.sub || ''
   }));
   const pdfOf = c => PDFS.find(p => p.id && BR.cid + p.id === c.id);
-  const TABS = PDFS.length ? ['home', 'orders', 'pdfs', 'cart'] : ['home', 'orders', 'cart'];
+  const TABS = ['home', 'orders'].concat(PDFS.length ? ['pdfs'] : [], WEB ? [] : ['bal'], ['cart']);   // balances: only in the app, never on the public web app
   const TAB_ICON = {
     home: '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
     orders: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 3v2h6V3M9 10h6M9 14h6"/></svg>',
     pdfs: '<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><text x="7.4" y="17.6" font-size="5.2" font-weight="700" stroke="none" fill="currentColor" font-family="sans-serif">PDF</text></svg>',
-    cart: '<svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>'
+    cart: '<svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
+    bal: '<svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V18a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 5.5"/><circle cx="16" cy="14" r="1.3"/></svg>'
   };
-  const TAB_NAME = { home: 'Home', orders: 'Orders', pdfs: 'PDFs', cart: 'Cart' };
+  const TAB_NAME = { home: 'Home', orders: 'Orders', pdfs: 'PDFs', bal: 'Balances', cart: 'Cart' };
   $('#tabs').innerHTML = '<div class="tabs__in" style="grid-template-columns:repeat(' + TABS.length + ',1fr)">' + TABS.map(tb => '<button data-tab="' + tb + '"' + (tb === 'home' ? ' class="is-on"' : '') + '>' + TAB_ICON[tb] + '<span>' + esc(t(TAB_NAME[tb])) + '</span>' + (tb === 'cart' ? '<b id="badge" hidden>0</b>' : '') + '</button>').join('') +
     '<i id="tabInk" style="width:' + (100 / TABS.length) + '%"></i></div>';
   const stacks = {}; TABS.forEach(tb => { stacks[tb] = []; });
@@ -748,7 +751,8 @@
     else if (kind === 'orders') v = viewOrders();
     else if (kind === 'order') v = viewOrder(a);
     else if (kind === 'pdfs' && TABS.indexOf('pdfs') >= 0) v = viewPdfs();
-    if (!v) v = kind === 'cart' || kind === 'orders' || kind === 'pdfs' ? viewCart() : viewHome();
+    else if (kind === 'bal') v = viewBal();
+    if (!v) v = kind === 'cart' || kind === 'orders' || kind === 'pdfs' || kind === 'bal' ? viewCart() : viewHome();
     v.el.classList.add('view');
     v.route = route;
     wirePhotos(v.el);
@@ -1375,7 +1379,7 @@
         (bookOpen ? '<div class="book__b"><label class="sfield sfield--sm">' + I.search + '<input data-bq placeholder="' + esc(t('Find a customer')) + '" value="' + esc(bq) + '"></label>' +
           (CL.r.length ? '<div class="chips chips--wrap">' + ['-1'].concat(CL.r.map((_, i) => String(i))).map(i => '<button class="chip' + (+i === region ? ' is-on' : '') + '" data-region="' + i + '">' + esc(+i < 0 ? t('All') : CL.r[+i]) + ' <b>' + (+i < 0 ? CL.l.length : CL.l.filter(c => c[1] === +i).length) + '</b></button>').join('') + '</div>' : '') +
           '<div class="book__list">' + (mine.length ? '<p class="book__sub">' + esc(t('Saved on this phone')) + '</p>' + mine.map((c, i) => '<button data-pickmine="' + saved.indexOf(c) + '"><b>' + esc(c.name) + '</b>' + (c.phone ? '<span>' + esc(c.phone) + '</span>' : '') + '</button>').join('') : '') +
-            list.slice(0, 300).map(c => '<button data-pick="' + esc(c[0]) + '"><b>' + esc(c[0]) + '</b><span>' + esc(CL.r[c[1]] || '') + '</span></button>').join('') + '</div></div>' : '') + '</div>';
+            list.slice(0, 300).map(c => { const b = balOf(c[0]); return '<button data-pick="' + esc(c[0]) + '"><b>' + esc(c[0]) + '</b><span>' + esc([CL.r[c[1]] || '', b ? balShort(b) : ''].filter(Boolean).join(' · ')) + '</span></button>'; }).join('') + '</div></div>' : '') + '</div>';
     }
     function draw() {
       const tt = totals(lines);
@@ -1383,8 +1387,8 @@
         (!lines.length ? '<div class="empty">' + I.cartBig.replace('<svg', '<svg width="60" height="60"') + '<b>' + esc(t('Your cart is empty')) + '</b><br><button class="btn btn--main" data-tab="home">' + esc(t('Browse products')) + '</button></div></div>' :
         '<div class="card sum">' + sumRows(tt) + '</div>' +
         (ROWS ? '<div id="book">' + book() + '</div>' +
-          field('name', t('Customer name'), t('Full name'), 'text', true) + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('note', t('Note (optional)'), t('Delivery address, site name, anything else'), 'area')
-          : field('name', t('Customer (company or workshop)'), '', 'text', true) + field('phone', t('Phone / WhatsApp'), '05X XXX XXXX', 'tel', true) + field('site', t('Location or site (optional)'), '', 'text') +
+          field('name', t('Customer name'), t('Full name'), 'text', true) + balNote(cust.name) + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('note', t('Note (optional)'), t('Delivery address, site name, anything else'), 'area')
+          : field('name', t('Customer (company or workshop)'), '', 'text', true) + balNote(cust.name) + field('phone', t('Phone / WhatsApp'), '05X XXX XXXX', 'tel', true) + field('site', t('Location or site (optional)'), '', 'text') +
             '<p class="flab">' + esc(t('Delivery')) + '</p><div class="segs">' + seg('delivery', 'pickup', 'Collect from shop') + seg('delivery', 'deliver', 'Deliver') + '</div>' +
             (cust.delivery === 'deliver' && BR.deliveryNote ? '<p class="note">' + esc(t('Delivery anywhere in the UAE is for orders from AED 5,000. The shop confirms it with the price.')) + '</p>' : '') +
             '<p class="flab">' + esc(t('Payment (optional)')) + '</p><div class="segs segs--wrap">' + PAY.map(p => seg('pay', p, p)).join('') + '</div>' +
@@ -1542,6 +1546,83 @@
       });
     });
     return { el };
+  }
+
+  /* ================= BALANCES: what each customer owes the shop, from the office's Tally list =================
+     app/acct/balances.js (private, made by app/tools/acct_import.py from a Tally export) holds, per shop:
+     { at: 'YYYY-MM-DD', l: [[name, owed, overdue, oldest bill in days, open bills]] }.  owed above 0 = they owe
+     us, below 0 = they paid in advance.  Nothing here goes online: it is only what was packed in this app. */
+  const ACCT_ = (window.ACCT && window.ACCT[brandId]) || null;
+  const BAL = ACCT_ && ACCT_.l ? ACCT_.l.map(r => ({ n: r[0], v: +r[1] || 0, od: r[2] == null ? null : +r[2], days: r[3] == null ? null : +r[3], bills: r[4] == null ? null : +r[4] })) : [];
+  const balKey = s => String(s || '').toUpperCase().replace(/&/g, ' AND ').replace(/\b(L\.?\s?L\.?\s?C|O\.?P\.?C|S\.?P\.?C|EST|CO|TRADING|TRAD|TR)\b\.?/g, ' ').replace(/[^A-Z0-9؀-ۿ]+/g, '');
+  const BALMAP = {}; BAL.forEach(b => { const k = balKey(b.n); if (k && !BALMAP[k]) BALMAP[k] = b; });
+  const balOf = name => { const k = balKey(name); return k && k.length > 2 ? BALMAP[k] || null : null; };
+  const balAt = () => { if (!ACCT_ || !ACCT_.at) return ''; const d = new Date(ACCT_.at + 'T12:00:00'); try { return d.toLocaleDateString(lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ACCT_.at; } };
+  const balAge = () => ACCT_ && ACCT_.at ? Math.floor((Date.now() - new Date(ACCT_.at + 'T12:00:00').getTime()) / 864e5) : 0;
+  const amt = v => 'AED ' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const balShort = b => b.v > 0.004 ? t('owes {a}', { a: amt(b.v) }) : b.v < -0.004 ? t('advance {a}', { a: amt(b.v) }) : t('nothing due');
+  function balNote(name) {
+    const b = balOf(name);
+    if (!b) return '';
+    return '<p class="balnote' + (b.od > 0 ? ' balnote--od' : b.v > 0.004 ? '' : ' balnote--ok') + '">' + I.bal + '<span><b>' + bd(balShort(b)) + '</b>' +
+      (b.od > 0 ? ' · ' + esc(t('{a} overdue', { a: amt(b.od) })) : '') + '<small>' + esc(t('Balance as of {d}', { d: balAt() })) + '</small></span></p>';
+  }
+  function balText(b) {
+    return BR.full + '\n' + b.n + '\n' + (b.v > 0.004 ? t('Balance due') + ': ' + amt(b.v) : b.v < -0.004 ? t('Advance with us') + ': ' + amt(b.v) : t('Nothing due')) +
+      (b.od > 0 ? '\n' + t('Overdue') + ': ' + amt(b.od) : '') + '\n' + t('As of {d}', { d: balAt() });
+  }
+  function balSheet(b) {
+    const kv = [[t('Overdue'), b.od > 0 ? amt(b.od) : (b.od === 0 ? t('None') : '')], [t('Oldest unpaid bill'), b.days > 0 ? t('{n} days', { n: nfmt(b.days) }) : ''],
+      [t('Unpaid bills'), b.bills ? nfmt(b.bills) : ''], [t('As of'), balAt()]].filter(r => r[1]);
+    const body = h('<div class="bsheet"><h3>' + esc(b.n) + '</h3>' +
+      '<div class="bsheet__big' + (b.od > 0 ? ' is-od' : b.v > 0.004 ? '' : ' is-ok') + '"><small>' + esc(t(b.v > 0.004 ? 'Balance due' : b.v < -0.004 ? 'Advance with us' : 'Nothing due')) + '</small><b>' + bd(amt(b.v)) + '</b></div>' +
+      '<div class="kv2">' + kv.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + bd(r[1]) + '</b></div>').join('') + '</div>' +
+      '<button class="btn btn--wa btn--full" data-bk="wa">' + I.wa + esc(t('Send on WhatsApp')) + '</button>' +
+      '<button class="btn btn--ghost btn--full" data-bk="copy">' + I.copy + esc(t('Copy balance')) + '</button></div>');
+    body.addEventListener('click', e => { const k = e.target.closest('[data-bk]'); if (!k) return;
+      if (k.dataset.bk === 'wa') open(waLink('', balText(b))); else copy(balText(b), t('Balance copied')); });
+    openSheet(body);
+  }
+  function viewBal() {
+    const el = h('<section class="bal"></section>');
+    const v = { el };
+    let q = '', f = 'all', sort = store.get('bal-sort', 'big');
+    if (!BAL.length) {
+      el.innerHTML = pageHead(t('Balances')) + '<div class="view__pad"><div class="empty">' + I.bal.replace('<svg', '<svg width="60" height="60"') + '<b>' + esc(t('No balances yet')) + '</b>' +
+        esc(t('The office loads them from Tally. Once they are in, every customer\'s balance shows here.')) + '</div></div>';
+      return v;
+    }
+    const due = BAL.filter(b => b.v > 0.004), od = BAL.filter(b => b.od > 0), adv = BAL.filter(b => b.v < -0.004);
+    const sum = a => a.reduce((x, b) => x + b.v, 0), odSum = od.reduce((x, b) => x + b.od, 0);
+    const old = balAge();
+    const FIL = [['all', t('All'), BAL.length], ['od', t('Overdue'), od.length], ['due', t('Owe us'), due.length], ['adv', t('Advance'), adv.length]].filter(x => x[0] === 'all' || x[2]);
+    const row = b => '<button class="brow tile" data-bal="' + BAL.indexOf(b) + '"><span class="brow__t"><b>' + esc(b.n) + '</b>' +
+      '<span class="brow__s">' + (b.od > 0 ? '<em>' + esc(t('{a} overdue', { a: amt(b.od) })) + '</em>' + (b.days > 0 ? ' · ' + esc(t('oldest {n} days', { n: nfmt(b.days) })) : '') :
+        b.v < -0.004 ? esc(t('Paid in advance')) : b.v > 0.004 ? esc(b.days > 0 ? t('oldest {n} days', { n: nfmt(b.days) }) : t('Not overdue')) : esc(t('Nothing due'))) + '</span></span>' +
+      '<span class="brow__v' + (b.od > 0 ? ' is-od' : b.v > 0.004 ? '' : ' is-ok') + '">' + bd(amt(b.v)) + (b.v < -0.004 ? '<small>' + esc(t('advance')) + '</small>' : '') + '</span></button>';
+    function list() {
+      const qq = norm(q);
+      let a = BAL.filter(b => (f === 'all' || (f === 'od' ? b.od > 0 : f === 'due' ? b.v > 0.004 : b.v < -0.004)) && (!qq || norm(b.n).indexOf(qq) > -1));
+      a = a.slice().sort(sort === 'az' ? (x, y) => x.n.localeCompare(y.n) : f === 'od' ? (x, y) => y.od - x.od : (x, y) => Math.abs(y.v) - Math.abs(x.v));
+      return a.length ? a.slice(0, 400).map(row).join('') + (a.length > 400 ? '<p class="foot">' + esc(t('Search to find the rest')) + '</p>' : '') :
+        '<div class="empty"><b>' + esc(t('No customer found')) + '</b>' + esc(t('Try part of the name.')) + '</div>';
+    }
+    el.innerHTML = pageHead(t('Balances')) + '<div class="view__pad">' +
+      '<p class="bal__at' + (old > 3 ? ' is-old' : '') + '">' + I.sync + '<span>' + esc(t('From Tally, as of {d}', { d: balAt() })) + (old > 3 ? ' · ' + esc(t('{n} days old', { n: nfmt(old) })) : '') + '</span></p>' +
+      '<div class="bal__sum card"><div><small>' + esc(t('To collect')) + '</small><b>' + bd(amt(sum(due))) + '</b><span>' + esc(cnt(due.length, 'customer')) + '</span></div>' +
+        '<div class="is-od"><small>' + esc(t('Overdue')) + '</small><b>' + bd(amt(odSum)) + '</b><span>' + esc(cnt(od.length, 'customer')) + '</span></div></div>' +
+      '<label class="sfield sfield--sm">' + I.search + '<input type="search" data-bq placeholder="' + esc(t('Find a customer')) + '"></label>' +
+      '<div class="bal__tools"><div class="chips chips--wrap">' + FIL.map(x => '<button class="chip' + (x[0] === f ? ' is-on' : '') + '" data-bf="' + x[0] + '">' + esc(x[1]) + ' <b>' + nfmt(x[2]) + '</b></button>').join('') + '</div>' +
+        '<button class="bal__sort" data-bs>' + esc(sort === 'az' ? t('A to Z') : t('Biggest first')) + '</button></div>' +
+      '<div class="blist" id="blist">' + list() + '</div></div>';
+    const redraw = () => { $('#blist', el).innerHTML = list(); };
+    $('[data-bq]', el).addEventListener('input', e => { q = e.target.value; redraw(); });
+    el.addEventListener('click', e => {
+      const r = e.target.closest('[data-bal]'); if (r) { balSheet(BAL[+r.dataset.bal]); return; }
+      const c = e.target.closest('[data-bf]'); if (c) { f = c.dataset.bf; $$('[data-bf]', el).forEach(x => x.classList.toggle('is-on', x === c)); redraw(); return; }
+      const s2 = e.target.closest('[data-bs]'); if (s2) { sort = sort === 'az' ? 'big' : 'az'; store.set('bal-sort', sort); s2.textContent = sort === 'az' ? t('A to Z') : t('Biggest first'); redraw(); }
+    });
+    return v;
   }
 
   /* ================= PDFs: the catalogues packed in the app (Bait Al Maqdis: one per group) ================= */
