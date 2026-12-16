@@ -708,7 +708,7 @@
   /* ---- Fakhri Tools: a product card (tap = product page, + = add) ---- */
   const fkCard = (o, d) => '<div class="pcard tile" style="animation-delay:' + d + 'ms" data-item="' + o.id + '" data-go="p/' + o.id + '" role="button" tabindex="0">' +
     '<button class="qadd' + (qtyAll(o) ? ' is-in' : '') + '" data-add="' + o.id + '" aria-label="' + esc(t('Add to cart')) + '">' + (qtyAll(o) ? I.check : I.plus) + '</button>' +
-    photo(o.img, o.n) + '<div class="pcard__t"><b>' + esc(o.n) + '</b>' + (o.size ? '<span>' + esc(o.size.split(' · ')[0]) + '</span>' : '') + '</div></div>';
+    photo(o.img, o.n) + '<div class="pcard__t"><b>' + esc(o.n) + '</b>' + (o.size ? '<span>' + bd(o.size.split(' · ')[0]) + '</span>' : '') + '</div></div>';
   // one row in search results and lists
   const openAttr = o => isB(o) ? 'data-sheet="' + o.id + '"' : 'data-go="p/' + o.id + '"';
   const pName = o => isB(o) ? tn(o.n) : o.n;
@@ -716,7 +716,7 @@
   const catLabel = c => c.src === 'bam' ? tn(c.name) : shortCat(c.name);   // short name, for tiles and lists
   const prodRow = (o, mark) => '<button class="prow" ' + openAttr(o) + '>' + photo(o.img, o.n) +
     '<div class="prow__t"><small>' + esc(catLabel(o.c)) + '</small><b>' + (mark ? mark(pName(o)) : esc(pName(o))) + '</b>' +
-    (isB(o) ? '<span>' + bd(sizesLine(o)) + ' · ' + priceLine(o) + '</span>' : (o.size ? '<span>' + esc(o.size.split(' · ')[0]) + '</span>' : '')) + '</div>' + I.chev + '</button>';
+    (isB(o) ? '<span>' + bd(sizesLine(o)) + ' · ' + priceLine(o) + '</span>' : (o.size ? '<span>' + bd(o.size.split(' · ')[0]) + '</span>' : '')) + '</div>' + I.chev + '</button>';
 
   /* ================= views and tabs ================= */
   const stage = $('#stage');
@@ -1826,9 +1826,9 @@
   function paysSheet() {
     const list = PAYS.slice().sort((x, y) => y.at < x.at ? -1 : 1), days = [...new Set(list.map(p => p.at.slice(0, 10)))];
     const pend = pendAll(), pt = pend.reduce((s, p) => s + p.amount, 0);
-    const row = p => { const ok = payPending(p); return '<button class="prow" data-py="' + p.id + '"><span class="prow__i prow__i--' + p.method + '">' + esc(t(METH[p.method]).charAt(0)) + '</span><span class="prow__t"><b dir="auto">' + esc(tidy(p.cust)) + '</b><small>' +
+    const row = p => { const ok = payPending(p); return '<button class="payrow" data-py="' + p.id + '"><span class="payrow__i payrow__i--' + p.method + '">' + esc(t(METH[p.method]).charAt(0)) + '</span><span class="payrow__t"><b dir="auto">' + esc(tidy(p.cust)) + '</b><small>' +
       esc(new Date(p.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(t(METH[p.method])) + (p.method === 'cheque' && p.cheque && p.cheque.no ? ' ' + esc(p.cheque.no) : '') + ' · ' + esc(p.by) + '</small></span>' +
-      '<span class="prow__v">' + amtH(p.amount) + '<small class="' + (ok ? 'is-pend' : 'is-in') + '">' + esc(t(ok ? 'Not in Tally yet' : 'In Tally')) + '</small></span></button>'; };
+      '<span class="payrow__v">' + amtH(p.amount) + '<small class="' + (ok ? 'is-pend' : 'is-in') + '">' + esc(t(ok ? 'Not in Tally yet' : 'In Tally')) + '</small></span></button>'; };
     const body = h('<div class="pays"><h3>' + esc(t('Payments collected')) + '</h3><p class="sub">' + esc(t('Saved on this phone. Send the report to the office so they can post them in Tally.')) + '</p>' +
       (pend.length ? '<div class="pays__sum"><small>' + esc(t('Not in Tally yet')) + '</small><b>' + amtH(pt) + '</b><span>' + esc(cnt(pend.length, 'payment')) + '</span>' +
         '<button class="btn btn--wa btn--full" data-rp="pend">' + I.wa + esc(t('Send report to the office')) + '</button></div>' : '') +

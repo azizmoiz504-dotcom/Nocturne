@@ -184,7 +184,7 @@ html[data-brand=fakhri] .sech{font-weight:800;font-size:30px;text-transform:uppe
 html[data-theme=dark] .ctile--fk{background:#fff;border-color:#fff;color:#111114}   /* the photos are on white */
 .ctile .ph{width:100%;height:0;padding-bottom:100%;border-radius:10px}
 .ctile .ph img{position:absolute;top:0;left:0;padding:4px}
-.ctile b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font:800 14px/1.08 var(--fh);text-transform:uppercase;min-height:2.16em}
+.ctile b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font:800 14px/1.08 var(--fh);text-transform:uppercase;min-height:2.16em;overflow-wrap:break-word;word-break:break-word}
 .foot{margin:34px 0 10px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--muted)}
 
 /* ---------- one category ---------- */
@@ -319,7 +319,7 @@ html[dir=rtl] .phero__zoom{right:auto;left:14px}
 /* ---------- search ---------- */
 .sbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;padding:10px 10px 10px 6px;background:var(--bg);border-bottom:1px solid var(--line)}
 html[dir=rtl] .sbar{padding:10px 6px 10px 10px}
-.sfield{flex:1;display:flex;align-items:center;gap:8px;height:50px;padding:0 6px 0 14px;border-radius:15px;background:var(--card);border:1px solid var(--line-2);color:var(--muted)}
+.sfield{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:50px;padding:0 6px 0 14px;border-radius:15px;background:var(--card);border:1px solid var(--line-2);color:var(--muted)}
 html[dir=rtl] .sfield{padding:0 14px 0 6px}
 .sfield input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--text);font-size:16px}
 .sfield input::placeholder{color:var(--muted)}
@@ -898,17 +898,18 @@ html[data-theme=dark] .bav.is-ok{color:var(--muted)}
 .pays__dh > span{margin-inline-start:8px;font-size:13px;font-weight:600;color:var(--muted)}
 .pays__dh .chip{flex:none;margin:0;margin-inline-start:auto;height:32px;font-size:12.5px}
 .pays__dh .chip svg{width:15px;height:15px;margin-inline-end:4px}
-.prow{display:flex;align-items:center;width:100%;margin-bottom:8px;padding:11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:start}
-.prow__i{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin-inline-end:10px;border-radius:11px;font-weight:800;color:#fff;background:var(--a0,#22a35a)}
-.prow__i--cheque{background:#2f6fde}
-.prow__i--transfer{background:#7a4fd6}
-.prow__i--cash{background:#22a35a}
-.prow__t{flex:1;min-width:0}
-.prow__t b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prow__t small{display:block;margin-top:1px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prow__v{flex:none;margin-inline-start:10px;text-align:end;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-.prow__v i{font-style:normal;font-size:.72em;opacity:.6}
-.prow__v small{display:block;margin-top:2px;font-size:11px;font-weight:600}
-.prow__v small.is-pend{color:var(--amber)}
-.prow__v small.is-in{color:#22a35a}
+.payrow{display:flex;align-items:center;width:100%;margin-bottom:8px;padding:11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:start}
+.payrow__i{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;margin-inline-end:10px;border-radius:11px;font-weight:800;color:#fff;background:var(--a0,#22a35a)}
+.payrow__i--cheque{background:#2f6fde}
+.payrow__i--transfer{background:#7a4fd6}
+.payrow__i--cash{background:#22a35a}
+.payrow__t{flex:1;min-width:0}
+.payrow__t b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.payrow__t small{display:block;margin-top:1px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.payrow__v{flex:none;margin-inline-start:10px;text-align:end;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.payrow__v i{font-style:normal;font-size:.72em;opacity:.6}
+.payrow__v small{display:block;margin-top:2px;font-size:11px;font-weight:600}
+.payrow__v small.is-pend{color:var(--amber)}
+.payrow__v small.is-in{color:#22a35a}
 .pay__del{display:block;width:100%;margin-top:14px;padding:10px;font-size:13.5px;font-weight:600;color:var(--danger)}
+@media (max-width:370px){.ctile b{font-size:12.5px}}
