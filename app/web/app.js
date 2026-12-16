@@ -143,6 +143,7 @@
   let lang = store.get('app-lang', 'en') === 'ar' ? 'ar' : 'en';
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const AR = {
+    "Order by voice": "اطلب بالصوت", "Change size": "غيّر المقاس", "Search by voice": "ابحث بالصوت", "Speak": "تكلّم", "Try again": "حاول مرة ثانية", "Is it one of these?": "هل هو واحد من هذه؟", "Or": "أو", "Fix what was heard": "صحّح ما سُمع", "Type the order": "اكتب الطلب", "Speak instead": "تكلّم بدل الكتابة", "Done": "تم", "Edit": "تعديل", "Start over": "ابدأ من جديد", "Say the customer and the products": "قل اسم العميل والمنتجات", "Got it, one moment…": "تمام، لحظة…", "Didn't catch that. Tap the mic and speak again, a little closer.": "ما سمعنا جيداً. اضغط المايك وتكلّم مرة ثانية وقرّب الهاتف.", "Voice typing needs the internet. Check the connection and try again.": "الكتابة بالصوت تحتاج إنترنت. تأكد من الاتصال وحاول مرة ثانية.", "The microphone is busy. Close any call or recording and try again.": "المايك مشغول. أغلق أي مكالمة أو تسجيل وحاول مرة ثانية.", "This phone has no voice typing. Turn on Google voice typing, or type the order instead.": "هذا الهاتف ما فيه كتابة بالصوت. شغّل الكتابة الصوتية من Google أو اكتب الطلب.", "Voice typing didn't start. Try again, or type the order instead.": "الكتابة بالصوت ما اشتغلت. حاول مرة ثانية أو اكتب الطلب.", "Allow the microphone to order by voice.": "اسمح باستخدام المايك للطلب بالصوت.", "Voice typing stopped. Tap the mic and try again.": "توقفت الكتابة بالصوت. اضغط المايك وحاول مرة ثانية.", "Tap the mic and say the order": "اضغط المايك وقل الطلب", "Allow the microphone, then speak": "اسمح بالمايك ثم تكلّم", "Speak in the window that opened": "تكلّم في النافذة التي فُتحت", "Listening… speak now": "أسمعك… تكلّم الآن", "Starting the microphone…": "تشغيل المايك…", "{n} on the list": "{n} في القائمة", "Say the customer first, then each product with its size and quantity.": "قل اسم العميل أولاً، ثم كل منتج مع مقاسه وكميته.", "Done speaking": "انتهيت من الكلام", "Type it instead": "اكتبه بدل ذلك", "e.g. Al Meydan, 2 pipe wrench 18 inch and 5 SGS1010": "مثال: الميدان، 2 مفتاح بايب 18 إنش و 5 SGS1010", "Separate products with \"and\" or a comma.": "افصل بين المنتجات بـ \"و\" أو بفاصلة.", "Find products": "ابحث عن المنتجات", "Not found": "غير موجود", "Did you mean": "هل تقصد", "Search for it": "ابحث عنه", "Which one?": "أي واحد؟", "Choose a size": "اختر المقاس", "Size to confirm": "المقاس يحتاج تأكيد", "More choices": "خيارات أكثر", "Heard": "سمعنا", "Add the customer: tap the mic and say the name": "أضف العميل: اضغط المايك وقل الاسم", "Which customer?": "أي عميل؟", "Use “{n}”": "استخدم “{n}”", "Check the order": "راجع الطلب", "No products yet. Tap Speak more and say them.": "لا توجد منتجات بعد. اضغط تكلّم أكثر وقلها.", "Speak more": "تكلّم أكثر", "Make order form ({n})": "اعمل نموذج الطلب ({n})", "Make order form": "اعمل نموذج الطلب", "Only add to the cart": "أضف إلى السلة فقط", "{n} still need a size": "{n} تحتاج مقاس", "Type the order first": "اكتب الطلب أولاً", "Tap again to clear": "اضغط مرة ثانية للمسح", "Choose a size for {p}": "اختر مقاس {p}", "{n} added. Check the order form, then send it.": "تمت إضافة {n}. راجع نموذج الطلب ثم أرسله.", "{n} added to the cart": "تمت إضافة {n} إلى السلة",
     "A photo of the transfer slip (optional)": "صورة إيصال التحويل (اختياري)", "All in Tally": "الكل مسجّل في تالي", "Anything the office should know": "أي شيء يجب أن يعرفه المكتب", "Back to the customer": "العودة إلى العميل", "Balance after this payment": "الرصيد بعد هذه الدفعة", "Balance now {a}": "الرصيد الآن {a}", "Bank": "البنك", "Bills paid": "الفواتير المدفوعة", "Cheque date": "تاريخ الشيك", "Cheque no.": "رقم الشيك", "Choose full or part payment.": "اختر دفعة كاملة أو جزئية.", "Choose how they paid.": "اختر طريقة الدفع.", "Collected": "تم التحصيل", "Collection report": "تقرير التحصيل", "Could not make the receipt. Try again.": "تعذّر إعداد الإيصال. حاول مرة أخرى.", "Could not make the report. Try again.": "تعذّر إعداد التقرير. حاول مرة أخرى.", "Date": "التاريخ", "Day report": "تقرير اليوم", "Delete this payment": "حذف هذه الدفعة", "Delete this payment?": "حذف هذه الدفعة؟", "Full amount": "المبلغ كاملاً", "Hold the phone flat over it, in good light": "ثبّت الهاتف فوقه في إضاءة جيدة", "How did they pay?": "كيف دفعوا؟", "How much?": "كم المبلغ؟", "In Tally": "في تالي", "Making the receipt…": "جارٍ إعداد الإيصال…", "Making the report…": "جارٍ إعداد التقرير…", "No bill ticked: the payment goes to the oldest bills first.": "لم تحدد فاتورة: تُخصم الدفعة من أقدم الفواتير أولاً.", "No payments yet": "لا توجد دفعات بعد", "Not in Tally yet": "لم تُسجّل في تالي بعد", "Oldest bill": "أقدم فاتورة", "Only if it was saved by mistake. The balance goes back up by {a}.": "فقط إذا حُفظت بالخطأ. سيرتفع الرصيد مرة أخرى بمقدار {a}.", "Open a customer, tick the bills they paid and tap Record payment.": "افتح عميلاً، حدد الفواتير المدفوعة واضغط تسجيل دفعة.", "Paid by": "طريقة الدفع", "Part payment": "دفعة جزئية", "Payment deleted": "تم حذف الدفعة", "Payment receipt": "إيصال دفع", "Payment saved": "تم حفظ الدفعة", "Payments collected": "الدفعات المحصّلة", "Post-dated cheque: it can be cashed from {d}": "شيك مؤجل: يمكن صرفه من {d}", "Put the date written on the cheque.": "أدخل التاريخ المكتوب على الشيك.", "Receipt": "إيصال", "Receipt copied": "تم نسخ الإيصال", "Receipt for the customer": "إيصال للعميل", "Receipt ready": "الإيصال جاهز", "Receipt {n}": "إيصال {n}", "Received by": "استلمها", "Received from": "استُلم من", "Record a payment": "تسجيل دفعة", "Record payment": "تسجيل دفعة", "Report ready": "التقرير جاهز", "Save payment": "حفظ الدفعة", "Saved on this phone. Send the report to the office so they can post them in Tally.": "محفوظة على هذا الهاتف. أرسل التقرير إلى المكتب ليسجلوها في تالي.", "Send receipt on WhatsApp": "إرسال الإيصال عبر واتساب", "Send report to the office": "إرسال التقرير إلى المكتب", "Start typing the bank": "ابدأ بكتابة اسم البنك", "Take a photo of the cheque, or type its number.": "صوّر الشيك أو اكتب رقمه.", "Take again": "إعادة التصوير", "That is more than the ticked bills ({a}). Tick more bills first.": "هذا أكثر من الفواتير المحددة ({a}). حدد فواتير أكثر أولاً.", "The cheque": "الشيك", "The phone is full. Delete old payments, then try again.": "ذاكرة الهاتف ممتلئة. احذف دفعات قديمة ثم حاول مرة أخرى.", "The transfer": "التحويل", "Tick the bills they are paying, then tap Record payment.": "حدد الفواتير التي يدفعونها، ثم اضغط تسجيل دفعة.", "Transfer ref.": "مرجع التحويل", "Transfer reference (optional)": "مرجع التحويل (اختياري)", "Type how much": "اكتب المبلغ", "Type the amount they paid.": "اكتب المبلغ المدفوع.", "Type the details as well, or instead of the photo": "اكتب التفاصيل أيضاً، أو بدلاً من الصورة", "Whole balance": "الرصيد كاملاً", "Write who received the payment.": "اكتب اسم من استلم الدفعة.", "Your name": "اسمك", "or choose a photo from the gallery": "أو اختر صورة من المعرض", "part payment": "دفعة جزئية", "ticked": "محددة", "{a} collected": "تم تحصيل {a}", "{a} collected by you, not in Tally yet": "حصّلت {a}، لم تُسجّل في تالي بعد", "{a} not in Tally yet": "{a} لم تُسجّل في تالي بعد", "{a} still due": "يتبقى {a}", "{a} will still be due": "سيتبقى {a}", "{n} oldest bills": "أقدم {n} فواتير", "1 payment": "دفعة واحدة", "{n} payments": "{n} دفعات", "Notes and coins": "أوراق وعملات", "Photo or details": "صورة أو تفاصيل", "To our account": "إلى حسابنا", "Adjust the corners": "اضبط الزوايا", "Black & white": "أبيض وأسود", "Check it is clear": "تأكد أنه واضح", "Drag the green dots to the corners of the cheque": "اسحب النقاط الخضراء إلى زوايا الشيك", "Find edges": "إيجاد الحواف", "Next": "التالي", "Original": "الأصلي", "Turn": "تدوير", "Use it": "استخدمها", "Whole photo": "الصورة كاملة", "Scan the cheque": "مسح الشيك", "Scan the slip": "مسح الإيصال",
     "Balances": "الأرصدة", "Emirate": "الإمارة", "All emirates": "كل الإمارات", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء", "1 bill": "فاتورة واحدة", "{n} bills": "{n} فواتير", "days": "يوم", "Statement of account": "كشف حساب", "Due for {m}": "المستحق عن {m}", "Whole account": "الحساب كاملاً", "Making the statement…": "جارٍ إعداد الكشف…", "Statement ready": "الكشف جاهز", "Could not make the statement. Try again.": "تعذّر إعداد الكشف. حاول مرة أخرى.", "Total for {m}": "إجمالي {m}", "Statement for {m}": "كشف حساب {m}", "Statement, all unpaid bills": "كشف حساب، كل الفواتير غير المدفوعة", "All months": "كل الأشهر", "Send statement on WhatsApp": "إرسال الكشف عبر واتساب", "View PDF": "عرض PDF", "Share PDF": "مشاركة PDF", "Copy text": "نسخ النص", "Or send it as a WhatsApp message": "أو أرسله كرسالة واتساب", "credit": "دائن", "due {d}": "يستحق {d}", "Date · Bill no.": "التاريخ · رقم الفاتورة", "Age": "العمر", "Amount": "المبلغ", "Newest first": "الأحدث أولاً", "Unpaid by age, in days": "غير المدفوع حسب العمر، بالأيام", "Oldest first": "الأقدم أولاً", "Unpaid for more than 60 days": "غير مدفوع لأكثر من 60 يوماً",
     'Home': 'الرئيسية', 'Orders': 'الطلبات', 'PDFs': 'ملفات PDF', 'Cart': 'السلة', 'Settings': 'الإعدادات',
@@ -216,6 +217,8 @@
   const BAR_ = RAR.dict || {}, SPECW = RAR.spec || {};
   const BLOW = {}; Object.keys(BAR_).forEach(k => { BLOW[k.toLowerCase()] = BAR_[k]; });
   // screen words: t('Search {n} products', { n: 597 })
+  // the mic in a search box: on Home it starts a voice order, on the search page it types what is said
+  function micBtn(kind) { return window.FT_VOICE_TEXT && (!kind || (N && N.voiceStart) || window.SpeechRecognition || window.webkitSpeechRecognition) ? '<span class="sbmic" role="button" data-voice="' + (kind || 'order') + '" aria-label="' + esc(t(kind ? 'Search by voice' : 'Order by voice')) + '">' + I.mic + '</span>' : ''; }
   const t = (s, v) => { let x = lang === 'ar' ? (AR[s] || BAR_[s] || s) : s; if (v) Object.keys(v).forEach(k => { x = x.split('{' + k + '}').join(v[k]); }); return x; };
   window.FT_T = s => t(s);   // the cheque scanner's words
   // Bait Al Maqdis names and sizes in Arabic from their own word list (only used on their products; Fakhri Tools names stay as written)
@@ -228,6 +231,7 @@
 
   /* ================= icons ================= */
   const I = {
+    mic: '<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',
     pdf: '<svg viewBox="0 0 24 24" class="ico"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>',
     back: '<svg viewBox="0 0 24 24" class="ico flipx-rtl"><path d="M15 5l-7 7 7 7"/></svg>',
     chev: '<svg viewBox="0 0 24 24" class="ico flipx-rtl"><path d="M9 5l7 7-7 7"/></svg>',
@@ -738,6 +742,7 @@
     '<i id="tabInk" style="width:' + (100 / TABS.length) + '%"></i></div>';
   const stacks = {}; TABS.forEach(tb => { stacks[tb] = []; });
   let tab = 'home', busy = false;
+  let vFab = () => {}, vOnClose = () => {}, vSearchFor = '';   // the voice mic button (set up further down) and a search to run that came from the voice list
   const top = () => { const st = stacks[tab]; return st ? st[st.length - 1] : null; };
 
   function build(route) {
@@ -761,7 +766,7 @@
     wirePhotos(v.el);
     return v;
   }
-  function show(v, on) { v.el.style.visibility = on ? '' : 'hidden'; v.el.classList.toggle('is-under', !on); if (on && v.onShow) v.onShow(); if (!on && v.onHide) v.onHide(); }
+  function show(v, on) { v.el.style.visibility = on ? '' : 'hidden'; v.el.classList.toggle('is-under', !on); if (on && v.onShow) v.onShow(); if (!on && v.onHide) v.onHide(); if (on) vFab(); }
   const rtl = () => root.dir === 'rtl';
 
   let fromImg = null;   // the photo that was tapped, for the zoom-into-place animation
@@ -924,7 +929,7 @@
       '<div class="home__top"><button class="ib ib--soft" data-go="settings" aria-label="' + esc(t('Settings')) + '">' + I.gear + '</button>' + langPill() + '</div>' +
       '<div class="bhero tile">' + heroLogo() +
         '<div class="bstats"><div><b>' + nfmt(P.length) + '</b><span>' + esc(t('Products')) + '</span></div><div><b>' + nfmt(CATS.length) + '</b><span>' + esc(t('Ranges')) + '</span></div><div><b>' + nfmt(parts) + '</b><span>' + esc(t('Part numbers')) + '</span></div></div></div>' +
-      '<button class="searchbox searchbox--big" data-go="search">' + I.search + '<span>' + esc(t('Search {n} products', { n: nfmt(P.length) })) + '</span></button>' +
+      '<button class="searchbox searchbox--big" data-go="search">' + I.search + '<span>' + esc(t('Search {n} products', { n: nfmt(P.length) })) + '</span>' + micBtn() + '</button>' +
       (top.length ? '<h2 class="bh">' + esc(t('Top ranges')) + '</h2><div class="feat">' + top.map(feat).join('') + '</div>' : '') +
       (PDFS.length ? '<button class="pdfpromo tile" data-tab="pdfs"><span class="pdfpromo__covers">' + (covers.length ? covers.map(p => '<img src="' + esc(p.cover) + '" alt="">').join('') : I.pdf) + '</span>' +
         '<span class="pdfpromo__t"><b>' + esc(t('PDF catalogues')) + '</b><span>' + esc(t('{n} catalogues to open or send on WhatsApp', { n: nfmt(PDFS.length) })) + '</span></span>' + I.chev + '</button>' : '') +
@@ -939,7 +944,7 @@
     const el = h('<section class="home">' +
       '<div class="home__top"><button class="ib ib--soft" data-go="settings" aria-label="' + esc(t('Settings')) + '">' + I.gear + '</button>' + langPill() + '</div>' +
       '<div class="hero">' + heroLogo() + '</div>' +
-      '<button class="searchbox" data-go="search">' + I.search + '<span>' + esc(t('Search {n} products', { n: nfmt(P.length) })) + '</span></button>' +
+      '<button class="searchbox" data-go="search">' + I.search + '<span>' + esc(t('Search {n} products', { n: nfmt(P.length) })) + '</span>' + micBtn() + '</button>' +
       '<h2 class="sech">' + I.dots + '<span>' + esc(t('Product')) + ' <em>' + esc(t('Categories')) + '</em></span></h2>' +
       '<div class="cats">' + CATS.map(catTile).join('') + '</div>' +
       '<p class="foot">' + esc(BR.full) + (N && N.version ? '<br>' + esc(t('App version')) + ' ' + esc(N.version()) : '') + '</p>' +
@@ -1202,7 +1207,7 @@
   }
   let recentQ = store.get(K.searches, []);
   function viewSearch() {
-    const el = h('<section><div class="sbar"><button class="ib" data-back aria-label="' + esc(t('Back')) + '">' + I.back + '</button><label class="sfield">' + I.search + '<input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(t(ROWS ? 'Search products, sizes or part numbers' : 'Search products or sizes')) + '"><button class="ib" data-clear aria-label="' + esc(t('Clear')) + '" hidden>' + I.x + '</button></label></div><div class="view__pad" id="sres"></div></section>');
+    const el = h('<section><div class="sbar"><button class="ib" data-back aria-label="' + esc(t('Back')) + '">' + I.back + '</button><label class="sfield">' + I.search + '<input type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(t(ROWS ? 'Search products, sizes or part numbers' : 'Search products or sizes')) + '"><button class="ib" data-clear aria-label="' + esc(t('Clear')) + '" hidden>' + I.x + '</button>' + micBtn('search') + '</label></div><div class="view__pad" id="sres"></div></section>');
     const v = { el }, inp = $('input', el), res = $('#sres', el), clr = $('[data-clear]', el);
     let tm = null;
     function idle() {
@@ -1239,6 +1244,7 @@
     });
     clr.addEventListener('click', e => { e.preventDefault(); inp.value = ''; run(false); inp.focus(); });
     el.addEventListener('scroll', () => { if (document.activeElement === inp) inp.blur(); }, { passive: true });
+    if (vSearchFor) { inp.value = vSearchFor; vSearchFor = ''; }
     run(false);
     v.onShow = () => { if (!inp.value) setTimeout(() => inp.focus(), 360); };
     return v;
@@ -2080,6 +2086,7 @@
     $('b', selbar).textContent = SEL.size ? t('{n} chosen', { n: nfmt(SEL.size) }) : t('Choose products');
     $('span', selbar).textContent = t(SEL.size ? 'Tap Send for a picture, PDF or text' : 'Tap the products to send');
     $('[data-selshare]', selbar).disabled = !SEL.size;
+    vFab();
   }
   function setSelecting(on) {
     selecting = on;
@@ -2361,18 +2368,21 @@
   /* ================= sheet ================= */
   let sheetBack = null;   // what the phone's back button does in a sheet with steps (payments)
   function openSheet(body) {
+    vOnClose();
     sheetBack = null;
     const s = $('#sheet');
     $('#toast').classList.remove('is-on');
     $('#sheetBody').innerHTML = ''; $('#sheetBody').appendChild(body); wirePhotos(body);
     s.hidden = false; $('.sheet__panel', s).scrollTop = 0;
     requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add('is-open')));
+    vFab();
   }
   function closeSheet() {
     const s = $('#sheet'); sheetBack = null; if (s.hidden) return;
+    vOnClose();
     s.classList.remove('is-open');
     if (document.activeElement && s.contains(document.activeElement)) document.activeElement.blur();
-    setTimeout(() => { if (!s.classList.contains('is-open')) s.hidden = true; }, 420);
+    setTimeout(() => { if (!s.classList.contains('is-open')) { s.hidden = true; vFab(); } }, 420);
   }
   $('#sheet').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(); });
   // drag the sheet down to close it
@@ -2387,6 +2397,572 @@
     $('[data-ok]', b).onclick = () => { closeSheet(); fn(); };
     openSheet(b);
   }
+
+  /* ================= VOICE ORDERING =================
+     Tap the mic, say the customer and the products ("Al Meydan. Two Kapusi pipe wrench 18 inch and five SGS 1010"),
+     check the list (sizes, quantities, the right product), then Make order form. The phone's own speech-to-text does
+     the listening (no API, nothing paid); voice.js cuts the sentence into items; here each item is matched to the
+     shop's products, sizes and part numbers, and the customer to the shop's customer list. */
+  const VT = window.FT_VOICE_TEXT || null;
+  if (VT) (() => {
+  const VLANGS = [['en-IN', 'English'], ['hi-IN', 'हिन्दी'], ['ur-PK', 'اردو'], ['ar-AE', 'العربية']];
+  let vLang = store.get('voice-lang', '') || (lang === 'ar' ? 'ar-AE' : 'en-IN');
+  if (!VLANGS.some(x => x[0] === vLang)) vLang = 'en-IN';
+  const vFold = w => /[؀-ۿ]/.test(w) ? VT.arFold(w) : w;
+
+  /* ---- what the shop's products are called, word by word (made once, when the mic is first used) ---- */
+  let VIDX = null, VOCAB = null;
+  const sizeParts = s => {   // "18\" (450MM)" -> [{v:18,u:'in'},{v:450,u:'mm'}]; "1-1/2\"" -> 1.5 in; "2.0MM SCREWED" -> 2 mm
+    const F = { '½': .5, '¼': .25, '¾': .75, '⅜': .375, '⅛': .125 };
+    const x = ' ' + digits(String(s || '')).toLowerCase().replace(/''/g, '"').replace(/inch(es)?|\bin\b/g, '"')
+      .replace(/(\d+)[ -](\d+)\/(\d+)/g, (m, a, b, c) => String(+a + b / c)).replace(/(\d+)\/(\d+)/g, (m, a, b) => String(a / b))
+      .replace(/(\d*)\s?([½¼¾⅜⅛])/g, (m, a, b) => ' ' + String((+a || 0) + F[b])) + ' ';
+    const U = { '"': 'in', mtr: 'm', mtrs: 'm', kgs: 'kg', ltr: 'l', ltrs: 'l', watt: 'w', watts: 'w', tons: 'ton', gms: 'gm', gram: 'gm', grams: 'gm', g: 'gm', amp: 'a', amps: 'a', volt: 'v', volts: 'v', yard: 'yd', yards: 'yd', yds: 'yd', c: 'core' };
+    const out = [], rx = /(\d+(?:\.\d+)?)\s*("|sqmm|mm|cm|mtrs?|m\b|ft|kgs?|ltrs?|l\b|oz|watts?|w\b|tons?|cc|gms?|grams?|g\b|amps?|a\b|volts?|v\b|yards?|yds?|core|c\b|way|pin)?/g;
+    let m;
+    while ((m = rx.exec(x))) out.push({ v: Math.round(+m[1] * 1000) / 1000, u: m[2] ? (U[m[2]] || m[2]) : '' });
+    return out;
+  };
+  const sameSize = (a, b) => Math.abs(a.v - b.v) < 0.001 && (a.u === b.u || !a.u || !b.u || a.u === '?' || b.u === '?');
+  function vIndex() {
+    if (VIDX) return VIDX;
+    VIDX = new Map(); VOCAB = new Set();
+    const words = s => norm(s).split(' ').map(vFold).filter(w => w && !/^\d*[½¼¾⅜⅛]?"$/.test(w));
+    P.forEach(o => {
+      const arName = isB(o) ? (tn(o.n) !== o.n ? tn(o.n) : (BAR_[o.n] || BLOW[o.n.toLowerCase()] || '')) : '';
+      const ABR = n => String(n).replace(/\bf\/t\b/gi, 'F/T flange').replace(/\bt\/t\b/gi, 'T/T thread').replace(/\bh\/d\b/gi, 'H/D heavy duty').replace(/\/brk\b/gi, '/BRK brake').replace(/\bs\/e\b/gi, 'S/E screwed');
+      const enW = words(ABR(o.n)), arW = arName ? words(arName) : [];
+      const name = enW.concat(arW);
+      const rest = isB(o) ? words([o.sec, o.c.name, BAR_[o.sec] || '', BAR_[o.c.name] || ''].join(' ')) : words([o.mat, o.specs.join(' '), o.c.name, o.group].join(' '));
+      const sp = isB(o) ? null : sizeSpec(o);
+      const rows = isB(o) ? o.r.map(r => ({ parts: sizeParts(r[1]).concat(BR.kind === 'rows' && !/\d/.test(r[1] || '') ? [] : []), words: words(r[1] || ''), code: codeN(r[0] || ''), flat: digits(String(r[1] || '') + ' ' + String(r[0] || '')).toLowerCase().replace(/[*×]/g, 'x').replace(/\s+/g, '') })) : [];
+      const opts = sp ? (sp.t === 'sel' ? sp.opts : sp.t === 'pair' ? sp.L.concat(sp.S) : sp.t === 'one' ? [sp.v] : []) : [];
+      const own = sizeParts(o.n);   // a size in the name ("CUTTER 42MM")
+      const x = { name, rest, skN: name.map(VT.skel), skR: rest.map(VT.skel), rows, opts: opts.map(v => ({ v, parts: sizeParts(v) })), own,
+        content: enW.filter(w => w.length > 1 && !/^\d/.test(w)), contentAr: arW.filter(w => w.length > 1 && !/^\d/.test(w)), nums: [...new Set(enW.filter(w => /^\d+$/.test(w)).map(Number))] };
+      name.forEach(w => { if (w.length > 2 && !/^\d/.test(w)) VOCAB.add(w); });
+      VIDX.set(o.id, x);
+    });
+    return VIDX;
+  }
+  // how well one heard spelling fits one catalogue word (0 = not at all, 3 = the same word)
+  const WF = new Map();
+  function wfit(f, w, sf, sw) {
+    const key = f + '\u0001' + w + (sf ? '\u0001' + sf + '\u0001' + sw : '');
+    let r = WF.get(key);
+    if (r === undefined) { if (WF.size > 300000) WF.clear(); r = wfit0(f, w, sf, sw); WF.set(key, r); }
+    return r;
+  }
+  function wfit0(f, w, sf, sw) {
+    if (f === w) return 3;
+    if (f.length >= 3 && w.indexOf(f) === 0) return w.length - f.length <= 2 ? 2.6 : 2.2;
+    if (w.length >= 4 && f.indexOf(w) === 0 && f.length - w.length <= 3) return 2.2;
+    if (f.length >= 4 && w.length >= 3 && Math.abs(f.length - w.length) <= 2 && !/\d/.test(f + w)) { const d = near(f, w); if (d <= (f.length >= 7 ? 2 : 1)) return 2; }
+    if (sf && sf.length >= 2 && sf === sw && f.length >= 4 && w.length >= 4) return 1.6;
+    if (w.length >= 3 && f.length >= 4 && !/[aeiou\d]/.test(w) && sf === w) return 1.8;   // short forms in the list: "brk" = brake
+    return 0;
+  }
+  function tokFit(tok, x) {
+    let best = 0, inName = false, bw = '';
+    tok.f.forEach(f0 => {
+      const f = vFold(String(f0).toLowerCase()), sf = VT.skel(f);
+      f.split(' ').forEach(ff => {
+        const sff = ff === f ? sf : VT.skel(ff);
+        x.name.forEach((w, i) => { const s = wfit(ff, w, sff, x.skN[i]); if (s > best || (s === best && s && !inName)) { best = s; inName = true; bw = w; } });
+        x.rest.forEach((w, i) => { const s = wfit(ff, w, sff, x.skR[i]) * 0.75; if (s > best) { best = s; inName = false; bw = 'r:' + w; } });
+      });
+    });
+    return { s: best, inName, w: bw };
+  }
+  // the rows (Bait Al Maqdis) or size choices (Fakhri Tools) that fit what was said
+  function rowFit(o, x, seg, extraSizes) {
+    const sizes = seg.sizes.filter(z => !z.dim).concat(extraSizes || []);
+    const segWords = seg.words.map(w => vFold(w.w));
+    if (isB(o)) {
+      const sc = x.rows.map(r => {
+        let s = 0;
+        if (seg.codes.some(c => c === r.code)) s += 20;
+        else if (seg.codes.some(c => /^\d{4,}$/.test(c) && r.code.length > c.length && r.code.slice(-c.length) === c && /^[a-z]+$/.test(r.code.slice(0, -c.length)))) s += 12;
+        sizes.forEach(z => { if (r.parts.some(p => sameSize(z, p))) s += 5; });
+        seg.sizes.filter(z => z.dim).forEach(z => { if (r.flat.indexOf(z.dim.replace('×', 'x').replace('~', '-')) > -1) s += 5; });
+        segWords.forEach(w => { if (w.length > 2 && r.words.some(rw => rw === w || (w.length > 3 && rw.indexOf(w) === 0))) s += 1; });
+        return s;
+      });
+      const top = Math.max(0, ...sc);
+      return { sc, top, best: top > 0 ? sc.map((s, j) => s === top ? j : -1).filter(j => j > -1) : [] };
+    }
+    const sp = sizeSpec(o), hit = x.opts.filter(op => sizes.some(z => op.parts.some(p => sameSize(z, p))));
+    return { sp, hit: hit.map(h0 => h0.v), top: hit.length ? 5 : 0 };
+  }
+  // one item heard -> the products it could be, best first
+  const VGEN = new Set('heavy duty hd h/d big small mini new quality super professional pro industrial standard normal type with for and the of'.split(' '));
+  function vMatch(seg) {
+    const X = vIndex(), out = [];
+    const known = seg.words.length;
+    P.forEach(o => {
+      const x = X.get(o.id); let s = 0, hits = 0, nameHits = 0;
+      const covered = new Set();
+      const usedW = new Set();
+      seg.words.forEach(tok => { const r = tokFit(tok, x); if (r.s >= 1.6) { const ck = /[؀-ۿऀ-ॿ]/.test(tok.w) && tok.f[1] ? 'c:' + tok.f[1] : ''; if ((r.w && usedW.has(r.w)) || (ck && usedW.has(ck))) { s += 0.3; return; } usedW.add(r.w); if (ck) usedW.add(ck); s += r.s; hits++; if (r.inName) nameHits++; } else if (r.s > 0) s += r.s * 0.3; });
+      if (!hits && !seg.codes.length) return;
+      if (hits) { const saidNums = seg.bare.filter(b => !b.lead).map(b => b.v); let nb = 0; x.nums.forEach(n => { if (saidNums.indexOf(n) > -1) { if (!nb++) { s += 2; hits++; nameHits++; } } else if (seg.bare.some(b => !b.lead && Number.isInteger(b.v) && b.v >= 10 && seg.qty != null)) s -= 0.6; }); }
+      // how much of the product's own name was said: "pipe wrench" fits "Pipe Wrench" better than "Heavy Duty Pipe Wrench Set"
+      const saidW = w => seg.words.some(tok => tok.f.some(f => wfit(vFold(String(f).toLowerCase()), w, '', '') >= 2));
+      x.content.forEach(w => { if (saidW(w)) covered.add(w); });
+      const miss = list => list.reduce((t, w) => t + (saidW(w) ? 0 : VGEN.has(w) ? 0.1 : 0.32), 0);
+      s -= Math.min(2.4, x.contentAr.length ? Math.min(miss(x.content), miss(x.contentAr)) : miss(x.content));
+      let pc = x.content.length ? covered.size / x.content.length : 1;
+      if (x.contentAr.length) pc = Math.max(pc, x.contentAr.filter(saidW).length / x.contentAr.length);
+      const rf = rowFit(o, x, seg);
+      const codeHit = isB(o) && rf.top >= 12;
+      if (codeHit) s += rf.top;
+      else if (!hits) return;
+      if (seg.sizes.length) { if (rf.top >= 5 || x.own.some(p => seg.sizes.some(z => !z.dim && sameSize(z, p)))) s += 1.5; else if ((isB(o) && o.r.length > 1) || x.opts.length) s -= 0.8; }
+      else if (seg.bare.some(b => !b.lead && (isB(o) ? x.rows.some(r => r.parts.some(p => Math.abs(p.v - b.v) < 0.001)) : x.opts.some(op => op.parts.some(p => Math.abs(p.v - b.v) < 0.001))))) s += 0.6;
+      out.push({ o, s, hits, nameHits, codeHit, cover: known ? Math.min(1, hits / known) : 0, pcover: pc });
+    });
+    out.sort((a, b) => b.s - a.s || a.o.n.length - b.o.n.length);
+    return out;
+  }
+  // numbers that were not marked by a unit: the product decides which is the size and which the quantity
+  function vResolve(seg, o, x) {
+    const sizes = seg.sizes.slice(); let qty = seg.qty;
+    const codeDigits = seg.codes.join(' ');
+    const hitCodes = isB(o) ? x.rows.filter(r => r.code && seg.codes.some(c => c === r.code || (c.length >= 4 && r.code.slice(-c.length) === c))).map(r => r.code) : [];
+    let bare = seg.bare.filter(b => !(Number.isInteger(b.v) && !b.word && !b.lead && hitCodes.some(c => c.indexOf(String(b.v)) > -1)));
+    bare = bare.filter(b => !x.name.some(w => w === String(b.v)));   // "elbow 90": the 90 is the product's name
+    const fits = v => isB(o) ? x.rows.some(r => r.parts.some(p => Math.abs(p.v - v) < 0.001)) : x.opts.some(op => op.parts.some(p => Math.abs(p.v - v) < 0.001));
+    if (!sizes.some(z => !z.dim)) {
+      const cand = bare.filter(b => !b.lead && fits(b.v)).concat(bare.filter(b => b.lead && fits(b.v) && (qty != null || bare.length > 1)));
+      if (cand.length) { sizes.push({ v: cand[0].v, u: '?' }); bare = bare.filter(b => b !== cand[0]); }
+    }
+    if (qty == null && bare.length) { const lead = bare.find(b => b.lead) || bare[0]; qty = lead.v; }
+    qty = Math.max(1, Math.min(99999, Math.round(qty == null ? 1 : qty)));
+    return { sizes: sizes.filter(z => !z.dim), qty };
+  }
+  // the item as a line on the voice list
+  function vLine(seg, cands, utt) {
+    const X = vIndex();
+    const c0 = cands[0];
+    const good = c0 && (c0.codeHit || ((c0.pcover >= 0.5 || c0.nameHits >= 2) && ((c0.s >= 2 && c0.cover >= 0.5 && c0.nameHits > 0) || (c0.s >= 2.6 && c0.cover >= 0.34))));
+    if (!good) return { id: ++vSeq, utt, heard: seg.text, seg, miss: true, alts: cands.slice(0, 3).filter(c => c.s >= 2).map(c => c.o) };
+    // close calls: keep the others as "or did you mean"
+    const alts = cands.slice(1, 6).filter(c => c.s >= c0.s - 1.6 && c.s > 1.5 && c.o.n !== c0.o.n).map(c => c.o);
+    const same = cands.slice(1).filter(c => c.o.n === c0.o.n && c.s >= c0.s - 0.01).map(c => c.o);   // the same name twice (different photo or sizes)
+    const sure = c0.codeHit || !cands[1] || c0.s - cands[1].s >= 0.9 || cands[1].o.n === c0.o.n;
+    const ln = { id: ++vSeq, utt, heard: seg.text, seg, sure, alts: same.concat(alts).slice(0, 5) };
+    vSetProduct(ln, c0.o);
+    return ln;
+  }
+  let vSeq = 0;
+  function vSetProduct(ln, o) {
+    const x = vIndex().get(o.id), seg = ln.seg;
+    const r = vResolve(seg, o, x);
+    ln.o = o; ln.qty = ln.qtySet ? ln.qty : r.qty;
+    if (isB(o)) {
+      const f = rowFit(o, x, seg, r.sizes);
+      ln.row = o.r.length === 1 ? 0 : f.best.length === 1 ? f.best[0] : -1;
+      ln.rowsFit = f.best.length > 1 ? f.best : [];
+    } else {
+      const sp = sizeSpec(o), specs = specOpts(o), m = matOpts(o);
+      const f = rowFit(o, x, seg, r.sizes);
+      let s = '';
+      if (sp.t === 'one') s = sp.v;
+      else if (sp.t === 'sel') s = f.hit.length === 1 ? f.hit[0] : (o.size ? '?' : '');
+      else if (sp.t === 'pair') {
+        const ins = r.sizes.map(z => VT.inchText(z.v));
+        const a = ins.find(v => sp.L.indexOf(v) > -1), b = ins.find((v, i) => sp.S.indexOf(v) > -1 && ins.indexOf(a) !== i);
+        s = a || b ? (sp.L.length === 1 ? sp.L[0] : a || '?') + ' × ' + (b || '?') : '?';
+      } else s = r.sizes.length ? r.sizes.map(z => z.u === 'in' || z.u === '?' ? VT.inchText(z.v) : z.v + z.u).join(' × ') : (o.size ? '?' : '');
+      const said = seg.words.map(w => w.w).join(' ') + ' ' + seg.codes.join(' ');
+      const mat = materialOf(said) || materialOf(seg.words.map(w => w.f.join(' ')).join(' '));
+      let mt = '';
+      if (m.opts.length > 1) mt = (mat && m.opts.find(v => materialOf(v) === mat || v.toLowerCase().indexOf(mat.toLowerCase()) > -1)) || '?';
+      const sn = said.toLowerCase().replace(/[^a-z0-9]/g, ''), sps = specs.filter(v => { const k = v.toLowerCase().replace(/[^a-z0-9]/g, ''); return k.length >= 3 && sn.indexOf(k) > -1; });
+      ln.pick = { s, sp: specs.length === 1 ? specs : sps.length ? sps : specs.length ? ['?'] : [], mt };
+      ln.sp = sp;
+    }
+  }
+
+  /* ---- customers: the shop's list, the ones saved on this phone, and the ones with a balance ---- */
+  let VCUST = null;
+  const CGEN = new Set('customer cash al el the and & llc l.l.c co company trading trd tr building bldg build materials material mat mats general gen contracting cont est establishment opc o.p.c spc fze fzc fzco llc. sole proprietorship group international intl services service industries industry dubai sharjah ajman uae branch br'.split(' '));
+  function vCustomers() {
+    if (VCUST) return VCUST;
+    const seen = new Map();
+    const add = (name, phone) => { name = String(name || '').trim(); if (!name) return; const k = name.toLowerCase(); if (!seen.has(k)) seen.set(k, { name, phone: phone || '' }); else if (phone && !seen.get(k).phone) seen.get(k).phone = phone; };
+    store.get(K.saved, []).forEach(c => add(c.name, c.phone));
+    const CL = BR.clients && window[BR.clients] ? window[BR.clients] : null;
+    if (CL) CL.l.forEach(c => add(c[0]));
+    BAL.forEach(b => add(b.n));
+    VCUST = [...seen.values()].map(c => {
+      const all = c.name.toLowerCase().replace(/[^a-z0-9؀-ۿ ]+/g, ' ').split(/\s+/).filter(Boolean);
+      const key = all.filter(w => !CGEN.has(w) && w.length > 1);
+      return Object.assign(c, { key: key.length ? key : all, sk: (key.length ? key : all).map(VT.skel) });
+    });
+    return VCUST;
+  }
+  // the words said for a customer -> the customers they fit, best first. strict: every word said must be in the name
+  function cfit(f, k, sk) {
+    if (/^al.{3}/.test(f) && /^al.{3}/.test(k)) { f = f.slice(2); k = k.slice(2); sk = VT.skel(k); }   // "almidan" vs "almadina": compare the names, not the "al"
+    const r = wfit(f, k, VT.skel(f), sk);
+    if (r === 2 && f.length >= 4 && w2(f) && VT.skel(f) !== sk) return 1;   // "midan" is not "midas"
+    if (r === 1.6 && Math.abs(f.length - k.length) > 3) return 1;           // "meydan" is not "hamadaniah"
+    return r;
+  }
+  const w2 = f => !/^\d/.test(f);
+  function vCustMatch(words, strict, minFit) {
+    minFit = minFit || 1.6;
+    const W = words.map(w => VT.forms(w).map(f => vFold(String(f).toLowerCase()))).filter(fs => !fs.some(f => CGEN.has(f)));
+    if (!W.length) return [];
+    const out = [];
+    vCustomers().forEach(c => {
+      let hit = 0, rare = 0, strong = 0;
+      for (const fs of W) {
+        const fs2 = fs.concat(fs.filter(f => /^al.{3,}/.test(f)).map(f => f.slice(2)));   // Arabic "الميدان" -> "almidan" -> "midan"
+        let ok = false;
+        c.key.forEach((k, i) => { const bf = Math.max.apply(null, fs2.map(f => cfit(f, k, c.sk[i]))); if (bf >= 2) strong++; if (bf >= minFit) { ok = true; if (k.length >= 4 && !VOCAB.has(k)) rare++; } });
+        if (ok) hit++; else if (strict) return;
+      }
+      if (!hit) return;
+      const cover = c.key.filter((k, i) => W.some(fs => fs.some(f => cfit(f, k, c.sk[i]) >= 1.6 || cfit(f.replace(/^al(?=.{3})/, ''), k, c.sk[i]) >= 2))).length / c.key.length;
+      out.push({ c, s: hit * 2 + cover * 2 + rare + strong * 0.5, cover, rare, hit, strong });
+    });
+    out.sort((a, b) => b.s - a.s || a.c.name.length - b.c.name.length);
+    return out;
+  }
+  // a customer at the start ("Al Meydan, two pipe wrench...") or after "customer" / "for" / "ग्राहक" / "عميل"
+  const CTRIG = new Set(['customer', 'party', 'client', 'for', 'ग्राहक', 'कस्टमर', 'पार्टी', 'گاہک', 'کسٹمر', 'پارٹی', 'زبون', 'عميل', 'العميل', 'للعميل', 'شركه', 'الشركه', 'لشركه', 'حساب', 'باسم'].map(w => vFold(w)));
+  const TRW = new Set('pipe pipes wrench spanner cutter hammer valve elbow tee socket union nipple bush flange rope tape drill bit screw nail bolt nut brush paint cable wire switch light'.split(' '));
+  function vFindCustomer(text) {
+    vIndex();
+    const T = VT.tokens(text);
+    const isWord = w => w !== '|' && !/^[\d½¼¾⅜⅛.\/×]+$/.test(w);
+    const tryAt = (from, trig) => {
+      let best = null;
+      for (let k = Math.min(6, T.length - from); k >= 1; k--) {
+        const ws = T.slice(from, from + k);
+        if (!ws.every(isWord)) continue;
+        const prodW = w => VT.forms(w).some(f => VOCAB.has(vFold(String(f).toLowerCase())) || TRW.has(String(f).toLowerCase()));
+        if (trig === true ? (VT.isFill(ws[0]) || ws.every(prodW)) : (ws.some(VT.isFill) || ws.some(w => CTRIG.has(w)) || (trig ? ws.some(prodW) : ws.every(prodW)))) continue;
+        // with no "customer" before it, the name must be followed by a pause, a number or the end ("Kinstone, two pipe wrench"), not by more product words ("standard pipe wrench")
+        if (!trig) { const nx = T[from + k]; if (nx !== undefined && nx !== '|' && isWord(nx) && !VT.isFill(nx)) continue; }
+        const m = vCustMatch(ws, true, trig === true ? 1.6 : 2);
+        if (!m.length) continue;
+        const top = m[0];
+        // without "customer" / "for", only take it when the name has a word no product has ("meydan", not "pipe")
+        if (!trig && (!top.rare || (top.cover < 0.5 && top.hit < 2))) continue;
+        if (top.cover < 0.34) continue;
+        if (trig === 'weak' && (!top.rare || top.cover < 0.5 || top.hit < ws.length)) continue;
+        best = { trig: !!trig, from, to: from + k, list: m.filter(x => x.s >= top.s - 0.01).slice(0, 4), alts: m.slice(0, 5).map(x => x.c), said: ws.join(' ') };
+        break;
+      }
+      return best;
+    };
+    let hit = null;
+    for (let i = 0; i < T.length && !hit; i++) if (CTRIG.has(T[i]) && i + 1 < T.length) { hit = tryAt(i + 1, T[i] === 'for' ? 'weak' : true); if (hit) hit.from = i; }
+    if (!hit) { let i = 0; while (i < T.length && (T[i] === '|' || !isWord(T[i]))) i++; for (let k = 0; k < 3 && !hit && i + k < T.length; k++) if (isWord(T[i + k])) hit = tryAt(i + k, false); }
+    if (!hit) {
+      // "customer Ahmed Trading" that is not on the list: keep what was said
+      for (let i = 0; i < T.length; i++) if (CTRIG.has(T[i]) && T[i] !== 'for' && T[i + 1] && isWord(T[i + 1])) {
+        const stop = w => !isWord(w) || w === '|' || VT.isFill(w) || VT.forms(w).some(f => VOCAB.has(vFold(String(f).toLowerCase())) || TRW.has(String(f).toLowerCase()));
+        let j = i + 1; while (j < T.length && j < i + 5 && !stop(T[j])) j++;
+        if (j === i + 1) continue;
+        const said = T.slice(i + 1, j).join(' ');
+        return { rest: T.slice(0, i).concat(T.slice(j)).join(' '), cust: { trig: true, pick: null, alts: [], said } };
+      }
+      return { rest: text, cust: null };
+    }
+    const rest = T.slice(0, hit.from).concat(T.slice(hit.to)).join(' ');
+    const sure = hit.list.length === 1 && hit.list[0].strong > 0;
+    return { rest, cust: { trig: hit.trig, pick: sure ? hit.list[0].c : null, alts: sure ? hit.alts.slice(1, 4) : hit.list.length > 1 ? hit.list.map(x => x.c) : hit.alts.slice(0, 4), said: hit.said } };
+  }
+
+  /* ---- a whole sentence -> customer + lines; of the phone's few guesses, the one that makes the most sense wins ---- */
+  function vInterpret(text, utt) {
+    const fc = vFindCustomer(text);
+    const segs = VT.prep(fc.rest);
+    const lines = segs.map(sg => vLine(sg, vMatch(sg), utt));
+    const found = lines.filter(l => !l.miss);
+    const score = found.length * 3 - lines.filter(l => l.miss).length * 2 + found.filter(l => l.sure).length + (fc.cust ? 2 : 0) + found.reduce((s, l) => s + (l.row === -1 ? -0.5 : 0), 0);
+    return { text, cust: fc.cust, lines, score };
+  }
+  function vBest(texts, utt) {
+    let best = null;
+    texts.slice(0, 5).some((tx, i) => { const r = vInterpret(tx, utt); r.score -= i * 0.6; if (!best || r.score > best.score) best = r; return i === 0 && r.lines.length && r.lines.every(l => !l.miss && l.sure); });   // the first guess makes full sense: no need to try the others
+    return best;
+  }
+  window.FT_VOICE_CUST = ws => { vIndex(); return vCustMatch(ws, true, 1.6).slice(0, 4).map(x => [x.c.name, x.s, x.cover, x.rare, x.c.key.join(' ')]); };
+  window.FT_VOICE_DBG = (text) => VT.prep(vFindCustomer(text).rest).map(sg => ({ seg: sg.text, sizes: sg.sizes, bare: sg.bare, qty: sg.qty, top: vMatch(sg).slice(0, 5).map(c => [c.o.n, +c.s.toFixed(2), c.hits, c.nameHits, +c.cover.toFixed(2), c.codeHit, isB(c.o) ? rowFit(c.o, vIndex().get(c.o.id), sg, vResolve(sg, c.o, vIndex().get(c.o.id)).sizes).sc.join(',') : vIndex().get(c.o.id).opts.map(x => JSON.stringify(x.parts)).join(' ')]) }));
+  window.FT_VOICE_TEST = (text) => { const r = vInterpret(text, 0); return { cust: r.cust && (r.cust.pick ? r.cust.pick.name : r.cust.said + (r.cust.alts.length ? ' ?' + r.cust.alts.map(c => c.name).join('|') : '')), lines: r.lines.map(l => l.miss ? { miss: l.heard } : { name: l.o.n, size: isB(l.o) ? (l.row > -1 ? l.o.r[l.row][1] : null) : l.pick.s, code: isB(l.o) && l.row > -1 ? l.o.r[l.row][0] : null, qty: l.qty, sure: l.sure, alts: l.alts.map(o => o.n) }) }; };
+
+  /* ---- the listening: the phone (FTNative.voiceStart), Chrome's own (for the browser preview), or typing ---- */
+  const V = { lines: [], cust: null, utts: [], phase: 'idle', mode: '', live: '', level: 0, el: null, timer: null, web: null, editing: null };
+  const hasNativeVoice = () => !!(N && N.voiceStart);
+  const WebSR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  window.FT_VOICE_EV = (type, data) => { try { vEvent(type, data); } catch (e) { /* the sheet may be closed */ } };
+  function vListen() {
+    clearTimeout(V.timer);
+    V.phase = 'listen'; V.live = ''; V.err = ''; V.mode = '';
+    vDraw();
+    if (hasNativeVoice()) { N.voiceStart(vLang, t('Say the customer and the products')); V.timer = setTimeout(() => { if (V.phase === 'listen' && !V.mode) vEvent('error', -2); }, 9000); return; }
+    if (WebSR) {
+      try {
+        const r = V.web = new WebSR(); r.lang = vLang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+        r.onstart = () => { if (V.web === r) vEvent('start', 'live'); };
+        r.onresult = e => { if (V.web !== r) return; const res = e.results[e.results.length - 1], all = []; for (let i = 0; i < res.length; i++) all.push(res[i].transcript); const txt = [...e.results].map(x => x[0].transcript).join(' '); if (res.isFinal) vEvent('final', [txt].concat(all.slice(1))); else vEvent('partial', [txt]); };
+        r.onerror = e => { if (V.web !== r || e.error === 'aborted') return; vEvent('error', e.error === 'not-allowed' ? -3 : e.error === 'network' ? 2 : e.error === 'no-speech' ? 6 : 7); };
+        r.onend = () => { if (V.web === r && V.phase === 'listen') vEvent('error', 7); };
+        r.start(); V.timer = setTimeout(() => { if (V.phase === 'listen' && !V.mode) { vCancel(); vEvent('error', -2); } }, 9000); return;
+      } catch (e) { /* fall through to typing */ }
+    }
+    vType();
+  }
+  function vStop() { if (hasNativeVoice() && N.voiceStop) N.voiceStop(); else if (V.web) try { V.web.stop(); } catch (e) {} }
+  function vCancel() { clearTimeout(V.timer); if (hasNativeVoice() && N.voiceCancel) N.voiceCancel(); else if (V.web) try { V.web.abort(); } catch (e) {} V.web = null; }
+  function vEvent(type, data) {
+    if (!V.el || !V.open || !$('#sheetBody').contains(V.el) || V.phase !== 'listen') { if (type === 'final' || type === 'partial' || type === 'start') vCancel(); return; }
+    if (type === 'start') { V.mode = data; clearTimeout(V.timer); vDraw(); return; }
+    if (type === 'perm') { V.mode = 'perm'; clearTimeout(V.timer); vDraw(); return; }
+    if (type === 'ready' || type === 'speech') { V.heard = V.heard || type === 'speech'; vDraw(); return; }
+    if (type === 'level') { const lv = Math.max(0, Math.min(1, (+data + 2) / 12)); const ring = $('.vorb__ring', V.el); if (ring) ring.style.transform = 'scale(' + (1 + lv * 0.5).toFixed(3) + ')'; return; }
+    if (type === 'hush') { const s = $('.vo__state', V.el); if (s) s.textContent = t('Got it, one moment…'); return; }
+    if (type === 'partial') { V.live = (data && data[0]) || V.live; const lt = $('.vo__live', V.el); if (lt) { lt.textContent = V.live; lt.classList.toggle('is-on', !!V.live); } return; }
+    if (type === 'final') { clearTimeout(V.timer); V.web = null; const texts = (data || []).filter(Boolean); if (!texts.length) { vEvent('error', 7); return; }
+      if (V.forSearch) { const inp = V.forSearch; V.forSearch = null; V.phase = V.lines.length || V.cust ? 'review' : 'idle'; closeSheet(); if (inp.isConnected) { inp.value = texts[0]; inp.dispatchEvent(new Event('input')); } return; }
+      vHeard(texts); return; }
+    if (type === 'error') {
+      clearTimeout(V.timer); V.web = null;
+      const c = +data;
+      if (c === 0 && V.forSearch) { vBackStep(); return; }
+      if (c === 0) { V.phase = V.lines.length || V.cust ? 'review' : 'idle'; vDraw(); return; }   // closed the phone's window
+      V.err = c === 6 || c === 7 ? t("Didn't catch that. Tap the mic and speak again, a little closer.") :
+        c === 1 || c === 2 || c === 4 ? t('Voice typing needs the internet. Check the connection and try again.') :
+        c === 3 ? t('The microphone is busy. Close any call or recording and try again.') :
+        c === -1 ? t("This phone has no voice typing. Turn on Google voice typing, or type the order instead.") :
+        c === -2 ? t("Voice typing didn't start. Try again, or type the order instead.") :
+        c === -3 ? t('Allow the microphone to order by voice.') : t("Voice typing stopped. Tap the mic and try again.");
+      V.phase = 'error'; vDraw(); return;
+    }
+  }
+  function vHeard(texts, replaceUtt) {
+    const utt = replaceUtt != null ? replaceUtt : V.utts.length;
+    const r = vBest(texts, utt);
+    if (replaceUtt != null) { V.lines = V.lines.filter(l => l.utt !== utt); V.utts[utt] = r.text; }
+    else V.utts.push(r.text);
+    if (r.cust && (!V.cust || !V.cust.pick || r.cust.trig)) V.cust = r.cust;   // a name heard by chance later does not replace the customer already chosen
+    const pos = replaceUtt != null ? V.lines.findIndex(l => l.utt > utt) : -1;
+    if (pos > -1) V.lines.splice(pos, 0, ...r.lines); else V.lines.push(...r.lines);
+    V.phase = 'review'; V.fresh = new Set(r.lines.map(l => l.id));
+    buzz(); vDraw();
+  }
+  function vType(prefill, utt) {
+    V.phase = 'type'; V.editing = utt == null ? null : utt; V.typed = prefill || '';
+    vDraw();
+    const ta = $('[data-vtext]', V.el); if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }
+  }
+
+  /* ---- the sheet ---- */
+  const MIC = I.mic;
+  const exampleLine = () => {
+    const pick = P.filter(o => isB(o) ? o.r.length > 1 && o.r.some(r => /\d/.test(r[1] || '')) : sizeSpec(o).t === 'sel');
+    const o = pick[Math.floor(Math.random() * pick.length)] || P[0]; if (!o) return '';
+    const sz = isB(o) ? (o.r.find(r => /\d/.test(r[1] || '')) || o.r[0])[1] : sizeSpec(o).opts[Math.min(2, sizeSpec(o).opts.length - 1)];
+    return '“' + (lang === 'ar' ? 'اثنين ' : '2 ') + pName(o).replace(/\s+/g, ' ').slice(0, 42) + ' ' + String(sz || '').replace(/\s+/g, ' ').slice(0, 16) + '”';
+  };
+  function openVoice(forSearch) {
+    if (selecting) endSelect();
+    if (forSearch) { V.el = h('<div class="vo"></div>'); V.ex = ''; openSheet(V.el); V.open = true; V.forSearch = forSearch; $('#sheet').classList.add('sheet--voice'); V.el.addEventListener('click', vClick); vListen(); return; }
+    if (V.el && $('#sheetBody').contains(V.el) && $('#sheet').classList.contains('is-open')) return;
+    V.el = h('<div class="vo"></div>');
+    V.ex = exampleLine();
+    openSheet(V.el); V.open = true;
+    $('#sheet').classList.add('sheet--voice');
+    sheetBack = vBackStep;
+    V.el.addEventListener('click', vClick);
+    V.el.addEventListener('input', e => { if (e.target.matches('[data-vtext]')) V.typed = e.target.value; });
+    V.el.addEventListener('change', e => {
+      const q = e.target.closest('[data-vq]'); if (q && e.target.tagName === 'INPUT') { const l = V.lines.find(x => x.id === +q.dataset.vq), d = qtyIn(e.target.value); if (l) { l.qty = Math.max(1, Math.min(99999, d != null ? d : l.qty)); l.qtySet = true; e.target.value = l.qty; } }
+    });
+    if (V.lines.length || V.cust) { V.phase = 'review'; vDraw(); } else vListen();
+  }
+  function vBackStep() {
+    if (V.forSearch) { V.forSearch = null; vCancel(); V.phase = V.lines.length || V.cust ? 'review' : 'idle'; closeSheet(); return; }
+    if (V.phase === 'listen' || V.phase === 'type' || V.phase === 'error') { vCancel(); if (V.lines.length || V.cust) { V.phase = 'review'; vDraw(); sheetBack = vBackStep; return; } }
+    vCancel(); closeSheet();
+  }
+  const ORB = (on) => '<button class="vorb' + (on ? ' is-on' : '') + '" data-v="' + (on ? 'stop' : 'listen') + '" aria-label="' + esc(t(on ? 'Done speaking' : 'Speak')) + '"><span class="vorb__ring"></span><span class="vorb__core">' + MIC + '</span></button>';
+  const langChips = () => '<div class="vlangs">' + VLANGS.map(([c, n]) => '<button class="vlang' + (c === vLang ? ' is-on' : '') + '" data-vlang="' + c + '" dir="auto">' + n + '</button>').join('') + '</div>';
+  function vDraw() {
+    if (!V.el) return;
+    sheetBack = vBackStep;
+    const ph = V.phase;
+    let x = '';
+    if (ph === 'listen' || ph === 'idle' || ph === 'error') {
+      const on = ph === 'listen';
+      const state = ph === 'error' ? V.err : !on ? t('Tap the mic and say the order') : V.mode === 'perm' ? t('Allow the microphone, then speak') : V.mode === 'dialog' ? t('Speak in the window that opened') : V.mode === 'live' ? t('Listening… speak now') : t('Starting the microphone…');
+      x = '<div class="vo__listen' + (on ? ' is-on' : '') + (ph === 'error' ? ' is-err' : '') + '">' +
+        '<div class="vo__top"><b>' + esc(t(V.forSearch ? 'Search by voice' : 'Order by voice')) + '</b>' + (V.lines.length && !V.forSearch ? '<button class="chip" data-v="review">' + esc(t('{n} on the list', { n: V.lines.filter(l => !l.miss).length })) + I.chev + '</button>' : '') + '</div>' +
+        langChips() + ORB(on) +
+        '<p class="vo__state">' + esc(state) + '</p><p class="vo__live' + (V.live ? ' is-on' : '') + '" dir="auto">' + esc(V.live) + '</p>' +
+        (V.forSearch ? '' : '<div class="vo__tips"><p>' + esc(t('Say the customer first, then each product with its size and quantity.')) + '</p><p class="vo__ex" dir="auto">' + esc(V.ex) + '</p></div>') +
+        '<div class="vo__foot">' + (on ? '<button class="btn btn--main btn--full btn--big" data-v="stop">' + I.check + esc(t('Done speaking')) + '</button>' : '<button class="btn btn--main btn--full btn--big" data-v="listen">' + MIC + esc(t(ph === 'error' ? 'Try again' : 'Speak')) + '</button>') +
+        (V.forSearch ? '' : '<button class="bstate__txt" data-v="type">' + esc(t('Type it instead')) + '</button>') + '</div></div>';
+    } else if (ph === 'type') {
+      x = '<div class="vo__type"><div class="vo__top"><b>' + esc(t(V.editing != null ? 'Fix what was heard' : 'Type the order')) + '</b></div>' +
+        '<textarea class="field vo__ta" data-vtext rows="4" dir="auto" placeholder="' + esc(t('e.g. Al Meydan, 2 pipe wrench 18 inch and 5 SGS1010')) + '">' + esc(V.typed || '') + '</textarea>' +
+        '<p class="vo__hint">' + esc(t('Separate products with "and" or a comma.')) + '</p>' +
+        '<div class="prow2"><button class="btn btn--ghost" data-v="' + (V.lines.length ? 'review' : 'listen') + '">' + esc(t(V.lines.length ? 'Cancel' : 'Speak instead')) + '</button><button class="btn btn--main" data-v="go">' + esc(t('Find products')) + '</button></div></div>';
+    } else {
+      x = vReviewHTML();
+    }
+    V.el.innerHTML = x;
+    wirePhotos(V.el);
+    if (ph === 'review' && V.fresh) { V.fresh.forEach(id => { const c = $('[data-vl="' + id + '"]', V.el); if (c) c.classList.add('is-new'); }); V.fresh = null; }
+  }
+  const rowLabel = r => (r[1] ? r[1] : '') + (r[0] && r[0] !== r[1] && r[0].length < 16 ? (r[1] ? ' · ' : '') + r[0] : '');
+  function vLineHTML(l) {
+    if (l.miss) return '<div class="vl vl--miss" data-vl="' + l.id + '"><div class="vl__h"><span class="vl__q">?</span><div class="vl__t"><b>' + esc(t('Not found')) + '</b><small dir="auto">“' + esc(l.heard) + '”</small></div><button class="ib" data-vx="' + l.id + '" aria-label="' + esc(t('Remove')) + '">' + I.x + '</button></div>' +
+      (l.alts.length ? '<p class="vl__or">' + esc(t('Did you mean')) + '</p><div class="vl__alts">' + l.alts.map(o => '<button class="chip" data-valt="' + l.id + '|' + o.id + '" dir="auto">' + esc(pName(o)) + '</button>').join('') + '</div>' : '') +
+      '<button class="vl__find" data-vfind="' + l.id + '">' + I.search + esc(t('Search for it')) + '</button></div>';
+    const o = l.o, B = isB(o);
+    let opts = '', need = '';
+    if (B) {
+      if (o.r.length > 1 && l.row > -1 && !l.all) opts = '<button class="vl__more" data-vall="' + l.id + '">' + esc(t('Change size')) + I.chev + '</button>';
+      else if (o.r.length > 1) {
+        const show = o.r.map((r, j) => j);
+        need = l.row < 0 ? (l.rowsFit.length ? t('Which one?') : t('Choose a size')) : '';
+        opts = '<div class="vl__sizes">' + show.map(j => '<button class="sz' + (j === l.row ? ' is-on' : '') + (l.row < 0 && l.rowsFit.indexOf(j) > -1 ? ' is-hint' : '') + '" data-vrow="' + l.id + '|' + j + '"><span>' + bd(rowLabel(o.r[j])) + '</span>' + (o.r[j][2] != null ? '<small>' + bd(money(o.r[j][2])) + '</small>' : '') + '</button>').join('') + '</div>';
+      }
+    } else {
+      const sp = l.sp, m = matOpts(o), pk = l.pick;
+      if (sp.t === 'sel' && pk.s && pk.s !== '?' && !l.all) opts += '<p class="vl__sz">' + esc(t('Size')) + ': <b>' + bd(pk.s) + '</b> <button class="vl__more" data-vall="' + l.id + '">' + esc(t('Change size')) + I.chev + '</button></p>';
+      else if (sp.t === 'sel') { if (pk.s === '?') need = t('Size to confirm'); opts += '<div class="vl__sizes">' + sp.opts.map(v => '<button class="sz' + (pk.s === v ? ' is-on' : '') + '" data-vsz="' + l.id + '|' + esc(v) + '">' + bd(v) + '</button>').join('') + '<button class="sz sz--ask' + (pk.s === '?' ? ' is-on' : '') + '" data-vsz="' + l.id + '|?">' + esc(t('Not sure')) + '</button></div>'; }
+      else if (pk.s && pk.s !== '?') opts += '<p class="vl__sz">' + esc(t('Size')) + ': <b>' + bd(pk.s) + '</b></p>';
+      else if (o.size) need = t('Size to confirm');
+      if (m.opts.length > 1) opts += '<div class="vl__sizes vl__mats">' + m.opts.map(v => '<button class="sz' + (pk.mt === v ? ' is-on' : '') + '" data-vmt="' + l.id + '|' + esc(v) + '">' + esc(v) + '</button>').join('') + '<button class="sz sz--ask' + (pk.mt === '?' ? ' is-on' : '') + '" data-vmt="' + l.id + '|?">' + esc(t('Not sure')) + '</button></div>';
+      if (sp.t === 'pair' || sp.t === 'text' || sp.len || specOpts(o).length > 1) opts += '<button class="vl__more" data-vmore="' + l.id + '">' + esc(t('More choices')) + I.chev + '</button>';
+    }
+    return '<div class="vl' + (need ? ' vl--need' : '') + (!l.sure ? ' vl--unsure' : '') + '" data-vl="' + l.id + '">' +
+      '<div class="vl__h">' + photo(o.img, o.n) + '<div class="vl__t"><small>' + esc(catLabel(o.c)) + '</small><b dir="auto">' + esc(pName(o)) + '</b>' +
+        (B && l.row > -1 ? '<span class="vl__pick" dir="ltr">' + esc(rowLabel(o.r[l.row])) + (o.r[l.row][2] != null ? ' · ' + esc(money(o.r[l.row][2])) : '') + '</span>' : '') + '</div>' +
+        '<button class="ib" data-vx="' + l.id + '" aria-label="' + esc(t('Remove')) + '">' + I.x + '</button></div>' +
+      (need ? '<p class="vl__need">' + esc(need) + '</p>' : '') + opts +
+      '<div class="vl__f"><small class="vl__heard" dir="auto">' + esc(t('Heard')) + ': “' + esc(l.heard) + '”</small>' + stepper(l.qty, ' data-vq="' + l.id + '"', true) + '</div>' +
+      (l.alts.length ? '<div class="vl__alts"><span>' + esc(t(l.sure ? 'Or' : 'Is it one of these?')) + '</span>' + l.alts.map(a => '<button class="chip" data-valt="' + l.id + '|' + a.id + '" dir="auto">' + esc(pName(a).slice(0, 48)) + '</button>').join('') + '</div>' : '') +
+      '</div>';
+  }
+  function vCustHTML() {
+    const c = V.cust;
+    if (!c) return '<button class="vcust vcust--add" data-v="custadd">' + I.user + '<span>' + esc(t('Add the customer: tap the mic and say the name')) + '</span></button>';
+    const name = c.pick ? c.pick.name : '';
+    return '<div class="vcust' + (name ? '' : ' vcust--ask') + '">' + I.user + '<div class="vcust__t"><small>' + esc(t('Customer')) + '</small>' +
+      (name ? '<b dir="auto">' + esc(name) + '</b>' + balNote(name) : '<b dir="auto">' + esc(t('Which customer?')) + '</b><span dir="auto">' + esc(t('Heard')) + ': “' + esc(c.said) + '”</span>') +
+      ((c.alts || []).length ? '<div class="vl__alts">' + c.alts.map((a, i) => '<button class="chip" data-vcust="' + i + '" dir="auto">' + esc(a.name) + '</button>').join('') + '</div>' : '') +
+      (!name && c.said ? '<button class="chip chip--ghost" data-vcust="said">' + esc(t('Use “{n}”', { n: c.said })) + '</button>' : '') +
+      '</div><button class="ib" data-vcx aria-label="' + esc(t('Remove')) + '">' + I.x + '</button></div>';
+  }
+  function vReviewHTML() {
+    const ok = V.lines.filter(l => !l.miss), need = ok.filter(l => isB(l.o) && l.o.r.length > 1 && l.row < 0).length;
+    return '<div class="vo__review"><div class="vo__top"><b>' + esc(t('Check the order')) + '</b><button class="chip" data-v="clear">' + I.trash + esc(t('Start over')) + '</button></div>' +
+      '<div class="vo__heard">' + V.utts.map((u, i) => u ? '<button class="vo__utt" data-vedit="' + i + '" dir="auto"><span>“' + esc(u) + '”</span>' + '<i>' + esc(t('Edit')) + '</i></button>' : '').join('') + '</div>' +
+      vCustHTML() +
+      (V.lines.length ? V.lines.map(vLineHTML).join('') : '<p class="vo__none">' + esc(t('No products yet. Tap Speak more and say them.')) + '</p>') +
+      '<div class="vo__bar"><button class="vbar__mic" data-v="listen" aria-label="' + esc(t('Speak more')) + '">' + MIC + '<span>' + esc(t('Speak more')) + '</span></button>' +
+      '<button class="btn btn--main vbar__go" data-v="order"' + (ok.length ? '' : ' disabled') + '>' + I.doc + '<span>' + esc(ok.length ? t('Make order form ({n})', { n: ok.length }) : t('Make order form')) + '</span></button></div>' +
+      (ok.length ? '<button class="bstate__txt" data-v="cart">' + esc(t('Only add to the cart')) + '</button>' : '') +
+      (need ? '<p class="vo__left">' + esc(t('{n} still need a size', { n: need })) + '</p>' : '') + '</div>';
+  }
+  function vRedrawLine(l) { const c = $('[data-vl="' + l.id + '"]', V.el); if (c) { const n = h(vLineHTML(l)); c.replaceWith(n); wirePhotos(n); } const bar = $('.vo__review', V.el); if (bar) { const y = $('.sheet__panel').scrollTop; vDraw(); $('.sheet__panel').scrollTop = y; } }
+  function vClick(e) {
+    const tg = e.target, L = id => V.lines.find(x => x.id === +id);
+    const lg = tg.closest('[data-vlang]');
+    if (lg) { vLang = lg.dataset.vlang; store.set('voice-lang', vLang); buzz(); if (V.phase === 'listen') { vCancel(); vListen(); } else vDraw(); return; }
+    const st = tg.closest('[data-vq] [data-st]');
+    if (st) { const l = L(st.closest('[data-vq]').dataset.vq); if (l) { l.qty = Math.max(1, Math.min(99999, l.qty + +st.dataset.st)); l.qtySet = true; buzz(); const inp = $('input', st.closest('[data-vq]')); inp.value = l.qty; $('[data-st="-1"]', st.closest('[data-vq]')).disabled = l.qty <= 1; } return; }
+    let m;
+    if ((m = tg.closest('[data-vrow]'))) { const [id, j] = m.dataset.vrow.split('|'), l = L(id); if (l) { l.row = l.row === +j && l.o.r.length > 1 ? -1 : +j; l.all = l.row < 0; buzz(); vRedrawLine(l); } return; }
+    if ((m = tg.closest('[data-vsz]'))) { const i = m.dataset.vsz.indexOf('|'), l = L(m.dataset.vsz.slice(0, i)), v = m.dataset.vsz.slice(i + 1); if (l) { l.pick.s = l.pick.s === v ? '?' : v; l.all = l.pick.s === '?'; buzz(); vRedrawLine(l); } return; }
+    if ((m = tg.closest('[data-vmt]'))) { const i = m.dataset.vmt.indexOf('|'), l = L(m.dataset.vmt.slice(0, i)), v = m.dataset.vmt.slice(i + 1); if (l) { l.pick.mt = l.pick.mt === v ? '?' : v; buzz(); vRedrawLine(l); } return; }
+    if ((m = tg.closest('[data-valt]'))) {
+      const [id, oid] = [m.dataset.valt.split('|')[0], m.dataset.valt.split('|').slice(1).join('|')], l = L(id), o = byId.get(oid); if (!l || !o) return;
+      if (l.miss) { const nl = { id: l.id, utt: l.utt, heard: l.heard, seg: l.seg || VT.prep(l.heard)[0] || { words: [], codes: [], sizes: [], bare: [], qty: null, text: l.heard }, sure: true, alts: [] }; vSetProduct(nl, o); V.lines[V.lines.indexOf(l)] = nl; }
+      else { const old = l.o; l.alts = l.alts.filter(a => a !== o).concat(old ? [old] : []); vSetProduct(l, o); l.sure = true; }
+      buzz(); vDraw(); return;
+    }
+    if ((m = tg.closest('[data-vx]'))) { const l = L(m.dataset.vx); if (l) { V.lines.splice(V.lines.indexOf(l), 1); buzz(); vDraw(); } return; }
+    if ((m = tg.closest('[data-vfind]'))) { const l = L(m.dataset.vfind); if (l) { vSearchFor = l.heard; closeSheet(); if (tab !== 'home') switchTab('home'); setTimeout(() => go('search'), 60); } return; }
+    if ((m = tg.closest('[data-vall]'))) { const l = L(m.dataset.vall); if (l) { l.all = true; buzz(); vRedrawLine(l); } return; }
+    if ((m = tg.closest('[data-vmore]'))) { const l = L(m.dataset.vmore); if (l) vMore(l); return; }
+    if ((m = tg.closest('[data-vedit]'))) { vType(V.utts[+m.dataset.vedit], +m.dataset.vedit); return; }
+    if ((m = tg.closest('[data-vcust]'))) { const c = V.cust; if (!c) return; if (m.dataset.vcust === 'said') c.pick = { name: c.said.replace(/\b\w/g, s => s.toUpperCase()), phone: '' }; else { const a = c.alts[+m.dataset.vcust]; if (a) { if (c.pick) c.alts[+m.dataset.vcust] = c.pick; else c.alts.splice(+m.dataset.vcust, 1); c.pick = a; } } buzz(); vDraw(); return; }
+    if (tg.closest('[data-vcx]')) { V.cust = null; buzz(); vDraw(); return; }
+    const b = tg.closest('[data-v]'); if (!b) return;
+    const w = b.dataset.v;
+    if (w === 'listen' || w === 'custadd') { vListen(); return; }
+    if (w === 'stop') { vStop(); const s = $('.vo__state', V.el); if (s) s.textContent = t('Got it, one moment…'); return; }
+    if (w === 'type') { vCancel(); vType(''); return; }
+    if (w === 'review') { vCancel(); V.phase = 'review'; vDraw(); return; }
+    if (w === 'go') { const tx = (V.typed || '').trim(); if (!tx) { toast(t('Type the order first')); return; } vHeard([tx], V.editing); V.editing = null; return; }
+    if (w === 'clear') { confirmStartOver(); return; }
+    if (w === 'order' || w === 'cart') { vFinish(w === 'order'); return; }
+  }
+  function confirmStartOver() {
+    const n = V.lines.filter(l => !l.miss).length;
+    if (!n && !V.cust) { V.lines = []; V.utts = []; vListen(); return; }
+    const b = $('.vo__top .chip', V.el);
+    if (b && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.lastChild.textContent = t('Tap again to clear'); b.classList.add('is-warn'); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.lastChild.textContent = t('Start over'); b.classList.remove('is-warn'); } }, 2500); return; }
+    V.lines = []; V.utts = []; V.cust = null; buzz(); vListen();
+  }
+  // the picker the product page uses, for the rare Fakhri Tools choices the voice list does not show (pair sizes, length, specs)
+  function vMore(l) {
+    const box = $('[data-vl="' + l.id + '"]', V.el); if (!box) return;
+    let pk = $('.vl__pk', box);
+    if (pk) { pk.remove(); return; }
+    const p = picker(l.o, { s: l.pick.s, sp: l.pick.sp, mt: l.pick.mt });
+    pk = h('<div class="vl__pk"></div>'); pk.appendChild(p.el);
+    const done = h('<button class="btn btn--ghost btn--full">' + esc(t('Done')) + '</button>');
+    done.onclick = () => { if (!p.check()) return; const r = p.read(); l.pick = { s: r.s || '?', sp: r.sp, mt: r.mt }; vRedrawLine(l); };
+    pk.appendChild(done);
+    $('.vl__f', box).before(pk);
+  }
+  function vFinish(order) {
+    const ok = V.lines.filter(l => !l.miss);
+    const miss = ok.find(l => isB(l.o) && l.o.r.length > 1 && l.row < 0);
+    if (miss) {
+      const c = $('[data-vl="' + miss.id + '"]', V.el);
+      if (c) { c.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); c.classList.remove('is-shake'); void c.offsetWidth; c.classList.add('is-shake'); }
+      buzz(); toast(t('Choose a size for {p}', { p: pName(miss.o) })); return;
+    }
+    ok.forEach(l => {
+      if (isB(l.o)) { const j = l.o.r.length === 1 ? 0 : l.row; setRowQty(l.o, j, qtyOf(l.o, j) + l.qty); }
+      else addFk(l.o, { s: l.pick.s === '?' && !l.o.size ? '' : l.pick.s, sp: l.pick.sp, mt: l.pick.mt }, l.qty);
+    });
+    if (V.cust && V.cust.pick) { if (cust.name !== V.cust.pick.name) cust.phone = ''; cust.name = V.cust.pick.name; if (V.cust.pick.phone) cust.phone = V.cust.pick.phone; store.set(K.cust, cust); }
+    const n = ok.length;
+    V.lines = []; V.utts = []; V.cust = null; V.phase = 'idle';
+    VCUST = null;
+    closeSheet(); updateBadge(true);
+    if (order) { setTimeout(() => { resetTab('cart'); switchTab('cart', 'checkout'); }, 260); toast(t('{n} added. Check the order form, then send it.', { n: cnt(n, 'item') })); }
+    else toast(t('{n} added to the cart', { n: cnt(n, 'item') }), t('Open cart'), () => switchTab('cart'));
+  }
+
+  /* ---- the mic button: bottom corner, above the tabs, where the thumb is ---- */
+  const vfab = h('<button id="vfab" class="vfab" aria-label="' + esc(t('Order by voice')) + '">' + MIC + '<span class="vfab__l">' + esc(t('Order by voice')) + '</span></button>');
+  document.body.appendChild(vfab);
+  vfab.addEventListener('click', () => { buzz(); openVoice(); });
+  if (store.get('voice-seen', 0) < 3) { vfab.classList.add('is-wide'); setTimeout(() => vfab.classList.remove('is-wide'), 4200); store.set('voice-seen', store.get('voice-seen', 0) + 1); }
+  vFab = function () {
+    const v = top(), r = v && v.route || '';
+    const on = (tab === 'home' && !/^p\/|^search|^settings/.test(r)) || (tab === 'cart' && r === 'cart');
+    document.body.classList.toggle('has-vfab', on && !selecting && !SEL.size && $('#sheet').hidden);
+  };
+  // the mic inside a search box
+  document.addEventListener('click', e => { const m = e.target.closest('[data-voice]'); if (m) { e.preventDefault(); e.stopPropagation(); buzz(); if (m.dataset.voice === 'search') { const inp = $('input', m.closest('.sfield')); if (inp) inp.blur(); openVoice(inp); } else openVoice(); } }, true);
+  vFab();
+  // the sheet closes (tap outside, drag down, Back) or another sheet takes its place: stop listening
+  vOnClose = function () { V.open = false; $('#sheet').classList.remove('sheet--voice'); V.forSearch = null; if (V.phase === 'listen' || V.phase === 'error' || V.phase === 'type') { vCancel(); V.phase = V.lines.length || V.cust ? 'review' : 'idle'; } };
+  })();
 
   /* ================= zoom (pinch, drag, double-tap) ================= */
   let zs = 1, zx = 0, zy = 0;

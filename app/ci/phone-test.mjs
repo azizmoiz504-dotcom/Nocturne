@@ -254,6 +254,13 @@ check(ic2.includes('MainActivity') && !ic2.includes('BrandBam'), 'home-screen ic
 pg = await launch(); await wait(2500);
 check(await pg.evaluate(() => FTNative.brand() === 'fakhri'), 'the Fakhri Tools icon opens the app');
 
+/* ---------- voice ordering (the reader; the microphone itself needs a person) ---------- */
+check(await pg.evaluate(() => typeof FTNative.voiceStart === 'function' && typeof FTNative.voiceStop === 'function' && typeof FTNative.voiceCancel === 'function'), 'the phone offers voice typing to the app');
+check(await pg.evaluate(() => !!document.getElementById('vfab') && document.body.classList.contains('has-vfab') && !!document.querySelector('#stage [data-voice]')), 'Home shows the Order by voice button and the mic in the search box');
+check(await pg.evaluate(() => { const r = FT_VOICE_TEST('two inch brass ball valve 10 pieces and dedh inch GI elbow 90 bees piece'), a = r.lines[0], b = r.lines[1];
+  return r.lines.length === 2 && a.name === 'BRASS BALL VALVE' && a.size === '2"' && a.qty === 10 && b.name === 'G.I ELBOW 90°' && b.size === '1½"' && b.qty === 20; }), 'voice: "two inch brass ball valve 10 pieces and dedh inch GI elbow 90 bees piece" gives the 2 right lines');
+check(await pg.evaluate(() => { const r = FT_VOICE_TEST('दो इंच ब्रास बॉल वाल्व 15 पीस'), a = r.lines[0]; return r.lines.length === 1 && a.name === 'BRASS BALL VALVE' && a.size === '2"' && a.qty === 15; }), 'voice: the same in Hindi');
+
 /* ---------- a Fakhri Tools order ---------- */
 check(await pg.evaluate(() => { const t = [...document.querySelectorAll('#stage .ctile')].map(x => x.getAttribute('data-go')); return t.length === window.FT_CATS.length && !t.some(g => /^c\/(b|m)-/.test(g)); }), 'Fakhri Tools home shows only its own categories');
 await tap(L + '[data-go="c/ball-valves"]', 1500); await shot('08-fakhri-category');

@@ -482,6 +482,11 @@ public class CatalogueActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int res, final Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == REQ_VOICE) {
+            if (res == RESULT_OK && data != null) voiceEv("final", voiceList(data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS)));
+            else voiceEv("error", "0");
+            return;
+        }
         if (req != REQ_CAM && req != REQ_PICK) return;
         if (res != RESULT_OK) { photoDone(null); return; }
         final boolean cam = req == REQ_CAM;
@@ -534,9 +539,124 @@ public class CatalogueActivity extends Activity {
         web.evaluateJavascript("window.FT_PHOTO && window.FT_PHOTO(" + JSONObject.quote(cb) + "," + (b64 == null ? "null" : "'" + b64 + "'") + ")", null);
     }
 
+
+    /* ---------------- voice: the phone's own speech-to-text, for ordering by voice ----------------
+       Inside the app: SpeechRecognizer drives our own listening screen (live words, sound level). It needs the
+       microphone permission once. If that is refused, or the phone has no recognizer service we can reach, the phone's
+       own "Speak now" window (RecognizerIntent) is used instead; it needs no permission.
+       Everything reaches the page through window.FT_VOICE_EV(type, data):
+         start 'live' | 'dialog', perm, ready, speech, level dB, hush, partial [texts], final [texts], error code */
+    static final int REQ_VOICE = 43, PERM_MIC = 44;
+    android.speech.SpeechRecognizer rec = null;
+    String voiceLang = "en-IN", voicePrompt = "";
+    boolean voiceBusy = false;
+
+    void voiceEv(String type, String data) {
+        final String js = "window.FT_VOICE_EV && window.FT_VOICE_EV(" + JSONObject.quote(type) + "," + (data == null ? "null" : data) + ")";
+        ui.post(new Runnable() { public void run() { if (web != null) web.evaluateJavascript(js, null); } });
+    }
+
+    Intent voiceIntent(boolean live) {
+        Intent i = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, voiceLang);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, voiceLang);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_PARTIAL_RESULTS, live);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
+        // a salesman pauses between items: wait a little longer before deciding they have finished
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L);
+        if (!live && voicePrompt != null && voicePrompt.length() > 0) i.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, voicePrompt);
+        return i;
+    }
+
+    void voiceStart(String lang) {
+        voiceLang = lang == null || lang.length() == 0 ? "en-IN" : lang;
+        voiceKill();   // a fresh recogniser each time: some phones answer "busy" when one is reused straight after a cancel
+        boolean can;
+        try { can = android.speech.SpeechRecognizer.isRecognitionAvailable(this); } catch (Throwable e) { can = false; }
+        if (!can) { voiceDialog(); return; }
+        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            // always ask: when the person chose "don't ask again" the phone says no at once, and the answer below opens the phone's own window
+            voiceEv("perm", null);
+            requestPermissions(new String[] { android.Manifest.permission.RECORD_AUDIO }, PERM_MIC);
+            return;
+        }
+        voiceListen();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(req, perms, res);
+        if (req != PERM_MIC) return;
+        if (res != null && res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) voiceListen(); else voiceDialog();
+    }
+
+    void voiceListen() {
+        try {
+            if (rec == null) { rec = android.speech.SpeechRecognizer.createSpeechRecognizer(this); VoiceListener vl = new VoiceListener(); vl.me = rec; rec.setRecognitionListener(vl); }
+            voiceBusy = true;
+            rec.startListening(voiceIntent(true));
+            voiceEv("start", "'live'");
+        } catch (Throwable e) { voiceKill(); voiceDialog(); }
+    }
+
+    void voiceDialog() {
+        voiceBusy = false;
+        try { startActivityForResult(voiceIntent(false), REQ_VOICE); voiceEv("start", "'dialog'"); }
+        catch (Throwable e) { voiceEv("error", "-1"); }
+    }
+
+    void voiceCancel() { voiceBusy = false; try { if (rec != null) rec.cancel(); } catch (Throwable e) { /* gone */ } }
+    void voiceKill() { voiceBusy = false; try { if (rec != null) rec.destroy(); } catch (Throwable e) { /* gone */ } rec = null; }
+
+    static String voiceList(java.util.List<String> r) {
+        org.json.JSONArray a = new org.json.JSONArray();
+        if (r != null) for (String x : r) if (x != null && x.trim().length() > 0) a.put(x);
+        return a.toString().replace(" ", " ").replace(" ", " ");
+    }
+
+    class VoiceListener implements android.speech.RecognitionListener {
+        long lastLvl = 0;
+        android.speech.SpeechRecognizer me;
+        boolean old() { return me != rec; }   // a recogniser already replaced: its late news is not for this session
+        public void onReadyForSpeech(Bundle b) { if (!old()) voiceEv("ready", null); }
+        public void onBeginningOfSpeech() { if (!old()) voiceEv("speech", null); }
+        public void onRmsChanged(float db) { if (old()) return; long n = System.currentTimeMillis(); if (n - lastLvl < 70) return; lastLvl = n; voiceEv("level", String.valueOf(Math.round(db * 10) / 10f)); }
+        public void onBufferReceived(byte[] b) { }
+        public void onEndOfSpeech() { if (!old()) voiceEv("hush", null); }
+        public void onError(int err) {
+            if (old()) return;
+            boolean was = voiceBusy; voiceBusy = false;
+            // no permission after all, or this language is not on the phone: the phone's own window can still do it
+            if (err == 9 || err == 12 || err == 13) { voiceKill(); voiceDialog(); return; }
+            if (err == 8 || err == 5 || err == 10 || err == 11) voiceKill();   // busy, broken or cut off: start fresh next time
+            if (was || err != 5) voiceEv("error", String.valueOf(err));
+        }
+        public void onResults(Bundle b) { if (old()) return; voiceBusy = false; voiceEv("final", voiceList(b == null ? null : b.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION))); }
+        public void onPartialResults(Bundle b) { if (old()) return; voiceEv("partial", voiceList(b == null ? null : b.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION))); }
+        public void onEvent(int t, Bundle b) { }
+    }
+
+    @Override
+    protected void onPause() { super.onPause(); if (voiceBusy) { voiceCancel(); voiceEv("error", "5"); } }
+
+    @Override
+    protected void onDestroy() { voiceKill(); super.onDestroy(); }
+
     /* ---------------- what the pages can ask the phone to do ---------------- */
 
     class Bridge {
+        /** voice ordering: lang like "en-IN", "hi-IN", "ur-PK", "ar-AE"; prompt shows in the phone's own window. Answers come to window.FT_VOICE_EV */
+        @JavascriptInterface
+        public void voiceStart(final String lang, final String prompt) { ui.post(new Runnable() { public void run() { voicePrompt = prompt; CatalogueActivity.this.voiceStart(lang); } }); }
+        /** stop listening and give the words heard so far */
+        @JavascriptInterface
+        public void voiceStop() { ui.post(new Runnable() { public void run() { try { if (rec != null && voiceBusy) rec.stopListening(); } catch (Throwable e) { voiceKill(); } } }); }
+        @JavascriptInterface
+        public void voiceCancel() { ui.post(new Runnable() { public void run() { CatalogueActivity.this.voiceCancel(); } }); }
+
         /** camera: true = the camera app, false = a photo from the gallery; the answer comes to window.FT_PHOTO(id, base64 or null) */
         @JavascriptInterface
         public void takePhoto(final String id, final boolean camera) {
