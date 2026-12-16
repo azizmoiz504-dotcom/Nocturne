@@ -1304,8 +1304,9 @@
     el.addEventListener('click', e => {
       const b = e.target.closest('[data-brand]');
       if (b && b.dataset.brand !== brandId) {
-        buzz();
-        setBrand(b.dataset.brand);
+        // ask first: a slip of the finger in Settings would restart the app as another shop
+        const to = BRANDS[b.dataset.brand];
+        confirmSheet(t('Switch to {b}?', { b: to.name }), t('The app icon, name, colours and order form change to {b}. Each branch keeps its own cart and orders.', { b: to.name }), t('Switch'), () => { buzz(); setBrand(to.id); });
         return;
       }
       const l = e.target.closest('[data-setlang]'); if (l && l.dataset.setlang !== lang) setLang(l.dataset.setlang);
