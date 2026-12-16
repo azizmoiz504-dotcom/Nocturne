@@ -717,7 +717,7 @@
   });
   document.addEventListener('focusin', e => { if (e.target.closest('.st') && e.target.tagName === 'INPUT') e.target.select(); });
   // a typed quantity + Enter adds it
-  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('rqty')) { e.preventDefault(); const b = $('[data-radd]', e.target.closest('[data-row]')); if (b) b.click(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('rqty')) { e.preventDefault(); e.target.blur(); const b = $('[data-radd]', e.target.closest('[data-row]')); if (b) b.click(); } });
 
   // a turned card opens big, across the whole row, so its sizes, quantities and Add buttons are easy to press. One at a time.
   function flipTo(card, on) {
@@ -2764,6 +2764,7 @@
     const c = { add: false, open: false, close: false, ord: null, price: null, qty: null, words: [] };
     for (let i = 0; i < T.length; i++) {
       const w = T[i], nx = T[i + 1];
+      if (VADDW.test(w) && nx && VPCS.test(nx)) { const g = VT.prep(w + ' ' + nx)[0]; if (g && g.qty > 0) { c.qty = g.qty; i++; continue; } }   // "do piece" is two pieces
       if (VADDW.test(w)) { c.add = true; continue; }
       if (VOPENW.test(w)) { c.open = true; continue; }
       if (VCLOSEW.test(w)) { c.close = true; continue; }
@@ -2850,7 +2851,7 @@
       const k = c.ord === -1 ? l.choices.length - 1 : c.ord - 1, p = l.choices[k];
       if (!p) { vFlash(t('There are only {n}', { n: l.choices.length })); return vCmdDone(text); }
       const rows = vRowsOf(p);
-      if ((c.add || c.qty != null) && rows.length === 1) pick(k, rows[0]); else vOpenChoice(l, k);
+      if (rows.length === 1 && !c.open) pick(k, rows[0]); else vOpenChoice(l, k);   // one size: "the second one" adds it
       return vCmdDone(text);
     }
     return false;
@@ -3028,13 +3029,18 @@
       const options=exactGroup ? exactGroup.items : cands.filter(c=>c.cover>=0.9 && c.nameHits>0 && c.s>1).map(c=>c.o);
       // ask "which one?" only when it is really unclear: a size that was said and found settles it
       const settled = !line.miss && sg.sizes.length && (isB(line.o) ? line.row > -1 : line.pick && line.pick.s && line.pick.s !== '?');
-      if(ROWS && !cands.some(c=>c.codeHit) && options.length>1 && !settled && (exactGroup || !line.sure || (sg.words.length===1 && !sg.sizes.length))) {
+      // the whole name of one product was said ("torx allen key"): that one, no question
+      const whole = !exactGroup && cands.length && cands[0].pcover >= 1 && cands[0].cover >= 0.9 && cands.filter(c => c.pcover >= 1 && c.cover >= 0.9).length === 1;
+      if(ROWS && !whole && !cands.some(c=>c.codeHit) && options.length>1 && !settled && (exactGroup || !line.sure || (sg.words.length===1 && !sg.sizes.length))) {
+        // the number said first ("2 metal enclosure box") is how many, unless it was a size
+        const q0=line.miss?null:line.qty, lead=sg.bare.find(b=>b.lead&&Number.isInteger(b.v)&&b.v>0&&b.v<=99999);
+        const q=sg.qty>0?sg.qty:lead&&(q0==null||q0===lead.v)?lead.v:0;
         line.miss=true;line.choices=options.map(o=>{
           if(!isB(o)) return {o,rows:[]};
           const fit=sg.sizes.length?o.r.map((r,j)=>j).filter(j=>sg.sizes.every(z=>sizeParts(o.r[j][1]||'').concat(sizeParts(o.n)).some(p=>sameSize(p,z)))):[];
           return {o,rows:fit.length?fit:o.r.map((r,j)=>j)};
         });
-        if(sg.qty>0){line.qty=sg.qty;line.qtySet=true;}
+        if(q>0){line.qty=q;line.qtySet=true;}
       }
       return line;
     });
@@ -3077,7 +3083,7 @@
     V.heard=false;V.partialText='';
     clearTimeout(V.previewTimer);
     V.phase = 'listen'; V.live = ''; V.err = ''; V.mode = '';
-    if(V.inline && $('[data-live-mic]',V.el))vPaintStatus();else vDraw();
+    V.lstart=Date.now();if(V.inline && V.el && V.el.firstChild)vPaintStatus();else vDraw();
     V.silence=setTimeout(()=>{if(V.phase==='listen'){vCancel();vEvent('error',6);}},30000);
     if (hasNativeVoice()) { N.voiceStart(vLang, t(V.forSearch?'Search products':'Say the customer and the products')); V.timer = setTimeout(() => { if (V.phase === 'listen' && !V.mode) vEvent('error', -2); }, 9000); return; }
     if (WebSR) {
@@ -3124,13 +3130,16 @@
       const code=+data;
       // the mic stays on until it is tapped off: silence, a cut-off, a busy recogniser or a lost connection just listens again
       if(V.inline&&V.continue&&V.mode!=='dialog'&&!document.hidden&&code!==-1&&code!==-3&&code!==9) {
-        V.retries=(V.retries||0)+1;
+        // a quiet room ends a listen after some seconds (fine, listen again); a mic that fails at once backs off and stops after a while
+        const fast=Date.now()-(V.lstart||0)<1500;
+        V.retries=fast?(V.retries||0)+1:0;
         const net=code===1||code===2||code===4;
-        if(code===-2&&(V.noStart=(V.noStart||0)+1)>4){V.continue=false;}
+        if((code===-2&&(V.noStart=(V.noStart||0)+1)>4)||V.retries>14){V.continue=false;V.retries=0;}
         else {
           V.phase='review';V.live='';V.web=null;
-          V.wait=net?t('No internet. Trying again…'):code===3||code===8||code===-2?t('Getting ready…'):'';
-          vPaintStatus();vResume(net?2500:code===3||code===8?900:code===-2?700:250);return;
+          V.wait=net?t('No internet. Trying again…'):code===3||code===8||code===-2||V.retries>2?t('Getting ready…'):'';
+          const back=V.retries>1?Math.min(5000,250*Math.pow(2,V.retries-1)):0;
+          vPaintStatus();vResume(Math.max(back,net?2500:code===3||code===8?900:code===-2?700:250));return;
         }
       }
       V.wait='';
@@ -3267,7 +3276,7 @@
     V.el.addEventListener('keydown',e=>{
       if(e.key!=='Enter')return;
       const q=e.target.closest('.vp-qty');if(q){e.preventDefault();const b=$('[data-vadd]',q.closest('.vp-row'));if(b)b.click();return;}
-      if(e.target.matches('[data-name-search]')){e.preventDefault();const b=$('[data-person],[data-vtyped]',V.el);if(b)b.click();}
+      if(e.target.matches('[data-name-search]')){e.preventDefault();const b=$('[data-name-list] [data-person]',V.el)||$('[data-person]',V.el)||$('[data-vtyped]',V.el);if(b)b.click();}
     });
     V.el.addEventListener('change',e=>{
       const q=e.target.closest('[data-vq]');
@@ -3311,7 +3320,7 @@
   /* The order form stays pinned at the top while products are browsed below it.
      Unclear speech is simply ignored: no "not found" cards, no history. The mic lives in the bottom bar. */
   const vOk = () => V.lines.filter(l => !l.miss);
-  const vBrowse = l => !!(l.group || l.wheel || l.flip);
+  const vBrowse = l => !!(l.group || l.wheel || l.flip || (l.miss && l.choices && l.choices.length > 2));   // a range ("tile leveling") stays open to add several
   function vPanel() {
     const ok = vOk(), count = ok.length, choosing = V.lines.filter(l => l.miss && l.choices);
     const head = '<div class="vp-head"><div><small>' + esc(BR.name) + '</small><b>' + esc(t('Order form')) + ' <span>' + nfmt(count) + '</span></b></div>' +
@@ -3367,7 +3376,7 @@
     nl.qty = Math.max(1, Math.min(99999, Math.round(qty || (l.qtySet ? l.qty : (l.seg && l.seg.qty > 0 ? l.seg.qty : 1)))));
     nl.qtySet = true;
     const same = isB(o) && nl.row > -1 && vOk().find(x => x.o === o && x.row === nl.row);
-    if (same) { same.qty = Math.min(99999, same.qty + nl.qty); V.fresh = new Set([same.id]); }
+    if (same) { same.qty = Math.min(99999, same.qty + nl.qty); V.fresh = new Set([same.id]); if (!vBrowse(l)) { V.lines.splice(V.lines.indexOf(l), 1); if (V.focusLine === l.id) V.focusLine = null; } }
     else {
       if (vBrowse(l)) V.lines.splice(V.lines.indexOf(l), 0, nl);   // the range stays open under the order
       else { V.lines[V.lines.indexOf(l)] = nl; if (V.focusLine === l.id) V.focusLine = null; }
@@ -3486,7 +3495,9 @@
       // keep a box being typed in (a quantity, a customer name) while speech redraws the panel
       const ae=document.activeElement, keep=ae&&V.el.contains(ae)&&ae.tagName==='INPUT'?{sel:ae.matches('[data-name-search]')?'[data-name-search]':ae.closest('[data-vrowk]')?'[data-vrowk="'+ae.closest('[data-vrowk]').dataset.vrowk+'"] input':ae.closest('[data-vq]')?'[data-vq="'+ae.closest('[data-vq]').dataset.vq+'"] input':'',v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;
       const y=V.home?V.home.scrollTop:0;
-      V.el.innerHTML=vPanel();wirePhotos(V.el);vPaintStatus();if(V.editingName)vRenderNames();
+      const typed={};$$('[data-vrowk] .vp-qty',V.el).forEach(n=>{if(n.value)typed[n.closest('[data-vrowk]').dataset.vrowk]=n.value;});
+      V.el.innerHTML=vPanel();wirePhotos(V.el);vPaintStatus();if(V.editingName)vRenderNames();V.fresh=null;
+      Object.keys(typed).forEach(k=>{const n=$('[data-vrowk="'+k+'"] .vp-qty',V.el);if(n&&!n.value)n.value=typed[k];});
       if(V.home&&V.home.scrollTop!==y)V.home.scrollTop=y;
       if(keep&&keep.sel){const n=$(keep.sel,V.el);if(n){if(!n.closest('[data-vq]'))n.value=keep.v;try{n.focus({preventScroll:true});n.setSelectionRange(keep.a,keep.b);}catch(e){}}}
       return;
@@ -3582,7 +3593,7 @@
     const add=tg.closest('[data-vadd]');
     if(add){
       const [lid,k,j]=add.dataset.vadd.split('|'),l=L(lid);if(!l)return;
-      const q=$('.vp-qty',add.closest('.vp-row')),n=q?qtyIn(q.value):null;
+      const q=$('.vp-qty',add.closest('.vp-row')),n=q?qtyIn(q.value):null;if(q)q.value='';
       vAddFrom(l,+k,+j,n&&n>0?n:null);vDraw();return;
     }
     if(tg.closest('.vp-qty'))return;
@@ -3650,7 +3661,7 @@
     if (!V.lines.length && !V.cust) { V.utts=[];V.last='';vDraw();return; }
     const b = $('[data-v=clear]', V.el);
     if (b && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.lastChild.textContent = t('Tap again to clear'); b.classList.add('is-warn'); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.lastChild.textContent = t('Start over'); b.classList.remove('is-warn'); } }, 2500); return; }
-    vPause();V.lines = []; V.utts = []; V.cust = null; V.last='';V.editingName=false;V.focusLine=null;buzz();V.continue=true;V.el.innerHTML='';vListen();
+    const was=V.continue;vPause();V.lines = []; V.utts = []; V.cust = null; V.last='';V.editingName=false;V.focusLine=null;buzz();V.el.innerHTML='';if(was){V.continue=true;vListen();}else vDraw();
   }
   // the picker the product page uses, for the rare Fakhri Tools choices the voice list does not show (pair sizes, length, specs)
   function vMore(l) {
@@ -3669,7 +3680,6 @@
     const wait=V.lines.find(l=>l.miss&&!vBrowse(l)&&l.choices&&l.choices.length);
     if(wait){V.focusLine=wait.id;vDraw();const c=$('[data-vl="'+wait.id+'"]',V.el);if(c)vReveal(c);toast(t('Choose which “{n}”, or close it',{n:wait.heard}));return;}
     if(!vOk().length)return;
-    if(V.inline)vPause();
     if(lines.length && V.cust && V.cust.pick && cust.name && cust.name!==V.cust.pick.name && !window.confirm(t('Add these items to the current cart and change its customer?')))return;
     const ok = V.lines.filter(l => !l.miss);
     const miss = ok.find(l => isB(l.o) && l.o.r.length > 1 && l.row < 0);
@@ -3678,6 +3688,7 @@
       if (c) { c.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); c.classList.remove('is-shake'); void c.offsetWidth; c.classList.add('is-shake'); }
       buzz(); toast(t('Choose a size for {p}', { p: pName(miss.o) })); return;
     }
+    if(V.inline)vPause();
     ok.forEach(l => {
       if (isB(l.o)) { const j = l.o.r.length === 1 ? 0 : l.row; setRowQty(l.o, j, qtyOf(l.o, j) + l.qty); }
       else addFk(l.o, { s: l.pick.s === '?' && !l.o.size ? '' : l.pick.s, sp: l.pick.sp, mt: l.pick.mt }, l.qty);
