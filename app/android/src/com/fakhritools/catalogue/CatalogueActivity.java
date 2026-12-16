@@ -549,7 +549,8 @@ public class CatalogueActivity extends Activity {
     static final int REQ_VOICE = 43, PERM_MIC = 44;
     android.speech.SpeechRecognizer rec = null;
     String voiceLang = "en-IN", voicePrompt = "";
-    boolean voiceBusy = false;
+    boolean voiceBusy = false, waitingForMic = false;
+    boolean autoSpeech = true;   // Android 14+: let the recogniser switch between English, Hindi, Urdu and Arabic on its own
 
     void voiceEv(String type, String data) {
         final String js = "window.FT_VOICE_EV && window.FT_VOICE_EV(" + JSONObject.quote(type) + "," + (data == null ? "null" : data) + ")";
@@ -560,13 +561,16 @@ public class CatalogueActivity extends Activity {
         Intent i = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, voiceLang);
-        i.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, voiceLang);
+        if (Build.VERSION.SDK_INT >= 34 && autoSpeech && live) {
+            i.putExtra("android.speech.extra.ENABLE_LANGUAGE_SWITCH", "balanced");
+            i.putStringArrayListExtra("android.speech.extra.LANGUAGE_SWITCH_ALLOWED_LANGUAGES", new java.util.ArrayList<String>(java.util.Arrays.asList("en-IN", "en-US", "hi-IN", "ur-PK", "ar-AE", "ar-SA")));
+        }
         i.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
         i.putExtra(android.speech.RecognizerIntent.EXTRA_PARTIAL_RESULTS, live);
         i.putExtra(android.speech.RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
         // a salesman pauses between items: wait a little longer before deciding they have finished
-        i.putExtra(android.speech.RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L);
-        i.putExtra(android.speech.RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1200L);
+        i.putExtra(android.speech.RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 900L);
         if (!live && voicePrompt != null && voicePrompt.length() > 0) i.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, voicePrompt);
         return i;
     }
@@ -580,6 +584,7 @@ public class CatalogueActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             // always ask: when the person chose "don't ask again" the phone says no at once, and the answer below opens the phone's own window
             voiceEv("perm", null);
+            waitingForMic = true;
             requestPermissions(new String[] { android.Manifest.permission.RECORD_AUDIO }, PERM_MIC);
             return;
         }
@@ -589,7 +594,8 @@ public class CatalogueActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         super.onRequestPermissionsResult(req, perms, res);
-        if (req != PERM_MIC) return;
+        if (req != PERM_MIC || !waitingForMic) return;
+        waitingForMic = false;
         if (res != null && res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) voiceListen(); else voiceDialog();
     }
 
@@ -608,7 +614,7 @@ public class CatalogueActivity extends Activity {
         catch (Throwable e) { voiceEv("error", "-1"); }
     }
 
-    void voiceCancel() { voiceBusy = false; try { if (rec != null) rec.cancel(); } catch (Throwable e) { /* gone */ } }
+    void voiceCancel() { waitingForMic = false; voiceBusy = false; try { if (rec != null) rec.cancel(); } catch (Throwable e) { /* gone */ } }
     void voiceKill() { voiceBusy = false; try { if (rec != null) rec.destroy(); } catch (Throwable e) { /* gone */ } rec = null; }
 
     static String voiceList(java.util.List<String> r) {
@@ -630,6 +636,7 @@ public class CatalogueActivity extends Activity {
             if (old()) return;
             boolean was = voiceBusy; voiceBusy = false;
             // no permission after all, or this language is not on the phone: the phone's own window can still do it
+            if ((err == 12 || err == 13) && autoSpeech && Build.VERSION.SDK_INT >= 34) { autoSpeech = false; voiceKill(); voiceListen(); return; }   // the language-switch extra is not supported here: listen again without it
             if (err == 9 || err == 12 || err == 13) { voiceKill(); voiceDialog(); return; }
             if (err == 8 || err == 5 || err == 10 || err == 11) voiceKill();   // busy, broken or cut off: start fresh next time
             if (was || err != 5) voiceEv("error", String.valueOf(err));

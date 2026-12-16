@@ -143,6 +143,8 @@
   let lang = store.get('app-lang', 'en') === 'ar' ? 'ar' : 'en';
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const AR = {
+    'Cart only':'السلة فقط','Say the customer and the products, or tap a product below.':'قل اسم العميل والمنتجات، أو اضغط على منتج بالأسفل.','Say it, choose or type':'قله أو اختره أو اكتبه','Change':'تغيير','Choose from list':'اختر من القائمة','Customer name':'اسم العميل','Tap or say a product':'اضغط أو قل اسم المنتج','Tap here to close':'اضغط هنا للإغلاق','Tap the card to close':'اضغط على البطاقة للإغلاق','Qty':'الكمية','{n} on the order':'{n} في الطلب','Added':'تمت الإضافة','from':'من','Stop listening':'إيقاف الاستماع','Start listening':'بدء الاستماع','Listening…':'أسمعك…','Getting ready…':'جارٍ التجهيز…','Mic off · tap to talk':'المايك متوقف · اضغط للتحدث','No internet. Trying again…':'لا يوجد إنترنت. نحاول مرة ثانية…','Choose the customer first':'اختر العميل أولاً','Choose which “{n}”, or close it':'اختر أي “{n}” أو أغلقه','{n} sizes cost {a}. Say which one.':'{n} مقاسات بسعر {a}. قل أي واحد.','No size costs {a} here':'لا يوجد مقاس بسعر {a} هنا','There are only {n}':'يوجد {n} فقط','Say which size: first, second… or the price':'قل أي مقاس: الأول، الثاني… أو السعر','{n} products cost {a}. Say which one.':'{n} منتجات بسعر {a}. قل أي واحد.','Nothing here costs {a}':'لا شيء هنا بسعر {a}',
+    'Add these items to the current cart and change its customer?':'إضافة المنتجات إلى السلة الحالية وتغيير العميل؟', 'Tap to speak':'اضغط للتحدث', 'Order form':'نموذج طلب','Customer or product':'العميل أو المنتج','Type':'كتابة','Already in cart':'في السلة مسبقاً','Choose a product':'اختر منتجاً','Castor wheels':'عجلات','No match. Try a different size or colour.':'لا توجد نتيجة. جرّب مقاساً أو لوناً آخر.', 'Finish choosing each item first':'اختر كل منتج أولاً','Say a customer or tap to choose':'قل اسم العميل أو اضغط لاختياره','Change customer':'تغيير العميل','Choose another':'اختر غيره','Search products':'ابحث عن المنتجات','Listening':'جارٍ الاستماع',
     "Order by voice": "اطلب بالصوت", "Change size": "غيّر المقاس", "Search by voice": "ابحث بالصوت", "Speak": "تكلّم", "Try again": "حاول مرة ثانية", "Is it one of these?": "هل هو واحد من هذه؟", "Or": "أو", "Fix what was heard": "صحّح ما سُمع", "Type the order": "اكتب الطلب", "Speak instead": "تكلّم بدل الكتابة", "Done": "تم", "Edit": "تعديل", "Start over": "ابدأ من جديد", "Say the customer and the products": "قل اسم العميل والمنتجات", "Got it, one moment…": "تمام، لحظة…", "Didn't catch that. Tap the mic and speak again, a little closer.": "ما سمعنا جيداً. اضغط المايك وتكلّم مرة ثانية وقرّب الهاتف.", "Voice typing needs the internet. Check the connection and try again.": "الكتابة بالصوت تحتاج إنترنت. تأكد من الاتصال وحاول مرة ثانية.", "The microphone is busy. Close any call or recording and try again.": "المايك مشغول. أغلق أي مكالمة أو تسجيل وحاول مرة ثانية.", "This phone has no voice typing. Turn on Google voice typing, or type the order instead.": "هذا الهاتف ما فيه كتابة بالصوت. شغّل الكتابة الصوتية من Google أو اكتب الطلب.", "Voice typing didn't start. Try again, or type the order instead.": "الكتابة بالصوت ما اشتغلت. حاول مرة ثانية أو اكتب الطلب.", "Allow the microphone to order by voice.": "اسمح باستخدام المايك للطلب بالصوت.", "Voice typing stopped. Tap the mic and try again.": "توقفت الكتابة بالصوت. اضغط المايك وحاول مرة ثانية.", "Tap the mic and say the order": "اضغط المايك وقل الطلب", "Allow the microphone, then speak": "اسمح بالمايك ثم تكلّم", "Speak in the window that opened": "تكلّم في النافذة التي فُتحت", "Listening… speak now": "أسمعك… تكلّم الآن", "Starting the microphone…": "تشغيل المايك…", "{n} on the list": "{n} في القائمة", "Say the customer first, then each product with its size and quantity.": "قل اسم العميل أولاً، ثم كل منتج مع مقاسه وكميته.", "Done speaking": "انتهيت من الكلام", "Type it instead": "اكتبه بدل ذلك", "e.g. Al Meydan, 2 pipe wrench 18 inch and 5 SGS1010": "مثال: الميدان، 2 مفتاح بايب 18 إنش و 5 SGS1010", "Separate products with \"and\" or a comma.": "افصل بين المنتجات بـ \"و\" أو بفاصلة.", "Find products": "ابحث عن المنتجات", "Not found": "غير موجود", "Did you mean": "هل تقصد", "Search for it": "ابحث عنه", "Which one?": "أي واحد؟", "Choose a size": "اختر المقاس", "Size to confirm": "المقاس يحتاج تأكيد", "More choices": "خيارات أكثر", "Heard": "سمعنا", "Add the customer: tap the mic and say the name": "أضف العميل: اضغط المايك وقل الاسم", "Which customer?": "أي عميل؟", "Use “{n}”": "استخدم “{n}”", "Check the order": "راجع الطلب", "No products yet. Tap Speak more and say them.": "لا توجد منتجات بعد. اضغط تكلّم أكثر وقلها.", "Speak more": "تكلّم أكثر", "Make order form ({n})": "اعمل نموذج الطلب ({n})", "Make order form": "اعمل نموذج الطلب", "Only add to the cart": "أضف إلى السلة فقط", "{n} still need a size": "{n} تحتاج مقاس", "Type the order first": "اكتب الطلب أولاً", "Tap again to clear": "اضغط مرة ثانية للمسح", "Choose a size for {p}": "اختر مقاس {p}", "{n} added. Check the order form, then send it.": "تمت إضافة {n}. راجع نموذج الطلب ثم أرسله.", "{n} added to the cart": "تمت إضافة {n} إلى السلة",
     "A photo of the transfer slip (optional)": "صورة إيصال التحويل (اختياري)", "All in Tally": "الكل مسجّل في تالي", "Anything the office should know": "أي شيء يجب أن يعرفه المكتب", "Back to the customer": "العودة إلى العميل", "Balance after this payment": "الرصيد بعد هذه الدفعة", "Balance now {a}": "الرصيد الآن {a}", "Bank": "البنك", "Bills paid": "الفواتير المدفوعة", "Cheque date": "تاريخ الشيك", "Cheque no.": "رقم الشيك", "Choose full or part payment.": "اختر دفعة كاملة أو جزئية.", "Choose how they paid.": "اختر طريقة الدفع.", "Collected": "تم التحصيل", "Collection report": "تقرير التحصيل", "Could not make the receipt. Try again.": "تعذّر إعداد الإيصال. حاول مرة أخرى.", "Could not make the report. Try again.": "تعذّر إعداد التقرير. حاول مرة أخرى.", "Date": "التاريخ", "Day report": "تقرير اليوم", "Delete this payment": "حذف هذه الدفعة", "Delete this payment?": "حذف هذه الدفعة؟", "Full amount": "المبلغ كاملاً", "Hold the phone flat over it, in good light": "ثبّت الهاتف فوقه في إضاءة جيدة", "How did they pay?": "كيف دفعوا؟", "How much?": "كم المبلغ؟", "In Tally": "في تالي", "Making the receipt…": "جارٍ إعداد الإيصال…", "Making the report…": "جارٍ إعداد التقرير…", "No bill ticked: the payment goes to the oldest bills first.": "لم تحدد فاتورة: تُخصم الدفعة من أقدم الفواتير أولاً.", "No payments yet": "لا توجد دفعات بعد", "Not in Tally yet": "لم تُسجّل في تالي بعد", "Oldest bill": "أقدم فاتورة", "Only if it was saved by mistake. The balance goes back up by {a}.": "فقط إذا حُفظت بالخطأ. سيرتفع الرصيد مرة أخرى بمقدار {a}.", "Open a customer, tick the bills they paid and tap Record payment.": "افتح عميلاً، حدد الفواتير المدفوعة واضغط تسجيل دفعة.", "Paid by": "طريقة الدفع", "Part payment": "دفعة جزئية", "Payment deleted": "تم حذف الدفعة", "Payment receipt": "إيصال دفع", "Payment saved": "تم حفظ الدفعة", "Payments collected": "الدفعات المحصّلة", "Post-dated cheque: it can be cashed from {d}": "شيك مؤجل: يمكن صرفه من {d}", "Put the date written on the cheque.": "أدخل التاريخ المكتوب على الشيك.", "Receipt": "إيصال", "Receipt copied": "تم نسخ الإيصال", "Receipt for the customer": "إيصال للعميل", "Receipt ready": "الإيصال جاهز", "Receipt {n}": "إيصال {n}", "Received by": "استلمها", "Received from": "استُلم من", "Record a payment": "تسجيل دفعة", "Record payment": "تسجيل دفعة", "Report ready": "التقرير جاهز", "Save payment": "حفظ الدفعة", "Saved on this phone. Send the report to the office so they can post them in Tally.": "محفوظة على هذا الهاتف. أرسل التقرير إلى المكتب ليسجلوها في تالي.", "Send receipt on WhatsApp": "إرسال الإيصال عبر واتساب", "Send report to the office": "إرسال التقرير إلى المكتب", "Start typing the bank": "ابدأ بكتابة اسم البنك", "Take a photo of the cheque, or type its number.": "صوّر الشيك أو اكتب رقمه.", "Take again": "إعادة التصوير", "That is more than the ticked bills ({a}). Tick more bills first.": "هذا أكثر من الفواتير المحددة ({a}). حدد فواتير أكثر أولاً.", "The cheque": "الشيك", "The phone is full. Delete old payments, then try again.": "ذاكرة الهاتف ممتلئة. احذف دفعات قديمة ثم حاول مرة أخرى.", "The transfer": "التحويل", "Tick the bills they are paying, then tap Record payment.": "حدد الفواتير التي يدفعونها، ثم اضغط تسجيل دفعة.", "Transfer ref.": "مرجع التحويل", "Transfer reference (optional)": "مرجع التحويل (اختياري)", "Type how much": "اكتب المبلغ", "Type the amount they paid.": "اكتب المبلغ المدفوع.", "Type the details as well, or instead of the photo": "اكتب التفاصيل أيضاً، أو بدلاً من الصورة", "Whole balance": "الرصيد كاملاً", "Write who received the payment.": "اكتب اسم من استلم الدفعة.", "Your name": "اسمك", "or choose a photo from the gallery": "أو اختر صورة من المعرض", "part payment": "دفعة جزئية", "ticked": "محددة", "{a} collected": "تم تحصيل {a}", "{a} collected by you, not in Tally yet": "حصّلت {a}، لم تُسجّل في تالي بعد", "{a} not in Tally yet": "{a} لم تُسجّل في تالي بعد", "{a} still due": "يتبقى {a}", "{a} will still be due": "سيتبقى {a}", "{n} oldest bills": "أقدم {n} فواتير", "1 payment": "دفعة واحدة", "{n} payments": "{n} دفعات", "Notes and coins": "أوراق وعملات", "Photo or details": "صورة أو تفاصيل", "To our account": "إلى حسابنا", "Adjust the corners": "اضبط الزوايا", "Black & white": "أبيض وأسود", "Check it is clear": "تأكد أنه واضح", "Drag the green dots to the corners of the cheque": "اسحب النقاط الخضراء إلى زوايا الشيك", "Find edges": "إيجاد الحواف", "Next": "التالي", "Original": "الأصلي", "Turn": "تدوير", "Use it": "استخدمها", "Whole photo": "الصورة كاملة", "Scan the cheque": "مسح الشيك", "Scan the slip": "مسح الإيصال",
     "Balances": "الأرصدة", "Emirate": "الإمارة", "All emirates": "كل الإمارات", "owes {a}": "عليه {a}", "advance {a}": "دفعة مقدمة {a}", "nothing due": "لا شيء مستحق", "Nothing due": "لا شيء مستحق", "{a} overdue": "{a} متأخر", "Balance as of {d}": "الرصيد بتاريخ {d}", "Balance due": "الرصيد المستحق", "Advance with us": "دفعة مقدمة لدينا", "Overdue": "متأخر", "As of {d}": "بتاريخ {d}", "None": "لا يوجد", "Oldest unpaid bill": "أقدم فاتورة غير مدفوعة", "{n} days": "{n} يوم", "Unpaid bills": "فواتير غير مدفوعة", "As of": "بتاريخ", "Copy balance": "نسخ الرصيد", "Balance copied": "تم نسخ الرصيد", "No balances yet": "لا توجد أرصدة بعد", "The office loads them from Tally. Once they are in, every customer's balance shows here.": "يحمّلها المكتب من تالي. بعدها يظهر هنا رصيد كل عميل.", "Owe us": "عليهم مبالغ", "Advance": "دفعة مقدمة", "oldest {n} days": "الأقدم {n} يوم", "Paid in advance": "مدفوع مقدماً", "Not overdue": "غير متأخر", "advance": "مقدماً", "Search to find the rest": "ابحث لإيجاد البقية", "No customer found": "لم يتم العثور على عميل", "Try part of the name.": "جرّب جزءاً من الاسم.", "From Tally, as of {d}": "من تالي، بتاريخ {d}", "{n} days old": "عمرها {n} يوم", "To collect": "للتحصيل", "A to Z": "أ إلى ي", "Biggest first": "الأكبر أولاً", "1 customer": "عميل واحد", "{n} customers": "{n} عملاء", "1 bill": "فاتورة واحدة", "{n} bills": "{n} فواتير", "days": "يوم", "Statement of account": "كشف حساب", "Due for {m}": "المستحق عن {m}", "Whole account": "الحساب كاملاً", "Making the statement…": "جارٍ إعداد الكشف…", "Statement ready": "الكشف جاهز", "Could not make the statement. Try again.": "تعذّر إعداد الكشف. حاول مرة أخرى.", "Total for {m}": "إجمالي {m}", "Statement for {m}": "كشف حساب {m}", "Statement, all unpaid bills": "كشف حساب، كل الفواتير غير المدفوعة", "All months": "كل الأشهر", "Send statement on WhatsApp": "إرسال الكشف عبر واتساب", "View PDF": "عرض PDF", "Share PDF": "مشاركة PDF", "Copy text": "نسخ النص", "Or send it as a WhatsApp message": "أو أرسله كرسالة واتساب", "credit": "دائن", "due {d}": "يستحق {d}", "Date · Bill no.": "التاريخ · رقم الفاتورة", "Age": "العمر", "Amount": "المبلغ", "Newest first": "الأحدث أولاً", "Unpaid by age, in days": "غير المدفوع حسب العمر، بالأيام", "Oldest first": "الأقدم أولاً", "Unpaid for more than 60 days": "غير مدفوع لأكثر من 60 يوماً",
@@ -152,7 +154,7 @@
     'Search products or sizes': 'ابحث عن منتج أو مقاس',
     'Branch': 'الفرع', 'Language': 'اللغة', 'Look': 'المظهر', 'Light': 'فاتح', 'Dark': 'داكن', 'Which branch are you from?': 'من أي فرع أنت؟',
     'You can change it later in Settings.': 'يمكنك تغييره لاحقًا من الإعدادات.',
-    'Switch to {b}?': 'التبديل إلى {b}؟', 'Switch': 'تبديل', 'Cancel': 'إلغاء', 'Current branch': 'الفرع الحالي',
+    'Cancel': 'إلغاء', 'Current branch': 'الفرع الحالي',
     'The app icon, name, colours and order form change to {b}. Each branch keeps its own cart and orders.': 'تتغير أيقونة التطبيق واسمه وألوانه ونموذج الطلب إلى {b}. يحتفظ كل فرع بسلته وطلباته.',
     '{n} sizes': '{n} مقاسات', '1 size': 'مقاس واحد', '{n} products': '{n} منتج', '1 product': 'منتج واحد',
     '{n} items': '{n} أصناف', '1 item': 'صنف واحد', '{n} pcs': '{n} قطعة', '{n} orders': '{n} طلبات', '1 order': 'طلب واحد',
@@ -217,8 +219,7 @@
   const BAR_ = RAR.dict || {}, SPECW = RAR.spec || {};
   const BLOW = {}; Object.keys(BAR_).forEach(k => { BLOW[k.toLowerCase()] = BAR_[k]; });
   // screen words: t('Search {n} products', { n: 597 })
-  // the mic in a search box: on Home it starts a voice order, on the search page it types what is said
-  function micBtn(kind) { return window.FT_VOICE_TEXT && (!kind || (N && N.voiceStart) || window.SpeechRecognition || window.webkitSpeechRecognition) ? '<span class="sbmic" role="button" data-voice="' + (kind || 'order') + '" aria-label="' + esc(t(kind ? 'Search by voice' : 'Order by voice')) + '">' + I.mic + '</span>' : ''; }
+  function micBtn() { return window.FT_VOICE_TEXT ? '<span class="sbmic" role="button" data-voice="search" aria-label="' + esc(t('Search by voice')) + '">' + I.mic + '</span>' : ''; }
   const t = (s, v) => { let x = lang === 'ar' ? (AR[s] || BAR_[s] || s) : s; if (v) Object.keys(v).forEach(k => { x = x.split('{' + k + '}').join(v[k]); }); return x; };
   window.FT_T = s => t(s);   // the cheque scanner's words
   // Bait Al Maqdis names and sizes in Arabic from their own word list (only used on their products; Fakhri Tools names stay as written)
@@ -278,12 +279,26 @@
     return '<button class="bcard bcard--' + id + (on ? ' is-on' : '') + '" data-brand="' + id + '"><span class="bcard__logo"><img src="' + esc(b.logo) + '" alt=""></span>' +
       '<span class="bcard__t"><b>' + esc(b.name) + '</b><span>' + esc(b.where) + '</span></span>' + (on ? '<i class="bcard__on">' + I.check + '</i>' : '<i class="bcard__go">' + I.chev + '</i>') + '</button>';
   }
+  let switchingShop = false;
   function setBrand(id) {
+    if (switchingShop || !BRANDS[id] || id === brandId) return;
+    switchingShop = true;
     store.set('app-brand', id);
     try { if (N && N.setBrand) N.setBrand(id); } catch (e) {}
     try { sessionStorage.removeItem('ft-routes'); } catch (e) {}
-    $('#stage').style.opacity = 0;
-    setTimeout(() => location.reload(), N ? 250 : 60);
+    // Android applies the icon and shop preference on the UI thread.
+    // Reload as soon as it acknowledges the choice, without a fixed pause.
+    let frames = 0;
+    function reopen() {
+      try {
+        if (N && N.brand && N.setBrand && N.brand() !== id && ++frames < 20) {
+          requestAnimationFrame(reopen);
+          return;
+        }
+      } catch (e) {}
+      location.reload();
+    }
+    requestAnimationFrame(reopen);
   }
   if (!brandId) {
     const f = h('<div id="first"><div class="first__in"><h1>' + esc(t('Which branch are you from?')) + '</h1><p>' + esc(t('You can change it later in Settings.')) + '</p>' +
@@ -645,7 +660,7 @@
     const r = o.r[j], q = qtyOf(o, j);
     return '<div class="row' + (q ? ' is-in' : '') + '" data-row="' + o.id + '|' + j + '"><div class="row__l"><b>' + bd(ts(r[1]) || r[0]) + '</b>' + (r[1] && r[0] ? '<small>' + bd(r[0]) + '</small>' : '') + '</div>' +
       '<div class="row__r"><span class="row__p">' + (r[2] != null ? money(r[2]) : '<em>' + esc(t('On request')) + '</em>') + '</span>' +
-      (q ? stepper(q) : '<button class="radd" data-radd>+ ' + esc(t('Add')) + '</button>') + '</div></div>';
+      (q ? stepper(q) : '<span class="raddw"><input class="rqty" inputmode="numeric" pattern="[0-9]*" placeholder="' + esc(t('Qty')) + '" aria-label="' + esc(t('Quantity')) + '"><button class="radd" data-radd>+ ' + esc(t('Add')) + '</button></span>') + '</div></div>';
   }
   const qtyTag = o => { const q = qtyAll(o); return '<span class="qtag"' + (q ? '' : ' hidden') + '>' + (q ? esc(nfmt(q) + ' ' + t('in cart')) : '') + '</span>'; };
   // the card in a category: the front shows the product, a tap flips it over to every size with its price
@@ -656,7 +671,7 @@
         '<div class="face face--front" data-flip role="button" tabindex="0">' + photo(o.img, o.n) + qtyTag(o) + '<i class="selbox" aria-hidden="true">' + I.check + '</i>' +
           '<div class="face__t"><b>' + name + '</b><span class="face__s">' + bd(sizesLine(o)) + '</span>' + priceLine(o) + '</div>' +
           '<i class="flipi" aria-hidden="true">' + I.flip + '</i></div>' +
-        '<div class="face face--back"><div class="back__h" data-flip><b>' + name + '</b><button class="flipi flipi--share" data-share1="' + o.id + '" aria-label="' + esc(t('Share')) + '">' + I.share + '</button><i class="flipi flipi--back">' + I.flip + '</i></div>' +
+        '<div class="face face--back"><div class="back__h" data-flip><b>' + name + '</b><small class="back__close">' + esc(t('Tap the card to close')) + '</small><button class="flipi flipi--share" data-share1="' + o.id + '" aria-label="' + esc(t('Share')) + '">' + I.share + '</button><i class="flipi flipi--back">' + I.flip + '</i></div>' +
           '<div class="rows">' + o.r.map((r, j) => rowHTML(o, j)).join('') + '</div>' +
           (o.spec.length ? '<button class="specbtn" data-spec="' + o.id + '">' + I.zoom + esc(t('Spec sheet')) + '</button>' : '') +
         '</div>' +
@@ -691,22 +706,31 @@
   document.addEventListener('click', e => {
     const row = e.target.closest('[data-row]'); if (!row) return;
     const [id, j] = row.dataset.row.split('|'), o = byId.get(id); if (!o) return;
-    if (e.target.closest('[data-radd]')) { e.stopPropagation(); setRowQty(o, +j, 1); flyToCart($('.ph img.is-in', row.closest('[data-item]') || document.body)); toast(t('Added to the cart'), t('Open cart'), () => switchTab('cart')); return; }
+    if (e.target.closest('[data-radd]')) { e.stopPropagation(); const qi = $('.rqty', row), want = qi ? qtyIn(qi.value) : null; setRowQty(o, +j, want && want > 0 ? Math.min(99999, want) : 1); flyToCart($('.ph img.is-in', row.closest('[data-item]') || document.body)); toast(t('Added to the cart'), t('Open cart'), () => switchTab('cart')); return; }
     const st = e.target.closest('[data-st]'); if (st) { e.stopPropagation(); buzz(); setRowQty(o, +j, qtyOf(o, +j) + +st.dataset.st); }
   });
   document.addEventListener('change', e => {
-    const row = e.target.closest('[data-row]'); if (!row || e.target.tagName !== 'INPUT') return;
+    const row = e.target.closest('[data-row]'); if (!row || e.target.tagName !== 'INPUT' || e.target.classList.contains('rqty')) return;
     const [id, j] = row.dataset.row.split('|'), o = byId.get(id), d = qtyIn(e.target.value);
     e.target.blur();
     if (o) setRowQty(o, +j, d != null ? d : qtyOf(o, +j));
   });
   document.addEventListener('focusin', e => { if (e.target.closest('.st') && e.target.tagName === 'INPUT') e.target.select(); });
+  // a typed quantity + Enter adds it
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('rqty')) { e.preventDefault(); const b = $('[data-radd]', e.target.closest('[data-row]')); if (b) b.click(); } });
 
+  // a turned card opens big, across the whole row, so its sizes, quantities and Add buttons are easy to press. One at a time.
   function flipTo(card, on) {
     if (on === card.classList.contains('is-flipped')) return;
     clearTimeout(card.__flat);
-    if (on) { card.classList.add('is-3d'); void card.offsetWidth; card.classList.add('is-flipped'); }
-    else { card.classList.remove('is-flipped'); card.__flat = setTimeout(() => { if (!card.classList.contains('is-flipped')) card.classList.remove('is-3d'); }, 650); }
+    if (on) {
+      const box = card.closest('.view') || document;
+      $$('.flip.is-flipped', box).forEach(c => { if (c !== card) flipTo(c, false); });
+      card.classList.add('is-flipped', 'is-big');
+      const sc = card.closest('.view');
+      // bring the open card in under the sticky bars (title, group chips)
+      if (sc) setTimeout(() => { const r = card.getBoundingClientRect(), vr = sc.getBoundingClientRect(); let cover = vr.top; $$('.bar,.chips', sc).forEach(x => { const cs = getComputedStyle(x); if (cs.position === 'sticky') cover = Math.max(cover, vr.top + (parseFloat(cs.top) || 0) + x.offsetHeight); }); if (r.top < cover + 8 || r.bottom > vr.bottom - 90) sc.scrollTo({ top: sc.scrollTop + r.top - cover - 10, behavior: reduce ? 'auto' : 'smooth' }); }, 40);
+    } else card.classList.remove('is-flipped', 'is-big');
   }
 
   /* ---- Fakhri Tools: a product card (tap = product page, + = add) ---- */
@@ -742,7 +766,7 @@
     '<i id="tabInk" style="width:' + (100 / TABS.length) + '%"></i></div>';
   const stacks = {}; TABS.forEach(tb => { stacks[tb] = []; });
   let tab = 'home', busy = false;
-  let vFab = () => {}, vOnClose = () => {}, vSearchFor = '';   // the voice mic button (set up further down) and a search to run that came from the voice list
+  let vDismiss = () => false, vFab = () => {}, vOnClose = () => {}, vSearchFor = '';   // the voice mic button (set up further down) and a search to run that came from the voice list
   const top = () => { const st = stacks[tab]; return st ? st[st.length - 1] : null; };
 
   function build(route) {
@@ -766,7 +790,7 @@
     wirePhotos(v.el);
     return v;
   }
-  function show(v, on) { v.el.style.visibility = on ? '' : 'hidden'; v.el.classList.toggle('is-under', !on); if (on && v.onShow) v.onShow(); if (!on && v.onHide) v.onHide(); if (on) vFab(); }
+  function show(v, on) { if(!on) vDismiss(v.el); v.el.style.visibility = on ? '' : 'hidden'; v.el.classList.toggle('is-under', !on); if (on && v.onShow) v.onShow(); if (!on && v.onHide) v.onHide(); if (on) vFab(); }
   const rtl = () => root.dir === 'rtl';
 
   let fromImg = null;   // the photo that was tapped, for the zoom-into-place animation
@@ -859,6 +883,7 @@
     if (!$('#zoom').hidden) { closeZoom(); return true; }
     if (!$('#sheet').hidden) { if (sheetBack) { const f = sheetBack; sheetBack = null; f(); } else closeSheet(); return true; }
     if (busy) return true;
+    if (vDismiss(top() && top().el)) return true;
     const fl = $('.flip.is-flipped', top() && top().el); if (fl) { flipTo(fl, false); return true; }
     if (selecting || SEL.size) { endSelect(); return true; }
     if (pop()) return true;
@@ -924,15 +949,12 @@
       '<em>' + esc(t('Open')) + I.chev + '</em></span>' + photo(c.tile, c.name) + '</button>';
     const tile = (c, i) => '<button class="btile tile" style="animation-delay:' + (Math.min(i, 12) * 30 + 120) + 'ms" data-cat data-go="c/' + c.id + '">' + photo(c.tile, c.name) +
       '<span class="btile__t"><b>' + esc(catLabel(c)) + '</b><span>' + esc(cnt(c.items.length, 'product')) + '</span></span></button>';
-    const covers = PDFS.filter(p => p.cover).slice(0, 3);
     const el = h('<section class="home home--rows">' +
       '<div class="home__top"><button class="ib ib--soft" data-go="settings" aria-label="' + esc(t('Settings')) + '">' + I.gear + '</button>' + langPill() + '</div>' +
       '<div class="bhero tile">' + heroLogo() +
         '<div class="bstats"><div><b>' + nfmt(P.length) + '</b><span>' + esc(t('Products')) + '</span></div><div><b>' + nfmt(CATS.length) + '</b><span>' + esc(t('Ranges')) + '</span></div><div><b>' + nfmt(parts) + '</b><span>' + esc(t('Part numbers')) + '</span></div></div></div>' +
       '<button class="searchbox searchbox--big" data-go="search">' + I.search + '<span>' + esc(t('Search {n} products', { n: nfmt(P.length) })) + '</span>' + micBtn() + '</button>' +
       (top.length ? '<h2 class="bh">' + esc(t('Top ranges')) + '</h2><div class="feat">' + top.map(feat).join('') + '</div>' : '') +
-      (PDFS.length ? '<button class="pdfpromo tile" data-tab="pdfs"><span class="pdfpromo__covers">' + (covers.length ? covers.map(p => '<img src="' + esc(p.cover) + '" alt="">').join('') : I.pdf) + '</span>' +
-        '<span class="pdfpromo__t"><b>' + esc(t('PDF catalogues')) + '</b><span>' + esc(t('{n} catalogues to open or send on WhatsApp', { n: nfmt(PDFS.length) })) + '</span></span>' + I.chev + '</button>' : '') +
       '<h2 class="bh">' + esc(t(top.length ? 'More ranges' : 'All categories')) + '<span>' + nfmt(rest.length) + '</span></h2>' +
       '<div class="bgrid">' + rest.map(tile).join('') + '</div>' +
       '<p class="foot">' + esc(BR.full) + (N && N.version ? '<br>' + esc(t('App version')) + ' ' + esc(N.version()) : '') + '</p>' +
@@ -993,8 +1015,9 @@
         if (card && !held) { const o = byId.get(card.dataset.item); if (o) { toggleSel(o); buzz(); } }
         held = false; return;
       }
-      const f = e.target.closest('[data-flip]');
-      if (f && !e.target.closest('[data-row]')) { const card = f.closest('.flip'); flipTo(card, !card.classList.contains('is-flipped')); buzz(); }
+      // a tap anywhere on a card turns it (the big card closes the same way), except on its buttons and boxes
+      const card = e.target.closest('.flip');
+      if (card && !e.target.closest('button,input,a,.st,[data-spec],[data-share1]')) { flipTo(card, !card.classList.contains('is-flipped')); buzz(); }
     });
     // a long press on a card starts choosing products to send, with that one chosen
     let held = false, hold = null, hx = 0, hy = 0;
@@ -1220,7 +1243,7 @@
       const q = inp.value.trim();
       clr.hidden = !q;
       if (!q) return idle();
-      let r = search(q), fz = false;
+      let r = search(q), fz = false; if (typeof window.FTVoiceSearch === 'function') r = window.FTVoiceSearch(q, r);
       if (!r.length) { r = fuzzy(q); fz = r.length > 0; }
       const toks = q.toLowerCase().split(/\s+/).filter(x => x.length > 0).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
       const rx = toks.length ? new RegExp('(' + toks.join('|') + ')', 'gi') : null;
@@ -1246,7 +1269,7 @@
     el.addEventListener('scroll', () => { if (document.activeElement === inp) inp.blur(); }, { passive: true });
     if (vSearchFor) { inp.value = vSearchFor; vSearchFor = ''; }
     run(false);
-    v.onShow = () => { if (!inp.value) setTimeout(() => inp.focus(), 360); };
+    v.onShow = () => { if (!inp.value) setTimeout(() => { if ($('#sheet').hidden && top() === v && !inp.value) inp.focus(); }, 360); };
     return v;
   }
 
@@ -1281,8 +1304,8 @@
     el.addEventListener('click', e => {
       const b = e.target.closest('[data-brand]');
       if (b && b.dataset.brand !== brandId) {
-        const to = BRANDS[b.dataset.brand];
-        confirmSheet(t('Switch to {b}?', { b: to.name }), t('The app icon, name, colours and order form change to {b}. Each branch keeps its own cart and orders.', { b: to.name }), t('Switch'), () => setBrand(to.id));
+        buzz();
+        setBrand(b.dataset.brand);
         return;
       }
       const l = e.target.closest('[data-setlang]'); if (l && l.dataset.setlang !== lang) setLang(l.dataset.setlang);
@@ -2405,9 +2428,8 @@
      shop's products, sizes and part numbers, and the customer to the shop's customer list. */
   const VT = window.FT_VOICE_TEXT || null;
   if (VT) (() => {
-  const VLANGS = [['en-IN', 'English'], ['hi-IN', 'हिन्दी'], ['ur-PK', 'اردو'], ['ar-AE', 'العربية']];
-  let vLang = store.get('voice-lang', '') || (lang === 'ar' ? 'ar-AE' : 'en-IN');
-  if (!VLANGS.some(x => x[0] === vLang)) vLang = 'en-IN';
+  const phoneLanguage=(navigator.language||'').split('-')[0];
+  let vLang=({hi:'hi-IN',ur:'ur-PK',ar:'ar-AE'})[phoneLanguage] || (lang==='ar'?'ar-AE':'en-IN');
   const vFold = w => /[؀-ۿ]/.test(w) ? VT.arFold(w) : w;
 
   /* ---- what the shop's products are called, word by word (made once, when the mic is first used) ---- */
@@ -2590,18 +2612,316 @@
   function vCustomers() {
     if (VCUST) return VCUST;
     const seen = new Map();
-    const add = (name, phone) => { name = String(name || '').trim(); if (!name) return; const k = name.toLowerCase(); if (!seen.has(k)) seen.set(k, { name, phone: phone || '' }); else if (phone && !seen.get(k).phone) seen.get(k).phone = phone; };
+    const add = (name, phone, region) => { name = String(name || '').trim(); if (!name) return; const k = name.toLowerCase(); if (!seen.has(k)) seen.set(k, { name, phone: phone || '' }); else if (phone && !seen.get(k).phone) seen.get(k).phone = phone; if(region) seen.get(k).region=region; };
     store.get(K.saved, []).forEach(c => add(c.name, c.phone));
     const CL = BR.clients && window[BR.clients] ? window[BR.clients] : null;
-    if (CL) CL.l.forEach(c => add(c[0]));
+    if (CL) CL.l.forEach(c => add(c[0], '', (CL.r||[])[c[1]]));
     BAL.forEach(b => add(b.n));
-    VCUST = [...seen.values()].map(c => {
+    VCUST = [...seen.values()].map((c,index) => {
       const all = c.name.toLowerCase().replace(/[^a-z0-9؀-ۿ ]+/g, ' ').split(/\s+/).filter(Boolean);
       const key = all.filter(w => !CGEN.has(w) && w.length > 1);
-      return Object.assign(c, { key: key.length ? key : all, sk: (key.length ? key : all).map(VT.skel) });
+      const identity=vIdentity(VT.tokens(c.name)); return Object.assign(c, { identity, index, plain:identity.join(''), heads:identity.map((w,i)=>vSounds(identity.slice(0,i+1))), sound:vSounds(identity), key: key.length ? key : all, sk: (key.length ? key : all).map(VT.skel) });
     });
     return VCUST;
   }
+  // Compare across scripts. Legal suffixes and spoken introductions are not identity.
+  function vKeyWord(w) {
+    let x = /[ऀ-ॿ]/.test(w) ? VT.devLatin(w) : /[؀-ۿ]/.test(w) ? VT.arLatin(w.replace(/ۃ/g, 'ه')) : w;
+    return x.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/^al(?=.{2})/, '').replace(/aa+/g,'a').replace(/ee|iy|ei/g,'i').replace(/oo/g,'u');
+  }
+  function vIdentity(ws) {
+    return ws.map(vKeyWord).filter(k => k && !CGEN.has(k) && !/^(?:bld|bldng|matl|matls|trdg|trad|hdwe|hardware|ll|l|c|al|ul|ka|ki|naam|nam|name|hai|he|is|the|customer|kastamar|company|party|client|mera|ye|yeh|shop|dukan|please|shrk|llh)$/.test(k));
+  }
+  function vSounds(words) {
+    return words.map(k => k.replace(/^jaj(?=i?r)/,'jaz').replace(/^(j[azie]*z[iea]*r)(?:a|ah|at|ath|h)?$/, '$1').replace(/ah?$/,'').replace(/[^a-z0-9]/g,'').replace(/[aeiouhw]/g,'').replace(/(.)\1+/g,'$1')).join('');
+  }
+  // Use the same shortlist for live speech, final alternatives, and keyboard edits.
+  // Narrow by spelling first. A sound-alike alone must not break a tie.
+  function vRank(input, typing) {
+    const q=vIdentity(VT.tokens(input)), text=q.join(''), sound=vSounds(q);
+    if(!text || (!typing && text.length<3))return [];
+    const a=[];
+    for(const c of vCustomers()) {
+      const id=c.identity;
+      if(!id.length)continue;
+      let rank=0;
+      if(c.plain===text) rank=100;
+      else if(sound.length>=4 && c.sound===sound) rank=95;
+      else if(id.length>=q.length && q.every((w,i)=>w===id[i]))rank=85;
+      else if(sound.length>=3 && c.heads.indexOf(sound)!==-1)rank=80;
+      else if(typing && (c.plain.includes(text)||c.name.toLowerCase().includes(input.toLowerCase())||(sound.length>=3&&c.sound.includes(sound))))rank=65;
+      else if(text.length>=4 && c.plain.startsWith(text))rank=60;
+      else if(q.length>1 && sound.length>=5 && c.heads[0]===vSounds([q[0]]) && Math.abs(sound.length-c.sound.length)<=1 && near(sound,c.sound)===1)rank=55;
+      if(rank)a.push({c,rank});
+    }
+    return a.sort((x,y)=>y.rank-x.rank || x.c.name.localeCompare(y.c.name));
+  }
+  function vCheckedName(input,trig) {
+    const words=vIdentity(VT.tokens(input));
+    if(!words.length || (!trig && words.every(w=>VOCAB.has(w)||TRW.has(w))))return null;
+    const ranked=vRank(input,false);
+    if(!ranked.length)return null;
+    const top=ranked[0], same=ranked.filter(m=>m.rank>=Math.min(80,top.rank));
+    const definite=top.rank>=95 || (top.rank>=80 && (words.length>=2 || (trig && same.length===1)));
+    const complete=top.rank>=95 && !ranked.some((m,i)=>i&&m.rank>=95);
+    const pick=definite && (same.length===1 || (complete && words.length>=2 && !same.some(x=>x.c!==top.c && x.c.plain===top.c.plain)))?top.c:null;
+    const options=ranked.map(m=>m.c).filter(c=>c!==pick);
+    return {said:input, pick, alts:options, trig, checked:true, rank:top.rank};
+  }
+  function vNameMatch(text) {
+    const raw=VT.tokens(text);
+    let start=0;
+    while(start<raw.length && (raw[start]==='|' || CTRIG.has(raw[start]) || /^(?:change|switch|to|no|actually|select|customer|naam|ka|ki|hai|name|is|company|shop|mera|ye|yeh|कस्टमर|ग्राहक|नाम|का|की|है|ये|मेरा|दुकान|कंपनी|کسٹمر|نام|کا|ہے|اسم|الزبون|عميل|العميل|please|for)$/.test(raw[start])))start++;
+    const words=raw.slice(start,start+10);
+    let end=words.findIndex(w=>w==='|'||/^\d/.test(w));
+    if(end<0)end=words.length;
+    for(;end>0;end--) {
+      const rest=raw.slice(start+end);
+      const cust=vCheckedName(words.slice(0,end).join(' '),start>0);
+      if(!cust)continue;
+      if(rest.length && cust.rank<80) continue;
+      // without "customer"/"for" in front, an unsure name that is also a product word ("green garden hose") is the product
+      if(!start && !cust.pick && words.slice(0,end).some(w=>VOCAB&&(VOCAB.has(String(w).toLowerCase())||VOCAB.has(vFold(String(w).toLowerCase()))))) continue;
+      while(rest.length&&/^(?:hai|है|ہے|is|\||and|aur|और|then|phir)$/.test(rest[0]))rest.shift();
+      if(rest.length && !cust.pick && !start && !vCategory(rest.join(' ')) && !vWheelQuery(rest.join(' ')) && !/^\d/.test(rest[0]) && !VOCAB.has(rest[0])) continue;
+      return {cust,rest:rest.join(' ')};
+    }
+    return null;
+  }
+
+  // Match shop categories before the item scorer. The same spoken category
+  // can have a different title and different products in each shop.
+  function vCategoryKey(q) {
+    return String(q).toLowerCase()
+      .replace(/जी\s*आई|जी\s*आइ|جی\s*آئی|جي\s*آي|\b(?:gee|ji|g)[ .-]*(?:eye|ai|i)\b/g,' gi ')
+      .replace(/फिटिंग्स?|फिटिंग|فٹنگز|فيتنج/g,' fitting ')
+      .replace(/\b(?:can you|please|show me|show|the|open|go to|take me to|catalogue|catalog|category|mujhe|dikhao|dikha do|kholo|khol do|ka|ki|ke|all)\b|मुझे|दिखाओ|खोलो|खोल दो|दिखा दो|का|की|के|افتح|اعرض/g,' ')
+      .replace(/[.,?!&()\-\/|]+/g,' ').replace(/\b(?:and|aur)\b/g,' ').replace(/\s+/g,' ').trim()
+      .replace(/\b(fitting|wheel|valve|hammer|rope|hose|item|tool|mesh|tester|cable|wire|gland|socket|plug|switch|box|brush|roller|shovel|pipe)s\b/g,'$1')
+      .replace(/^gi (?:pipe )?fitting$/,'gi fitting');
+  }
+  const vCategories=new Map();
+  CATS.forEach(c=>{[c.name,catLabel(c)].forEach(n=>{const key=vCategoryKey(n);if(key)vCategories.set(key,c);});});
+  function vCategory(text) {
+    const key=vCategoryKey(text);
+    if(!key || /^(?:caster|castor) wheel$/.test(key))return null;
+    return vCategories.get(key)||null;
+  }
+  function vGroupLine(group,utt) {
+    const seg=VT.prep('catalogue item')[0] || {sizes:[],words:[],qty:null,bare:[],codes:[]};
+    return {id:++vSeq,utt,seg,heard:catLabel(group),group,miss:true,alts:[],
+      choices:group.items.map(o=>({o,rows:isB(o)?o.r.map((r,j)=>j):[]}))};
+  }
+  function vChoicesHTML(people,attr) {
+    return people.map((c,i)=>'<button class="vp-match" '+attr+'="'+(attr==='data-person'?c.index:i)+'"><i>'+(i+1)+'</i><span><b dir="auto">'+esc(c.name)+'</b><small>'+esc([c.region,c.phone].filter(Boolean).join(' · '))+'</small></span>'+I.chev+'</button>').join('');
+  }
+  function vPreview(value) {
+    if(!V.open||!V.inline||V.phase!=='listen'||!value)return;
+    const area=$('[data-suggestions]',V.el);
+    if(!area)return;
+    const group=vCategory(value);
+    const cmd=vMotion(value);
+    if(group || vWheelQuery(value) || cmd){
+      area.innerHTML='';
+      if(!cmd)area.innerHTML='<div class="vp-pending">'+esc(group?catLabel(group):t('Castor wheels'))+' · '+(group?group.items.length:vWheelItems().length)+'</div>';
+      return;
+    }
+    const hits=vRank(value,true);
+    area.innerHTML=hits.length ? '<div class="vp-choices">'+vChoicesHTML(hits.map(h=>h.c),'data-person')+'</div>':'';
+  }
+  function vMotion(text) {
+    const s=text.toLowerCase().trim().replace(/[.,!?।|]/g,' ').replace(/\b(?:please|karo|kar do|more|a little)\b|करो|कर दो/g,' ').replace(/\s+/g,' ').trim();
+    if(/^(?:(?:scroll|move|page|go)(?: a bit)? down|next page|neeche|niche|neeche jao|नीचे|नीचे जाओ|स्क्रॉल डाउन|नीचे स्क्रॉल|انزل|نیچے)$/.test(s))return 'down';
+    if(/^(?:(?:scroll|move|page|go) up|previous page|upar|upar jao|ऊपर|ऊपर जाओ|स्क्रॉल अप|ऊपर स्क्रॉल|اصعد|اوپر)$/.test(s))return 'up';
+    if(/^(?:(?:go |scroll )?(?:back )?(?:to )?(?:the )?top|back to order|show order|सबसे ऊपर)$/.test(s))return 'top';
+    if(/^(?:(?:go |scroll )?(?:to )?(?:the )?bottom|सबसे नीचे)$/.test(s))return 'bottom';
+    return '';
+  }
+  function vMove(direction) {
+    const home=V.home;if(!home||!V.inline)return;
+    const step=Math.max(180,home.clientHeight*.66);
+    const grid=$('.vp-options',V.el);
+    const limit=grid?grid.getBoundingClientRect().bottom-home.getBoundingClientRect().top+home.scrollTop-home.clientHeight+105:home.scrollHeight;
+    const dest=direction==='top'?0:direction==='bottom'?limit:home.scrollTop+(direction==='down'?step:-step);
+    home.scrollTo({top:Math.max(0,Math.min(limit,dest)),behavior:reduce?'auto':'smooth'});
+  }
+  /* Spoken commands while browsing: "flip tile leveling spacer", "add the 8 dirham one", "second one", "5 of the third one",
+     "number 2", "close", "scroll down". Ordinals and prices in English, Hinglish, Hindi, Urdu and Arabic. */
+  const VORD = { first: 1, '1st': 1, second: 2, '2nd': 2, third: 3, '3rd': 3, fourth: 4, '4th': 4, fifth: 5, '5th': 5, sixth: 6, '6th': 6, seventh: 7, '7th': 7, eighth: 8, '8th': 8, ninth: 9, '9th': 9, tenth: 10, '10th': 10, last: -1,
+    pehla: 1, pahla: 1, pehli: 1, pahli: 1, dusra: 2, doosra: 2, dusri: 2, doosri: 2, teesra: 3, tisra: 3, teesri: 3, tisri: 3, chautha: 4, chotha: 4, chauthi: 4, panchva: 5, panchwa: 5, panchvi: 5,
+    'पहला': 1, 'पहली': 1, 'दूसरा': 2, 'दूसरी': 2, 'तीसरा': 3, 'तीसरी': 3, 'चौथा': 4, 'चौथी': 4, 'पांचवा': 5, 'पाँचवाँ': 5, 'पांचवी': 5, 'आखिरी': -1,
+    'پہلا': 1, 'پہلی': 1, 'دوسرا': 2, 'دوسری': 2, 'تیسرا': 3, 'تیسری': 3, 'چوتھا': 4, 'پانچواں': 5,
+    'الاول': 1, 'الأول': 1, 'الاولى': 1, 'الأولى': 1, 'الثاني': 2, 'الثانية': 2, 'الثالث': 3, 'الثالثة': 3, 'الرابع': 4, 'الرابعة': 4, 'الخامس': 5, 'الخامسة': 5, 'الاخير': -1, 'الأخير': -1 };
+  const VADDW = /^(?:add|select|choose|pick|take|give|put|want|need|order|de|do|dedo|dena|daalo|dalo|daal|dal|lo|lelo|chahiye|chaiye|डालो|डाल|दो|दे|लो|चाहिए|ڈالو|ڈال|دو|لو|چاہیے|اضف|أضف|ضيف|اختار|اختر|ابغى|ابي|أبي|عطني|اعطني)$/;
+  const VOPENW = /^(?:flip|open|show|see|turn|kholo|khol|kholna|dikhao|dikha|palto|palat|palta|ulto|खोलो|खोल|दिखाओ|पलटो|पलट|کھولو|دکھاؤ|پلٹو|افتح|اقلب|وريني|ورني)$/;
+  const VCLOSEW = /^(?:close|back|band|bandh|wapas|hatao|बंद|वापस|بند|واپس|اغلق|أغلق|سكر|رجوع)$/;
+  const VSKIP = /^(?:the|a|an|this|that|one|ones|wala|wali|wale|vala|vali|waala|waali|walla|ka|ki|ke|of|please|plz|me|mujhe|ye|yeh|wo|woh|to|for|it|bhi|aur|and|and|वाला|वाली|वाले|का|की|के|ये|यह|वो|मुझे|भी|والا|والی|کا|کی|کے|یہ|وہ|ال|هذا|هذه|يا|و)$/;
+  const VPCS = /^(?:pieces?|pcs?|nos?|numbers?|units?|qty|quantity|piece|pis|peace|पीस|عدد|حبة|حبه|قطعة|قطعه|نگ|पीसेस)$/;
+  const VCUR = /^(?:dirhams?|dhs?|aed|dirham|derham|dirhm|darham|दिरहम|दिरहाम|درہم|درهم|دراهم)$/;
+  function vNumOf(w) { const v = VT.val(w); if (!isNaN(v)) return v; const g = VT.prep(w)[0]; return g && !g.words.length && g.bare.length === 1 ? g.bare[0].v : g && !g.words.length && g.qty ? g.qty : NaN; }
+  function vParseCmd(text) {
+    const T = VT.digits(String(text)).toLowerCase().replace(/[.,?!।؟،]+/g, ' ').replace(/#\s*(\d)/g, 'number $1').split(/\s+/).filter(Boolean);
+    const c = { add: false, open: false, close: false, ord: null, price: null, qty: null, words: [] };
+    for (let i = 0; i < T.length; i++) {
+      const w = T[i], nx = T[i + 1];
+      if (VADDW.test(w)) { c.add = true; continue; }
+      if (VOPENW.test(w)) { c.open = true; continue; }
+      if (VCLOSEW.test(w)) { c.close = true; continue; }
+      if (VORD[w] != null) { c.ord = VORD[w]; continue; }
+      if (/^(?:one|ones)$/.test(w) && (c.ord != null || c.price != null || (i === T.length - 1 && i > 0 && (VORD[T[i - 1]] != null || /^(?:this|that|the)$/.test(T[i - 1]))))) continue;
+      if (/^(?:number|no|option|item|product|num|nambar|नंबर|نمبر|رقم)$/.test(w) && nx && !isNaN(vNumOf(nx))) { c.ord = vNumOf(nx); i++; continue; }
+      if (VCUR.test(w) && nx && !isNaN(vNumOf(nx)) && c.price == null) { c.price = vNumOf(nx); i++; continue; }
+      const n = vNumOf(w);
+      if (!isNaN(n)) {
+        if (nx && VCUR.test(nx)) { c.price = n; i++; continue; }
+        if (nx && /^(?:number|nambar|नंबर|نمبر)$/.test(nx)) { c.ord = n; i++; continue; }   // "2 number wala"
+        if (nx && VPCS.test(nx)) { c.qty = n; i++; continue; }
+        if (c.qty == null) { c.qty = n; continue; }
+        c.words.push(w); continue;
+      }
+      if (VPCS.test(w) || VSKIP.test(w)) continue;
+      c.words.push(w);
+    }
+    return c;
+  }
+  const vChoiceLine = () => V.lines.find(l => l.id === V.focusLine && l.miss && l.choices && l.choices.length) || V.lines.slice().reverse().find(l => l.miss && l.choices && l.choices.length);
+  const vRowsOf = p => isB(p.o) ? (p.rows.length ? p.rows : p.o.r.map((r, j) => j)) : [-1];
+  // which option a few spoken words point at: every word in its name (or the best clear overlap)
+  function vPickByName(l, words) {
+    const ws = words.map(w => VT.forms(w).map(f => vFold(String(f).toLowerCase()))).filter(f => f.length);
+    if (!ws.length) return -1;
+    let best = -1, bs = 0, tie = false;
+    l.choices.forEach((p, k) => {
+      const name = vNormal([pName(p.o), p.o.n, p.o.sec || ''].join(' ')).replace(/[^\p{L}\p{N}]+/gu, ' ').split(' ').filter(Boolean);
+      const hit = ws.filter(fs => fs.some(f => name.some(n => n === f || (f.length >= 4 && (n.startsWith(f) || f.startsWith(n) && n.length >= 4)) || (f.length >= 5 && near(f, n) <= 1)))).length / ws.length;
+      if (hit > bs + 0.001) { bs = hit; best = k; tie = false; } else if (Math.abs(hit - bs) < 0.001 && hit > 0) tie = true;
+    });
+    return bs >= 0.6 && !tie ? best : -1;
+  }
+  function vCmdDone(text) { V.phase = 'review'; V.last = text; V.live = ''; const area = $('[data-suggestions]', V.el); if (area) area.innerHTML = ''; vPaintStatus(); vResume(); return true; }
+  function vCommand(text) {
+    const dir = vMotion(text);
+    const s = text.toLowerCase().trim().replace(/[.,?!।]+$/, '').trim();
+    if (dir) { vMove(dir); return vCmdDone(text); }
+    if (/^(?:stop listening|pause listening|mic off|turn off (?:the )?mic|band karo|mic band karo|माइक बंद करो|बंद करो)$/.test(s)) { V.continue = false; vPause(); return true; }
+    const c = vParseCmd(text), l = vChoiceLine();
+    // choosing a customer from the list shown ("customer 2", "the second one" while only the customer is open)
+    if (V.cust && !V.cust.pick && (V.cust.alts || []).length && c.ord && !c.price && (/\b(?:customer|party|client)\b|ग्राहक|کسٹمر|عميل/.test(s) || !l) && !c.words.filter(w => !/^(?:customer|party|client)$/.test(w)).length) {
+      const k = c.ord === -1 ? V.cust.alts.length - 1 : c.ord - 1, a = V.cust.alts[k];
+      if (a) { V.cust.pick = a; V.cust.alts = []; V.cust.said = a.name; buzz(); vDraw(); }
+      return vCmdDone(text);
+    }
+    if (!l) return false;
+    const open = l.open != null ? l.choices[l.open] : null;
+    if (c.close && !c.words.length && !c.add && c.ord == null && c.price == null) { if (open) { l.open = null; vDraw(); } else return false; return vCmdDone(text); }
+    // "flip tile leveling spacer": open that product in the list shown (if it is not here, the normal search runs)
+    if (c.open && c.words.length) {
+      const k = vPickByName(l, c.words);
+      if (k < 0) return false;
+      if (l.open !== k) vOpenChoice(l, k);
+      return vCmdDone(text);
+    }
+    const target = c.price != null || c.ord != null || ((c.add || c.qty != null) && !c.words.length && open);
+    if (!target || c.words.length > 1) return false;
+    if (c.words.length === 1 && !/^(?:size|aed|rate|price|wala|this)$/.test(c.words[0])) return false;
+    const pick = (k, j, why) => { const p = l.choices[k]; if (!p) return false; vAddFrom(l, k, j, c.qty); vDraw(); return true; };
+    if (open) {
+      const rows = vRowsOf(open), k = l.open;
+      if (c.price != null) {
+        const hit = rows.filter(j => j > -1 && open.o.r[j][2] != null && Math.abs(open.o.r[j][2] - c.price) < 0.005);
+        if (hit.length === 1) { pick(k, hit[0]); return vCmdDone(text); }
+        vFlash(hit.length ? t('{n} sizes cost {a}. Say which one.', { n: hit.length, a: money(c.price) }) : t('No size costs {a} here', { a: money(c.price) }));
+        return vCmdDone(text);
+      }
+      if (c.ord != null && rows.length > 1) { const j = rows[c.ord === -1 ? rows.length - 1 : c.ord - 1]; if (j != null) pick(k, j); else vFlash(t('There are only {n}', { n: rows.length })); return vCmdDone(text); }
+      if (c.ord == null && rows.length === 1) { pick(k, rows[0]); return vCmdDone(text); }
+      if (c.ord == null) { vFlash(t('Say which size: first, second… or the price')); return vCmdDone(text); }
+    }
+    // nothing open: a price finds the one size with that price; a number opens that product (or adds it when it has one size)
+    if (c.price != null) {
+      const hits = [];
+      l.choices.forEach((p, k) => vRowsOf(p).forEach(j => { if (j > -1 && p.o.r[j][2] != null && Math.abs(p.o.r[j][2] - c.price) < 0.005) hits.push([k, j]); }));
+      if (hits.length === 1) pick(hits[0][0], hits[0][1]);
+      else if (hits.length && hits.every(h => h[0] === hits[0][0])) vOpenChoice(l, hits[0][0]);
+      else vFlash(hits.length ? t('{n} products cost {a}. Say which one.', { n: hits.length, a: money(c.price) }) : t('Nothing here costs {a}', { a: money(c.price) }));
+      return vCmdDone(text);
+    }
+    if (c.ord != null) {
+      const k = c.ord === -1 ? l.choices.length - 1 : c.ord - 1, p = l.choices[k];
+      if (!p) { vFlash(t('There are only {n}', { n: l.choices.length })); return vCmdDone(text); }
+      const rows = vRowsOf(p);
+      if ((c.add || c.qty != null) && rows.length === 1) pick(k, rows[0]); else vOpenChoice(l, k);
+      return vCmdDone(text);
+    }
+    return false;
+  }
+  function vNormal(text) {
+    return String(text).toLowerCase()
+      .replace(/(?:कास्टर|कैस्टर|कासटोर|کاسٹر|كاستر|کاسٹرز|كاستور|\b(?:casters?|castors?|custer|kaster|kastor|castar|castr|castorwheel|casterwheel)\b)/gi,' castor ')
+      .replace(/(?:व्हील्स|व्हील|वील|وہیل|ويل|عجلات|عجلة|\b(?:wheels?|weels?|wills?|vheel|wheelz)\b)/gi,' wheel ')
+      .replace(/(?:लाल|रेड|ریڈ|لال|أحمر|احمر|حمراء|\b(?:laal|lal|red|read)\b)/gi,' red ')
+      .replace(/(?:नीला|ब्लू|نیلا|أزرق|ازرق|\bneela\b)/gi,' blue ')
+      .replace(/(?:काला|ब्लैक|کالا|أسود|اسود|\bkala\b)/gi,' black ')
+      .replace(/(?:सफेद|वाइट|सफ़ेद|سفید|أبيض|ابيض|\bsafed\b)/gi,' white ')
+      .replace(/(?:फिक्स्ड|फिक्स|فکس|ثابت|\bfix(?:ed)?\b)/gi,' fixed ')
+      .replace(/(?:ग्रे|گریے|رمادي|\bgray\b)/gi,' grey ')
+      .replace(/(?:\b(?:without|no|bina)\s+(?:brakes?|breaks?)\b|बिना\s*ब्रेक|ब्रेक\s*के\s*बिना|بدون فرامل)/gi,' nobrake ')
+      .replace(/(?:ब्रेक|بریک|فرامل|\bbrakes?\b)/gi,' brake ')
+      .replace(/(?:स्विवेल|स्विवल|متحرك)/gi,' swivel ')
+      .replace(/(?:\b(?:dikhao|dikhana|show me|catalogue|catalog|colour|color|wali|wala|waala|waali|chahiye|mujhe)\b|दिखाओ|मुझे|वाला|वाली|चाहिए|कलर|कैटलॉग)/g,' ')
+      .replace(/\s+/g,' ').trim();
+  }
+  const vIsWheel = o => /\bcastor\b/.test(vNormal([o.c.id,o.c.name,o.sec,o.n].join(' '))) || /\b(?:caster|castor)wheel/i.test(o.c.id);
+  let wheelCache=null;
+  function vWheelItems(){return wheelCache || (wheelCache=P.filter(vIsWheel));}
+  const vWheelQuery = text => /\bcastor\b/.test(vNormal(text));
+  const vFilterWords = /^(?:red|blue|black|white|orange|green|yellow|grey|fixed|swivel|brake|nobrake|rubber|nylon|pp|pu|tpr|pvc|heavy|duty|light|medium|plate|pin|steel|single|double|rigid|with|without|and|size|only|inch|mm|ka|ki|ke|के|की|का)$/;
+  function vWheelOptions(seg) {
+    const words = seg.words.map(w=>w.w).filter(w=>vFilterWords.test(w)&&!/^(?:with|without|and|size|only|ka|ki|ke|के|की|का)$/.test(w));
+    const result = [];
+    vWheelItems().forEach(o=>{
+      const base = vNormal(o.n+' '+(o.sec||'')+' '+o.c.name).replace(/\bbrk\b/g,'brake');
+      const fits = row => {
+        const s = base+' '+vNormal(row||'');
+        return words.every(w=>w==='nobrake' ? !/\bbrake\b/.test(s) : new RegExp('(?:^|[^a-z])'+w+'(?:$|[^a-z])').test(s));
+      };
+      if (!isB(o)) { if(fits('')) result.push({o,rows:[]}); return; }
+      const rows=[];
+      o.r.forEach((r,j)=>{
+        if(!fits(r[1])) return;
+        const parts=sizeParts(r[1]).concat(sizeParts(o.n));
+        if(seg.sizes.some(z=>!z.dim && !parts.some(p=>sameSize(z,p)))) return;
+        rows.push(j);
+      });
+      if(rows.length) result.push({o,rows});
+    });
+    return result;
+  }
+  function vWheelLine(seg,utt) {
+    const picks=vWheelOptions(seg);
+    const ln={id:++vSeq,utt,heard:seg.text,seg,miss:true,choices:picks,wheel:true,alts:[]};
+    return ln;
+  }
+  function vChoose(l, o, j) {
+    const next={id:l.id,utt:l.utt,seg:l.seg,heard:l.heard,alts:[],sure:true,wheel:l.wheel,choices:l.choices};
+    vSetProduct(next,o);
+    if(j!=null && j>=0) next.row=j;
+    if(l.qtySet) {next.qty=l.qty;next.qtySet=true;}
+    V.lines[V.lines.indexOf(l)]=next;
+    return next;
+  }
+
+  window.FTVoiceSearch = (q, normal) => {
+    const text=vNormal(q);
+    if(vWheelQuery(text)) {
+      const seg=VT.prep(text)[0];
+      if(seg) return vWheelOptions(seg).map(x=>x.o);
+    }
+    if(normal.length) return normal;
+    const seg=VT.prep(text)[0];
+    if(!seg || !seg.words.length) return normal;
+    return vMatch(seg).filter(c=>c.cover===1 && c.nameHits>0 && c.s>=2).map(c=>c.o);
+  };
   // the words said for a customer -> the customers they fit, best first. strict: every word said must be in the name
   function cfit(f, k, sk) {
     if (/^al.{3}/.test(f) && /^al.{3}/.test(k)) { f = f.slice(2); k = k.slice(2); sk = VT.skel(k); }   // "almidan" vs "almadina": compare the names, not the "al"
@@ -2625,7 +2945,7 @@
         if (ok) hit++; else if (strict) return;
       }
       if (!hit) return;
-      const cover = c.key.filter((k, i) => W.some(fs => fs.some(f => cfit(f, k, c.sk[i]) >= 1.6 || cfit(f.replace(/^al(?=.{3})/, ''), k, c.sk[i]) >= 2))).length / c.key.length;
+      const cover = c.key.filter((k, i) => W.some(fs => fs.some(f => cfit(f, k, c.sk[i]) >= 1.6 || cfit(f.replace(/^al(?=.{2})/, ''), k, c.sk[i]) >= 2))).length / c.key.length;
       out.push({ c, s: hit * 2 + cover * 2 + rare + strong * 0.5, cover, rare, hit, strong });
     });
     out.sort((a, b) => b.s - a.s || a.c.name.length - b.c.name.length);
@@ -2636,6 +2956,7 @@
   const TRW = new Set('pipe pipes wrench spanner cutter hammer valve elbow tee socket union nipple bush flange rope tape drill bit screw nail bolt nut brush paint cable wire switch light'.split(' '));
   function vFindCustomer(text) {
     vIndex();
+    const matched=vNameMatch(text); if(matched) return matched;
     const T = VT.tokens(text);
     const isWord = w => w !== '|' && !/^[\d½¼¾⅜⅛.\/×]+$/.test(w);
     const tryAt = (from, trig) => {
@@ -2680,21 +3001,71 @@
 
   /* ---- a whole sentence -> customer + lines; of the phone's few guesses, the one that makes the most sense wins ---- */
   function vInterpret(text, utt) {
+    const group=vCategory(text);
+    if(group)return {text,lines:[vGroupLine(group,utt)],cust:null,score:7};
+    if(vMotion(text))return {text,lines:[],cust:null,score:0};
     const fc = vFindCustomer(text);
-    const segs = VT.prep(fc.rest);
-    const lines = segs.map(sg => vLine(sg, vMatch(sg), utt));
+    const afterName=fc.cust && vCategory(fc.rest);
+    if(afterName)return {text,lines:[vGroupLine(afterName,utt)],cust:fc.cust,score:12};
+    const segs = [];
+    VT.prep(vNormal(fc.rest)).forEach(sg=>{
+      const last=segs[segs.length-1];
+      if(last && vWheelQuery(last.text) && sg.words.every(w=>vFilterWords.test(w.w)) && (sg.words.length||sg.sizes.length||sg.qty!=null)) {
+        last.words=last.words.concat(sg.words);last.sizes=last.sizes.concat(sg.sizes);last.text+=' '+sg.text;
+        if(sg.qty!=null)last.qty=sg.qty;
+      } else segs.push(sg);
+    });
+    const lines = segs.map(sg => {
+      if (vWheelQuery(sg.text) && vWheelItems().length) {
+        const ln=vWheelLine(sg,utt);
+        if(ln.choices.length===1 && ln.choices[0].rows.length===1 && sg.sizes.length) {
+          const selected=ln.choices[0];vSetProduct(ln,selected.o);ln.row=selected.rows[0];ln.sure=true;ln.miss=false;
+        }
+        return ln;
+      }
+      const cands=vMatch(sg),line=vLine(sg,cands,utt);
+      const exactGroup = CATS.find(c=>norm(c.name).replace(/s$/,'')===norm(sg.words.map(w=>w.w).join(' ')).replace(/s$/,''));
+      const options=exactGroup ? exactGroup.items : cands.filter(c=>c.cover>=0.9 && c.nameHits>0 && c.s>1).map(c=>c.o);
+      // ask "which one?" only when it is really unclear: a size that was said and found settles it
+      const settled = !line.miss && sg.sizes.length && (isB(line.o) ? line.row > -1 : line.pick && line.pick.s && line.pick.s !== '?');
+      if(ROWS && !cands.some(c=>c.codeHit) && options.length>1 && !settled && (exactGroup || !line.sure || (sg.words.length===1 && !sg.sizes.length))) {
+        line.miss=true;line.choices=options.map(o=>{
+          if(!isB(o)) return {o,rows:[]};
+          const fit=sg.sizes.length?o.r.map((r,j)=>j).filter(j=>sg.sizes.every(z=>sizeParts(o.r[j][1]||'').concat(sizeParts(o.n)).some(p=>sameSize(p,z)))):[];
+          return {o,rows:fit.length?fit:o.r.map((r,j)=>j)};
+        });
+        if(sg.qty>0){line.qty=sg.qty;line.qtySet=true;}
+      }
+      return line;
+    });
     const found = lines.filter(l => !l.miss);
-    const score = found.length * 3 - lines.filter(l => l.miss).length * 2 + found.filter(l => l.sure).length + (fc.cust ? 2 : 0) + found.reduce((s, l) => s + (l.row === -1 ? -0.5 : 0), 0);
+    const score = found.length * 3 + lines.filter(l=>l.choices&&l.choices.length).length*4 - lines.filter(l => l.miss&&!l.choices).length * 2 + found.filter(l => l.sure).length + (fc.cust ? (fc.cust.pick?6:2) : 0) + found.reduce((s, l) => s + (l.row === -1 ? -0.5 : 0), 0);
     return { text, cust: fc.cust, lines, score };
   }
   function vBest(texts, utt) {
-    let best = null;
-    texts.slice(0, 5).some((tx, i) => { const r = vInterpret(tx, utt); r.score -= i * 0.6; if (!best || r.score > best.score) best = r; return i === 0 && r.lines.length && r.lines.every(l => !l.miss && l.sure); });   // the first guess makes full sense: no need to try the others
-    return best;
+    // Never let more guessed products outvote a clearly recognised name.
+    const results=Array.from(new Set(texts)).slice(0,5).map((tx,i)=>{
+      const r=vInterpret(tx,utt);r.score-=i*.6;return r;
+    });
+    const first=results[0];
+    const named=results.filter(r=>r.cust && r.cust.checked && r.cust.rank>=80);
+    const exact=named.filter(r=>r.cust.pick);
+    if(named.length && (first.cust || !first.lines.length || first.lines.every(l=>l.miss&&!l.choices))) {
+      const best=exact[0]||named[0], names=[];
+      named.forEach(r=>[r.cust.pick].concat(r.cust.alts).forEach(c=>{if(c && names.indexOf(c)<0)names.push(c);}));
+      const conflict=exact.some(r=>r.cust.pick!==best.cust.pick);
+      const blocked=first.cust && first.cust.checked && !first.cust.pick && first.cust.alts.length>1;
+      if(conflict||blocked)best.cust.pick=null;
+      best.cust.alts=names.filter(c=>c!==best.cust.pick);
+      if(first!==best && first.cust && first.lines.length && !best.lines.length)best.lines=first.lines;
+      return best;
+    }
+    if(first.lines.some(l=>l.group || l.wheel && l.choices.length))return first;
+    return results.sort((a,b)=>b.score-a.score)[0];
   }
   window.FT_VOICE_CUST = ws => { vIndex(); return vCustMatch(ws, true, 1.6).slice(0, 4).map(x => [x.c.name, x.s, x.cover, x.rare, x.c.key.join(' ')]); };
   window.FT_VOICE_DBG = (text) => VT.prep(vFindCustomer(text).rest).map(sg => ({ seg: sg.text, sizes: sg.sizes, bare: sg.bare, qty: sg.qty, top: vMatch(sg).slice(0, 5).map(c => [c.o.n, +c.s.toFixed(2), c.hits, c.nameHits, +c.cover.toFixed(2), c.codeHit, isB(c.o) ? rowFit(c.o, vIndex().get(c.o.id), sg, vResolve(sg, c.o, vIndex().get(c.o.id)).sizes).sc.join(',') : vIndex().get(c.o.id).opts.map(x => JSON.stringify(x.parts)).join(' ')]) }));
-  window.FT_VOICE_TEST = (text) => { const r = vInterpret(text, 0); return { cust: r.cust && (r.cust.pick ? r.cust.pick.name : r.cust.said + (r.cust.alts.length ? ' ?' + r.cust.alts.map(c => c.name).join('|') : '')), lines: r.lines.map(l => l.miss ? { miss: l.heard } : { name: l.o.n, size: isB(l.o) ? (l.row > -1 ? l.o.r[l.row][1] : null) : l.pick.s, code: isB(l.o) && l.row > -1 ? l.o.r[l.row][0] : null, qty: l.qty, sure: l.sure, alts: l.alts.map(o => o.n) }) }; };
+  window.FT_VOICE_TEST = (text) => { const r = vInterpret(text, 0); return { cust: r.cust && (r.cust.pick ? r.cust.pick.name : r.cust.said + (r.cust.alts.length ? ' ?' + r.cust.alts.map(c => c.name).join('|') : '')), lines: r.lines.map(l => l.miss ? { miss: l.heard, options:(l.choices||[]).map(p=>p.o.n) } : { name: l.o.n, size: isB(l.o) ? (l.row > -1 ? l.o.r[l.row][1] : null) : l.pick.s, code: isB(l.o) && l.row > -1 ? l.o.r[l.row][0] : null, qty: l.qty, sure: l.sure, alts: l.alts.map(o => o.n) }) }; };
 
   /* ---- the listening: the phone (FTNative.voiceStart), Chrome's own (for the browser preview), or typing ---- */
   const V = { lines: [], cust: null, utts: [], phase: 'idle', mode: '', live: '', level: 0, el: null, timer: null, web: null, editing: null };
@@ -2702,10 +3073,13 @@
   const WebSR = window.SpeechRecognition || window.webkitSpeechRecognition;
   window.FT_VOICE_EV = (type, data) => { try { vEvent(type, data); } catch (e) { /* the sheet may be closed */ } };
   function vListen() {
-    clearTimeout(V.timer);
+    clearTimeout(V.timer);clearTimeout(V.next);clearTimeout(V.silence);
+    V.heard=false;V.partialText='';
+    clearTimeout(V.previewTimer);
     V.phase = 'listen'; V.live = ''; V.err = ''; V.mode = '';
-    vDraw();
-    if (hasNativeVoice()) { N.voiceStart(vLang, t('Say the customer and the products')); V.timer = setTimeout(() => { if (V.phase === 'listen' && !V.mode) vEvent('error', -2); }, 9000); return; }
+    if(V.inline && $('[data-live-mic]',V.el))vPaintStatus();else vDraw();
+    V.silence=setTimeout(()=>{if(V.phase==='listen'){vCancel();vEvent('error',6);}},30000);
+    if (hasNativeVoice()) { N.voiceStart(vLang, t(V.forSearch?'Search products':'Say the customer and the products')); V.timer = setTimeout(() => { if (V.phase === 'listen' && !V.mode) vEvent('error', -2); }, 9000); return; }
     if (WebSR) {
       try {
         const r = V.web = new WebSR(); r.lang = vLang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
@@ -2716,22 +3090,52 @@
         r.start(); V.timer = setTimeout(() => { if (V.phase === 'listen' && !V.mode) { vCancel(); vEvent('error', -2); } }, 9000); return;
       } catch (e) { /* fall through to typing */ }
     }
-    vType();
+    if(V.forSearch){const input=V.forSearch; vBackStep();input.focus();return;}vType();
   }
   function vStop() { if (hasNativeVoice() && N.voiceStop) N.voiceStop(); else if (V.web) try { V.web.stop(); } catch (e) {} }
-  function vCancel() { clearTimeout(V.timer); if (hasNativeVoice() && N.voiceCancel) N.voiceCancel(); else if (V.web) try { V.web.abort(); } catch (e) {} V.web = null; }
+  function vCancel() { clearTimeout(V.previewTimer);clearTimeout(V.timer);clearTimeout(V.silence);clearTimeout(V.next); if (hasNativeVoice() && N.voiceCancel) N.voiceCancel(); else if (V.web) try { V.web.abort(); } catch (e) {} V.web = null; }
   function vEvent(type, data) {
-    if (!V.el || !V.open || !$('#sheetBody').contains(V.el) || V.phase !== 'listen') { if (type === 'final' || type === 'partial' || type === 'start') vCancel(); return; }
-    if (type === 'start') { V.mode = data; clearTimeout(V.timer); vDraw(); return; }
-    if (type === 'perm') { V.mode = 'perm'; clearTimeout(V.timer); vDraw(); return; }
-    if (type === 'ready' || type === 'speech') { V.heard = V.heard || type === 'speech'; vDraw(); return; }
-    if (type === 'level') { const lv = Math.max(0, Math.min(1, (+data + 2) / 12)); const ring = $('.vorb__ring', V.el); if (ring) ring.style.transform = 'scale(' + (1 + lv * 0.5).toFixed(3) + ')'; return; }
-    if (type === 'hush') { const s = $('.vo__state', V.el); if (s) s.textContent = t('Got it, one moment…'); return; }
-    if (type === 'partial') { V.live = (data && data[0]) || V.live; const lt = $('.vo__live', V.el); if (lt) { lt.textContent = V.live; lt.classList.toggle('is-on', !!V.live); } return; }
-    if (type === 'final') { clearTimeout(V.timer); V.web = null; const texts = (data || []).filter(Boolean); if (!texts.length) { vEvent('error', 7); return; }
+    // Late provider callbacks belong to the preceding utterance. Cancelling
+    // here would also cancel the timer that opens the next listening window.
+    if (!V.el || !V.open || (!V.inline && !$('#sheetBody').contains(V.el)) || V.phase !== 'listen') return;
+    if (type === 'start') { V.wait='';V.noStart=0; clearTimeout(V.silence);V.silence=setTimeout(()=>{if(V.phase==='listen'){vCancel();vEvent('error',6);}},30000);V.mode = data; clearTimeout(V.timer); if(V.inline)vPaintStatus();else vDraw(); return; }
+    if (type === 'perm') { clearTimeout(V.silence);V.mode = 'perm'; clearTimeout(V.timer); if(V.inline)vPaintStatus();else vDraw(); return; }
+    if (type === 'ready' || type === 'speech') { V.heard = V.heard || type === 'speech'; if(!V.inline)vDraw(); return; }
+    if (type === 'level') { const lv = Math.max(0, Math.min(1, (+data + 2) / 12)); if (V.inline) { vbar.style.setProperty('--lv', lv.toFixed(2)); return; } const ring = $('.vorb__ring', V.el); if (ring) ring.style.transform = 'scale(' + (1 + lv * 0.5).toFixed(3) + ')'; return; }
+    if (type === 'hush') { if (V.inline) { vbar.style.setProperty('--lv', '0'); return; } const s = $('.vo__state', V.el); if (s) s.textContent = t('Got it, one moment…'); return; }
+    if (type === 'partial') { V.live = (data && data[0]) || V.live;
+      if(V.inline && V.live && V.partialText!==V.live){
+        V.partialText=V.live;
+        clearTimeout(V.previewTimer);
+        V.previewTimer=setTimeout(()=>{if(V.inline && V.phase==='listen')vPreview(V.live);},60);
+      } if (V.inline) { vPaintStatus(); return; } const lt = $('.vo__live', V.el); if (lt) { lt.textContent = V.live; lt.classList.toggle('is-on', !!V.live); } return; }
+    if (type === 'final') { clearTimeout(V.timer);clearTimeout(V.silence); V.web = null; const texts = (data || []).filter(Boolean); if (!texts.length) { vEvent('error', 7); return; }
       if (V.forSearch) { const inp = V.forSearch; V.forSearch = null; V.phase = V.lines.length || V.cust ? 'review' : 'idle'; closeSheet(); if (inp.isConnected) { inp.value = texts[0]; inp.dispatchEvent(new Event('input')); } return; }
-      vHeard(texts); return; }
+      clearTimeout(V.previewTimer);
+      // Recover a complete name dropped by the final transcript, without
+      // treating a half-spoken fragment as a confirmed account.
+      if(V.inline && V.live && !texts.includes(V.live) && !vMotion(texts[0])) {
+        const prev=vRank(V.live,false);
+        if(prev.length && prev[0].rank>=95 && !vCategory(texts[0]) && !vWheelQuery(texts[0])) texts.push(V.live);
+      }
+      V.retries=0;vHeard(texts); return; }
     if (type === 'error') {
+      clearTimeout(V.silence);clearTimeout(V.next);clearTimeout(V.previewTimer);
+      const code=+data;
+      // the mic stays on until it is tapped off: silence, a cut-off, a busy recogniser or a lost connection just listens again
+      if(V.inline&&V.continue&&V.mode!=='dialog'&&!document.hidden&&code!==-1&&code!==-3&&code!==9) {
+        V.retries=(V.retries||0)+1;
+        const net=code===1||code===2||code===4;
+        if(code===-2&&(V.noStart=(V.noStart||0)+1)>4){V.continue=false;}
+        else {
+          V.phase='review';V.live='';V.web=null;
+          V.wait=net?t('No internet. Trying again…'):code===3||code===8||code===-2?t('Getting ready…'):'';
+          vPaintStatus();vResume(net?2500:code===3||code===8?900:code===-2?700:250);return;
+        }
+      }
+      V.wait='';
+      V.continue=false;
+      if(V.inline && (code===0||code===6||code===7) && (V.lines.length||V.cust)){V.phase='review';V.live='';V.web=null;vDraw();return;}
       clearTimeout(V.timer); V.web = null;
       const c = +data;
       if (c === 0 && V.forSearch) { vBackStep(); return; }
@@ -2747,44 +3151,327 @@
   }
   function vHeard(texts, replaceUtt) {
     const utt = replaceUtt != null ? replaceUtt : V.utts.length;
+    V.live='';
+    if(V.inline && V.mode==='dialog') V.continue=false;
+    if(replaceUtt==null && V.inline && vCommand(texts[0]))return;
+    const trailing=V.inline && texts[0].match(/^(.+?)(?:[,; ]+)(?:(?:and|then|aur) +)?(scroll (?:up|down)|next page|previous page)[.?!]*$/i);
+    if(trailing)texts=[trailing[1]];
+    if(replaceUtt==null && V.inline && vRefine(texts[0])) {
+      V.last=texts[0];V.phase='review';vDraw();vResume();return;
+    }
+    // A brief pause after a shared first name often splits one company into two results.
+    if(replaceUtt==null && V.cust && !V.cust.pick && V.cust.alts.length) {
+      texts=texts.map(tx=>{
+        const combined=V.cust.said+' '+tx, ranked=vRank(combined,false);
+        return ranked.length && ranked[0].rank>=95 && V.cust.alts.includes(ranked[0].c)?combined:tx;
+      });
+    }
+    // "flip / open / show X": find X and open it big, ready to add sizes from
+    let flip=false;
+    if(replaceUtt==null && V.inline){const T0=VT.digits(texts[0]).toLowerCase().split(/\s+/);if(T0.length>1&&VOPENW.test(T0[0])){flip=true;texts=texts.map(tx=>{const w=tx.trim().split(/\s+/);while(w.length>1&&(VOPENW.test(w[0].toLowerCase())||/^(?:the|me|mujhe)$/i.test(w[0])))w.shift();return w.join(' ');});}}
     const r = vBest(texts, utt);
+    if(flip){
+      // every product that fits the words, the best first; one opens straight away
+      const sg=VT.prep(vNormal(texts[0]))[0];
+      const cs=sg&&sg.words.length?vMatch(sg).filter(c=>c.cover>=0.9&&c.nameHits>0&&c.s>=2):[];
+      const top=cs.length?cs[0].s:0, keep=cs.filter(c=>c.s>=top-0.8).slice(0,8);
+      if(keep.length){r.lines=[{id:++vSeq,utt,seg:sg,heard:texts[0],miss:true,alts:[],flip:true,open:keep.length===1?0:null,choices:keep.map(c=>({o:c.o,rows:isB(c.o)?c.o.r.map((x,j)=>j):[]}))}];}
+      else r.lines=r.lines.map(l=>l.miss?l:{id:l.id,utt:l.utt,seg:l.seg,heard:l.heard,miss:true,alts:[],flip:true,open:0,choices:[{o:l.o,rows:isB(l.o)?l.o.r.map((x,j)=>j):[]}]});
+    }
+    const pending=V.lines.find(l=>l.id===V.focusLine && l.miss && l.choices && (vBrowse(l)||flip));
+    if(pending && replaceUtt==null && r.lines.length===1) {
+      const next=r.lines[0];
+      if(next.group || next.wheel || next.flip) {
+        V.lines.splice(V.lines.indexOf(pending),1);
+        if(!V.lines.some(l=>l.utt===pending.utt) && !(V.cust && V.cust.utt===pending.utt))V.utts[pending.utt]='';
+      }
+    }
+    V.last=r.text;
+    // nothing usable heard: say nothing, keep listening
+    r.lines=r.lines.filter(l=>!l.miss||(l.choices&&l.choices.length));
+    if(!r.lines.length && !r.cust){V.phase='review';V.live='';vPaintStatus();vResume();return;}
+    if(replaceUtt!=null && V.cust && V.cust.utt===utt)V.cust=null;
+    if(r.cust) r.cust.utt=utt;
+    if(r.lines.length) V.focusLine=r.lines[r.lines.length-1].id;
     if (replaceUtt != null) { V.lines = V.lines.filter(l => l.utt !== utt); V.utts[utt] = r.text; }
     else V.utts.push(r.text);
-    if (r.cust && (!V.cust || !V.cust.pick || r.cust.trig)) V.cust = r.cust;   // a name heard by chance later does not replace the customer already chosen
+    if(r.cust && (!V.cust || !V.cust.pick || r.cust.trig || r.cust.checked && !r.lines.length)){
+      if(V.cust && V.cust.utt!=null && V.cust.utt!==utt && !V.lines.some(l=>l.utt===V.cust.utt))V.utts[V.cust.utt]='';
+      V.cust=r.cust;
+      if(V.home && !r.lines.length)V.home.scrollTop=0;
+    }   // a name heard by chance later does not replace the customer already chosen
     const pos = replaceUtt != null ? V.lines.findIndex(l => l.utt > utt) : -1;
     if (pos > -1) V.lines.splice(pos, 0, ...r.lines); else V.lines.push(...r.lines);
     V.phase = 'review'; V.fresh = new Set(r.lines.map(l => l.id));
     buzz(); vDraw();
+    if(V.inline && r.lines.length){
+      const active=$('[data-vl="'+V.focusLine+'"]',V.el);
+      if(active && active.getBoundingClientRect().top>V.home.clientHeight*.68)active.scrollIntoView({block:'start'});
+    }
+    if(trailing)vMove(vMotion(trailing[2]));
+    vResume();
   }
   function vType(prefill, utt) {
-    V.phase = 'type'; V.editing = utt == null ? null : utt; V.typed = prefill || '';
+    V.continue=false;vCancel();V.editingName=false;V.phase = 'type'; V.editing = utt == null ? null : utt; V.typed = prefill || '';
     vDraw();
     const ta = $('[data-vtext]', V.el); if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }
   }
 
   /* ---- the sheet ---- */
   const MIC = I.mic;
-  const exampleLine = () => {
-    const pick = P.filter(o => isB(o) ? o.r.length > 1 && o.r.some(r => /\d/.test(r[1] || '')) : sizeSpec(o).t === 'sel');
-    const o = pick[Math.floor(Math.random() * pick.length)] || P[0]; if (!o) return '';
-    const sz = isB(o) ? (o.r.find(r => /\d/.test(r[1] || '')) || o.r[0])[1] : sizeSpec(o).opts[Math.min(2, sizeSpec(o).opts.length - 1)];
-    return '“' + (lang === 'ar' ? 'اثنين ' : '2 ') + pName(o).replace(/\s+/g, ' ').slice(0, 42) + ' ' + String(sz || '').replace(/\s+/g, ' ').slice(0, 16) + '”';
-  };
-  function openVoice(forSearch) {
-    if (selecting) endSelect();
-    if (forSearch) { V.el = h('<div class="vo"></div>'); V.ex = ''; openSheet(V.el); V.open = true; V.forSearch = forSearch; $('#sheet').classList.add('sheet--voice'); V.el.addEventListener('click', vClick); vListen(); return; }
-    if (V.el && $('#sheetBody').contains(V.el) && $('#sheet').classList.contains('is-open')) return;
-    V.el = h('<div class="vo"></div>');
-    V.ex = exampleLine();
-    openSheet(V.el); V.open = true;
-    $('#sheet').classList.add('sheet--voice');
-    sheetBack = vBackStep;
-    V.el.addEventListener('click', vClick);
-    V.el.addEventListener('input', e => { if (e.target.matches('[data-vtext]')) V.typed = e.target.value; });
-    V.el.addEventListener('change', e => {
-      const q = e.target.closest('[data-vq]'); if (q && e.target.tagName === 'INPUT') { const l = V.lines.find(x => x.id === +q.dataset.vq), d = qtyIn(e.target.value); if (l) { l.qty = Math.max(1, Math.min(99999, d != null ? d : l.qty)); l.qtySet = true; e.target.value = l.qty; } }
+  // One order session lives in Home. The search mic never writes to this session.
+  function vEndSession() {
+    V.continue=false; clearTimeout(V.next); clearTimeout(V.silence); vCancel();
+    if(V.inline) {
+      V.inline.remove(); V.inline=null;
+      if(V.cover) V.cover.hidden=false;
+      if(V.home) V.home.classList.remove('voice-active');
+      V.open=false; V.el=null; V.phase='review'; V.live=''; V.away=false; vFab(); vPaintStatus();
+    }
+  }
+  function vPause() {
+    V.continue=false; clearTimeout(V.next); clearTimeout(V.silence); vCancel();
+    V.phase='review'; V.live=''; V.open=true; vDraw();
+  }
+  function vResume(delay) {
+    clearTimeout(V.next);
+    if(!V.continue || !V.inline || document.hidden) return;
+    V.next=setTimeout(()=>{
+      if(V.continue && V.inline && V.open && V.phase==='review' && !document.hidden && top().el===V.home) vListen();
+    },delay||165);
+  }
+  function vInlineStart() {
+    if(busy) return;
+    if(V.inline) { vToggle(); return; }
+    if(tab!=='home') switchTab('home');
+    resetTab('home');
+    const home=top().el;
+    show(top(),true);saveRoutes();
+    const cover=$('.bhero,.hero',home);
+    if(!cover) return;
+    VCUST=null;V.retries=0;
+    V.home=home;V.cover=cover;cover.hidden=true;home.classList.add('voice-active');
+    V.el=V.inline=h('<div class="vo vo-inline" role="region" aria-label="'+esc(t('Order form'))+'"></div>');
+    cover.after(V.el); home.scrollTop=0;
+    V.open=true;V.forSearch=null;V.editingName=false;V.continue=true;
+    V.el.addEventListener('click',vClick);
+    V.el.addEventListener('input',e=>{
+      const tg=e.target;
+      if(tg.matches('[data-vtext]')) V.typed=tg.value;
+      if(tg.matches('[data-name-search]')) { V.nameText=tg.value; vRenderNames(); }
+      if(tg.matches('input') && tg.closest('[data-vq]')) {
+        const l=V.lines.find(x=>x.id===+tg.closest('[data-vq]').dataset.vq),d=qtyIn(tg.value);
+        if(l&&d!=null){l.qty=Math.max(1,Math.min(99999,d));l.qtySet=true;}
+      }
     });
-    if (V.lines.length || V.cust) { V.phase = 'review'; vDraw(); } else vListen();
+    V.el.addEventListener('keydown',e=>{
+      if(e.key!=='Enter')return;
+      const q=e.target.closest('.vp-qty');if(q){e.preventDefault();const b=$('[data-vadd]',q.closest('.vp-row'));if(b)b.click();return;}
+      if(e.target.matches('[data-name-search]')){e.preventDefault();const b=$('[data-person],[data-vtyped]',V.el);if(b)b.click();}
+    });
+    V.el.addEventListener('change',e=>{
+      const q=e.target.closest('[data-vq]');
+      if(q && e.target.tagName==='INPUT'){const l=V.lines.find(x=>x.id===+q.dataset.vq);if(l)e.target.value=l.qty;}
+    });
+    vFab(); vListen();
+    setTimeout(()=>{if(V.inline){vIndex();vCustomers();vWheelItems();}},40);
+  }
+  function vRenderNames() {
+    const area=$('[data-name-list]',V.el); if(!area) return;
+    const query=(V.nameText||'').toLowerCase().trim();
+    const people=vCustomers(), matches=query?vRank(query,true).map(x=>x.c):people;
+    if(query)people.forEach(c=>{if((c.name.toLowerCase().includes(query)||(c.phone&&c.phone.includes(query)))&&!matches.includes(c))matches.push(c);});
+    const typed=(V.nameText||'').trim();
+    area.innerHTML=(typed?'<button class="vp-typed" data-vtyped>'+I.plus+'<span>'+esc(t('Use “{n}”',{n:typed}))+'</span></button>':'')+vChoicesHTML(matches.slice(0,60),'data-person');
+  }
+  // the bar at the bottom (like a voice keyboard): moving orange waves while it listens. Tap it to stop or start.
+  const vbar = h('<div class="vbar" hidden><button class="vbar__pill" data-vbar aria-pressed="false"><span class="vbar__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="vbar__t"><b></b><small dir="auto"></small></span><span class="vbar__mic" aria-hidden="true"></span></button></div>');
+  document.body.appendChild(vbar);
+  vbar.addEventListener('click', e => { if (e.target.closest('[data-vbar]')) { buzz(); vToggle(); } });
+  let vFlashT = null, vFlashMsg = '';
+  function vFlash(msg) { vFlashMsg = msg; clearTimeout(vFlashT); vFlashT = setTimeout(() => { vFlashMsg = ''; vPaintStatus(); }, 2600); vPaintStatus(); }
+  function vPaintStatus() {
+    const show = !!V.inline;
+    vbar.hidden = !show; document.body.classList.toggle('has-vbar', show);
+    if (!show) return;
+    const on = !!V.continue, hear = V.phase === 'listen' && V.mode === 'live';
+    vbar.classList.toggle('is-on', on); vbar.classList.toggle('is-hear', on && hear); vbar.classList.toggle('is-err', V.phase === 'error' && !on);
+    const pill = $('.vbar__pill', vbar); pill.setAttribute('aria-pressed', String(on)); pill.setAttribute('aria-label', t(on ? 'Stop listening' : 'Start listening'));
+    $('.vbar__mic', vbar).innerHTML = on ? '<span class="vm-stop"></span>' : MIC;
+    $('.vbar__t b', vbar).textContent = V.phase === 'error' && !on ? V.err : V.mode === 'perm' && on ? t('Allow the microphone, then speak') : on ? (V.wait ? V.wait : hear ? t('Listening…') : t('Getting ready…')) : t('Mic off · tap to talk');
+    const sm = $('.vbar__t small', vbar), txt = V.live || vFlashMsg || '';
+    sm.textContent = txt; sm.classList.toggle('is-flash', !V.live && !!vFlashMsg);
+  }
+  // the one switch: on stays on (it listens again after every sentence) until it is tapped off
+  function vToggle() {
+    if (!V.inline) { openVoice(); return; }
+    if (V.continue) { V.continue = false; V.wait = ''; clearTimeout(V.next); clearTimeout(V.silence); if (V.phase === 'listen') { if (V.live) { vStop(); setTimeout(() => { if (!V.continue && V.phase === 'listen') vPause(); }, 1800); } else vPause(); } else vPaintStatus(); return; }
+    V.retries = 0; V.continue = true; V.phase = 'review'; vListen();
+  }
+  /* The order form stays pinned at the top while products are browsed below it.
+     Unclear speech is simply ignored: no "not found" cards, no history. The mic lives in the bottom bar. */
+  const vOk = () => V.lines.filter(l => !l.miss);
+  const vBrowse = l => !!(l.group || l.wheel || l.flip);
+  function vPanel() {
+    const ok = vOk(), count = ok.length, choosing = V.lines.filter(l => l.miss && l.choices);
+    const head = '<div class="vp-head"><div><small>' + esc(BR.name) + '</small><b>' + esc(t('Order form')) + ' <span>' + nfmt(count) + '</span></b></div>' +
+      (V.cust || V.lines.length ? '<button class="chip" data-v="clear">' + I.trash + '<span>' + esc(t('Start over')) + '</span></button>' : '') +
+      '<button class="ib" data-v="dismiss" aria-label="' + esc(t('Close')) + '">' + I.x + '</button></div>';
+    const names = V.editingName ? '<div class="vp-names"><div class="vp-names__in">' + I.search + '<input type="search" data-name-search class="field" dir="auto" autocomplete="off" placeholder="' + esc(t('Customer name')) + '" value="' + esc(V.nameText || '') + '"><button class="ib" data-v="namesclose" aria-label="' + esc(t('Close')) + '">' + I.x + '</button></div><section data-name-list></section></div>' : vCustHTML();
+    const list = count ? '<div class="vp-lines" data-vlines>' + ok.map(vRowHTML).join('') + '</div>' : '<p class="vp-hint">' + esc(t('Say the customer and the products, or tap a product below.')) + '</p>';
+    const finish = count ? '<div class="vp-finish"><button class="btn btn--main vp-go" data-v="order"' + (V.cust && !V.cust.pick ? ' disabled' : '') + '>' + I.doc + '<span>' + esc(t('Make order form')) + '</span><i class="vp-n">' + nfmt(count) + '</i></button><button class="vp-cartbtn" data-v="cart">' + esc(t('Cart only')) + '</button></div>' : '';
+    const focus = choosing.find(l => l.id === V.focusLine), rest = choosing.filter(l => l !== focus);
+    return '<div class="vo__review"><div class="vp-order">' + head + names + list + finish + '</div>' +
+      '<div data-suggestions aria-live="polite"></div>' +
+      (focus ? vChoiceHTML(focus) : '') + rest.reverse().map(vChoiceHTML).join('') + '</div>';
+  }
+  // one product on the order form: small and tidy; tap it to change size or material
+  function vRowHTML(l) {
+    const o = l.o, B = isB(o);
+    const need = B ? (o.r.length > 1 && l.row < 0) : (l.pick && (l.pick.s === '?' || l.pick.mt === '?'));
+    if (need || l.expand) return vLineHTML(l);
+    const sub = B ? rowLabel(o.r[l.row > -1 ? l.row : 0]) + (o.r[l.row > -1 ? l.row : 0][2] != null ? ' · ' + money(o.r[l.row > -1 ? l.row : 0][2]) : '') : [l.pick && l.pick.s, l.pick && l.pick.mt].filter(x => x && x !== '?').join(' · ');
+    return '<div class="vrow' + (V.fresh && V.fresh.has(l.id) ? ' is-new' : '') + '" data-vl="' + l.id + '"><button class="vrow__main" data-vexp="' + l.id + '">' + photo(o.img, o.n) +
+      '<span class="vrow__t"><b dir="auto">' + esc(pName(o)) + '</b>' + (sub ? '<small dir="ltr">' + esc(sub) + '</small>' : '') + '</span></button>' +
+      stepper(l.qty, ' data-vq="' + l.id + '"', true) + '<button class="ib vrow__x" data-vx="' + l.id + '" aria-label="' + esc(t('Remove')) + '">' + I.x + '</button></div>';
+  }
+  const vFrom = o => { const ps = isB(o) ? o.r.map(r => r[2]).filter(p => p != null) : []; return ps.length ? (ps.length > 1 ? t('from') + ' ' : '') + money(Math.min.apply(null, ps)) : ''; };
+  const vAdded = (o, j) => vOk().filter(l => l.o === o && (j == null || l.row === j)).reduce((s, l) => s + l.qty, 0);
+  // the products to choose from. A tapped (or named) product opens big across the grid with every size, price and a quantity box
+  function vChoiceHTML(l) {
+    const opts = l.choices || [];
+    const title = l.wheel ? t('Castor wheels') : l.group ? catLabel(l.group) : l.heard;
+    return '<section class="vp-options' + (l.id === V.focusLine ? ' is-focus' : '') + '" data-vl="' + l.id + '"><header><div><small>' + esc(t(vBrowse(l) ? 'Tap or say a product' : 'Which one?')) + ' · ' + nfmt(opts.length) + '</small><b dir="auto">' + esc(title) + '</b></div><button class="ib" data-vx="' + l.id + '" aria-label="' + esc(t('Close')) + '">' + I.x + '</button></header>' +
+      (l.wheel ? '<div class="vp-filters"><button data-reset-wheel="' + l.id + '">' + esc(t('All')) + '</button><span dir="auto">' + esc(l.heard) + '</span></div>' : '') +
+      '<div class="vp-grid">' + opts.map((p, k) => {
+        const o = p.o, id = l.id + '|' + k, open = l.open === k, n = vAdded(o);
+        if (!open) return '<button class="vp-option" data-vopen="' + id + '"><i class="vp-no">' + (k + 1) + '</i>' + (n ? '<i class="vp-in">' + I.check + nfmt(n) + '</i>' : '') + photo(o.img, o.n) +
+          '<small dir="auto">' + esc(o.sec ? tn(o.sec) : catLabel(o.c)) + '</small><b dir="auto">' + esc(pName(o)) + '</b>' + (vFrom(o) ? '<span class="vp-from">' + esc(vFrom(o)) + '</span>' : '') + '</button>';
+        const rows = isB(o) ? (p.rows.length ? p.rows : o.r.map((r, j) => j)) : [-1];
+        return '<div class="vp-option is-open" data-vopen="' + id + '"><div class="vp-big__h">' + photo(o.img, o.n) + '<div><i class="vp-no">' + (k + 1) + '</i><small dir="auto">' + esc(o.sec ? tn(o.sec) : catLabel(o.c)) + '</small><b dir="auto">' + esc(pName(o)) + '</b><span class="vp-close">' + esc(t('Tap here to close')) + '</span></div></div>' +
+          '<div class="vp-rows">' + rows.map((j, i) => {
+            const r = j > -1 ? o.r[j] : null, inn = j > -1 ? vAdded(o, j) : vAdded(o);
+            return '<div class="vp-row' + (inn ? ' is-in' : '') + '" data-vrowk="' + id + '|' + j + '"><span class="vp-row__n">' + (rows.length > 1 ? (i + 1) : '') + '</span><span class="vp-row__l"><b dir="ltr">' + esc(r ? rowLabel(r) || pName(o) : (o.size ? o.size.split(' · ')[0] : pName(o))) + '</b>' +
+              (r && r[2] != null ? '<em>' + esc(money(r[2])) + '</em>' : '') + (inn ? '<small>' + I.check + esc(t('{n} on the order', { n: nfmt(inn) })) + '</small>' : '') + '</span>' +
+              '<input class="vp-qty" inputmode="numeric" pattern="[0-9]*" placeholder="' + esc(t('Qty')) + '" aria-label="' + esc(t('Quantity')) + '"><button class="vp-add" data-vadd="' + id + '|' + j + '">' + I.plus + '<span>' + esc(t('Add')) + '</span></button></div>';
+          }).join('') + '</div></div>';
+      }).join('') + '</div>' + (!opts.length ? '<p class="vp-empty">' + esc(t('No match. Try a different size or colour.')) + '</p>' : '') + '</section>';
+  }
+  // add one size of a product from the choices to the order. Browsing a range keeps it open for more.
+  function vAddFrom(l, k, j, qty) {
+    const p = l.choices && l.choices[k]; if (!p) return null;
+    const o = p.o;
+    const nl = { id: ++vSeq, utt: l.utt, seg: l.seg || { words: [], codes: [], sizes: [], bare: [], qty: null, text: l.heard }, heard: l.heard, alts: [], sure: true };
+    vSetProduct(nl, o);
+    if (isB(o) && j != null && j > -1) { nl.row = j; nl.rowsFit = []; }
+    nl.qty = Math.max(1, Math.min(99999, Math.round(qty || (l.qtySet ? l.qty : (l.seg && l.seg.qty > 0 ? l.seg.qty : 1)))));
+    nl.qtySet = true;
+    const same = isB(o) && nl.row > -1 && vOk().find(x => x.o === o && x.row === nl.row);
+    if (same) { same.qty = Math.min(99999, same.qty + nl.qty); V.fresh = new Set([same.id]); }
+    else {
+      if (vBrowse(l)) V.lines.splice(V.lines.indexOf(l), 0, nl);   // the range stays open under the order
+      else { V.lines[V.lines.indexOf(l)] = nl; if (V.focusLine === l.id) V.focusLine = null; }
+      V.fresh = new Set([nl.id]);
+    }
+    buzz(); vFlash(t('Added') + ': ' + pName(o) + (isB(o) && nl.row > -1 ? ' ' + rowLabel(o.r[nl.row]) : '') + ' × ' + nfmt(same ? nl.qty : nl.qty));
+    return same || nl;
+  }
+  // open one choice big (or close it), and bring it into view under the pinned order form
+  function vOpenChoice(l, k) {
+    l.open = l.open === k ? null : k; V.focusLine = l.id; vDraw();
+    if (l.open != null) setTimeout(() => { const c = $('[data-vopen="' + l.id + '|' + k + '"]', V.el); if (c) vReveal(c); }, 30);
+  }
+  function vReveal(el) {
+    const home = V.home; if (!home || !el) return;
+    const pin = $('.vp-order', V.el), top = pin ? pin.getBoundingClientRect().height + 8 : 8;
+    const y = el.getBoundingClientRect().top - home.getBoundingClientRect().top + home.scrollTop - top;
+    home.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+  }
+  // Follow-up speech refines the current line. Never commit an unresolved suggestion.
+  function vRefine(text) {
+    const l=V.lines.find(a=>a.id===V.focusLine);
+    if(!l || (l.miss && !l.choices)) return false;
+    const tx=vNormal(text), segs=VT.prep(tx);if(segs.length!==1) return false;
+    const sg=segs[0], ws=sg.words.map(w=>w.w);
+    if(l.miss && l.group && ws.length && !vCategory(tx)) {
+      // Prefer the named part in the open category, including numeric angles.
+      const terms=ws.filter(w=>!/^(?:gi|show|select|please|the|degree|degrees)$/.test(w));
+      if(terms.length && !terms.some(w=>vFilterWords.test(w))) {
+        const matches=l.choices.filter(p=>{
+          const name=norm(p.o.n).replace(/[^a-z0-9]+/g,' ').split(' ');
+          return terms.every(w=>name.includes(w)) && sg.bare.every(n=>name.includes(String(n.v)));
+        });
+        if(matches.length){
+          const best=matches.filter(p=>norm(p.o.n).replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w&&w!=='gi').length===terms.length+sg.bare.length);
+          const list=best.length?best:matches;
+          l.seg=sg;l.heard=tx;l.choices=list;l.open=list.length===1?0:null;
+          if(sg.qty>0){l.qty=sg.qty;l.qtySet=true;}
+          return true;
+        }
+      }
+    }
+    if(ws.some(w=>!vFilterWords.test(w)) || (!ws.length&&!sg.sizes.length&&sg.qty==null&&!sg.bare.length)) return false;
+    let quantity=sg.qty;
+    const sz=sg.sizes.slice();
+    if(sg.bare.length && quantity==null) {
+      const n=sg.bare[0].v;
+      if((l.miss||l.row===-1)&&!sz.length && (l.choices||[{o:l.o}]).some(p=>p.o&&isB(p.o)&&p.o.r.some(r=>sizeParts(r[1]).some(z=>z.v===n)))) sz.push({v:n,u:'?'});
+      else quantity=n;
+    }
+    if(l.miss && !l.wheel && l.choices && (sz.length||ws.length)){
+      const matches=l.choices.map(p=>({o:p.o,rows:isB(p.o)?p.rows.filter(j=>{
+        const label=vNormal([p.o.n,p.o.sec,p.o.r[j][1]].join(' '));
+        return ws.every(w=>label.includes(w)) && sz.every(z=>sizeParts(label).some(k=>sameSize(k,z)));
+      }):[]})).filter(p=>p.rows.length);
+      if(!matches.length){toast(t('No match. Try a different size or colour.'));return true;}
+      l.choices=matches;l.heard+=' '+tx;l.open=matches.length===1?0:null;
+      if(quantity>0){l.qty=quantity;l.qtySet=true;}
+      if(matches.length===1&&matches[0].rows.length===1){if(vBrowse(l))vAddFrom(l,0,matches[0].rows[0]);else vChoose(l,matches[0].o,matches[0].rows[0]);}
+      return true;
+    }
+    if(quantity!=null && quantity>0){l.qty=Math.max(1,Math.min(99999,Math.round(quantity)));l.qtySet=true;}
+    if(!ws.length && !sz.length) return true;
+    if(l.wheel) {
+      const traitsByKind=[/^(?:red|green|blue|orange|yellow|black|white|grey)$/, /^(?:fixed|swivel)$/, /^(?:brake|nobrake)$/, /^(?:pp|pu|tpr|pvc|rubber|nylon)$/];
+      const traits=l.seg.words.filter(a=>!traitsByKind.some(kind=>kind.test(a.w)&&ws.some(w=>kind.test(w))));
+      const seg=Object.assign({},l.seg,{words:traits.concat(sg.words),sizes:sz.length?sz:l.seg.sizes,qty:l.qtySet?l.qty:l.seg.qty});
+      const picks=vWheelOptions(seg);
+      if(!l.miss && !ws.length) {
+        const hit=picks.find(p=>p.o===l.o);
+        if(!hit){toast(t('No match. Try a different size or colour.'));return true;}
+        if(hit.rows.length===1){l.row=hit.rows[0];l.all=false;}
+        else {l.row=-1;l.rowsFit=hit.rows;l.all=true;}
+        l.seg=seg;l.heard=seg.words.map(x=>x.w).join(' ')+' '+tx;return true;
+      }
+      l.seg=seg;l.heard=seg.words.map(x=>x.w).join(' ')+' '+seg.sizes.map(z=>z.v+(z.u==='in'?'"':z.u==='?'?'':z.u)).join(' ');l.choices=picks;l.miss=true;l.open=picks.length===1?0:null;
+      if(picks.length===1&&picks[0].rows.length===1 && sz.length) vAddFrom(l,0,picks[0].rows[0]);
+      return true;
+    }
+    if(!l.miss && sz.length && !ws.length) {
+      const seg=Object.assign({},l.seg,{sizes:sz,qty:l.qty});
+      if(isB(l.o)) {
+        const hits=l.o.r.map((r,i)=>sz.every(z=>sizeParts(r[1]).some(p=>sameSize(p,z)))?i:-1).filter(i=>i>=0);
+        l.row=hits.length===1?hits[0]:-1;l.rowsFit=hits;l.all=hits.length!==1;
+        if(!hits.length)toast(t('Choose a size'));return true;
+      }
+      l.seg=seg;vSetProduct(l,l.o);return true;
+    }
+    return false;
+  }
+
+  vDismiss=el=>{if(!V.inline||el!==V.home)return false;vEndSession();return true;};
+  // leaving the app stops the mic; coming back turns it on again if it was on
+  document.addEventListener('visibilitychange',()=>{
+    if(!V.inline)return;
+    if(document.hidden){if(V.continue){V.away=true;vPause();}}
+    else if(V.away){V.away=false;if(top().el===V.home){V.retries=0;V.continue=true;V.phase='review';vListen();}}
+  });
+  function openVoice(forSearch) {
+    if(selecting) endSelect();
+    if(V.inline) vEndSession();
+    if(!forSearch) {vInlineStart();return;}
+    V.el=h('<div class="vo"></div>');V.ex='';openSheet(V.el);V.open=true;V.forSearch=forSearch;
+    $('#sheet').classList.add('sheet--voice');V.el.addEventListener('click',vClick);vListen();
   }
   function vBackStep() {
     if (V.forSearch) { V.forSearch = null; vCancel(); V.phase = V.lines.length || V.cust ? 'review' : 'idle'; closeSheet(); return; }
@@ -2792,9 +3479,18 @@
     vCancel(); closeSheet();
   }
   const ORB = (on) => '<button class="vorb' + (on ? ' is-on' : '') + '" data-v="' + (on ? 'stop' : 'listen') + '" aria-label="' + esc(t(on ? 'Done speaking' : 'Speak')) + '"><span class="vorb__ring"></span><span class="vorb__core">' + MIC + '</span></button>';
-  const langChips = () => '<div class="vlangs">' + VLANGS.map(([c, n]) => '<button class="vlang' + (c === vLang ? ' is-on' : '') + '" data-vlang="' + c + '" dir="auto">' + n + '</button>').join('') + '</div>';
   function vDraw() {
     if (!V.el) return;
+    if(V.inline) {
+      
+      // keep a box being typed in (a quantity, a customer name) while speech redraws the panel
+      const ae=document.activeElement, keep=ae&&V.el.contains(ae)&&ae.tagName==='INPUT'?{sel:ae.matches('[data-name-search]')?'[data-name-search]':ae.closest('[data-vrowk]')?'[data-vrowk="'+ae.closest('[data-vrowk]').dataset.vrowk+'"] input':ae.closest('[data-vq]')?'[data-vq="'+ae.closest('[data-vq]').dataset.vq+'"] input':'',v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;
+      const y=V.home?V.home.scrollTop:0;
+      V.el.innerHTML=vPanel();wirePhotos(V.el);vPaintStatus();if(V.editingName)vRenderNames();
+      if(V.home&&V.home.scrollTop!==y)V.home.scrollTop=y;
+      if(keep&&keep.sel){const n=$(keep.sel,V.el);if(n){if(!n.closest('[data-vq]'))n.value=keep.v;try{n.focus({preventScroll:true});n.setSelectionRange(keep.a,keep.b);}catch(e){}}}
+      return;
+    }
     sheetBack = vBackStep;
     const ph = V.phase;
     let x = '';
@@ -2803,7 +3499,7 @@
       const state = ph === 'error' ? V.err : !on ? t('Tap the mic and say the order') : V.mode === 'perm' ? t('Allow the microphone, then speak') : V.mode === 'dialog' ? t('Speak in the window that opened') : V.mode === 'live' ? t('Listening… speak now') : t('Starting the microphone…');
       x = '<div class="vo__listen' + (on ? ' is-on' : '') + (ph === 'error' ? ' is-err' : '') + '">' +
         '<div class="vo__top"><b>' + esc(t(V.forSearch ? 'Search by voice' : 'Order by voice')) + '</b>' + (V.lines.length && !V.forSearch ? '<button class="chip" data-v="review">' + esc(t('{n} on the list', { n: V.lines.filter(l => !l.miss).length })) + I.chev + '</button>' : '') + '</div>' +
-        langChips() + ORB(on) +
+        ORB(on) +
         '<p class="vo__state">' + esc(state) + '</p><p class="vo__live' + (V.live ? ' is-on' : '') + '" dir="auto">' + esc(V.live) + '</p>' +
         (V.forSearch ? '' : '<div class="vo__tips"><p>' + esc(t('Say the customer first, then each product with its size and quantity.')) + '</p><p class="vo__ex" dir="auto">' + esc(V.ex) + '</p></div>') +
         '<div class="vo__foot">' + (on ? '<button class="btn btn--main btn--full btn--big" data-v="stop">' + I.check + esc(t('Done speaking')) + '</button>' : '<button class="btn btn--main btn--full btn--big" data-v="listen">' + MIC + esc(t(ph === 'error' ? 'Try again' : 'Speak')) + '</button>') +
@@ -2822,6 +3518,7 @@
   }
   const rowLabel = r => (r[1] ? r[1] : '') + (r[0] && r[0] !== r[1] && r[0].length < 16 ? (r[1] ? ' · ' : '') + r[0] : '');
   function vLineHTML(l) {
+    if(l.miss && l.choices) return vChoiceHTML(l);
     if (l.miss) return '<div class="vl vl--miss" data-vl="' + l.id + '"><div class="vl__h"><span class="vl__q">?</span><div class="vl__t"><b>' + esc(t('Not found')) + '</b><small dir="auto">“' + esc(l.heard) + '”</small></div><button class="ib" data-vx="' + l.id + '" aria-label="' + esc(t('Remove')) + '">' + I.x + '</button></div>' +
       (l.alts.length ? '<p class="vl__or">' + esc(t('Did you mean')) + '</p><div class="vl__alts">' + l.alts.map(o => '<button class="chip" data-valt="' + l.id + '|' + o.id + '" dir="auto">' + esc(pName(o)) + '</button>').join('') + '</div>' : '') +
       '<button class="vl__find" data-vfind="' + l.id + '">' + I.search + esc(t('Search for it')) + '</button></div>';
@@ -2849,18 +3546,24 @@
         '<button class="ib" data-vx="' + l.id + '" aria-label="' + esc(t('Remove')) + '">' + I.x + '</button></div>' +
       (need ? '<p class="vl__need">' + esc(need) + '</p>' : '') + opts +
       '<div class="vl__f"><small class="vl__heard" dir="auto">' + esc(t('Heard')) + ': “' + esc(l.heard) + '”</small>' + stepper(l.qty, ' data-vq="' + l.id + '"', true) + '</div>' +
+      (l.choices ? '<button class="vl__more" data-repick="'+l.id+'">'+esc(t('Choose another'))+'</button>' : '') +
       (l.alts.length ? '<div class="vl__alts"><span>' + esc(t(l.sure ? 'Or' : 'Is it one of these?')) + '</span>' + l.alts.map(a => '<button class="chip" data-valt="' + l.id + '|' + a.id + '" dir="auto">' + esc(pName(a).slice(0, 48)) + '</button>').join('') + '</div>' : '') +
       '</div>';
   }
+  // the customer: one tidy line. Say the name, tap to choose from the list, or type any name
   function vCustHTML() {
     const c = V.cust;
-    if (!c) return '<button class="vcust vcust--add" data-v="custadd">' + I.user + '<span>' + esc(t('Add the customer: tap the mic and say the name')) + '</span></button>';
+    if (!c) return '<button class="vcust vcust--add" data-v="names">' + I.user + '<span>' + esc(t('Customer')) + '</span><em>' + esc(t('Say it, choose or type')) + '</em>' + I.chev + '</button>';
     const name = c.pick ? c.pick.name : '';
-    return '<div class="vcust' + (name ? '' : ' vcust--ask') + '">' + I.user + '<div class="vcust__t"><small>' + esc(t('Customer')) + '</small>' +
-      (name ? '<b dir="auto">' + esc(name) + '</b>' + balNote(name) : '<b dir="auto">' + esc(t('Which customer?')) + '</b><span dir="auto">' + esc(t('Heard')) + ': “' + esc(c.said) + '”</span>') +
-      ((c.alts || []).length ? '<div class="vl__alts">' + c.alts.map((a, i) => '<button class="chip" data-vcust="' + i + '" dir="auto">' + esc(a.name) + '</button>').join('') + '</div>' : '') +
-      (!name && c.said ? '<button class="chip chip--ghost" data-vcust="said">' + esc(t('Use “{n}”', { n: c.said })) + '</button>' : '') +
-      '</div><button class="ib" data-vcx aria-label="' + esc(t('Remove')) + '">' + I.x + '</button></div>';
+    if (name) {
+      const b = balOf(name), info = [c.pick.region, c.pick.phone].filter(Boolean).join(' · ');
+      return '<div class="vcust vcust--on"><button class="vcust__main" data-v="names">' + I.user + '<span class="vcust__t"><b dir="auto">' + esc(name) + '</b>' +
+        (info || b ? '<small dir="auto">' + esc(info) + (b ? (info ? ' · ' : '') + '<i class="vcust__owe' + (b.od > 0 ? ' is-od' : '') + '">' + bd(balShort(b)) + '</i>' : '') + '</small>' : '') + '</span><em>' + esc(t('Change')) + '</em></button>' +
+        '<button class="ib" data-vcx aria-label="' + esc(t('Remove')) + '">' + I.x + '</button></div>';
+    }
+    return '<div class="vcust vcust--ask">' + '<div class="vcust__q">' + I.user + '<span><b>' + esc(t('Which customer?')) + '</b><small dir="auto">“' + esc(c.said) + '”</small></span><button class="ib" data-vcx aria-label="' + esc(t('Remove')) + '">' + I.x + '</button></div>' +
+      ((c.alts || []).length ? '<div class="vp-choices">' + vChoicesHTML(c.alts.slice(0, 5), 'data-vcust') + '</div>' : '') +
+      '<div class="vcust__acts">' + (c.said ? '<button class="chip" data-vcust="said">' + esc(t('Use “{n}”', { n: c.said })) + '</button>' : '') + '<button class="chip" data-v="names">' + I.search + esc(t('Choose from list')) + '</button></div></div>';
   }
   function vReviewHTML() {
     const ok = V.lines.filter(l => !l.miss), need = ok.filter(l => isB(l.o) && l.o.r.length > 1 && l.row < 0).length;
@@ -2873,15 +3576,42 @@
       (ok.length ? '<button class="bstate__txt" data-v="cart">' + esc(t('Only add to the cart')) + '</button>' : '') +
       (need ? '<p class="vo__left">' + esc(t('{n} still need a size', { n: need })) + '</p>' : '') + '</div>';
   }
-  function vRedrawLine(l) { const c = $('[data-vl="' + l.id + '"]', V.el); if (c) { const n = h(vLineHTML(l)); c.replaceWith(n); wirePhotos(n); } const bar = $('.vo__review', V.el); if (bar) { const y = $('.sheet__panel').scrollTop; vDraw(); $('.sheet__panel').scrollTop = y; } }
+  function vRedrawLine(l) { const c = $('[data-vl="' + l.id + '"]', V.el); if (c) { const n = h(vLineHTML(l)); c.replaceWith(n); wirePhotos(n); } const bar = $('.vo__review', V.el); if (bar) { if(V.inline){vDraw();return;} const y = $('.sheet__panel').scrollTop; vDraw(); $('.sheet__panel').scrollTop = y; } }
   function vClick(e) {
     const tg = e.target, L = id => V.lines.find(x => x.id === +id);
-    const lg = tg.closest('[data-vlang]');
-    if (lg) { vLang = lg.dataset.vlang; store.set('voice-lang', vLang); buzz(); if (V.phase === 'listen') { vCancel(); vListen(); } else vDraw(); return; }
+    const add=tg.closest('[data-vadd]');
+    if(add){
+      const [lid,k,j]=add.dataset.vadd.split('|'),l=L(lid);if(!l)return;
+      const q=$('.vp-qty',add.closest('.vp-row')),n=q?qtyIn(q.value):null;
+      vAddFrom(l,+k,+j,n&&n>0?n:null);vDraw();return;
+    }
+    if(tg.closest('.vp-qty'))return;
+    const opn=tg.closest('[data-vopen]');
+    if(opn){const [lid,k]=opn.dataset.vopen.split('|'),l=L(lid);if(l){buzz();vOpenChoice(l,+k);}return;}
+    const exp=tg.closest('[data-vexp]');
+    if(exp){const l=L(exp.dataset.vexp);if(l){l.expand=!l.expand;vDraw();}return;}
+    if(tg.closest('[data-vtyped]')){const n=(V.nameText||'').trim();if(n){V.cust={pick:{name:n.replace(/\s+/g,' '),phone:''},alts:[],said:n};V.editingName=false;buzz();vDraw();}return;}
+    const cp=tg.closest('[data-choice]'), nameBtn=tg.closest('[data-person]'), all=tg.closest('[data-reset-wheel]'), again=tg.closest('[data-repick]');
+    if(cp){
+      const bits=cp.dataset.choice.split('|'),l=L(bits[0]),p=l&&l.choices[+bits[1]];if(!p)return;
+      const row=bits.length===3?+bits[2]:p.rows.length===1?p.rows[0]:-1;
+      const next=vChoose(l,p.o,row);V.focusLine=l.id;
+      if(isB(p.o)&&row<0){next.row=-1;next.rowsFit=p.rows;}
+      buzz();vDraw();const card=$('[data-vl="'+l.id+'"]',V.el);if(card)card.scrollIntoView({block:'nearest'});return;
+    }
+    if(all){const l=L(all.dataset.resetWheel);if(l){l.seg=VT.prep('castor wheel')[0];l.heard='Castor wheels';l.choices=vWheelOptions(l.seg);V.focusLine=l.id;vDraw();}return;}
+    if(again){const l=L(again.dataset.repick);if(l){l.miss=true;V.focusLine=l.id;vDraw();}return;}
+    if(nameBtn){
+      const c=vCustomers()[+nameBtn.dataset.person];if(!c)return;
+      const resume=V.continue;
+      if(V.phase==='listen')vCancel();
+      V.cust={pick:c,alts:[],said:c.name};V.editingName=false;V.phase='review';V.live='';V.continue=resume;
+      vDraw();vResume();return;
+    }
     const st = tg.closest('[data-vq] [data-st]');
     if (st) { const l = L(st.closest('[data-vq]').dataset.vq); if (l) { l.qty = Math.max(1, Math.min(99999, l.qty + +st.dataset.st)); l.qtySet = true; buzz(); const inp = $('input', st.closest('[data-vq]')); inp.value = l.qty; $('[data-st="-1"]', st.closest('[data-vq]')).disabled = l.qty <= 1; } return; }
     let m;
-    if ((m = tg.closest('[data-vrow]'))) { const [id, j] = m.dataset.vrow.split('|'), l = L(id); if (l) { l.row = l.row === +j && l.o.r.length > 1 ? -1 : +j; l.all = l.row < 0; buzz(); vRedrawLine(l); } return; }
+    if ((m = tg.closest('[data-vrow]'))) { const [id, j] = m.dataset.vrow.split('|'), l = L(id); if (l) { V.focusLine=l.id; l.row = l.row === +j && l.o.r.length > 1 ? -1 : +j; l.all = l.row < 0; buzz(); vRedrawLine(l); } return; }
     if ((m = tg.closest('[data-vsz]'))) { const i = m.dataset.vsz.indexOf('|'), l = L(m.dataset.vsz.slice(0, i)), v = m.dataset.vsz.slice(i + 1); if (l) { l.pick.s = l.pick.s === v ? '?' : v; l.all = l.pick.s === '?'; buzz(); vRedrawLine(l); } return; }
     if ((m = tg.closest('[data-vmt]'))) { const i = m.dataset.vmt.indexOf('|'), l = L(m.dataset.vmt.slice(0, i)), v = m.dataset.vmt.slice(i + 1); if (l) { l.pick.mt = l.pick.mt === v ? '?' : v; buzz(); vRedrawLine(l); } return; }
     if ((m = tg.closest('[data-valt]'))) {
@@ -2890,15 +3620,23 @@
       else { const old = l.o; l.alts = l.alts.filter(a => a !== o).concat(old ? [old] : []); vSetProduct(l, o); l.sure = true; }
       buzz(); vDraw(); return;
     }
-    if ((m = tg.closest('[data-vx]'))) { const l = L(m.dataset.vx); if (l) { V.lines.splice(V.lines.indexOf(l), 1); buzz(); vDraw(); } return; }
-    if ((m = tg.closest('[data-vfind]'))) { const l = L(m.dataset.vfind); if (l) { vSearchFor = l.heard; closeSheet(); if (tab !== 'home') switchTab('home'); setTimeout(() => go('search'), 60); } return; }
+    if ((m = tg.closest('[data-vx]'))) { const l = L(m.dataset.vx); if (l) { V.lines.splice(V.lines.indexOf(l), 1); if(!V.lines.some(x=>x.utt===l.utt))V.utts[l.utt]=''; if(l.id===V.focusLine)V.focusLine=V.lines.length?V.lines[V.lines.length-1].id:null; buzz(); vDraw(); } return; }
+    if ((m = tg.closest('[data-vfind]'))) { const l = L(m.dataset.vfind); if (l) { vSearchFor = l.heard; if(V.inline)vEndSession();else closeSheet(); if (tab !== 'home') switchTab('home'); setTimeout(() => go('search'), 60); } return; }
     if ((m = tg.closest('[data-vall]'))) { const l = L(m.dataset.vall); if (l) { l.all = true; buzz(); vRedrawLine(l); } return; }
     if ((m = tg.closest('[data-vmore]'))) { const l = L(m.dataset.vmore); if (l) vMore(l); return; }
     if ((m = tg.closest('[data-vedit]'))) { vType(V.utts[+m.dataset.vedit], +m.dataset.vedit); return; }
-    if ((m = tg.closest('[data-vcust]'))) { const c = V.cust; if (!c) return; if (m.dataset.vcust === 'said') c.pick = { name: c.said.replace(/\b\w/g, s => s.toUpperCase()), phone: '' }; else { const a = c.alts[+m.dataset.vcust]; if (a) { if (c.pick) c.alts[+m.dataset.vcust] = c.pick; else c.alts.splice(+m.dataset.vcust, 1); c.pick = a; } } buzz(); vDraw(); return; }
-    if (tg.closest('[data-vcx]')) { V.cust = null; buzz(); vDraw(); return; }
+    if ((m = tg.closest('[data-vcust]'))) { const c = V.cust; if (!c) return; if (m.dataset.vcust === 'said') c.pick = { name: c.said.replace(/\b\w/g, s => s.toUpperCase()), phone: '' }; else { const a = c.alts[+m.dataset.vcust]; if (a) { c.pick=a;c.alts=[];c.said=a.name; } } buzz(); vDraw(); return; }
+    if (tg.closest('[data-vcx]')) { if(V.cust&&!V.lines.some(x=>x.utt===V.cust.utt))V.utts[V.cust.utt]=''; V.cust = null; buzz(); vDraw(); return; }
     const b = tg.closest('[data-v]'); if (!b) return;
     const w = b.dataset.v;
+    if(w==='dismiss'){vEndSession();return;}
+    if(w==='toggle'){
+      if(V.phase==='listen'){V.continue=false;clearTimeout(V.next);if(V.live||V.heard){vStop();clearTimeout(V.silence);V.silence=setTimeout(()=>{if(V.phase==='listen')vPause();},2200);const state=$('.vo__state',V.el);if(state)state.textContent=t('Got it, one moment…');}else vPause();}
+      else if(V.continue)vPause();
+      else {V.retries=0;V.editingName=false;V.continue=true;V.phase='review';vDraw();vListen();}return;
+    }
+    if(w==='names'){V.nameText=V.cust && !V.cust.pick?V.cust.said:'';V.editingName=true;vDraw();const ni=$('[data-name-search]',V.el);if(ni)ni.focus();return;}
+    if(w==='namesclose'){V.editingName=false;vDraw();return;}
     if (w === 'listen' || w === 'custadd') { vListen(); return; }
     if (w === 'stop') { vStop(); const s = $('.vo__state', V.el); if (s) s.textContent = t('Got it, one moment…'); return; }
     if (w === 'type') { vCancel(); vType(''); return; }
@@ -2909,10 +3647,10 @@
   }
   function confirmStartOver() {
     const n = V.lines.filter(l => !l.miss).length;
-    if (!n && !V.cust) { V.lines = []; V.utts = []; vListen(); return; }
-    const b = $('.vo__top .chip', V.el);
+    if (!V.lines.length && !V.cust) { V.utts=[];V.last='';vDraw();return; }
+    const b = $('[data-v=clear]', V.el);
     if (b && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.lastChild.textContent = t('Tap again to clear'); b.classList.add('is-warn'); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.lastChild.textContent = t('Start over'); b.classList.remove('is-warn'); } }, 2500); return; }
-    V.lines = []; V.utts = []; V.cust = null; buzz(); vListen();
+    vPause();V.lines = []; V.utts = []; V.cust = null; V.last='';V.editingName=false;V.focusLine=null;buzz();V.continue=true;V.el.innerHTML='';vListen();
   }
   // the picker the product page uses, for the rare Fakhri Tools choices the voice list does not show (pair sizes, length, specs)
   function vMore(l) {
@@ -2927,6 +3665,12 @@
     $('.vl__f', box).before(pk);
   }
   function vFinish(order) {
+    if(V.cust&&!V.cust.pick){toast(t('Choose the customer first'));return;}
+    const wait=V.lines.find(l=>l.miss&&!vBrowse(l)&&l.choices&&l.choices.length);
+    if(wait){V.focusLine=wait.id;vDraw();const c=$('[data-vl="'+wait.id+'"]',V.el);if(c)vReveal(c);toast(t('Choose which “{n}”, or close it',{n:wait.heard}));return;}
+    if(!vOk().length)return;
+    if(V.inline)vPause();
+    if(lines.length && V.cust && V.cust.pick && cust.name && cust.name!==V.cust.pick.name && !window.confirm(t('Add these items to the current cart and change its customer?')))return;
     const ok = V.lines.filter(l => !l.miss);
     const miss = ok.find(l => isB(l.o) && l.o.r.length > 1 && l.row < 0);
     if (miss) {
@@ -2938,11 +3682,11 @@
       if (isB(l.o)) { const j = l.o.r.length === 1 ? 0 : l.row; setRowQty(l.o, j, qtyOf(l.o, j) + l.qty); }
       else addFk(l.o, { s: l.pick.s === '?' && !l.o.size ? '' : l.pick.s, sp: l.pick.sp, mt: l.pick.mt }, l.qty);
     });
-    if (V.cust && V.cust.pick) { if (cust.name !== V.cust.pick.name) cust.phone = ''; cust.name = V.cust.pick.name; if (V.cust.pick.phone) cust.phone = V.cust.pick.phone; store.set(K.cust, cust); }
+    if (V.cust && V.cust.pick) { if (cust.name !== V.cust.pick.name) {cust.phone = ''; cust.note='';cust.site='';} cust.name = V.cust.pick.name; if (V.cust.pick.phone) cust.phone = V.cust.pick.phone; store.set(K.cust, cust); }
     const n = ok.length;
     V.lines = []; V.utts = []; V.cust = null; V.phase = 'idle';
     VCUST = null;
-    closeSheet(); updateBadge(true);
+    V.last='';V.focusLine=null;if(V.inline)vEndSession();else closeSheet(); updateBadge(true);
     if (order) { setTimeout(() => { resetTab('cart'); switchTab('cart', 'checkout'); }, 260); toast(t('{n} added. Check the order form, then send it.', { n: cnt(n, 'item') })); }
     else toast(t('{n} added to the cart', { n: cnt(n, 'item') }), t('Open cart'), () => switchTab('cart'));
   }
@@ -2955,13 +3699,19 @@
   vFab = function () {
     const v = top(), r = v && v.route || '';
     const on = (tab === 'home' && !/^p\/|^search|^settings/.test(r)) || (tab === 'cart' && r === 'cart');
-    document.body.classList.toggle('has-vfab', on && !selecting && !SEL.size && $('#sheet').hidden);
+    document.body.classList.toggle('has-vfab', on && !V.inline && !selecting && !SEL.size && $('#sheet').hidden);
   };
   // the mic inside a search box
-  document.addEventListener('click', e => { const m = e.target.closest('[data-voice]'); if (m) { e.preventDefault(); e.stopPropagation(); buzz(); if (m.dataset.voice === 'search') { const inp = $('input', m.closest('.sfield')); if (inp) inp.blur(); openVoice(inp); } else openVoice(); } }, true);
+  document.addEventListener('click',e=>{
+    const m=e.target.closest('[data-voice]');if(!m)return;
+    e.preventDefault();e.stopPropagation();if(busy)return;buzz();
+    if(V.inline)vEndSession();
+    if(!m.closest('.sfield'))go('search',{instant:true});
+    const inp=$('.sfield input',top().el);if(inp){inp.blur();openVoice(inp);}
+  },true);
   vFab();
   // the sheet closes (tap outside, drag down, Back) or another sheet takes its place: stop listening
-  vOnClose = function () { V.open = false; $('#sheet').classList.remove('sheet--voice'); V.forSearch = null; if (V.phase === 'listen' || V.phase === 'error' || V.phase === 'type') { vCancel(); V.phase = V.lines.length || V.cust ? 'review' : 'idle'; } };
+  vOnClose = function () { if(V.inline){vEndSession();return;} V.open = false; $('#sheet').classList.remove('sheet--voice'); V.forSearch = null; if (V.phase === 'listen' || V.phase === 'error' || V.phase === 'type') { vCancel(); V.phase = V.lines.length || V.cust ? 'review' : 'idle'; } };
   })();
 
   /* ================= zoom (pinch, drag, double-tap) ================= */
