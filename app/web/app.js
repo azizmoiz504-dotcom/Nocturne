@@ -160,7 +160,7 @@
     '{n} sizes': '{n} مقاسات', '1 size': 'مقاس واحد', '{n} products': '{n} منتج', '1 product': 'منتج واحد',
     '{n} items': '{n} أصناف', '1 item': 'صنف واحد', '{n} pcs': '{n} قطعة', '{n} orders': '{n} طلبات', '1 order': 'طلب واحد',
     'from': 'من', 'Price on request': 'السعر عند الطلب', 'On request': 'عند الطلب', 'Add': 'إضافة', 'Spec sheet': 'جدول المواصفات',
-    'All': 'الكل', 'Tap a card to see the prices': 'اضغط على البطاقة لرؤية الأسعار', 'Mode': 'الوضع', 'Ordering': 'الطلب', 'Preview': 'معاينة', 'Tap opens big': 'الضغط يفتح كبيرًا', 'Tap turns the card': 'الضغط يقلب البطاقة', 'Tap a card to open it big': 'اضغط على البطاقة لفتحها كبيرة', 'Ordering: a tapped card opens big': 'الطلب: البطاقة تفتح كبيرة', 'Preview: a tapped card turns over in place': 'معاينة: البطاقة تنقلب في مكانها', 'Prices': 'الأسعار', 'in cart': 'في السلة',
+    'All': 'الكل', 'Tap a card to see the prices': 'اضغط على البطاقة لرؤية الأسعار', 'Mode': 'الوضع', 'Ordering': 'الطلب', 'Preview': 'معاينة', 'Ordering mode (tap for Preview)': 'وضع الطلب (اضغط للمعاينة)', 'Preview mode (tap for Ordering)': 'وضع المعاينة (اضغط للطلب)', 'Tap a card to open it big': 'اضغط على البطاقة لفتحها كبيرة', 'Ordering: a tapped card opens big': 'الطلب: البطاقة تفتح كبيرة', 'Preview: a tapped card turns over in place': 'معاينة: البطاقة تنقلب في مكانها', 'Prices': 'الأسعار', 'in cart': 'في السلة',
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
@@ -258,6 +258,8 @@
     bal: '<svg viewBox="0 0 24 24" class="ico"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V18a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 5.5"/><circle cx="16" cy="14" r="1.3"/></svg>',
     cartBig: '<svg viewBox="0 0 24 24" class="ico"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
     doc: '<svg viewBox="0 0 24 24" class="ico"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" class="ico"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" class="ico"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
     select: '<svg viewBox="0 0 24 24" class="ico"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 12.2l2.8 2.8L16.2 9.5"/></svg>',
     image: '<svg viewBox="0 0 24 24" class="ico"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
     text: '<svg viewBox="0 0 24 24" class="ico"><path d="M4 6h16M4 11h16M4 16h10"/></svg>',
@@ -736,9 +738,10 @@
   function cardMode() { let m = ''; try { m = localStorage.getItem(MODE_KEY) || ''; } catch (e) {} return m === 'preview' ? 'preview' : 'order'; }
   function setCardMode(m) { try { localStorage.setItem(MODE_KEY, m); } catch (e) {} }
   const bigView = () => !!VDH.focus && cardMode() === 'order';
-  const modeSw = () => '<div class="modesw" role="group" aria-label="' + esc(t('Mode')) + '">' +
-    ['preview', 'order'].map(m => '<button class="modesw__b' + (cardMode() === m ? ' is-on' : '') + '" data-mode="' + m + '" aria-pressed="' + (cardMode() === m) + '">' +
-      '<b>' + esc(t(m === 'order' ? 'Ordering' : 'Preview')) + '</b><span>' + esc(t(m === 'order' ? 'Tap opens big' : 'Tap turns the card')) + '</span></button>').join('') + '</div>';
+  // the switch: one small button in a category's top bar, showing the mode it is in (eye = Preview, bag = Ordering)
+  const modeBtn = () => '<button class="ib ib--mode" data-mode aria-label="' + esc(t(cardMode() === 'order' ? 'Ordering mode (tap for Preview)' : 'Preview mode (tap for Ordering)')) + '">' + (cardMode() === 'order' ? I.bag : I.eye) + '</button>';
+  function paintMode() { document.documentElement.classList.toggle('is-preview', cardMode() === 'preview'); }
+  paintMode();
 
   /* ---- Fakhri Tools: a product card (tap = product page, + = add) ---- */
   const fkCard = (o, d) => '<div class="pcard tile" style="animation-delay:' + d + 'ms" data-item="' + o.id + '" data-go="p/' + o.id + '" role="button" tabindex="0">' +
@@ -996,9 +999,9 @@
     let cur = '';
     const pdf = CB ? pdfOf(c) : null;
     const el = h('<section class="' + (CB ? 'catv' : '') + '">' + bar(cName(c), '<button class="ib" data-go="search" aria-label="' + esc(t('Search')) + '">' + I.search + '</button>' +
-        (CB ? '<button class="ib ib--sel" data-selmode aria-label="' + esc(t('Select')) + '">' + I.select + '</button>' : '')) +
+        (CB ? (VDH.focus ? modeBtn() : '') + '<button class="ib ib--sel" data-selmode aria-label="' + esc(t('Select')) + '">' + I.select + '</button>' : '')) +
       (CB ? '<div class="chead">' + photo(c.tile, c.name) + '<div class="chead__t"><b>' + esc(cnt(c.items.length, 'product')) + '</b><span data-modehint>' + esc(t(cardMode() === 'order' ? 'Tap a card to open it big' : 'Tap a card to see the prices')) + '</span></div>' +
-        (pdf ? '<button class="chead__pdf" data-pdfsheet="' + esc(pdf.id) + '">' + I.pdf + '<span>' + esc(t('Catalogue')) + '</span></button>' : '') + '</div>' + (VDH.focus ? modeSw() : '') : '') +
+        (pdf ? '<button class="chead__pdf" data-pdfsheet="' + esc(pdf.id) + '">' + I.pdf + '<span>' + esc(t('Catalogue')) + '</span></button>' : '') + '</div>' : '') +
       (groups.length > 1 ? '<div class="chips">' + [''].concat(groups).map(g => '<button class="chip' + (g === cur ? ' is-on' : '') + '" data-g="' + esc(g) + '">' + esc(g ? gName(g) : t('All')) + ' <b>' + (g ? c.items.filter(o => gOf(o) === g).length : c.items.length) + '</b></button>').join('') + '</div>' : '') +
       '<div class="view__pad">' + (CB ? '' : '<p class="hint">' + esc(cnt(c.items.length, 'product')) + '</p>') + '<div id="grid"></div></div></section>');
     const v = { el };
@@ -1022,8 +1025,8 @@
       if (e.target.closest('[data-share1]')) return;   // the share button on the back of a card (the tap handler below)
       const mb = e.target.closest('[data-mode]');
       if (mb) {
-        const m = mb.dataset.mode; buzz(); setCardMode(m);
-        $$('[data-mode]').forEach(x => { const on = x.dataset.mode === m; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+        const m = cardMode() === 'order' ? 'preview' : 'order'; buzz(); setCardMode(m); paintMode();
+        $$('[data-mode]').forEach(x => { x.outerHTML = modeBtn(); });
         $$('[data-modehint]').forEach(x => { x.textContent = t(m === 'order' ? 'Tap a card to open it big' : 'Tap a card to see the prices'); });
         $$('.flip.is-flipped').forEach(x => flipTo(x, false));
         toast(t(m === 'order' ? 'Ordering: a tapped card opens big' : 'Preview: a tapped card turns over in place'));
