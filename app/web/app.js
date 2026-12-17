@@ -4013,7 +4013,7 @@
     if (!el) return false;
     document.body.classList.remove('has-pfx');
     if (instant || reduce || !el.animate) el.remove();
-    else { el.style.pointerEvents = 'none'; el.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(18px)' }], { duration: 200, easing: 'ease-in' }).onfinish = () => el.remove(); }
+    else { el.style.pointerEvents = 'none'; el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(18px)' }], { duration: 200, easing: 'ease-in' }).onfinish = () => el.remove(); }
     setTimeout(() => { vdNumber(); vFab(); }, 260);
     return true;
   }
