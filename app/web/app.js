@@ -4200,7 +4200,7 @@
     const raw = texts[0] || '';
     V.phase = 'review'; V.live = ''; VD.cap = raw; VD.res = '';
     const say = (m) => { vdSay(m, raw); vResume(); return true; };
-    // the customer first: "Jazeera al Arab", "for Al Fares", or a choice from the list
+    // the customer first: a spoken name, "for <name>", or a choice from the list
     if (VD.custStep) {
       const cw = vdClean(raw);
       if (/^(?:later|skip|not now|baad mein|bad me|no customer|بعدين|بعد میں)$/.test(cw)) { VD.custStep = false; vdRender(); return say(t('OK. Say the customer any time')); }
