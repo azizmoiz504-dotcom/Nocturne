@@ -128,7 +128,7 @@ pg = await launch(); await wait(2500);
 check(await pg.evaluate(() => FTNative.brand() === 'bam' && !document.getElementById('first')), 'the Bait Al Maqdis icon opens the app');
 await shot('04-bam-reopened');
 
-/* ---------- a Bait Al Maqdis product: flip card with prices ---------- */
+/* ---------- a Bait Al Maqdis product: a tap opens it full screen with its prices (2.22) ---------- */
 await tap(L + '[data-go="c/b-kapusi"]', 1500);
 for (let i = 0; i < 20 && !(await pg.evaluate(() => FT.top().querySelectorAll('.ph img').length >= 250)); i++) await wait(500);
 await shot('05-bam-category');
@@ -140,17 +140,19 @@ await shot('05b-bam-category-end');
 check(drawn[1] >= 250 && drawn[0] === drawn[1], 'every photo in a 250-product category shows (' + drawn.join(' of ') + ')');
 await scroll(0); await wait(800);
 await tap(L + '.flip [data-flip]', 1000); await shot('06-flip-prices');
-await tap(L + '.flip.is-flipped [data-radd]', 900); await shot('07-flip-added');
-check(await ls('bam-list', 1), 'a size went into the cart from the flip card');
-const rowQ = () => pg.evaluate(() => { const r = document.querySelector('#stage > .view:not(.is-under) .flip.is-flipped .row'); const i = r && r.querySelector('input'); return [i ? i.value : 'add', (JSON.parse(localStorage.getItem('bam-list') || '[]')[0] || {}).q]; });
+check(await pg.evaluate(() => !!document.querySelector('.pfx .pfx__ph img') && document.querySelectorAll('.pfx .row').length > 0), 'a tap on a card opens that product full screen with its photo and sizes');
+await tap('.pfx [data-radd]', 900); await shot('07-flip-added');
+check(await ls('bam-list', 1), 'a size went into the cart from the product view');
+const rowQ = () => pg.evaluate(() => { const r = document.querySelector('.pfx .row'); const i = r && r.querySelector('input'); return [i ? i.value : 'add', (JSON.parse(localStorage.getItem('bam-list') || '[]')[0] || {}).q]; });
 check((await rowQ()).join() === '1,1', 'after + Add the card shows − 1 + (' + (await rowQ()) + ')');
-await tap(L + '.flip.is-flipped .row [data-st="1"]', 600); await tap(L + '.flip.is-flipped .row [data-st="1"]', 600);
+await tap('.pfx .row [data-st="1"]', 600); await tap('.pfx .row [data-st="1"]', 600);
 check((await rowQ()).join() === '3,3', '+ twice shows 3 and the cart has 3 (' + (await rowQ()) + ')');
-await tap(L + '.flip.is-flipped .row [data-st="-1"]', 600); await tap(L + '.flip.is-flipped .row [data-st="-1"]', 600);
+await tap('.pfx .row [data-st="-1"]', 600); await tap('.pfx .row [data-st="-1"]', 600);
 check((await rowQ()).join() === '1,1', '− twice goes back to 1 (' + (await rowQ()) + ')');
 await shot('07b-flip-stepper');
 await key(4);
-check(await pg.evaluate(() => !document.querySelector('.flip.is-flipped')), 'phone Back turns the card back first');
+await wait(400);
+check(await pg.evaluate(() => !document.querySelector('.pfx')), 'phone Back closes the product view first');
 
 /* ---------- Select: choose 2 products and send them as a PDF; one product as a picture ---------- */
 await tap(L + '[data-selmode]', 800);
@@ -168,14 +170,14 @@ await key(4); await wait(1500);
 pg = await attach();
 check(await pg.evaluate(() => !document.body.classList.contains('is-selecting') && !document.querySelector('.flip.is-sel')), 'after sending, choosing ends');
 await tap(L + '.flip [data-flip]', 1000);
-await tap(L + '.flip.is-flipped [data-share1]', 4000);
+await tap('.pfx [data-share1]', 4000);
 await tap('#sheet [data-fmt="pic"]', 4000);
 await tap('#sheet [data-send="any"]', 4000); await shot('07g-send-one');
 const sent2 = await pg.evaluate(() => window.__lastSend || null);
 check(!!sent2 && sent2.kind === 'pic' && sent2.size > 20000, 'the share button on a card sends one product as a picture (' + JSON.stringify(sent2) + ')');
 await key(4); await wait(1500);
 pg = await attach();
-if (await pg.evaluate(() => !!document.querySelector('.flip.is-flipped'))) await key(4);
+if (await pg.evaluate(() => !!document.querySelector('.pfx, .flip.is-flipped'))) await key(4);
 await key(4);
 
 /* ---------- only Bait Al Maqdis products here ---------- */
