@@ -599,8 +599,39 @@ public class CatalogueActivity extends Activity {
         if (res != null && res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) voiceListen(); else voiceDialog();
     }
 
+    /* The phone's speech service beeps each time it starts and stops listening. With the mic always on that is a beep every
+       few seconds, so the sound streams it uses are muted while listening, and given back soon after (only the ones muted here). */
+    final java.util.ArrayList<Integer> beepMuted = new java.util.ArrayList<Integer>();
+    final Runnable beepBack = new Runnable() { public void run() { beepMute(false); } };
+    void beepMute(boolean on) {
+        ui.removeCallbacks(beepBack);
+        if (on) ui.postDelayed(beepBack, 20000);   // never leave the phone quiet if the speech service goes silent
+        try {
+            android.media.AudioManager am = (android.media.AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            if (am == null) return;
+            if (on) {
+                int[] ss = { android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.STREAM_NOTIFICATION, android.media.AudioManager.STREAM_SYSTEM };
+                for (int st : ss) {
+                    if (beepMuted.contains(st)) continue;
+                    try {
+                        if (Build.VERSION.SDK_INT >= 23) { if (am.isStreamMute(st)) continue; am.adjustStreamVolume(st, android.media.AudioManager.ADJUST_MUTE, 0); }
+                        else am.setStreamMute(st, true);
+                        beepMuted.add(st);
+                    } catch (Throwable e) { /* Do Not Disturb can refuse one stream: leave it */ }
+                }
+            } else {
+                for (int st : beepMuted) {
+                    try { if (Build.VERSION.SDK_INT >= 23) am.adjustStreamVolume(st, android.media.AudioManager.ADJUST_UNMUTE, 0); else am.setStreamMute(st, false); } catch (Throwable e) { }
+                }
+                beepMuted.clear();
+            }
+        } catch (Throwable e) { }
+    }
+    void beepBackSoon() { ui.removeCallbacks(beepBack); ui.postDelayed(beepBack, 1600); }
+
     void voiceListen() {
         try {
+            beepMute(true);
             if (rec == null) { rec = android.speech.SpeechRecognizer.createSpeechRecognizer(this); VoiceListener vl = new VoiceListener(); vl.me = rec; rec.setRecognitionListener(vl); }
             voiceBusy = true;
             rec.startListening(voiceIntent(true));
@@ -609,12 +640,12 @@ public class CatalogueActivity extends Activity {
     }
 
     void voiceDialog() {
-        voiceBusy = false;
+        voiceBusy = false; beepMute(false);
         try { startActivityForResult(voiceIntent(false), REQ_VOICE); voiceEv("start", "'dialog'"); }
         catch (Throwable e) { voiceEv("error", "-1"); }
     }
 
-    void voiceCancel() { waitingForMic = false; voiceBusy = false; try { if (rec != null) rec.cancel(); } catch (Throwable e) { /* gone */ } }
+    void voiceCancel() { waitingForMic = false; voiceBusy = false; beepBackSoon(); try { if (rec != null) rec.cancel(); } catch (Throwable e) { /* gone */ } }
     void voiceKill() { voiceBusy = false; try { if (rec != null) rec.destroy(); } catch (Throwable e) { /* gone */ } rec = null; }
 
     static String voiceList(java.util.List<String> r) {
@@ -634,6 +665,7 @@ public class CatalogueActivity extends Activity {
         public void onEndOfSpeech() { if (!old()) voiceEv("hush", null); }
         public void onError(int err) {
             if (old()) return;
+            beepBackSoon();
             boolean was = voiceBusy; voiceBusy = false;
             // no permission after all, or this language is not on the phone: the phone's own window can still do it
             if ((err == 12 || err == 13) && autoSpeech && Build.VERSION.SDK_INT >= 34) { autoSpeech = false; voiceKill(); voiceListen(); return; }   // the language-switch extra is not supported here: listen again without it
@@ -641,16 +673,16 @@ public class CatalogueActivity extends Activity {
             if (err == 8 || err == 5 || err == 10 || err == 11) voiceKill();   // busy, broken or cut off: start fresh next time
             if (was || err != 5) voiceEv("error", String.valueOf(err));
         }
-        public void onResults(Bundle b) { if (old()) return; voiceBusy = false; voiceEv("final", voiceList(b == null ? null : b.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION))); }
+        public void onResults(Bundle b) { if (old()) return; voiceBusy = false; beepBackSoon(); voiceEv("final", voiceList(b == null ? null : b.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION))); }
         public void onPartialResults(Bundle b) { if (old()) return; voiceEv("partial", voiceList(b == null ? null : b.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION))); }
         public void onEvent(int t, Bundle b) { }
     }
 
     @Override
-    protected void onPause() { super.onPause(); if (voiceBusy) { voiceCancel(); voiceEv("error", "5"); } }
+    protected void onPause() { super.onPause(); beepMute(false); if (voiceBusy) { voiceCancel(); voiceEv("error", "5"); } }
 
     @Override
-    protected void onDestroy() { voiceKill(); super.onDestroy(); }
+    protected void onDestroy() { beepMute(false); voiceKill(); super.onDestroy(); }
 
     /* ---------------- what the pages can ask the phone to do ---------------- */
 

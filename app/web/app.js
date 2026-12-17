@@ -143,6 +143,7 @@
   let lang = store.get('app-lang', 'en') === 'ar' ? 'ar' : 'en';
   root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const AR = {
+    "Added: {n} × {q}": "تمت الإضافة: {n} × {q}", "Adding {n}": "إضافة {n}", "Already on the first screen": "أنت في الشاشة الأولى", "At the end": "في النهاية", "At the top": "في الأعلى", "Choose the customer": "اختر العميل", "Closed": "تم الإغلاق", "Closed the order": "تم إغلاق الطلب", "Customer: {n}": "العميل: {n}", "Didn’t catch a product. Say it again, or say “open” and a range": "لم أفهم المنتج. قله مرة ثانية، أو قل «افتح» واسم الفئة", "It is open": "إنه مفتوح", "Later": "لاحقاً", "Less": "أقل", "Mic off": "المايك متوقف", "Mic off. Tap the mic to talk": "المايك متوقف. اضغط على المايك للتحدث", "More": "المزيد", "No size like that here": "لا يوجد مقاس مثل هذا هنا", "Not in the list. Tap “Use” to keep this name": "غير موجود في القائمة. اضغط «استخدم» لحفظ هذا الاسم", "Nothing to choose on this screen": "لا يوجد شيء للاختيار في هذه الشاشة", "Nothing yet. Say a product, or open a range and tap Add.": "لا شيء بعد. قل اسم منتج، أو افتح فئة واضغط إضافة.", "OK. Say the customer any time": "حسناً. قل اسم العميل في أي وقت", "Opened {n}": "تم فتح {n}", "Order": "الطلب", "Quantity": "الكمية", "Say a number to open one": "قل رقماً لفتح واحد", "Say first, second… or the price": "قل الأول، الثاني… أو السعر", "Say the name, choose or type": "قل الاسم أو اختره أو اكتبه", "Say which one: a number or the name": "قل أي واحد: رقم أو اسم", "Scrolled down": "تم النزول", "Scrolled up": "تم الصعود", "Searching “{q}”": "البحث عن «{q}»", "Stop voice ordering": "إيقاف الطلب بالصوت", "The order is empty": "الطلب فارغ", "The order so far": "الطلب حتى الآن", "There are only {n} on screen": "يوجد {n} فقط على الشاشة", "This one has only one size": "هذا المنتج له مقاس واحد فقط", "Type a quantity and tap Add, or say “10 pieces”": "اكتب الكمية واضغط إضافة، أو قل «10 قطع»", "Type a quantity and tap Add, or say “second one, 10 pieces” or the price": "اكتب الكمية واضغط إضافة، أو قل «الثاني، 10 قطع» أو السعر", "Which one? Say the number or tap the name": "أي واحد؟ قل الرقم أو اضغط على الاسم", "Who is the order for?": "لمن هذا الطلب؟", "{n} found. Say a number to open one": "تم العثور على {n}. قل رقماً لفتح واحد", "{n} on the order form. Check it, then send it.": "{n} في نموذج الطلب. راجعه ثم أرسله.", "{n} pieces": "{n} قطعة", "{n} sizes fit. Say first, second… or the price": "{n} مقاسات مناسبة. قل الأول، الثاني… أو السعر", "{q} of which size? Say first, second… or the price": "{q} من أي مقاس؟ قل الأول، الثاني… أو السعر", "{q} × {n}: choose the size on the page": "{q} × {n}: اختر المقاس في الصفحة", "{q} × {n}: which size?": "{q} × {n}: أي مقاس؟",
     'Cart only':'السلة فقط','Say the customer and the products, or tap a product below.':'قل اسم العميل والمنتجات، أو اضغط على منتج بالأسفل.','Say it, choose or type':'قله أو اختره أو اكتبه','Change':'تغيير','Choose from list':'اختر من القائمة','Customer name':'اسم العميل','Tap or say a product':'اضغط أو قل اسم المنتج','Tap here to close':'اضغط هنا للإغلاق','Tap the card to close':'اضغط على البطاقة للإغلاق','Qty':'الكمية','{n} on the order':'{n} في الطلب','Added':'تمت الإضافة','from':'من','Stop listening':'إيقاف الاستماع','Start listening':'بدء الاستماع','Listening…':'أسمعك…','Getting ready…':'جارٍ التجهيز…','Mic off · tap to talk':'المايك متوقف · اضغط للتحدث','No internet. Trying again…':'لا يوجد إنترنت. نحاول مرة ثانية…','Choose the customer first':'اختر العميل أولاً','Choose which “{n}”, or close it':'اختر أي “{n}” أو أغلقه','{n} sizes cost {a}. Say which one.':'{n} مقاسات بسعر {a}. قل أي واحد.','No size costs {a} here':'لا يوجد مقاس بسعر {a} هنا','There are only {n}':'يوجد {n} فقط','Say which size: first, second… or the price':'قل أي مقاس: الأول، الثاني… أو السعر','{n} products cost {a}. Say which one.':'{n} منتجات بسعر {a}. قل أي واحد.','Nothing here costs {a}':'لا شيء هنا بسعر {a}',
     'Add these items to the current cart and change its customer?':'إضافة المنتجات إلى السلة الحالية وتغيير العميل؟', 'Tap to speak':'اضغط للتحدث', 'Order form':'نموذج طلب','Customer or product':'العميل أو المنتج','Type':'كتابة','Already in cart':'في السلة مسبقاً','Choose a product':'اختر منتجاً','Castor wheels':'عجلات','No match. Try a different size or colour.':'لا توجد نتيجة. جرّب مقاساً أو لوناً آخر.', 'Finish choosing each item first':'اختر كل منتج أولاً','Say a customer or tap to choose':'قل اسم العميل أو اضغط لاختياره','Change customer':'تغيير العميل','Choose another':'اختر غيره','Search products':'ابحث عن المنتجات','Listening':'جارٍ الاستماع',
     "Order by voice": "اطلب بالصوت", "Change size": "غيّر المقاس", "Search by voice": "ابحث بالصوت", "Speak": "تكلّم", "Try again": "حاول مرة ثانية", "Is it one of these?": "هل هو واحد من هذه؟", "Or": "أو", "Fix what was heard": "صحّح ما سُمع", "Type the order": "اكتب الطلب", "Speak instead": "تكلّم بدل الكتابة", "Done": "تم", "Edit": "تعديل", "Start over": "ابدأ من جديد", "Say the customer and the products": "قل اسم العميل والمنتجات", "Got it, one moment…": "تمام، لحظة…", "Didn't catch that. Tap the mic and speak again, a little closer.": "ما سمعنا جيداً. اضغط المايك وتكلّم مرة ثانية وقرّب الهاتف.", "Voice typing needs the internet. Check the connection and try again.": "الكتابة بالصوت تحتاج إنترنت. تأكد من الاتصال وحاول مرة ثانية.", "The microphone is busy. Close any call or recording and try again.": "المايك مشغول. أغلق أي مكالمة أو تسجيل وحاول مرة ثانية.", "This phone has no voice typing. Turn on Google voice typing, or type the order instead.": "هذا الهاتف ما فيه كتابة بالصوت. شغّل الكتابة الصوتية من Google أو اكتب الطلب.", "Voice typing didn't start. Try again, or type the order instead.": "الكتابة بالصوت ما اشتغلت. حاول مرة ثانية أو اكتب الطلب.", "Allow the microphone to order by voice.": "اسمح باستخدام المايك للطلب بالصوت.", "Voice typing stopped. Tap the mic and try again.": "توقفت الكتابة بالصوت. اضغط المايك وحاول مرة ثانية.", "Tap the mic and say the order": "اضغط المايك وقل الطلب", "Allow the microphone, then speak": "اسمح بالمايك ثم تكلّم", "Speak in the window that opened": "تكلّم في النافذة التي فُتحت", "Listening… speak now": "أسمعك… تكلّم الآن", "Starting the microphone…": "تشغيل المايك…", "{n} on the list": "{n} في القائمة", "Say the customer first, then each product with its size and quantity.": "قل اسم العميل أولاً، ثم كل منتج مع مقاسه وكميته.", "Done speaking": "انتهيت من الكلام", "Type it instead": "اكتبه بدل ذلك", "e.g. Al Meydan, 2 pipe wrench 18 inch and 5 SGS1010": "مثال: الميدان، 2 مفتاح بايب 18 إنش و 5 SGS1010", "Separate products with \"and\" or a comma.": "افصل بين المنتجات بـ \"و\" أو بفاصلة.", "Find products": "ابحث عن المنتجات", "Not found": "غير موجود", "Did you mean": "هل تقصد", "Search for it": "ابحث عنه", "Which one?": "أي واحد؟", "Choose a size": "اختر المقاس", "Size to confirm": "المقاس يحتاج تأكيد", "More choices": "خيارات أكثر", "Heard": "سمعنا", "Add the customer: tap the mic and say the name": "أضف العميل: اضغط المايك وقل الاسم", "Which customer?": "أي عميل؟", "Use “{n}”": "استخدم “{n}”", "Check the order": "راجع الطلب", "No products yet. Tap Speak more and say them.": "لا توجد منتجات بعد. اضغط تكلّم أكثر وقلها.", "Speak more": "تكلّم أكثر", "Make order form ({n})": "اعمل نموذج الطلب ({n})", "Make order form": "اعمل نموذج الطلب", "Only add to the cart": "أضف إلى السلة فقط", "{n} still need a size": "{n} تحتاج مقاس", "Type the order first": "اكتب الطلب أولاً", "Tap again to clear": "اضغط مرة ثانية للمسح", "Choose a size for {p}": "اختر مقاس {p}", "{n} added. Check the order form, then send it.": "تمت إضافة {n}. راجع نموذج الطلب ثم أرسله.", "{n} added to the cart": "تمت إضافة {n} إلى السلة",
@@ -421,7 +422,7 @@
      Fakhri Tools product:   { src: 'fk', k: category, n: product, m: material set, z: the product's size range, s: size, sp: [specs], mt: material, q } */
   let lines = store.get(K.list, []).filter(l => l && l.n && l.q > 0);
   let cust = store.get(K.cust, {});
-  const saveLines = () => { store.set(K.list, lines); updateBadge(); };
+  const saveLines = () => { store.set(K.list, lines); updateBadge(); VDH.sync(); };
   const lineKey = l => lb(l) ? ['b', l.k, l.n, l.x || 0, l.c || '', l.s || ''].join('|') : ['f', l.k, l.n, l.m, l.z || '', l.s, (l.sp || []).join('¦'), l.mt || ''].join('|');
   // the product a line points at, or null when it left the catalogue
   function lineProduct(l) {
@@ -766,8 +767,10 @@
     '<i id="tabInk" style="width:' + (100 / TABS.length) + '%"></i></div>';
   const stacks = {}; TABS.forEach(tb => { stacks[tb] = []; });
   let tab = 'home', busy = false;
-  let vDismiss = () => false, vFab = () => {}, vOnClose = () => {}, vSearchFor = '';   // the voice mic button (set up further down) and a search to run that came from the voice list
+  let vDismiss = () => false, vFab = () => {}, vOnClose = () => {}, vSearchFor = '';
+  const VDH = { sync: () => {}, back: () => false, results: () => null, focus: null, num: () => {} };   // the voice driver's hooks (set up with the voice code)   // the voice mic button (set up further down) and a search to run that came from the voice list
   const top = () => { const st = stacks[tab]; return st ? st[st.length - 1] : null; };
+  window.FT_ROUTE = () => { const v = top(); return v ? v.route : ''; }; window.FT_TOPEL = () => { const v = top(); return v ? v.el : null; };   // for the tests
 
   function build(route) {
     const [kind, a, b] = route.split('/');
@@ -784,13 +787,14 @@
     else if (kind === 'order') v = viewOrder(a);
     else if (kind === 'pdfs' && TABS.indexOf('pdfs') >= 0) v = viewPdfs();
     else if (kind === 'bal') v = viewBal();
+    else if (kind === 'vr') v = VDH.results();
     if (!v) v = kind === 'cart' || kind === 'orders' || kind === 'pdfs' || kind === 'bal' ? viewCart() : viewHome();
     v.el.classList.add('view');
-    v.route = route;
+    v.route = route; v.el.dataset.route = route;
     wirePhotos(v.el);
     return v;
   }
-  function show(v, on) { if(!on) vDismiss(v.el); v.el.style.visibility = on ? '' : 'hidden'; v.el.classList.toggle('is-under', !on); if (on && v.onShow) v.onShow(); if (!on && v.onHide) v.onHide(); if (on) vFab(); }
+  function show(v, on) { if(!on) vDismiss(v.el); v.el.style.visibility = on ? '' : 'hidden'; v.el.classList.toggle('is-under', !on); if (on && v.onShow) v.onShow(); if (!on && v.onHide) v.onHide(); if (on) { vFab(); VDH.num(); } }
   const rtl = () => root.dir === 'rtl';
 
   let fromImg = null;   // the photo that was tapped, for the zoom-into-place animation
@@ -882,6 +886,7 @@
     if (window.FT_SCAN_BACK && window.FT_SCAN_BACK()) return true;
     if (!$('#zoom').hidden) { closeZoom(); return true; }
     if (!$('#sheet').hidden) { if (sheetBack) { const f = sheetBack; sheetBack = null; f(); } else closeSheet(); return true; }
+    if (VDH.back()) return true;
     if (busy) return true;
     if (vDismiss(top() && top().el)) return true;
     const fl = $('.flip.is-flipped', top() && top().el); if (fl) { flipTo(fl, false); return true; }
@@ -907,7 +912,7 @@
     const add = tg.closest('[data-add]');
     if (add) { e.stopPropagation(); quickAdd(byId.get(add.dataset.add), add); return; }
     const sh = tg.closest('[data-sheet]');
-    if (sh) { const o = byId.get(sh.dataset.sheet); if (o) itemSheet(o); return; }
+    if (sh) { const o = byId.get(sh.dataset.sheet); if (o) { if (VDH.focus && isB(o)) VDH.focus(o); else itemSheet(o); } return; }
     const sp = tg.closest('[data-spec]');
     if (sp) { const o = byId.get(sp.dataset.spec); if (o) zoom(o.spec[0]); return; }
     const goEl = tg.closest('[data-go]');
@@ -1017,7 +1022,7 @@
       }
       // a tap anywhere on a card turns it (the big card closes the same way), except on its buttons and boxes
       const card = e.target.closest('.flip');
-      if (card && !e.target.closest('button,input,a,.st,[data-spec],[data-share1]')) { flipTo(card, !card.classList.contains('is-flipped')); buzz(); }
+      if (card && !e.target.closest('button,input,a,.st,[data-spec],[data-share1]')) { const o = byId.get(card.dataset.item); buzz(); if (VDH.focus && o) VDH.focus(o); else flipTo(card, !card.classList.contains('is-flipped')); }
     });
     // a long press on a card starts choosing products to send, with that one chosen
     let held = false, hold = null, hx = 0, hy = 0;
@@ -3160,6 +3165,7 @@
     }
   }
   function vHeard(texts, replaceUtt) {
+    if (V.inline && replaceUtt == null) { vdHeard(texts); return; }
     const utt = replaceUtt != null ? replaceUtt : V.utts.length;
     V.live='';
     if(V.inline && V.mode==='dialog') V.continue=false;
@@ -3234,8 +3240,9 @@
     V.continue=false; clearTimeout(V.next); clearTimeout(V.silence); vCancel();
     if(V.inline) {
       V.inline.remove(); V.inline=null;
-      if(V.cover) V.cover.hidden=false;
-      if(V.home) V.home.classList.remove('voice-active');
+      clearInterval(VD.timer); VD.drawer=false; VD.custStep=false; VD.cap=''; VD.res='';
+      document.body.classList.remove('has-vdrawer'); $$('.vnum').forEach(x=>{if(x.parentNode)x.parentNode.classList.remove('has-vnum');x.remove();});
+      const cur=$('#vcur'); if(cur) cur.classList.remove('is-on');
       V.open=false; V.el=null; V.phase='review'; V.live=''; V.away=false; vFab(); vPaintStatus();
     }
   }
@@ -3247,10 +3254,11 @@
     clearTimeout(V.next);
     if(!V.continue || !V.inline || document.hidden) return;
     V.next=setTimeout(()=>{
-      if(V.continue && V.inline && V.open && V.phase==='review' && !document.hidden && top().el===V.home) vListen();
+      if(V.continue && V.inline && V.open && V.phase==='review' && !document.hidden) vListen();
     },delay||165);
   }
   function vInlineStart() {
+    vdStart(); return;
     if(busy) return;
     if(V.inline) { vToggle(); return; }
     if(tab!=='home') switchTab('home');
@@ -3295,9 +3303,9 @@
     area.innerHTML=(typed?'<button class="vp-typed" data-vtyped>'+I.plus+'<span>'+esc(t('Use “{n}”',{n:typed}))+'</span></button>':'')+vChoicesHTML(matches.slice(0,60),'data-person');
   }
   // the bar at the bottom (like a voice keyboard): moving orange waves while it listens. Tap it to stop or start.
-  const vbar = h('<div class="vbar" hidden><button class="vbar__pill" data-vbar aria-pressed="false"><span class="vbar__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="vbar__t"><b></b><small dir="auto"></small></span><span class="vbar__mic" aria-hidden="true"></span></button></div>');
+  const vbar = h('<div class="vbar" hidden><div class="vbar__cap" aria-live="polite"></div><div class="vbar__row"><button class="vbar__pill" data-vbar aria-pressed="false"><span class="vbar__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="vbar__mic" aria-hidden="true"></span></button><button class="vbar__x" data-vend aria-label="' + esc(t('Stop voice ordering')) + '" hidden>' + I.x + '</button></div></div>');
   document.body.appendChild(vbar);
-  vbar.addEventListener('click', e => { if (e.target.closest('[data-vbar]')) { buzz(); vToggle(); } });
+  vbar.addEventListener('click', e => { if (e.target.closest('[data-vbar]')) { buzz(); vToggle(); return; } if (e.target.closest('[data-vend]')) { buzz(); vEndSession(); } });
   let vFlashT = null, vFlashMsg = '';
   function vFlash(msg) { vFlashMsg = msg; clearTimeout(vFlashT); vFlashT = setTimeout(() => { vFlashMsg = ''; vPaintStatus(); }, 2600); vPaintStatus(); }
   function vPaintStatus() {
@@ -3308,9 +3316,13 @@
     vbar.classList.toggle('is-on', on); vbar.classList.toggle('is-hear', on && hear); vbar.classList.toggle('is-err', V.phase === 'error' && !on);
     const pill = $('.vbar__pill', vbar); pill.setAttribute('aria-pressed', String(on)); pill.setAttribute('aria-label', t(on ? 'Stop listening' : 'Start listening'));
     $('.vbar__mic', vbar).innerHTML = on ? '<span class="vm-stop"></span>' : MIC;
-    $('.vbar__t b', vbar).textContent = V.phase === 'error' && !on ? V.err : V.mode === 'perm' && on ? t('Allow the microphone, then speak') : on ? (V.wait ? V.wait : hear ? t('Listening…') : t('Getting ready…')) : t('Mic off · tap to talk');
-    const sm = $('.vbar__t small', vbar), txt = V.live || vFlashMsg || '';
-    sm.textContent = txt; sm.classList.toggle('is-flash', !V.live && !!vFlashMsg);
+    $('.vbar__x', vbar).hidden = on;
+    // the words being heard, then what was done with them; otherwise a short state
+    const words = V.live || VD.cap || '', res = V.live ? '' : (VD.res || vFlashMsg || '');
+    const state = V.phase === 'error' && !on ? V.err : V.mode === 'perm' && on ? t('Allow the microphone, then speak') : on ? (V.wait ? V.wait : hear ? t('Listening…') : t('Getting ready…')) : t('Mic off · tap to talk');
+    const cap = $('.vbar__cap', vbar);
+    cap.innerHTML = (words ? '<b dir="auto">' + esc(words) + '</b>' : '') + '<small dir="auto"' + (res ? ' class="is-res"' : '') + '>' + esc(res || state) + '</small>';
+    cap.classList.toggle('has-words', !!words);
   }
   // the one switch: on stays on (it listens again after every sentence) until it is tapped off
   function vToggle() {
@@ -3469,12 +3481,12 @@
     return false;
   }
 
-  vDismiss=el=>{if(!V.inline||el!==V.home)return false;vEndSession();return true;};
+  vDismiss=()=>false;   // the voice session stays on across screens
   // leaving the app stops the mic; coming back turns it on again if it was on
   document.addEventListener('visibilitychange',()=>{
     if(!V.inline)return;
     if(document.hidden){if(V.continue){V.away=true;vPause();}}
-    else if(V.away){V.away=false;if(top().el===V.home){V.retries=0;V.continue=true;V.phase='review';vListen();}}
+    else if(V.away){V.away=false;V.retries=0;V.continue=true;V.phase='review';vListen();}
   });
   function openVoice(forSearch) {
     if(selecting) endSelect();
@@ -3492,7 +3504,7 @@
   function vDraw() {
     if (!V.el) return;
     if(V.inline) {
-      
+      vdRender(); return;
       // keep a box being typed in (a quantity, a customer name) while speech redraws the panel
       const ae=document.activeElement, keep=ae&&V.el.contains(ae)&&ae.tagName==='INPUT'?{sel:ae.matches('[data-name-search]')?'[data-name-search]':ae.closest('[data-vrowk]')?'[data-vrowk="'+ae.closest('[data-vrowk]').dataset.vrowk+'"] input':ae.closest('[data-vq]')?'[data-vq="'+ae.closest('[data-vq]').dataset.vq+'"] input':'',v:ae.value,a:ae.selectionStart,b:ae.selectionEnd}:null;
       const y=V.home?V.home.scrollTop:0;
@@ -3703,6 +3715,687 @@
     else toast(t('{n} added to the cart', { n: cnt(n, 'item') }), t('Open cart'), () => switchTab('cart'));
   }
 
+  /* ================= VOICE DRIVER (2.22): talk, and the app moves =================
+     Say the customer once, then just talk, like to a person: "open SGS", "scroll down", "more", "click 3", "flip this",
+     "show me the sizes of tile leveling spacer", "second one, 10 pieces", "search hose clamp", "back", "show the order",
+     "make the order form". An orange cursor flies to what it taps. What is added goes straight into the cart, which
+     builds up on the right side. The words heard show above the mic, so the salesman sees what the phone understood. */
+  const VD = { drawer: false, custStep: false, nums: [], last: null, cap: '', res: '', capT: null, focus: null, pend: null, results: null, resTitle: '', target: null, timer: null, cx: 0, cy: 0 };
+  const vdOn = () => !!V.inline;
+  function vdSay(res, heard) {
+    if (heard != null) VD.cap = heard;
+    VD.res = res || '';
+    clearTimeout(VD.capT); VD.capT = setTimeout(() => { VD.cap = ''; VD.res = ''; vPaintStatus(); }, 4200);
+    vPaintStatus();
+  }
+  // the words: digits in any script, lower case, no punctuation, no "okay / please / can you" around the request
+  const VD_LEAD = /^(?:(?:ok(?:ay)?|hey|hi|please|plz|pls|now|so|and|then|achha|acha|accha|ab|chalo|ji|haan|han|yes|ya|yeah|yep|alright|right|well|um+|uh+|hmm+|bhai|bhaiya|yaar|jaldi|can you|could you|would you|will you|you can|i want to|i want you to|i wanna|i need to|i need you to|let'?s|lets|let me|kindly|just|also|now)\s+)+/;
+  const VD_TAIL = /(?:\s+(?:please|plz|pls|karo|kar do|kardo|kar dijiye|kijiye|for me|na|jaldi|now|okay|ok|bhai|yaar))+$/;
+  function vdClean(text) {
+    return VT.digits(String(text || '')).toLowerCase().replace(/[.,!?।؟،"“”‘’;:]+/g, ' ').replace(/\s+/g, ' ').trim()
+      .replace(VD_LEAD, '').replace(VD_TAIL, '').replace(/\s+/g, ' ').trim();
+  }
+  const vdHas = (ws, re) => ws.some(w => re.test(w));
+  const vdOnly = (ws, re) => ws.length > 0 && ws.every(w => re.test(w));
+
+  /* ---- scrolling: "scroll down", "down", "more", "a little more", "even more", "go to the top", "neeche", "upar", "انزل" ---- */
+  const SC_DOWN = /^(?:down|downward|downwards|lower|neeche|niche|nichay|neechay|nichey|neche|नीचे|निचे|نیچے|نيچے|تحت|انزل|نزول|لتحت|اسفل|أسفل)$/;
+  const SC_UP = /^(?:up|upward|upwards|upar|uppar|oopar|upper|ऊपर|उपर|اوپر|فوق|اصعد|اطلع|لفوق)$/;
+  const SC_MORE = /^(?:more|further|again|aur|or|zyada|jyada|ziyada|lot|lots|much|bahut|bohot|bohat|phir|fir|se|repeat|continue|keep|going|same|और|ज्यादा|फिर|से|زیادہ|اور|پھر|اكثر|أكثر|كمان|ايضا|أيضا|كمان)$/;
+  const SC_BIT = /^(?:bit|little|tiny|slightly|slight|thoda|thodi|thora|zara|jara|sa|si|थोड़ा|थोडा|ज़रा|ज़रा|تھوڑا|ذرا|شوي|شوية|قليلا|قليل)$/;
+  const SC_FILL = /^(?:scroll|scrolling|swipe|go|move|page|screen|list|jao|jaao|chalo|karo|kar|kardo|do|the|a|an|it|bit|even|some|more|little|please|it|ye|yeh|isko|mein|me|thoda|स्क्रॉल|जाओ|करो|اسکرول|کرو|جاؤ|مرر|اسحب|الشاشة|شوي|يا|to|on|way|all|sabse|सबसे|سب|سے|all|the|show|of|bro|man|dude|buddy|back|one|time|times|bhai|yaar|ji|tak|till|until|upto|हटाओ|تک|حتى|for|me|you|can|could)$/;
+  const SC_TOP = /^(?:top|start|beginning|begin|shuru|starting|first|सबसे ऊपर|شروع|البداية|اول|الأعلى|الاعلى)$/;
+  const SC_END = /^(?:bottom|end|last|aakhir|akhir|ant|आखिर|अंत|آخر|النهاية|الأسفل|الاسفل)$/;
+  function vdScrollCmd(ws, raw) {
+    if (/^(?:next|next page|aage|agla page|agla|अगला|التالي)$/.test(raw)) return { dir: 1, amt: 0.9 };
+    if (/^(?:previous page|prev page|pichla page|पिछला)$/.test(raw)) return { dir: -1, amt: 0.9 };
+    const known = w => SC_DOWN.test(w) || SC_UP.test(w) || SC_MORE.test(w) || SC_BIT.test(w) || SC_FILL.test(w) || SC_TOP.test(w) || SC_END.test(w);
+    if (!ws.length || !ws.every(known)) return null;
+    const down = vdHas(ws, SC_DOWN), up = vdHas(ws, SC_UP);
+    const weak = w => /^(?:first|last|اول|آخر)$/.test(w);   // "first", "last" alone are the first / last card, not the page
+    const tw = ws.filter(w => SC_TOP.test(w)), ew = ws.filter(w => SC_END.test(w));
+    const sure = vdHas(ws, /^(?:page|scroll|screen|list|sabse|सबसे|سب|tak|till|until)$/) || /back to top|to the top|go to top|to the bottom|to the end/.test(raw);
+    const top = tw.length && (tw.some(w => !weak(w)) ? (up || sure || vdHas(ws, /^(?:go|to|the|back)$/) || ws.length === 1) : sure);
+    const end = ew.length && (ew.some(w => !weak(w)) ? (down || sure || vdHas(ws, /^(?:go|to|the)$/) || ws.length === 1) : sure);
+    const more = vdHas(ws, SC_MORE), bit = vdHas(ws, SC_BIT), lot = vdHas(ws, /^(?:lot|lots|much|bahut|bohot|bohat|zyada|jyada)$/);
+    const till = vdHas(ws, /^(?:tak|till|until|upto|تک|حتى)$/);
+    if (till && up && !down) return { to: 'top' };
+    if (till && down && !up) return { to: 'end' };
+    if (top && !down) return { to: 'top' };
+    if (end && !up) return { to: 'end' };
+    if (!down && !up) {
+      if (!more && !bit) return vdHas(ws, /^(?:scroll|scrolling|swipe|स्क्रॉल|اسکرول|مرر|اسحب)$/) ? { dir: 1, amt: 0.75 } : null;
+      const L = VD.last && Date.now() - VD.last.at < 60000 ? VD.last : { dir: 1, amt: 0.75 };   // "more", "a little more": the last scroll again (or half)
+      return { dir: L.dir, amt: bit ? Math.max(0.25, L.amt / 2) : L.amt };
+    }
+    return { dir: down ? 1 : -1, amt: bit ? 0.35 : lot ? 1.25 : 0.75 };
+  }
+  function vdScroller() {
+    const f = $('.pfx__sc'); if (f) return f;
+    if (VD.drawer) return $('.vd-drawer__list', V.el);
+    return top() && top().el;
+  }
+  function vdScroll(cmd) {
+    const sc = vdScroller(); if (!sc) return '';
+    const H = sc.clientHeight;
+    let dest;
+    if (cmd.to === 'top') dest = 0;
+    else if (cmd.to === 'end') dest = sc.scrollHeight;
+    else { dest = sc.scrollTop + cmd.dir * Math.max(160, H * cmd.amt); VD.last = { dir: cmd.dir, amt: cmd.amt, at: Date.now() }; }
+    sc.scrollTo({ top: Math.max(0, dest), behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(vdNumber, 520);
+    return cmd.to === 'top' ? t('At the top') : cmd.to === 'end' ? t('At the end') : cmd.dir > 0 ? t('Scrolled down') : t('Scrolled up');
+  }
+
+  /* ---- numbers on what can be tapped right now ("click 3", "the second one") ---- */
+  const VD_SEL = '.flip,.pcard,.prow,.btile,.fcard,.ctile';
+  function vdNumber() {
+    $$('.vnum').forEach(x => { if (x.parentNode) x.parentNode.classList.remove('has-vnum'); x.remove(); });
+    VD.nums = [];
+    if (!vdOn() || VD.custStep || VD.drawer || $('.pfx') || !$('#sheet').hidden) return;
+    const v = top(); if (!v) return;
+    const H = innerHeight, vr = v.el.getBoundingClientRect();
+    let cover = vr.top; $$('.bar,.chips,.sbar', v.el).forEach(x => { const cs = getComputedStyle(x); if (cs.position === 'sticky' || cs.position === 'fixed') cover = Math.max(cover, x.getBoundingClientRect().bottom); });
+    let k = 0;
+    $$(VD_SEL, v.el).forEach(e => {
+      if (k >= 40 || !e.offsetParent) return;
+      const r = e.getBoundingClientRect();
+      if (r.width < 24 || r.bottom < cover + 30 || r.top > H - 120) return;
+      e.classList.add('has-vnum'); e.appendChild(h('<i class="vnum" aria-hidden="true">' + (++k) + '</i>')); VD.nums.push(e);
+    });
+  }
+  let vdNumQ = null;
+  const vdNumberSoon = () => { clearTimeout(vdNumQ); vdNumQ = setTimeout(vdNumber, 160); };
+  document.addEventListener('scroll', () => { if (vdOn()) vdNumberSoon(); }, true);
+
+  /* ---- the orange cursor: flies from the mic to what it is about to tap, then taps ---- */
+  function vdPoint(el, fn0) {
+    const fn = fn0 ? () => { VD.pointing = 0; VD.pointEnd = Date.now(); fn0(); } : null;
+    if (!el || !el.getBoundingClientRect || !el.isConnected) { if (fn) fn(); return; }
+    if (fn) VD.pointing = Date.now();
+    let c = $('#vcur');
+    if (!c) { c = h('<div id="vcur" aria-hidden="true"><i></i></div>'); document.body.appendChild(c); }
+    if (!c.classList.contains('is-on')) { const p = $('.vbar__pill', vbar); const pr = p && !vbar.hidden ? p.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight - 120, width: 0 }; VD.cx = pr.left + pr.width / 2; VD.cy = pr.top; }
+    const r = el.getBoundingClientRect();
+    const x = Math.max(14, Math.min(innerWidth - 14, r.left + Math.min(r.width / 2, 90))), y = Math.max(14, Math.min(innerHeight - 14, r.top + Math.min(r.height / 2, 70)));
+    c.classList.add('is-on'); c.classList.remove('is-click');
+    const done = () => {
+      VD.cx = x; VD.cy = y; c.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      void c.offsetWidth; c.classList.add('is-click');
+      el.classList.add('vd-hit'); setTimeout(() => el.classList.remove('vd-hit'), 700);
+      setTimeout(() => { if (fn) fn(); }, 140);
+      clearTimeout(VD.curT); VD.curT = setTimeout(() => c.classList.remove('is-on'), 2600);
+    };
+    if (reduce || !c.animate) { done(); return; }
+    const an = c.animate([{ transform: 'translate(' + VD.cx + 'px,' + VD.cy + 'px)' }, { transform: 'translate(' + x + 'px,' + y + 'px)' }], { duration: 430, easing: 'cubic-bezier(.2,.85,.25,1)', fill: 'forwards' });
+    an.onfinish = () => { an.cancel(); done(); };
+  }
+
+  /* ---- what a name points at: a group chip on screen, a range, a group of a range, or products ---- */
+  const vdKey = s => vCategoryKey(norm(s)).replace(/\s+/g, ' ').trim();
+  const vdTight = s => vdKey(s).replace(/[^a-z0-9\u0600-\u06ff\u0900-\u097f]/g, '');
+  function vdSimilar(a, b) {   // spoken letters: "szs" / "sds" = SGS, "capuchi" ~ "kapusi", "cast reels" ~ "castor wheels"
+    if (!a || !b) return false;
+    if (a === b) return true;
+    const m = Math.max(a.length, b.length);
+    if (m <= 4) return a.length === b.length && near(a, b) <= 1;
+    return near(a, b) <= (m >= 11 ? 3 : m >= 9 ? 2 : 1) || (a.length >= 5 && b.indexOf(a) === 0 && a.length >= b.length - 2);
+  }
+  const VD_SOUND = [[/ph/g, 'f'], [/ck|q/g, 'k'], [/c(?=[^eiy])/g, 'k'], [/z/g, 's'], [/w/g, 'v'], [/ee|ea|ie/g, 'i'], [/oo|ou/g, 'u'], [/([a-z])\1+/g, '$1'], [/h(?![aeiou])/g, '']];
+  const vdSound = s => VD_SOUND.reduce((x, r) => x.replace(r[0], r[1]), s);
+  function vdCatFind(q) {
+    const c0 = vCategory(q); if (c0) return c0;
+    const tq = vdTight(q), sq = vdSound(tq); if (!tq) return null;
+    let best = null;
+    CATS.forEach(c => [c.name, catLabel(c)].forEach(n => {
+      const tc = vdTight(n); if (!tc) return;
+      if (tc === tq) { best = best || c; return; }
+      if (!best && (vdSimilar(tq, tc) || vdSimilar(sq, vdSound(tc)) || vdWordsLike(q, n))) best = c;
+    }));
+    return best;
+  }
+  function vdWordsLike(q, n) {   // same number of words, each one close: "cast reels" ~ "castor wheels"
+    const a = vdKey(q).split(' ').filter(Boolean), b = vdKey(n).split(' ').filter(Boolean);
+    if (a.length < 2 || a.length !== b.length) return false;
+    return a.every((w, i) => { const x = b[i]; return w === x || vdStem(w) === vdStem(x) || near(vdStem(w), vdStem(x)) <= 2 || (w.length >= 4 && x.indexOf(w) === 0) || (w.length >= 4 && x.length >= 4 && near(w, x) <= 2); });
+  }
+  let VD_SECS = null;
+  function vdSecs() {
+    if (VD_SECS) return VD_SECS;
+    VD_SECS = [];
+    CATS.forEach(c => { const gs = c.src === 'bam' ? c.secs : [...new Set(c.items.map(o => o.group).filter(Boolean))]; gs.forEach(g => { if (g) VD_SECS.push({ c, g, k: vdKey(c.src === 'bam' ? tn(g) : g), k2: vdKey(g) }); }); });
+    return VD_SECS;
+  }
+  function vdSecFind(q, loose) {
+    const k = vdKey(q), tq = vdTight(q); if (!k) return null;
+    const cur = top() && top().route || '';
+    const all = vdSecs(), here = all.filter(s => cur === 'c/' + s.c.id);
+    const pickF = f => here.find(f) || all.find(f);
+    return pickF(s => s.k === k || s.k2 === k) || pickF(s => vdSimilar(tq, s.k.replace(/\s/g, '')) || vdSimilar(tq, s.k2.replace(/\s/g, ''))) ||
+      (loose ? pickF(s => { const w = k.split(' '); return w.length && w.every(x => x.length > 1 && (' ' + s.k + ' ').indexOf(' ' + x) > -1); }) : null);
+  }
+  function vdChipFind(q) {
+    const v = top(); if (!v) return null;
+    const k = vdKey(q), tq = vdTight(q); if (!k) return null;
+    return $$('.chip[data-g]', v.el).find(ch => { const g = ch.dataset.g; if (!g) return false; const kk = vdKey(ch.firstChild ? ch.firstChild.textContent : g); return kk === k || vdKey(g) === k || vdSimilar(tq, kk.replace(/\s/g, '')); }) || null;
+  }
+  // every word said is in this name ("tapes" fits "Tapes & Adhesive Tapes", "tarpal" fits "Tarpaulin")
+  const vdStem = w => w.length > 4 ? w.replace(/ies$/, 'y').replace(/(?:es|s)$/, '') : w.replace(/s$/, '');
+  const VD_SKIPW = /^(?:any|all|type|types|kind|kinds|of|the|and|item|items|range|ranges|section|sections|category|categories|group|groups|wala|wale|wali|ke|ka|ki|some)$/;
+  function vdWordsFit(q, name) {
+    const qs = vdKey(q).split(' ').filter(w => w.length > 1 && !VD_SKIPW.test(w)).map(vdStem); if (!qs.length) return false;
+    const ns = vdKey(name).split(' ').filter(Boolean).map(vdStem);
+    return qs.every(x => ns.some(n => n === x || (x.length >= 4 && n.indexOf(x) === 0) || (x.length >= 5 && near(x, n.slice(0, x.length + 1)) <= 1)));
+  }
+  function vdGroupFind(q) {   // a range, or a group (the open range's own groups first)
+    const c = CATS.find(x => vdWordsFit(q, x.name) || vdWordsFit(q, catLabel(x))); if (c) return { c };
+    const cur = top() && top().route || '', all = vdSecs().filter(x => vdWordsFit(q, x.k) || vdWordsFit(q, x.k2));
+    const sx = all.find(x => cur === 'c/' + x.c.id) || all[0];
+    return sx ? { s: sx } : null;
+  }
+  // the one product whose whole name is what was said ("t type allen key", "cotton rope")
+  function vdExact(q) {
+    const k = vdKey(q); if (!k || k.split(' ').length < 2) return null;
+    const hits = [...byId.values()].filter(o => vdKey(o.n) === k || vdKey(pName(o)) === k);
+    return hits.length === 1 ? hits[0] : null;
+  }
+  // products a few spoken words fit, best first (every word in the name, or the clear best)
+  function vdProducts(q) {
+    const sg = VT.prep(vNormal(q))[0]; if (!sg || !sg.words.length) return [];
+    const cs = vMatch(sg).filter(c => c.cover >= 0.9 && c.nameHits > 0 && c.s >= 2);
+    if (!cs.length) return [];
+    const whole = cs.filter(c => c.pcover >= 1);
+    if (whole.length === 1 && whole[0] === cs[0]) return [cs[0].o];
+    const topS = cs[0].s; return cs.filter(c => c.s >= topS - 0.8).slice(0, 30).map(c => c.o);
+  }
+  // a product card on screen whose name has every word said
+  function vdCardFind(q) {
+    const v = top(); if (!v) return null;
+    const ws = vdKey(q).split(' ').filter(w => w.length > 1); if (!ws.length) return null;
+    const cards = $$('.flip,.pcard', v.el).filter(e => e.offsetParent);
+    const hits = cards.filter(e => { const o = byId.get(e.dataset.item); if (!o) return false; const k = ' ' + vdKey(pName(o) + ' ' + o.n) + ' '; return ws.every(w => k.indexOf(' ' + w) > -1); });
+    return hits.length === 1 ? hits[0] : null;
+  }
+
+  /* ---- doing it ---- */
+  function vdGo(route) {
+    const v = top();
+    if (v && v.route === route) return true;
+    if (busy) { setTimeout(() => vdGo(route), 460); return true; }
+    if (VD.drawer) vdDrawer(false);
+    if (vdFocusClose(true)) { /* the open product closes first */ }
+    if (!$('#sheet').hidden) closeSheet();
+    if (tab !== 'home' && (/^c\/|^p\/|^vr|^search/.test(route))) { switchTab('home'); setTimeout(() => go(route), 380); }
+    else go(route);
+    setTimeout(vdNumber, 650);
+    return true;
+  }
+  function vdOpenCat(c) {
+    const tile = $$('[data-go="c/' + c.id + '"]', top() && top().el).find(e => e.offsetParent);
+    vdPoint(tile, () => vdGo('c/' + c.id));
+    return t('Opened {n}', { n: catLabel(c) });
+  }
+  function vdOpenSec(s) {
+    const pick = () => { const v = top(); if (!v) return; const ch = $$('.chip[data-g]', v.el).find(x => x.dataset.g === s.g); if (ch) vdPoint(ch, () => { ch.click(); setTimeout(vdNumber, 400); }); };
+    if ((top() && top().route) === 'c/' + s.c.id) pick();
+    else { vdGo('c/' + s.c.id); setTimeout(pick, 700); }
+    return t('Opened {n}', { n: s.c.src === 'bam' ? tn(s.g) : s.g });
+  }
+  function vdOpenProduct(o, pend) {
+    VD.target = o;
+    const card = $$('[data-item="' + o.id + '"]', top() && top().el).find(e => e.offsetParent && /flip|pcard/.test(e.className));
+    vdPoint(card, () => { if (isB(o)) vdFocus(o, pend); else { if (card && card.matches('[data-go]')) fromImg = $('.ph img.is-in', card) || null; vdGo('p/' + o.id); } });
+    return t('Opened {n}', { n: pName(o) });
+  }
+  function vdShowResults(list, title) {
+    if (list.length === 1) return vdOpenProduct(list[0]);
+    VD.results = list.slice(0, 60); VD.resTitle = title;
+    const v = top();
+    if (v && v.route === 'vr') { const nv = build('vr'); v.el.replaceWith(nv.el); stacks[tab][stacks[tab].length - 1] = nv; show(nv, true); setTimeout(vdNumber, 300); }
+    else vdGo('vr');
+    return t('{n} found. Say a number to open one', { n: cnt(VD.results.length, 'product') });
+  }
+  function vdSearch(q) {
+    vdFocusClose(true);
+    vSearchFor = q;
+    const v = top();
+    if (v && v.route === 'search') { const inp = $('.sfield input', v.el); if (inp) { inp.value = q; inp.dispatchEvent(new Event('input')); inp.blur(); } vSearchFor = ''; }
+    else vdGo('search');
+    setTimeout(() => { const inp = $('.sfield input', top() && top().el); if (inp) inp.blur(); vdNumber(); }, 700);
+    return t('Searching “{q}”', { q });
+  }
+  // a numbered thing on screen: product cards open, range tiles and rows are tapped
+  function vdOnScreen(id) {   // is this product's card on the screen now?
+    const v = top(); if (!v) return false;
+    const H = window.innerHeight;
+    return $$('[data-item="' + id + '"]', v.el).some(e => { const r = e.getBoundingClientRect(); return r.height && r.bottom > 60 && r.top < H - 60; });
+  }
+  function vdTapNum(n, opts) {
+    vdNumber();
+    const el = n === -1 ? VD.nums[VD.nums.length - 1] : VD.nums[n - 1];
+    if (!el) return VD.nums.length ? t('There are only {n} on screen', { n: VD.nums.length }) : t('Nothing to choose on this screen');
+    const o = el.dataset.item && byId.get(el.dataset.item);
+    if (o && isB(o) && el.classList.contains('flip')) {
+      if (opts && (opts.qty || opts.add) && o.r.length === 1) { vdPoint(el, () => vdAddRow(o, 0, opts.qty || 1)); return t('Adding {n}', { n: pName(o) }); }
+      return vdOpenProduct(o, opts && opts.qty);
+    }
+    if (o && !isB(o) && opts && opts.add && el.querySelector('[data-add]')) { vdPoint(el.querySelector('[data-add]'), () => el.querySelector('[data-add]').click()); return t('Adding {n}', { n: pName(o) }); }
+    vdPoint(el, () => { if (o) VD.target = o; el.click(); });
+    const b = el.querySelector('b'); return t('Opened {n}', { n: b ? b.textContent : String(n) });
+  }
+
+  /* ---- one product on its own: its photo stays at the top while its sizes scroll; big quantity boxes ---- */
+  function vdFocus(o, pend) {
+    if (!isB(o)) { vdGo('p/' + o.id); return; }
+    vdFocusClose(true);
+    VD.focus = o; VD.pend = pend > 0 ? pend : null; VD.target = o;
+    const el = h('<div class="pfx" role="dialog" aria-label="' + esc(pName(o)) + '"><div class="pfx__sc">' +
+      '<div class="pfx__ph">' + photo(o.img, o.n) + '<button class="ib pfx__x" data-pfx-x aria-label="' + esc(t('Close')) + '">' + I.x + '</button>' +
+        '<button class="ib pfx__sh" data-share1="' + o.id + '" aria-label="' + esc(t('Share')) + '">' + I.share + '</button></div>' +
+      '<div class="pfx__b" data-item="' + o.id + '"><small dir="auto">' + esc(tn(o.c.name)) + ' · ' + esc(tn(o.sec)) + '</small><b class="pfx__n" dir="auto">' + esc(pName(o)) + '</b>' + qtyTag(o) +
+        '<p class="pfx__hint">' + esc(o.r.length > 1 ? t('Type a quantity and tap Add, or say “second one, 10 pieces” or the price') : t('Type a quantity and tap Add, or say “10 pieces”')) + '</p>' +
+        '<div class="rows rows--focus">' + o.r.map((r, j) => rowHTML(o, j)).join('') + '</div>' +
+        (o.spec.length ? '<button class="specbtn" data-spec="' + o.id + '">' + I.zoom + esc(t('Spec sheet')) + '</button>' : '') +
+        '<button class="pfx__done btn btn--ghost btn--full" data-pfx-x>' + esc(t('Done')) + '</button>' +
+      '</div></div></div>');
+    document.body.appendChild(el); wirePhotos(el); vdPend();
+    document.body.classList.add('has-pfx'); vFab();
+    el.addEventListener('click', e => {
+      if (e.target.closest('[data-pfx-x]')) { buzz(); vdFocusClose(); return; }
+      if (e.target.closest('.pfx__ph') && !e.target.closest('button') && o.img) zoom(o.img);
+    });
+    if (!reduce) el.animate([{ opacity: 0, transform: 'translateY(24px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.16,1,.3,1)' });
+    vdNumber();
+  }
+  function vdPend() { const el = $('.pfx'); if (el && VD.pend) $$('.rqty', el).forEach(i => { if (!i.value) i.value = VD.pend; }); }
+  function vdFocusClose(instant) {
+    const el = $('.pfx'); VD.focus = null; VD.pend = null;
+    if (!el) return false;
+    document.body.classList.remove('has-pfx');
+    if (instant || reduce || !el.animate) el.remove();
+    else { el.style.pointerEvents = 'none'; el.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(18px)' }], { duration: 200, easing: 'ease-in' }).onfinish = () => el.remove(); }
+    setTimeout(() => { vdNumber(); vFab(); }, 260);
+    return true;
+  }
+  function vdAddRow(o, j, q) {
+    q = Math.max(1, Math.min(99999, Math.round(q || 1)));
+    setRowQty(o, j, qtyOf(o, j) + q);
+    flyToCart($('.pfx .ph img.is-in') || null);
+    vdPeek(o, rowLabel(o.r[j]), q);
+    return t('Added: {n} × {q}', { n: pName(o) + (o.r.length > 1 ? ' ' + rowLabel(o.r[j]) : ''), q: nfmt(q) });
+  }
+  function vdAddFk(o, pick, q) {
+    addFk(o, { s: pick.s === '?' && !o.size ? '' : pick.s, sp: pick.sp, mt: pick.mt }, q);
+    vdPeek(o, [pick.s && pick.s !== '?' ? pick.s : '', pick.mt && pick.mt !== '?' ? pick.mt : ''].filter(Boolean).join(' · '), q);
+    return t('Added: {n} × {q}', { n: pName(o), q: nfmt(q) });
+  }
+  // inside the open product: "second one", "10 pieces", "the 8 dirham one", "2 inch 5 pieces", "add"
+  function vdFocusCmd(text, c) {
+    const o = VD.focus; if (!o) return '';
+    const R = o.r.map((r, j) => j);
+    let j = null;
+    if (c.ord != null) { j = c.ord === -1 ? R.length - 1 : c.ord - 1; if (!o.r[j]) return o.r.length === 1 ? t('This one has only one size') : t('There are only {n}', { n: o.r.length }); }
+    else if (c.price != null) {
+      const hits = R.filter(k => o.r[k][2] != null && Math.abs(o.r[k][2] - c.price) < 0.005);
+      if (hits.length === 1) j = hits[0]; else return hits.length ? t('{n} sizes cost {a}. Say which one.', { n: hits.length, a: money(c.price) }) : t('Nothing here costs {a}', { a: money(c.price) });
+    } else {
+      const sg = VT.prep(vNormal(text))[0];
+      if (sg && sg.sizes.length) {
+        const fit = R.filter(k => sg.sizes.every(z => sizeParts(o.r[k][1] || '').some(p => sameSize(p, z))));
+        if (fit.length === 1) { j = fit[0]; if (c.qty == null && sg.qty) c.qty = sg.qty; }
+        else if (fit.length > 1) return t('{n} sizes fit. Say first, second… or the price', { n: fit.length });
+      }
+      if (j == null && sg && sg.codes && sg.codes.length) { const k = R.find(x => sg.codes.some(cd => codeN(o.r[x][0] || '') === codeN(cd))); if (k != null) j = k; }
+    }
+    if (j == null) {
+      if (c.qty != null && R.length === 1) j = 0;
+      else if (c.qty != null) { VD.pend = c.qty; vdPend(); return t('{q} of which size? Say first, second… or the price', { q: nfmt(c.qty) }); }
+      else if (c.add && R.length === 1) j = 0;
+      else return '';
+    }
+    const row = $$('.pfx .row')[j]; const q = c.qty != null ? c.qty : (VD.pend || 1);
+    vdPoint(row, () => {});
+    return vdAddRow(o, j, q);
+  }
+
+  /* ---- the order on the right side ---- */
+  function vdPeek(o, sub, q) {
+    let pk = $('.vd-peek');
+    if (!pk) { pk = h('<div class="vd-peek" aria-live="polite"></div>'); document.body.appendChild(pk); pk.addEventListener('click', () => { vdDrawer(true); pk.classList.remove('is-on'); }); }
+    pk.innerHTML = photo(o.img, o.n) + '<span><small>' + I.check + esc(t('Added')) + ' · × ' + esc(nfmt(q)) + '</small><b dir="auto">' + esc(pName(o)) + '</b>' + (sub ? '<em dir="auto">' + esc(sub) + '</em>' : '') + '</span>';
+    wirePhotos(pk); pk.classList.remove('is-on'); void pk.offsetWidth; pk.classList.add('is-on');
+    clearTimeout(VD.peekT); VD.peekT = setTimeout(() => pk.classList.remove('is-on'), 2800);
+    const tb = V.el && $('.vd-tab', V.el); if (tb) { tb.classList.remove('is-bump'); void tb.offsetWidth; tb.classList.add('is-bump'); }
+    buzz();
+  }
+  function vdDrawer(on) { VD.drawer = on; if (on) vdFocusClose(true); vdRender(); vdNumber(); }
+  function vdDrawerHTML() {
+    const pcs = lines.reduce((s, l) => s + l.q, 0);
+    return '<div class="vd-scrim" data-v="orderclose"></div><aside class="vd-drawer" role="dialog" aria-label="' + esc(t('Order form')) + '">' +
+      '<div class="vd-drawer__h"><div><small>' + esc(BR.name) + '</small><b>' + esc(t('Order form')) + ' <span>' + nfmt(lines.length) + '</span></b></div><button class="ib" data-v="orderclose" aria-label="' + esc(t('Close')) + '">' + I.x + '</button></div>' +
+      '<button class="vd-who" data-v="custchange">' + I.user + '<span><small>' + esc(t('Customer')) + '</small><b dir="auto">' + esc(cust.name || t('Choose the customer')) + '</b></span><em>' + esc(t('Change')) + '</em></button>' +
+      '<div class="vd-drawer__list">' + (lines.length ? lines.map((l, i) => {
+        const o = lineProduct(l);
+        return '<div class="vd-line" data-dq="' + i + '">' + photo(lineImg(l, o), l.n) + '<div class="vd-line__t"><b dir="auto">' + esc(lineName(l)) + '</b><small>' + lineSub(l, o, true) + '</small></div>' +
+          '<div class="vd-line__bot"><div class="vd-q"><button data-dst="-1" aria-label="' + esc(t('Less')) + '">−</button><input inputmode="numeric" pattern="[0-9]*" value="' + l.q + '" aria-label="' + esc(t('Quantity')) + '"><button data-dst="1" aria-label="' + esc(t('More')) + '">+</button></div>' +
+          '<button class="vd-line__x" data-ddel="' + i + '">' + I.trash + '<span>' + esc(t('Remove')) + '</span></button></div></div>';
+      }).join('') : '<p class="vd-empty">' + esc(t('Nothing yet. Say a product, or open a range and tap Add.')) + '</p>') + '</div>' +
+      '<div class="vd-drawer__f">' + (lines.length ? '<p class="vd-sum">' + esc(cnt(lines.length, 'item')) + ' · ' + esc(t('{n} pieces', { n: nfmt(pcs) })) + '</p>' : '') +
+        '<button class="btn btn--main btn--full" data-v="finish"' + (lines.length ? '' : ' disabled') + '>' + I.doc + esc(t('Make order form')) + '</button>' +
+        '<button class="vd-end" data-v="end">' + esc(t('Stop voice ordering')) + '</button></div></aside>';
+  }
+  function vdCustHTML() {
+    return '<div class="vd-cust" role="dialog" aria-label="' + esc(t('Customer')) + '"><div class="vd-cust__h">' + I.user + '<span><b>' + esc(t('Who is the order for?')) + '</b><small>' + esc(t('Say the name, choose or type')) + '</small></span>' +
+      '<button class="vd-cust__later" data-v="custskip">' + esc(t('Later')) + '</button></div>' +
+      '<div class="vp-names__in">' + I.search + '<input type="search" data-name-search class="field" dir="auto" autocomplete="off" placeholder="' + esc(t('Customer name')) + '" value="' + esc(V.nameText || '') + '"></div>' +
+      '<div class="vd-cust__list" data-name-list></div></div>';
+  }
+  function vdRender() {
+    if (!V.el || !V.inline) return;
+    const ae = document.activeElement;
+    let keep = null;
+    if (ae && V.el.contains(ae) && ae.tagName === 'INPUT') keep = { sel: ae.matches('[data-name-search]') ? '[data-name-search]' : ae.closest('[data-dq]') ? '[data-dq="' + ae.closest('[data-dq]').dataset.dq + '"] input' : '', v: ae.value, a: ae.selectionStart, b: ae.selectionEnd };
+    const ls = $('.vd-drawer__list', V.el), y = ls ? ls.scrollTop : 0, cl = $('[data-name-list]', V.el), cy = cl ? cl.scrollTop : 0;
+    V.el.innerHTML = (VD.custStep ? vdCustHTML() : '') +
+      '<button class="vd-tab' + (VD.drawer ? ' is-open' : '') + (lines.length ? '' : ' is-empty') + '" data-v="order" aria-label="' + esc(t('Order form')) + '">' + I.doc + '<b>' + nfmt(lines.length) + '</b><small>' + esc(t('Order')) + '</small></button>' +
+      (VD.drawer ? vdDrawerHTML() : '');
+    wirePhotos(V.el);
+    if (VD.custStep) vRenderNames();
+    const ls2 = $('.vd-drawer__list', V.el); if (ls2) ls2.scrollTop = y;
+    const cl2 = $('[data-name-list]', V.el); if (cl2) cl2.scrollTop = cy;
+    if (keep && keep.sel) { const n = $(keep.sel, V.el); if (n) { n.value = keep.v; try { n.focus({ preventScroll: true }); n.setSelectionRange(keep.a, keep.b); } catch (e) {} } }
+    document.body.classList.toggle('has-vdrawer', VD.drawer);
+    vPaintStatus();
+  }
+  // the cart changed (by voice or a tap): the count on the side and the open order follow
+  function vdSync() {
+    if (!vdOn()) return;
+    const ae = document.activeElement;
+    if (VD.drawer && ae && V.el.contains(ae) && ae.closest('[data-dq]')) { const b = $('.vd-tab b', V.el); if (b) b.textContent = nfmt(lines.length); return; }
+    vdRender(); vdPend();
+  }
+  function vdSetCust(c) {
+    if (cust.name !== c.name) { cust.phone = ''; cust.note = ''; cust.site = ''; }
+    cust.name = c.name; if (c.phone) cust.phone = c.phone; store.set(K.cust, cust); markDirty();
+    V.cust = { pick: c, said: c.name, alts: [] }; V.nameText = ''; VD.custStep = false;
+    vdRender(); setTimeout(vdNumber, 200); buzz();
+    return t('Customer: {n}', { n: c.name });
+  }
+  function vdFinish() {
+    if (!lines.length) { vdDrawer(true); return t('The order is empty'); }
+    if (!cust.name) { VD.custStep = true; VD.drawer = false; vdRender(); return t('Who is the order for?'); }
+    const n = lines.length;
+    vEndSession(); vdFocusClose(true);
+    setTimeout(() => { resetTab('cart'); switchTab('cart', 'checkout'); }, 200);
+    toast(t('{n} on the order form. Check it, then send it.', { n: cnt(n, 'item') }));
+    return '';
+  }
+  function vdClick(e) {
+    const tg = e.target;
+    const v = tg.closest('[data-v]');
+    if (v) {
+      const w = v.dataset.v; buzz();
+      if (w === 'order') { vdDrawer(!VD.drawer); return; }
+      if (w === 'orderclose') { vdDrawer(false); return; }
+      if (w === 'custchange') { VD.custStep = true; VD.drawer = false; V.nameText = ''; vdRender(); const i = $('[data-name-search]', V.el); if (i) i.focus(); return; }
+      if (w === 'custskip') { VD.custStep = false; vdRender(); vdNumber(); return; }
+      if (w === 'finish') { const m = vdFinish(); if (m) vdSay(m); return; }
+      if (w === 'end') { vEndSession(); return; }
+    }
+    const p = tg.closest('[data-person]');
+    if (p) { const c = vCustomers()[+p.dataset.person]; if (c) vdSay(vdSetCust(c), ''); return; }
+    if (tg.closest('[data-vtyped]')) { const nm = (V.nameText || '').trim(); if (nm) vdSay(vdSetCust({ name: nm }), ''); return; }
+    const st = tg.closest('[data-dst]');
+    if (st) { const l = lines[+st.closest('[data-dq]').dataset.dq]; if (!l) return vdRender(); l.q = Math.max(1, Math.min(99999, l.q + +st.dataset.dst)); buzz(); saveLines(); afterChange(l); markDirty(); return; }
+    const d = tg.closest('[data-ddel]');
+    if (d) {
+      const i = +d.dataset.ddel, gone = lines[i]; if (!gone) return vdRender();
+      lines.splice(i, 1); saveLines(); afterChange(gone); markDirty();
+      toast(t('Removed'), t('Undo'), () => { if (lines.indexOf(gone) > -1) return; lines.splice(Math.min(i, lines.length), 0, gone); saveLines(); afterChange(gone); markDirty(); });
+    }
+  }
+  function vdStart() {
+    if (busy) return;
+    if (V.inline) { vToggle(); return; }
+    if (selecting) endSelect();
+    VCUST = null; V.retries = 0; V.lines = []; V.utts = [];
+    V.el = V.inline = h('<div class="vd"></div>');
+    document.body.appendChild(V.el);
+    V.open = true; V.forSearch = null; V.continue = true; V.editingName = false; V.nameText = '';
+    V.cust = cust.name ? { pick: { name: cust.name, phone: cust.phone }, said: cust.name, alts: [] } : null;
+    VD.custStep = !(cust.name && lines.length); VD.drawer = false; VD.cap = ''; VD.res = '';
+    V.el.addEventListener('click', vdClick);
+    V.el.addEventListener('input', e => {
+      const tg = e.target;
+      if (tg.matches('[data-name-search]')) { V.nameText = tg.value; vRenderNames(); }
+    });
+    V.el.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      if (e.target.matches('[data-name-search]')) { e.preventDefault(); const b = $('[data-name-list] [data-person]', V.el) || $('[data-vtyped]', V.el); if (b) b.click(); }
+      else if (e.target.closest('[data-dq]')) { e.preventDefault(); e.target.blur(); }
+    });
+    V.el.addEventListener('change', e => {
+      const box = e.target.closest('[data-dq]'); if (!box || e.target.tagName !== 'INPUT') return;
+      const l = lines[+box.dataset.dq], d = qtyIn(e.target.value); if (!l) return vdRender();
+      l.q = Math.max(1, Math.min(99999, d != null && d > 0 ? d : l.q)); saveLines(); afterChange(l); markDirty(); vdRender();
+    });
+    vdRender(); vFab(); vListen();
+    clearInterval(VD.timer); VD.timer = setInterval(() => { if (vdOn() && !document.hidden) vdNumber(); }, 1500);
+    setTimeout(() => { if (V.inline) { vIndex(); vCustomers(); vWheelItems(); vdSecs(); vdNumber(); } }, 40);
+  }
+
+  /* ---- one sentence heard: the customer, a command, or products ---- */
+  const VD_STOP = /^(?:stop|stop listening|stop the mic|pause|pause listening|mic off|microphone off|turn off(?: the)? mic(?:rophone)?|switch off(?: the)? mic|band karo|mic band karo|mic band|bas karo|ruko|रुको|माइक बंद करो|बंद करो|مائیک بند کرو|اوقف|أوقف|اسكت|توقف)$/;
+  const VD_BACK = /^(?:back|go back|go back one|back one|one back|get back|come back|take me back|previous|previous screen|return|wapas|wapis|vapas|wapas jao|peeche|piche|pichhe|peeche jao|close|close it|close this|close that|close the product|close product|cancel|exit|hide|band|band karo|hatao|hata do|chhodo|chodo|never mind|nevermind|leave it|no|nahi|वापस|पीछे|बंद|बंद करो|हटाओ|واپس|پیچھے|بند|بند کرو|رجوع|ارجع|إرجع|اغلق|أغلق|سكر|الغاء|إلغاء|خلاص)$/;
+  const VD_HOME = /^(?:home|go home|go to home|home page|homepage|home screen|main page|main screen|start page|go to the start|ghar|होम|ہوم|الرئيسية|الصفحة الرئيسية|البداية)$/;
+  const VD_ORDER = /^(?:(?:show|open|see|view|check|display|let me see|show me|dikhao|dikha do|kholo)\s+)?(?:me\s+)?(?:the\s+|my\s+)?(?:order|order form|order list|orders list|cart|basket|list|items|what i ordered|what's in the order|whats in the order|what is in the order|what is in my order|order so far|the order so far|what have i ordered|total)(?:\s+(?:dikhao|dikha do|kholo|please|form))?$/;
+  const VD_ORDERX = /^(?:close|hide|band karo|hatao)\s+(?:the\s+)?(?:order|order form|cart|list)$/;
+  const VD_FINISH = /^(?:(?:make|create|prepare|generate|finish|complete|place|send|confirm|submit|save)\s+(?:the\s+|my\s+|this\s+)?(?:order(?:\s+form)?|bill|invoice)(?:\s+now)?|order\s+(?:form\s+)?(?:bana do|banao|bana|banado|complete|confirm|kar do|done|finish|ready)|checkout|check out|go to checkout|done|i'?m done|that'?s all|thats all|that'?s it|thats it|finish|finished|complete|bas|bas itna|itna hi|ho gaya|hogaya|khatam|order karo|order kar do|ऑर्डर बना दो|ऑर्डर बनाओ|बस|हो गया|بس|ہو گیا|آرڈر بنا دو|خلصت|خلاص الطلب|اعمل الطلب)$/;
+  const VD_CUST = /^(?:change|switch|new|different|other|another|choose|select|pick)\s+(?:the\s+)?(?:customer|party|client)$|^(?:customer|party|client)\s+(?:change|badlo|badal do|switch)$|^(?:who is the customer)$/;
+  const VD_SEARCHW = /^(?:search|search for|search me|find|find me|look for|look up|lookup|dhundo|dhoondo|dhund|dhundho|khojo|talash|talaash|talash karo|ढूंढो|खोजो|सर्च|تلاش|ڈھونڈو|ابحث عن|ابحث|دور على|دور)$/;
+  const VD_OPENW = /^(?:open|opens|click|click on|tap|tap on|press|hit|select|choose|pick|go to|goto|go into|enter|take me to|bring|bring me|show|show me|display|see|view|let me see|give me|check|flip|turn|turn over|kholo|khol|khol do|kholna|dikhao|dikha|dikha do|dekho|dekhna|chalo|jao|palto|palat|palat do|ulto|ulat|dabao|daba|daba do|click karo|tap karo|खोलो|खोल|दिखाओ|दिखा|पलटो|दबाओ|کھولو|دکھاؤ|دبائیں|افتح|اعرض|ورني|اقلب|اضغط|روح)$/;
+  const VD_FLIPW = /\b(?:flip|turn|turn over|palto|palat|ulto|ulat|sizes?|prices?|rates?|daam|dam|quantities|quantity|qty|variants?|options?|पलटो|साइज|قیمت|سائز|اقلب|المقاسات|الاسعار|الأسعار)\b/;
+  const VD_THIS = /^(?:this|it|that|this one|that one|the one|this product|that product|this item|isko|isse|ise|is|ye|yeh|iska|uska|usko|wo|woh|ye wala|yeh wala|ye product|इसको|इसे|यह|ये|اسے|یہ|اس|هذا|هذه|هاد)$/;
+  function vdHeard(texts) {
+    const raw = texts[0] || '';
+    V.phase = 'review'; V.live = ''; VD.cap = raw; VD.res = '';
+    const say = (m) => { vdSay(m, raw); vResume(); return true; };
+    // the customer first: "Jazeera al Arab", "for Al Fares", or a choice from the list
+    if (VD.custStep) {
+      const cw = vdClean(raw);
+      if (/^(?:later|skip|not now|baad mein|bad me|no customer|بعدين|بعد میں)$/.test(cw)) { VD.custStep = false; vdRender(); return say(t('OK. Say the customer any time')); }
+      const ordN = VORD[cw.replace(/^(?:the|number|no)\s+/, '').replace(/\s+(?:one|wala|wali)$/, '')], num = /^(?:number\s+)?(\d{1,2})$/.exec(cw);
+      const shown = $$('[data-name-list] [data-person]', V.el);
+      if ((ordN || num) && shown.length) { const b = shown[(ordN || +num[1]) === -1 ? shown.length - 1 : (ordN || +num[1]) - 1]; if (b) { const c = vCustomers()[+b.dataset.person]; if (c) return say(vdSetCust(c)); } }
+      if (VD_STOP.test(cw)) { vToggle(); return say(t('Mic off')); }
+      if (vdIsCmd(cw)) { const rk = vRank(cw, false); if (!(rk.length && rk[0].rank >= 95)) { VD.custStep = false; vdRender(); return say(vdCommand(raw, texts) || t('Done')); } }   // "open castor wheels" first: do it, the customer can come later
+      const r = vBest(texts, 0);
+      if (!r.cust && r.lines.some(l => l.group || l.o || (l.miss && l.choices && l.choices.length))) { VD.custStep = false; vdRender(); return vdOrderLines(r, raw, ''); }
+      if (r.cust && r.cust.pick) { const m = vdSetCust(r.cust.pick); if (r.lines.length) return vdOrderLines(r, raw, m); return say(m); }
+      const ranked = vRank(r.cust ? r.cust.said : cw, false);
+      if (ranked.length && ranked[0].rank >= 95 && (ranked.length === 1 || ranked[1].rank < 95)) return say(vdSetCust(ranked[0].c));
+      V.nameText = r.cust ? r.cust.said : raw; vdRender();
+      return say(ranked.length ? t('Which one? Say the number or tap the name') : t('Not in the list. Tap “Use” to keep this name'));
+    }
+    const m = vdCommand(raw, texts);
+    if (m != null) return say(m);
+    return vdOrder(texts, raw);
+  }
+  // commands that move around the app. Returns what was done (shown under the words), or null when it is not a command.
+  function vdCommand(raw, texts) {
+    const all = vdClean(String(raw || '').replace(/\s*[,،]\s*/g, ' then '));
+    if (!all) return '';
+    // several in a row: "scroll down and click 3", "open SGS then flip the first one"
+    const parts = all.split(/\s*(?:,|\band then\b|\bthen\b|\bafter that\b|\bphir\b|\s(?:फिर|پھر|وبعدين|ثم)\s)\s*/).map(s => s.replace(/^and\s+/, '').trim()).filter(Boolean);
+    if (parts.length > 1) {
+      const plan = parts.map(p => ({ p, ok: vdIsCmd(p) }));
+      if (plan.every(x => x.ok)) return vdPlan(plan.map(x => x.p), raw);
+    }
+    // "scroll down and click 3", "open SGS and flip the first one"
+    if (/ and | aur | और | اور | و /.test(' ' + all + ' ')) {
+      const ps = all.split(/\s+(?:and|aur|और|اور|و)\s+/).filter(Boolean);
+      if (ps.length > 1 && ps.every(vdIsCmd)) return vdPlan(ps, raw);
+    }
+    // "X and scroll down": the products, then the scroll
+    const tail = all.match(/^(.+?)\s+(?:and\s+)?(scroll (?:up|down)|go (?:up|down)|next page)$/);
+    if (tail && !vdIsCmd(tail[1])) return null;
+    return vdIsCmd(all) ? vdOne(all) : null;
+  }
+  function vdPlan(ps, raw) {
+    const r0 = vdOne(ps[0]);
+    let i = 1;
+    const next = () => {
+      if (i >= ps.length || !V.inline) return;
+      if (busy || (VD.pointing && Date.now() - VD.pointing < 2000) || Date.now() - (VD.pointEnd || 0) < 650) { setTimeout(next, 150); return; }
+      vdSay(vdOne(ps[i++]), raw); setTimeout(next, 700);
+    };
+    setTimeout(next, 700);
+    return r0;
+  }
+  function vdIsCmd(s) { return vdOne(s, true) != null; }
+  window.FT_VD_ISCMD = s => vdIsCmd(vdClean(s));   // for the tests
+  // one command. dry = only say whether it is one
+  function vdOne(s, dry) {
+    const ws = s.split(' ').filter(Boolean);
+    if (VD_STOP.test(s)) { if (dry) return 1; vToggle(); return t('Mic off. Tap the mic to talk'); }
+    const sc = vdScrollCmd(ws, s);
+    if (sc) { if (dry) return 1; return vdScroll(sc); }
+    if (VD_ORDERX.test(s)) { if (dry) return 1; vdDrawer(false); return t('Closed the order'); }
+    if (VD_BACK.test(s)) {
+      if (dry) return 1;
+      if (VD.drawer) { vdDrawer(false); return t('Closed the order'); }
+      if (VD.custStep) { VD.custStep = false; vdRender(); return t('OK. Say the customer any time'); }
+      if (!$('#zoom').hidden) { closeZoom(); return t('Closed'); }
+      if (vdFocusClose()) return t('Closed');
+      if (!$('#sheet').hidden) { closeSheet(); return t('Closed'); }
+      const v = top(); if (v && stacks[tab].length > 1) { const b = $('[data-back]', v.el); vdPoint(b, () => { back(); setTimeout(vdNumber, 500); }); return t('Back'); }
+      if (tab !== 'home') { switchTab('home'); setTimeout(vdNumber, 500); return t('Home'); }
+      return t('Already on the first screen');
+    }
+    if (VD_HOME.test(s)) { if (dry) return 1; vdFocusClose(true); if (!$('#sheet').hidden) closeSheet(); VD.target = null; if (tab !== 'home' || stacks.home.length > 1) switchTab('home'); else top().el.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(vdNumber, 600); return t('Home'); }
+    if (VD_FINISH.test(s)) { if (dry) return 1; return vdFinish(); }
+    if (VD_ORDER.test(s)) { if (dry) return 1; vdDrawer(true); return t('The order so far'); }
+    if (VD_CUST.test(s)) { if (dry) return 1; VD.custStep = true; VD.drawer = false; V.nameText = ''; vdRender(); return t('Who is the order for?'); }
+    // search: "search hose clamp", "find red castor", "hose clamp search karo"
+    let m = null;
+    for (let k = 3; k >= 1 && !m; k--) { const head = ws.slice(0, k).join(' '); if (ws.length > k && VD_SEARCHW.test(head)) m = ws.slice(k).join(' '); }
+    if (!m) { const r = s.match(/^(.+?)\s+(?:search karo|search kar do|search|dhundo|dhoondo|khojo|ढूंढो|खोजो|سرچ کرو|ڈھونڈو)$/); if (r) m = r[1]; }
+    if (m) { m = m.replace(/^(?:for|me|the|a|an)\s+/, ''); if (dry) return 1; return vdSearch(m); }
+    // inside an open product: sizes by number, price, size or quantity
+    const c = vParseCmd(s);
+    if (VD.focus && (c.ord != null || c.price != null || (c.qty != null && !c.words.length) || (c.add && !c.words.length))) { if (dry) return 1; return vdFocusCmd(s, c) || t('Say first, second… or the price'); }
+    if (VD.focus && !VD_OPENW.test(ws[0] || '') && !VD_OPENW.test(ws.slice(0, 2).join(' '))) {
+      const pm = s.match(/\b(?:costs?|costing|priced?|price|rate|for|wala|wali)\s+(\d+(?:\.\d+)?)\b/) || s.match(/\b(\d+(?:\.\d+)?)\s+(?:wala|wali|waala)\b/);
+      if (pm && c.price == null && !/\b(?:piece|pieces|pcs|pc|nos)\b/.test(s)) { if (dry) return 1; c.price = +pm[1]; c.qty = null; return vdFocusCmd(s, c) || t('Say first, second… or the price'); }
+      const sg1 = VT.prep(vNormal(s))[0];
+      if (sg1 && ((sg1.sizes && sg1.sizes.length) || (sg1.codes && sg1.codes.length))) { if (dry) return 1; const c1 = Object.assign({}, c, { qty: sg1.qty != null ? sg1.qty : sg1.bare && sg1.bare.length === 1 ? sg1.bare[0].v : null, ord: null, price: null }); const r1 = vdFocusCmd(s, c1); if (r1) return r1; }
+    }
+    if (VD.focus && !c.words.length) { const sg = VT.prep(vNormal(s))[0]; if (sg && sg.sizes.length && !sg.words.length) { if (dry) return 1; return vdFocusCmd(s, c) || t('No size like that here'); } }
+    // the verb: "open / click / flip / show (me) ..." at the start, or "... kholo / dikhao / open karo / pe click karo" at the end
+    let verb = '', rest = ws.slice();
+    for (let k = 3; k >= 1; k--) { const head = rest.slice(0, k).join(' '); if (rest.length >= k && VD_OPENW.test(head)) { verb = head; rest = rest.slice(k); break; } }
+    if (!verb) { const tl = rest.join(' ').match(/^(.+?)\s+((?:pe|par|per|on)\s+)?(?:click karo|click kar do|click|tap karo|tap|open karo|open kar do|open|kholo|khol do|khol|dikhao|dikha do|flip karo|flip kar do|flip|palto|palat do|dabao|daba do|खोलो|दिखाओ|पलटो|کھولو|دکھاؤ|افتح)$/); if (tl) { verb = 'open'; rest = tl[1].split(' '); } }
+    let tq = rest.join(' ').replace(/^(?:on|onto|to|into|in|me|mujhe|the|a|an|at)\s+/, '').replace(/^(?:the\s+)?(?:sizes?|prices?|rates?|quantities|options|variants|details)\s+(?:of|for)\s+(?:the\s+)?/, '').replace(/^(?:(?:any|all|every)\s+(?:type|types|kind|kinds|sort)\s+of|all(?:\s+the)?|every)\s+/, '').replace(/\s+(?:sizes?|prices?|rates?|ke size|ki price|ka rate|wala|wali|wale|product|item|page|range|category|section|card|ko|ka|ki|ke|पर|को|کو|پر)$/, '').trim();
+    const flip = VD_FLIPW.test(s);
+    // a number on screen: "3", "number 3", "the third one", "last one", "second one 5 pieces"
+    const ordOnly = c.ord != null && !c.words.filter(w => !/^(?:click|tap|open|show|flip|select|choose|pick|press|number|item|card|product|option|one|ones)$/.test(w) && !VD_OPENW.test(w)).length;
+    if (!VD.focus && !VD.custStep && /^(?:number |no |#)?\d{1,2}$/.test(s)) { if (dry) return 1; return vdTapNum(+s.replace(/\D/g, ''), {}); }
+    if (ordOnly && !VD.focus) { if (dry) return 1; return vdTapNum(c.ord, { qty: c.qty, add: c.add }); }
+    if (verb && /^(?:(?:number|no|card|item|product|option|box)\s+|#\s*)?\d{1,2}$/.test(tq)) { if (dry) return 1; return vdTapNum(+tq.replace(/\D/g, ''), {}); }
+    if (verb && VD_THIS.test(tq || 'this')) {
+      if (dry) return 1;
+      if (VD.focus) return t('It is open');
+      const o = VD.target && byId.get(VD.target.id);
+      if (o && vdOnScreen(o.id)) return vdOpenProduct(o);
+      vdNumber(); const first = VD.nums.find(e => e.classList.contains('flip') || e.classList.contains('pcard'));
+      if (first) return vdTapNum(VD.nums.indexOf(first) + 1, {});
+      return t('Say which one: a number or the name');
+    }
+    if (!tq) return null;
+    if (!verb) {
+      // no verb: a range or a group said on its own ("Kapusi", "castor wheels") opens; anything else is an order
+      const sgN = VT.prep(vNormal(s))[0]; if (sgN && (sgN.qty != null || (sgN.bare && sgN.bare.length))) return null;   // "do GI chain" is an order
+      const tq0 = tq.replace(/\s+(?:tools|range|items|products|section|category|wala|wale|wali)$/, '');
+      const cat0 = vCategory(tq) || (vdTight(tq).length >= 3 && CATS.find(x => vdTight(x.name) === vdTight(tq) || vdTight(catLabel(x)) === vdTight(tq))) || (!/\d/.test(tq) && c.qty == null && tq0.split(' ').length <= 3 && vdTight(tq0).length >= 4 && vdCatFind(tq0));
+      if (cat0) { if (dry) return 1; return vdOpenCat(cat0); }
+      const ch0 = vdChipFind(tq); if (ch0) { if (dry) return 1; vdPoint(ch0, () => { ch0.click(); setTimeout(vdNumber, 400); }); return t('Opened {n}', { n: ch0.firstChild ? ch0.firstChild.textContent.trim() : tq }); }
+      const s0 = vdSecFind(tq, false); if (s0 && vdKey(tq).split(' ').length >= 1 && (s0.k === vdKey(tq) || s0.k2 === vdKey(tq))) { if (dry) return 1; return vdOpenSec(s0); }
+      return null;
+    }
+    if (dry) return 1;
+    // the verb's object: a chip, a card on screen, a range, a group, products; else search for the words
+    const ch = vdChipFind(tq); if (ch) { vdPoint(ch, () => { ch.click(); setTimeout(vdNumber, 400); }); return t('Opened {n}', { n: ch.firstChild ? ch.firstChild.textContent.trim() : tq }); }
+    const catX = !flip && vdTight(tq).length >= 3 && CATS.find(x => vdTight(x.name) === vdTight(tq) || vdTight(catLabel(x)) === vdTight(tq)); if (catX) return vdOpenCat(catX);
+    const card = vdCardFind(tq); if (card) { const o = byId.get(card.dataset.item); if (o) return vdOpenProduct(o); }
+    const ex = vdExact(tq); if (ex) return vdOpenProduct(ex);
+    const cat = vdCatFind(tq); if (cat && !flip) return vdOpenCat(cat);
+    const sec = vdSecFind(tq, false); if (sec && !flip) return vdOpenSec(sec);
+    const gr = !flip && vdGroupFind(tq);
+    const ps = vdProducts(tq);
+    if (gr && (!ps.length || tq.split(' ').some(w => w.length > 3 && /s$/.test(w) && !/ss$/.test(w)))) return gr.c ? vdOpenCat(gr.c) : vdOpenSec(gr.s);
+    if (ps.length) return vdShowResults(ps, '“' + tq + '”');
+    if (cat) return vdOpenCat(cat);
+    const sec2 = vdSecFind(tq, true); if (sec2) return vdOpenSec(sec2);
+    return vdSearch(tq);
+  }
+  // products said: added straight to the order when clear; otherwise the product opens to choose its size, or the matches show
+  function vdOrder(texts, raw) {
+    const r = vBest(texts, V.utts.length);
+    V.utts.push(r.text);
+    if (r.cust && (r.cust.pick || r.cust.alts.length) && (r.cust.trig || !cust.name)) {
+      if (r.cust.pick) { const m = vdSetCust(r.cust.pick); if (!r.lines.length) { vdSay(m, raw); vResume(); return true; } }
+      else { VD.custStep = true; V.nameText = r.cust.said; vdRender(); vdSay(t('Which customer?'), raw); vResume(); return true; }
+    }
+    return vdOrderLines(r, raw, '');
+  }
+  function vdOrderLines(r, raw, pre) {
+    const msgs = pre ? [pre] : [];
+    let opened = false;
+    r.lines.forEach(l => {
+      if (l.group) { if (!opened) { opened = true; msgs.push(vdOpenCat(l.group)); } return; }
+      if (l.miss) {
+        const ch = (l.choices || []).map(p => p.o);
+        if (!ch.length || opened) return;
+        opened = true;
+        if (ch.length === 1) { msgs.push(vdOpenProduct(ch[0], l.qtySet ? l.qty : null)); return; }
+        msgs.push(vdShowResults(ch, '“' + l.heard + '”'));
+        return;
+      }
+      const o = l.o, q = l.qty || 1;
+      if (isB(o)) {
+        if (l.row > -1 || o.r.length === 1) { msgs.push(vdAddRow(o, l.row > -1 ? l.row : 0, q)); VD.target = o; }
+        else if (!opened) { opened = true; vdOpenProduct(o, q); msgs.push(t('{q} × {n}: which size?', { q: nfmt(q), n: pName(o) })); }
+      } else {
+        const need = (l.pick.s === '?' && o.size) || l.pick.mt === '?';
+        if (!need) { msgs.push(vdAddFk(o, l.pick, q)); VD.target = o; }
+        else if (!opened) { opened = true; vdOpenProduct(o); msgs.push(t('{q} × {n}: choose the size on the page', { q: nfmt(q), n: pName(o) })); }
+      }
+    });
+    if (!msgs.length) { vdSay(t('Didn’t catch a product. Say it again, or say “open” and a range'), raw); vResume(); return true; }
+    vdSay(msgs.filter(Boolean).join(' · '), raw); vResume(); return true;
+  }
+  // a results list from what was said (a range of products, the castor wheels, "flip spacer")
+  function viewResults() {
+    const list = (VD.results || []).filter(o => byId.get(o.id));
+    if (!list.length) return null;
+    const el = h('<section class="catv vres">' + bar(VD.resTitle || t('Products'), '<button class="ib" data-go="search" aria-label="' + esc(t('Search')) + '">' + I.search + '</button>') +
+      '<div class="view__pad"><p class="hint">' + esc(cnt(list.length, 'product')) + ' · ' + esc(t('Say a number to open one')) + '</p><div class="pgrid">' + list.map((o, i) => isB(o) ? flipCard(o, Math.min(i, 8) * 40) : fkCard(o, Math.min(i, 8) * 40)).join('') + '</div></div></section>');
+    el.addEventListener('click', e => {
+      const card = e.target.closest('.flip');
+      if (card && !e.target.closest('button,input,a,.st,[data-spec],[data-share1]')) { const o = byId.get(card.dataset.item); if (o) { buzz(); vdFocus(o); } }
+    });
+    const v = { el };
+    v.refresh = () => { list.forEach(paintItemQuiet); v.dirty = false; };
+    return v;
+  }
+  // Android back: the open order, the customer card, then the open product close first
+  function vdBack() {
+    if (VD.drawer) { vdDrawer(false); return true; }
+    if (VD.custStep && vdOn()) { VD.custStep = false; vdRender(); return true; }
+    return vdFocusClose();
+  }
+  VDH.sync = vdSync; VDH.back = vdBack; VDH.results = viewResults; VDH.focus = vdFocus; VDH.num = () => { if (vdOn()) setTimeout(vdNumber, 520); };
+
   /* ---- the mic button: bottom corner, above the tabs, where the thumb is ---- */
   const vfab = h('<button id="vfab" class="vfab" aria-label="' + esc(t('Order by voice')) + '">' + MIC + '<span class="vfab__l">' + esc(t('Order by voice')) + '</span></button>');
   document.body.appendChild(vfab);
@@ -3710,8 +4403,8 @@
   if (store.get('voice-seen', 0) < 3) { vfab.classList.add('is-wide'); setTimeout(() => vfab.classList.remove('is-wide'), 4200); store.set('voice-seen', store.get('voice-seen', 0) + 1); }
   vFab = function () {
     const v = top(), r = v && v.route || '';
-    const on = (tab === 'home' && !/^p\/|^search|^settings/.test(r)) || (tab === 'cart' && r === 'cart');
-    document.body.classList.toggle('has-vfab', on && !V.inline && !selecting && !SEL.size && $('#sheet').hidden);
+    const on = (tab === 'home' && !/^search|^settings/.test(r)) || (tab === 'cart' && r === 'cart');
+    document.body.classList.toggle('has-vfab', on && !V.inline && !selecting && !SEL.size && $('#sheet').hidden && !$('.pfx'));
   };
   // the mic inside a search box
   document.addEventListener('click',e=>{
@@ -3723,7 +4416,7 @@
   },true);
   vFab();
   // the sheet closes (tap outside, drag down, Back) or another sheet takes its place: stop listening
-  vOnClose = function () { if(V.inline){vEndSession();return;} V.open = false; $('#sheet').classList.remove('sheet--voice'); V.forSearch = null; if (V.phase === 'listen' || V.phase === 'error' || V.phase === 'type') { vCancel(); V.phase = V.lines.length || V.cust ? 'review' : 'idle'; } };
+  vOnClose = function () { if(V.inline)return; V.open = false; $('#sheet').classList.remove('sheet--voice'); V.forSearch = null; if (V.phase === 'listen' || V.phase === 'error' || V.phase === 'type') { vCancel(); V.phase = V.lines.length || V.cust ? 'review' : 'idle'; } };
   })();
 
   /* ================= zoom (pinch, drag, double-tap) ================= */
