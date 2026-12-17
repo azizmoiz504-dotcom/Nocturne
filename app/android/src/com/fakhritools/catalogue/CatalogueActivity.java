@@ -181,7 +181,7 @@ public class CatalogueActivity extends Activity {
     volatile String theme = "light";
     boolean isDark() { return "dark".equals(theme); }
     /** the page's background colour, as in app.css */
-    int bg() { return Color.parseColor(!isDark() ? "#F3F4F6" : new String[] { "#0B1118", "#0A0A0B", "#0A0A0B", "#090E1A" }[brandIndex()]); }
+    int bg() { return Color.parseColor(!isDark() ? (brandIndex() == 1 ? "#F5F3EF" : "#F3F4F6") : new String[] { "#0B1118", "#0A0A0B", "#0A0A0B", "#090E1A" }[brandIndex()]); }
 
     /** The light look has white bars with dark icons; the dark look has bars in the page's colour with light icons. */
     void paintBars() {
@@ -191,7 +191,7 @@ public class CatalogueActivity extends Activity {
             w.setStatusBarColor(bg());
             w.setNavigationBarColor(bg());
         } else {
-            w.setStatusBarColor(Color.WHITE);
+            w.setStatusBarColor(bg());   // the page's own colour: no white strip above the screen
             bars = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
             // phones older than Android 8 can't draw dark nav icons, so they keep a dark nav bar
             if (Build.VERSION.SDK_INT >= 26) { w.setNavigationBarColor(Color.WHITE); bars |= 0x00000010; /* SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR */ }

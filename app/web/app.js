@@ -160,7 +160,7 @@
     '{n} sizes': '{n} مقاسات', '1 size': 'مقاس واحد', '{n} products': '{n} منتج', '1 product': 'منتج واحد',
     '{n} items': '{n} أصناف', '1 item': 'صنف واحد', '{n} pcs': '{n} قطعة', '{n} orders': '{n} طلبات', '1 order': 'طلب واحد',
     'from': 'من', 'Price on request': 'السعر عند الطلب', 'On request': 'عند الطلب', 'Add': 'إضافة', 'Spec sheet': 'جدول المواصفات',
-    'All': 'الكل', 'Tap a card to see the prices': 'اضغط على البطاقة لرؤية الأسعار', 'Prices': 'الأسعار', 'in cart': 'في السلة',
+    'All': 'الكل', 'Tap a card to see the prices': 'اضغط على البطاقة لرؤية الأسعار', 'Mode': 'الوضع', 'Ordering': 'الطلب', 'Preview': 'معاينة', 'Tap opens big': 'الضغط يفتح كبيرًا', 'Tap turns the card': 'الضغط يقلب البطاقة', 'Tap a card to open it big': 'اضغط على البطاقة لفتحها كبيرة', 'Ordering: a tapped card opens big': 'الطلب: البطاقة تفتح كبيرة', 'Preview: a tapped card turns over in place': 'معاينة: البطاقة تنقلب في مكانها', 'Prices': 'الأسعار', 'in cart': 'في السلة',
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
@@ -720,19 +720,25 @@
   // a typed quantity + Enter adds it
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('rqty')) { e.preventDefault(); e.target.blur(); const b = $('[data-radd]', e.target.closest('[data-row]')); if (b) b.click(); } });
 
-  // a turned card opens big, across the whole row, so its sizes, quantities and Add buttons are easy to press. One at a time.
+  // Preview mode: a tapped card turns over where it is, in its own place on the grid (the look from before 2.21). One at a time.
   function flipTo(card, on) {
     if (on === card.classList.contains('is-flipped')) return;
     clearTimeout(card.__flat);
     if (on) {
       const box = card.closest('.view') || document;
       $$('.flip.is-flipped', box).forEach(c => { if (c !== card) flipTo(c, false); });
-      card.classList.add('is-flipped', 'is-big');
-      const sc = card.closest('.view');
-      // bring the open card in under the sticky bars (title, group chips)
-      if (sc) setTimeout(() => { const r = card.getBoundingClientRect(), vr = sc.getBoundingClientRect(); let cover = vr.top; $$('.bar,.chips', sc).forEach(x => { const cs = getComputedStyle(x); if (cs.position === 'sticky') cover = Math.max(cover, vr.top + (parseFloat(cs.top) || 0) + x.offsetHeight); }); if (r.top < cover + 8 || r.bottom > vr.bottom - 90) sc.scrollTo({ top: sc.scrollTop + r.top - cover - 10, behavior: reduce ? 'auto' : 'smooth' }); }, 40);
-    } else card.classList.remove('is-flipped', 'is-big');
+      card.classList.add('is-3d'); void card.offsetWidth; card.classList.add('is-flipped');
+    } else { card.classList.remove('is-flipped', 'is-big'); card.__flat = setTimeout(() => { if (!card.classList.contains('is-flipped')) card.classList.remove('is-3d'); }, 650); }
   }
+  // two ways to use the product cards, chosen on each category page and kept per shop:
+  // 'order' = a tapped card opens the product big, full screen (big boxes for the salesman); 'preview' = the card just turns over in place
+  const MODE_KEY = K.list.split('-')[0] + '-mode';
+  function cardMode() { let m = ''; try { m = localStorage.getItem(MODE_KEY) || ''; } catch (e) {} return m === 'preview' ? 'preview' : 'order'; }
+  function setCardMode(m) { try { localStorage.setItem(MODE_KEY, m); } catch (e) {} }
+  const bigView = () => !!VDH.focus && cardMode() === 'order';
+  const modeSw = () => '<div class="modesw" role="group" aria-label="' + esc(t('Mode')) + '">' +
+    ['preview', 'order'].map(m => '<button class="modesw__b' + (cardMode() === m ? ' is-on' : '') + '" data-mode="' + m + '" aria-pressed="' + (cardMode() === m) + '">' +
+      '<b>' + esc(t(m === 'order' ? 'Ordering' : 'Preview')) + '</b><span>' + esc(t(m === 'order' ? 'Tap opens big' : 'Tap turns the card')) + '</span></button>').join('') + '</div>';
 
   /* ---- Fakhri Tools: a product card (tap = product page, + = add) ---- */
   const fkCard = (o, d) => '<div class="pcard tile" style="animation-delay:' + d + 'ms" data-item="' + o.id + '" data-go="p/' + o.id + '" role="button" tabindex="0">' +
@@ -912,7 +918,7 @@
     const add = tg.closest('[data-add]');
     if (add) { e.stopPropagation(); quickAdd(byId.get(add.dataset.add), add); return; }
     const sh = tg.closest('[data-sheet]');
-    if (sh) { const o = byId.get(sh.dataset.sheet); if (o) { if (VDH.focus && isB(o)) VDH.focus(o); else itemSheet(o); } return; }
+    if (sh) { const o = byId.get(sh.dataset.sheet); if (o) { if (bigView() && isB(o)) VDH.focus(o); else itemSheet(o); } return; }
     const sp = tg.closest('[data-spec]');
     if (sp) { const o = byId.get(sp.dataset.spec); if (o) zoom(o.spec[0]); return; }
     const goEl = tg.closest('[data-go]');
@@ -991,8 +997,8 @@
     const pdf = CB ? pdfOf(c) : null;
     const el = h('<section class="' + (CB ? 'catv' : '') + '">' + bar(cName(c), '<button class="ib" data-go="search" aria-label="' + esc(t('Search')) + '">' + I.search + '</button>' +
         (CB ? '<button class="ib ib--sel" data-selmode aria-label="' + esc(t('Select')) + '">' + I.select + '</button>' : '')) +
-      (CB ? '<div class="chead">' + photo(c.tile, c.name) + '<div class="chead__t"><b>' + esc(cnt(c.items.length, 'product')) + '</b><span>' + esc(t('Tap a card to see the prices')) + '</span></div>' +
-        (pdf ? '<button class="chead__pdf" data-pdfsheet="' + esc(pdf.id) + '">' + I.pdf + '<span>' + esc(t('Catalogue')) + '</span></button>' : '') + '</div>' : '') +
+      (CB ? '<div class="chead">' + photo(c.tile, c.name) + '<div class="chead__t"><b>' + esc(cnt(c.items.length, 'product')) + '</b><span data-modehint>' + esc(t(cardMode() === 'order' ? 'Tap a card to open it big' : 'Tap a card to see the prices')) + '</span></div>' +
+        (pdf ? '<button class="chead__pdf" data-pdfsheet="' + esc(pdf.id) + '">' + I.pdf + '<span>' + esc(t('Catalogue')) + '</span></button>' : '') + '</div>' + (VDH.focus ? modeSw() : '') : '') +
       (groups.length > 1 ? '<div class="chips">' + [''].concat(groups).map(g => '<button class="chip' + (g === cur ? ' is-on' : '') + '" data-g="' + esc(g) + '">' + esc(g ? gName(g) : t('All')) + ' <b>' + (g ? c.items.filter(o => gOf(o) === g).length : c.items.length) + '</b></button>').join('') + '</div>' : '') +
       '<div class="view__pad">' + (CB ? '' : '<p class="hint">' + esc(cnt(c.items.length, 'product')) + '</p>') + '<div id="grid"></div></div></section>');
     const v = { el };
@@ -1014,6 +1020,15 @@
       const ch = e.target.closest('.chip[data-g]');
       if (ch) { cur = ch.dataset.g; $$('.chip', el).forEach(x => x.classList.toggle('is-on', x === ch)); fill(); el.scrollTo({ top: 0 }); ch.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); return; }
       if (e.target.closest('[data-share1]')) return;   // the share button on the back of a card (the tap handler below)
+      const mb = e.target.closest('[data-mode]');
+      if (mb) {
+        const m = mb.dataset.mode; buzz(); setCardMode(m);
+        $$('[data-mode]').forEach(x => { const on = x.dataset.mode === m; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+        $$('[data-modehint]').forEach(x => { x.textContent = t(m === 'order' ? 'Tap a card to open it big' : 'Tap a card to see the prices'); });
+        $$('.flip.is-flipped').forEach(x => flipTo(x, false));
+        toast(t(m === 'order' ? 'Ordering: a tapped card opens big' : 'Preview: a tapped card turns over in place'));
+        return;
+      }
       // choosing products to send: a tap picks or drops the card instead of turning it over
       if (CB && (selecting || held)) {
         const card = e.target.closest('.flip');
@@ -1022,7 +1037,7 @@
       }
       // a tap anywhere on a card turns it (the big card closes the same way), except on its buttons and boxes
       const card = e.target.closest('.flip');
-      if (card && !e.target.closest('button,input,a,.st,[data-spec],[data-share1]')) { const o = byId.get(card.dataset.item); buzz(); if (VDH.focus && o) VDH.focus(o); else flipTo(card, !card.classList.contains('is-flipped')); }
+      if (card && !e.target.closest('button,input,a,.st,[data-spec],[data-share1]')) { const o = byId.get(card.dataset.item); buzz(); if (bigView() && o) VDH.focus(o); else flipTo(card, !card.classList.contains('is-flipped')); }
     });
     // a long press on a card starts choosing products to send, with that one chosen
     let held = false, hold = null, hx = 0, hy = 0;
@@ -4002,9 +4017,8 @@
     document.body.classList.add('has-pfx'); vFab();
     el.addEventListener('click', e => {
       if (e.target.closest('[data-pfx-x]')) { buzz(); vdFocusClose(); return; }
-      if (e.target.closest('.pfx__ph') && !e.target.closest('button') && o.img) zoom(o.img);
     });
-    if (!reduce) el.animate([{ opacity: 0, transform: 'translateY(24px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.16,1,.3,1)' });
+    if (!reduce) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });   // a plain fade: nothing grows or zooms
     vdNumber();
   }
   function vdPend() { const el = $('.pfx'); if (el && VD.pend) $$('.rqty', el).forEach(i => { if (!i.value) i.value = VD.pend; }); }
@@ -4013,7 +4027,7 @@
     if (!el) return false;
     document.body.classList.remove('has-pfx');
     if (instant || reduce || !el.animate) el.remove();
-    else { el.style.pointerEvents = 'none'; el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(18px)' }], { duration: 200, easing: 'ease-in' }).onfinish = () => el.remove(); }
+    else { el.style.pointerEvents = 'none'; el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in' }).onfinish = () => el.remove(); }
     setTimeout(() => { vdNumber(); vFab(); }, 260);
     return true;
   }
