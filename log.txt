@@ -1,0 +1,28 @@
+08:09:45 Android 14 (API 34)
+08:09:46 adb install : Success
+08:09:46 PASS the old app (v1.5) installs
+08:10:01 on screen:  topResumedActivity=ActivityRecord{a317614 u0 com.fakhritools.catalogue/.MainActivity t8} 
+08:10:02 PASS the old app opens (versionName=1.5)
+08:10:03 adb install -r: Success
+08:10:03 PASS the new app installs over the old one
+08:10:03 PASS the phone now has the new version (versionName=2.25)
+08:10:18 on screen:  topResumedActivity=ActivityRecord{bc18960 u0 com.fakhritools.catalogue/.MainActivity t9} 
+08:10:18 PASS the updated app opens from its icon
+08:10:20 adb install : Success
+08:10:20 PASS the new app installs on a phone without it
+08:10:36 on screen:  topResumedActivity=ActivityRecord{9cb9d4f u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} 
+08:10:36 Play Services restarted itself on the test phone and Android closed the app with it; opening again
+08:10:51 on screen:  topResumedActivity=ActivityRecord{a20dd30 u0 com.fakhritools.catalogue/.MainActivity t11} 
+08:10:51 PASS the new app opens from its icon
+08:10:51 adb install : Success
+08:10:51 PASS the Mabrook app installs next to the main app
+08:10:51 PASS the main app is still on the phone
+08:10:51 home-screen icons: com.fakhritools.catalogue/.MainActivity com.mabrookhardware.catalogue/com.fakhritools.catalogue.BrandMabrook
+08:10:51 PASS the Mabrook app has its own home-screen icon
+08:10:51 PASS the Mabrook app is installed (versionName=2.25)
+08:11:06 on screen:  topResumedActivity=ActivityRecord{3474d32 u0 com.mabrookhardware.catalogue/com.fakhritools.catalogue.BrandMabrook t12} 
+08:11:06 PASS the Mabrook app opens from its icon
+08:11:21 on screen:  topResumedActivity=ActivityRecord{a20dd30 u0 com.fakhritools.catalogue/.MainActivity t11} 
+08:11:21 PASS the main app still opens
+08:11:21 PASS no crash while installing and opening
+08:11:21 ALL CHECKS PASSED
