@@ -1,0 +1,600 @@
+12-18 08:11:05.734 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5446) has died: fg  RCVR
+12-18 08:11:05.753 I/ActivityManager(  481): Start proc 5464:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:05.857 I/AndroidRuntime( 5464): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:05.868 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5464) has died: fg  RCVR
+12-18 08:11:05.908 I/ActivityManager(  481): Start proc 5483:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:05.982 I/AndroidRuntime( 5483): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:05.998 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5483) has died: fg  RCVR
+12-18 08:11:06.044 I/ActivityManager(  481): Start proc 5503:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:06.122 I/AndroidRuntime( 5503): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:06.135 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5503) has died: fg  RCVR
+12-18 08:11:06.182 I/ActivityManager(  481): Start proc 5522:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:06.307 I/AndroidRuntime( 5522): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:06.317 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5522) has died: fg  RCVR
+12-18 08:11:06.347 I/ActivityManager(  481): Start proc 5552:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:06.450 I/AndroidRuntime( 5552): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:06.459 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5552) has died: fg  RCVR
+12-18 08:11:06.486 I/ActivityManager(  481): Start proc 5574:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:06.590 I/AndroidRuntime( 5574): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:06.597 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5574) has died: fg  RCVR
+12-18 08:11:06.633 I/ActivityManager(  481): Start proc 5592:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:06.758 I/AndroidRuntime( 5592): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:06.768 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5592) has died: fg  RCVR
+12-18 08:11:06.785 I/ActivityManager(  481): Start proc 5610:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:06.865 I/AndroidRuntime( 5610): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:06.871 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5610) has died: fg  RCVR
+12-18 08:11:06.903 I/ActivityManager(  481): Start proc 5628:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:07.029 I/AndroidRuntime( 5628): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:07.044 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5628) has died: fg  RCVR
+12-18 08:11:07.088 I/ActivityManager(  481): Start proc 5645:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:07.183 I/AndroidRuntime( 5645): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:07.191 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5645) has died: fg  RCVR
+12-18 08:11:07.238 I/ActivityManager(  481): Start proc 5664:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:07.349 I/AndroidRuntime( 5664): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:07.377 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5664) has died: fg  RCVR
+12-18 08:11:07.438 I/ActivityManager(  481): Start proc 5682:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:07.574 I/AndroidRuntime( 5682): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:07.643 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5682) has died: fg  RCVR
+12-18 08:11:07.664 I/ActivityManager(  481): Start proc 5699:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:07.726 I/AndroidRuntime( 5699): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:07.733 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5699) has died: fg  RCVR
+12-18 08:11:07.753 I/ActivityManager(  481): Start proc 5716:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:07.841 I/AndroidRuntime( 5716): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:07.856 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5716) has died: fg  RCVR
+12-18 08:11:07.898 I/ActivityManager(  481): Start proc 5738:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:07.959 I/AndroidRuntime( 5738): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:07.971 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5738) has died: fg  RCVR
+12-18 08:11:11.634 I/ActivityManager(  481): Start proc 5799:com.google.android.webview/u0a123 for broadcast {com.google.android.webview/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+12-18 08:11:11.643 I/android.webview( 5799): Using CollectorTypeCC GC.
+12-18 08:11:11.645 W/android.webview( 5799): Unexpected CPU variant for x86: x86_64.
+12-18 08:11:11.645 W/android.webview( 5799): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 08:11:11.673 W/android.webview( 5799): Entry not found
+12-18 08:11:11.673 D/nativeloader( 5799): Configuring classloader-namespace for other apk /data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-18 08:11:11.675 D/nativeloader( 5799): Configuring classloader-namespace for other apk /data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-18 08:11:11.680 V/GraphicsEnvironment( 5799): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+12-18 08:11:11.680 V/GraphicsEnvironment( 5799): ANGLE GameManagerService for com.google.android.webview: false
+12-18 08:11:11.682 I/cr_WebViewApkApp( 5799): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview
+12-18 08:11:11.880 I/AppsFilter(  481): interaction: PackageSetting{e64fd8a com.fakhritools.catalogue/10174} -> PackageSetting{92fb842 com.google.android.settings.intelligence/10105} BLOCKED
+12-18 08:11:11.893 I/ActivityManager(  481): Killing 4899:com.google.android.settings.intelligence/u0a105 (adj 0): change com.google.android.settings.intelligence
+12-18 08:11:11.894 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 1000ms for connection
+12-18 08:11:11.894 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 11000ms for connection
+12-18 08:11:11.894 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 21000ms for connection
+12-18 08:11:11.897 D/PrefCtrlListHelper( 1093): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-18 08:11:11.902 D/PrefCtrlListHelper( 1093): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-18 08:11:12.090 V/ActivityManager(  481): Got obituary of 4899:com.google.android.settings.intelligence
+12-18 08:11:12.628 W/ActivityManager(  481): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-18 08:11:12.903 I/ActivityManager(  481): Start proc 5896:com.google.android.settings.intelligence/u0a105 for service {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.routines.impl.RoutinesJobIntentService}
+12-18 08:11:13.005 I/lowmemorykiller(  124): lmkd data connection established
+12-18 08:11:13.037 I/lowmemorykiller(  124): Using psi monitors for memory pressure detection
+12-18 08:11:13.037 I/lowmemorykiller(  124): Properties reinitilized
+12-18 08:11:13.038 I/lowmemorykiller( 5913): lmkd updated properties successfully
+12-18 08:11:13.038 I/lowmemorykiller(  124): lmkd data connection dropped
+12-18 08:11:13.038 I/lowmemorykiller(  124): closing lmkd data connection
+12-18 08:11:15.241 I/ActivityManager(  481): Start proc 5940:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:15.299 I/AndroidRuntime( 5940): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:15.304 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5940) has died: fg  RCVR
+12-18 08:11:15.314 I/ActivityManager(  481): Start proc 5958:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:15.357 I/AndroidRuntime( 5958): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:15.361 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5958) has died: fg  RCVR
+12-18 08:11:15.370 I/ActivityManager(  481): Start proc 5975:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:15.434 I/AndroidRuntime( 5975): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:15.438 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 5975) has died: fg  RCVR
+12-18 08:11:15.787 I/AppsFilter(  481): interaction: PackageSetting{e64fd8a com.fakhritools.catalogue/10174} -> PackageSetting{ddd433e com.google.android.gm/10145} BLOCKED
+12-18 08:11:17.023 I/ActivityManager(  481): Start proc 6017:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:17.101 I/AndroidRuntime( 6017): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:17.106 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6017) has died: fg  RCVR
+12-18 08:11:17.117 I/ActivityManager(  481): Start proc 6035:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:17.176 I/AndroidRuntime( 6035): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:17.180 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6035) has died: fg  RCVR
+12-18 08:11:17.199 I/ActivityManager(  481): Start proc 6052:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:17.266 I/AndroidRuntime( 6052): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:17.272 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6052) has died: fg  RCVR
+12-18 08:11:17.283 I/ActivityManager(  481): Start proc 6069:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:17.346 I/AndroidRuntime( 6069): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:17.351 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6069) has died: fg  RCVR
+12-18 08:11:19.858 I/AppsFilter(  481): interaction: PackageSetting{e64fd8a com.fakhritools.catalogue/10174} -> PackageSetting{bf92ffc com.google.android.apps.messaging/10109} BLOCKED
+12-18 08:11:20.057 I/ActivityManager(  481): Start proc 6115:com.google.android.apps.messaging:rcs/u0a109 for service {com.google.android.apps.messaging/com.google.android.ims.binding.SystemBindingService}
+12-18 08:11:20.784 I/ActivityManager(  481): Start proc 6170:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:20.859 I/AndroidRuntime( 6170): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:20.870 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6170) has died: fg  RCVR
+12-18 08:11:20.887 I/ActivityManager(  481): Start proc 6192:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:20.969 I/AndroidRuntime( 6192): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:20.974 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6192) has died: fg  RCVR
+12-18 08:11:27.165 I/ActivityManager(  481): Process com.google.android.gms.ui (pid 5027) has died: cch+85 CEM 
+12-18 08:11:27.209 I/ActivityManager(  481): Process com.google.android.gms.persistent (pid 1061) early provider death
+12-18 08:11:27.210 I/ActivityManager(  481): Process com.google.android.gms.persistent (pid 1061) has died: fg  BTOP
+12-18 08:11:27.217 W/ActivityManager(  481): Exception when unbinding service com.google.android.gms/.checkin.CheckinService
+12-18 08:11:27.217 W/ActivityManager(  481): android.os.DeadObjectException
+12-18 08:11:27.217 W/ActivityManager(  481): 	at android.os.BinderProxy.transactNative(Native Method)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1346)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:4923)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:5441)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:12441)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3246)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3353)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3298)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at com.android.server.am.ContentProviderHelper.unstableProviderDied(ContentProviderHelper.java:919)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.unstableProviderDied(ActivityManagerService.java:6623)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:3706)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+12-18 08:11:27.217 W/ActivityManager(  481): 	at android.os.Binder.execTransact(Binder.java:1244)
+12-18 08:11:27.218 W/ActivityManager(  481): Exception when destroying service com.google.android.gms/.checkin.CheckinService
+12-18 08:11:27.218 W/ActivityManager(  481): android.os.DeadObjectException
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.os.BinderProxy.transactNative(Native Method)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.app.IApplicationThread$Stub$Proxy.scheduleStopService(IApplicationThread.java:1222)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActiveServices.bringDownServiceLocked(ActiveServices.java:4767)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActiveServices.bringDownServiceIfNeededLocked(ActiveServices.java:4589)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:4947)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:5441)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:12441)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3246)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3353)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3298)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ContentProviderHelper.unstableProviderDied(ContentProviderHelper.java:919)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.unstableProviderDied(ActivityManagerService.java:6623)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:3706)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.os.Binder.execTransact(Binder.java:1244)
+12-18 08:11:27.218 W/ActivityManager(  481): Exception when unbinding service com.google.android.gms/.icing.proxy.IcingInternalCorporaUpdateService
+12-18 08:11:27.218 W/ActivityManager(  481): android.os.DeadObjectException
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.os.BinderProxy.transactNative(Native Method)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1346)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:4923)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:5441)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:12441)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3246)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3353)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3298)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ContentProviderHelper.unstableProviderDied(ContentProviderHelper.java:919)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.unstableProviderDied(ActivityManagerService.java:6623)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:3706)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.os.Binder.execTransactInternal(Binder.java:1280)
+12-18 08:11:27.218 W/ActivityManager(  481): 	at android.os.Binder.execTransact(Binder.java:1244)
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.ReceiveSurfaceService in 1000ms for start-requested
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 11000ms for start-requested
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService in 21000ms for start-requested
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 31000ms for connection
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 41000ms for start-requested
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 51000ms for connection
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.reporting.service.ReportingAndroidService in 61000ms for connection
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 71000ms for connection
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.nearby.messages.service.NearbyMessagesService in 81000ms for start-requested
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.fido.fido2.pollux.CableAuthenticatorService in 90999ms for start-requested
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 100999ms for connection
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 110999ms for start-requested
+12-18 08:11:27.219 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.lockbox.service.LockboxBrokerService in 120999ms for connection
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 130999ms for start-requested
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 140999ms for start-requested
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureMatchingService in 150999ms for start-requested
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 160999ms for connection
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.thunderbird.EmergencyPersistentService in 170999ms for start-requested
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 180999ms for start-requested
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 190999ms for start-requested
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 200999ms for connection
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 210999ms for connection
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 220999ms for start-requested
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 230999ms for connection
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 240999ms for start-requested
+12-18 08:11:27.220 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 250999ms for start-requested
+12-18 08:11:27.222 W/ActivityManager(  481): ProcessRecord{dd0b665 0:com.google.android.gms.persistent/u0a120} is attached to a previous process 1061
+12-18 08:11:27.223 W/ActivityManager(  481): ProcessRecord{dd0b665 0:com.google.android.gms.persistent/u0a120} is attached to a previous process 1061
+12-18 08:11:27.240 V/ActivityManager(  481): Got obituary of 1061:com.google.android.gms.persistent
+12-18 08:11:27.246 I/ActivityManager(  481): Start proc 6289:com.google.android.gms.persistent/u0a120 for broadcast {com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentInternalReceiver}
+12-18 08:11:27.258 I/ActivityManager(  481): Process com.google.android.gms (pid 1262) has died: fg  BTOP
+12-18 08:11:27.259 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 260960ms for connection
+12-18 08:11:27.259 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 270960ms for start-requested
+12-18 08:11:27.259 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.wallet.service.PaymentService in 280960ms for connection
+12-18 08:11:27.259 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 290960ms for connection
+12-18 08:11:27.259 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 300959ms for start-requested
+12-18 08:11:27.260 W/ActivityManager(  481): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 310959ms for connection
+12-18 08:11:27.280 W/ActivityManager(  481): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 979ms for other
+12-18 08:11:27.280 W/ActivityManager(  481): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 10979ms for other
+12-18 08:11:27.280 W/ActivityManager(  481): Rescheduling restart of crashed service com.google.android.gms/.wallet.service.PaymentService in 20979ms for other
+12-18 08:11:27.280 W/ActivityManager(  481): Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 30979ms for other
+12-18 08:11:27.280 W/ActivityManager(  481): Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 40979ms for other
+12-18 08:11:27.280 W/ActivityManager(  481): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 50979ms for other
+12-18 08:11:27.778 I/ActivityManager(  481): Start proc 6378:com.google.android.gms/u0a120 for service {com.google.android.gms/com.google.android.gms.nearby.sharing.SharingTileService}
+12-18 08:11:28.527 W/ActivityManager(  481): Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+12-18 08:11:28.528 W/ActivityManager(  481): Unbind failed: could not find connection for android.os.BinderProxy@f829af0
+12-18 08:11:28.810 I/ActivityManager(  481): Start proc 6494:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:28.900 I/AndroidRuntime( 6494): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:28.908 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6494) has died: fg  RCVR
+12-18 08:11:28.921 I/ActivityManager(  481): Start proc 6523:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:28.984 I/AndroidRuntime( 6523): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:28.991 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6523) has died: fg  RCVR
+12-18 08:11:43.467 I/ActivityManager(  481): Start proc 6797:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:43.515 I/AndroidRuntime( 6797): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:43.521 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6797) has died: fg  RCVR
+12-18 08:11:43.654 W/ActivityManager(  481): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-18 08:11:46.076 I/ActivityManager(  481): Start proc 6876:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:46.147 I/AndroidRuntime( 6876): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:46.164 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6876) has died: fg  RCVR
+12-18 08:11:46.195 I/ActivityManager(  481): Start proc 6893:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:11:46.381 I/AndroidRuntime( 6893): VM exiting with result code 0, cleanup skipped.
+12-18 08:11:46.392 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 6893) has died: fg  RCVR
+12-18 08:11:50.852 I/ActivityManager(  481): Force stopping com.fakhritools.catalogue appid=10174 user=0: from pid 6938
+12-18 08:11:50.858 D/CarrierSvcBindHelper(  983): onHandleForceStop: [com.fakhritools.catalogue]
+12-18 08:11:51.014 D/AndroidRuntime( 6941): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 08:11:51.036 I/AndroidRuntime( 6941): Using default boot image
+12-18 08:11:51.036 I/AndroidRuntime( 6941): Leaving lock profiling enabled
+12-18 08:11:51.275 D/AndroidRuntime( 6941): Calling main entry com.android.commands.monkey.Monkey
+12-18 08:11:51.276 W/Monkey  ( 6941): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-18 08:11:51.277 W/Monkey  ( 6941):  arg: "com.fakhritools.catalogue"
+12-18 08:11:51.278 W/Monkey  ( 6941): data="com.fakhritools.catalogue"
+12-18 08:11:51.300 I/ActivityTaskManager(  481): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.MainActivity} from uid 2000
+12-18 08:11:51.505 I/ActivityManager(  481): Start proc 6959:com.fakhritools.catalogue/u0a174 for next-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}
+12-18 08:11:51.617 W/ActivityManager(  481): Slow operation: 133ms so far, now at startProcess: done updating pids map
+12-18 08:11:51.765 D/CoreBackPreview(  481): Window{c241a55 u0 Splash Screen com.fakhritools.catalogue}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b6231f8, mPriority=0}
+12-18 08:11:51.965 W/Looper  (  481): Slow delivery took 336ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@3452153 m=0
+12-18 08:11:51.989 I/AndroidRuntime( 6941): VM exiting with result code 0.
+12-18 08:11:52.186 W/ActivityManager(  481): Slow operation: 120ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-18 08:11:52.186 W/ActivityManager(  481): Slow operation: 120ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-18 08:11:52.186 W/ActivityManager(  481): Slow operation: 121ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-18 08:11:52.187 W/ActivityManager(  481): Slow operation: 121ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-18 08:11:52.331 W/ziparchive( 6959): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:11:52.336 W/ziparchive( 6959): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:11:52.341 D/nativeloader( 6959): Configuring classloader-namespace for other apk /data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fakhritools.catalogue
+12-18 08:11:52.353 V/GraphicsEnvironment( 6959): ANGLE Developer option for 'com.fakhritools.catalogue' set to: 'default'
+12-18 08:11:52.356 V/GraphicsEnvironment( 6959): ANGLE GameManagerService for com.fakhritools.catalogue: false
+12-18 08:11:52.680 I/WebViewFactory( 6959): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-18 08:11:52.700 D/nativeloader( 6959): Configuring classloader-namespace for other apk /data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:11:52.705 D/nativeloader( 6959): Configuring classloader-namespace for other apk /data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:11:52.784 I/cr_VariationsUtils( 6959): Failed reading seed file "/data/user/0/com.fakhritools.catalogue/app_webview/variations_seed_new"
+12-18 08:11:52.784 I/cr_VariationsUtils( 6959): Failed reading seed file "/data/user/0/com.fakhritools.catalogue/app_webview/variations_seed"
+12-18 08:11:52.899 I/ActivityManager(  481): Start proc 6991:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 08:11:53.118 I/cr_WebViewApkApp( 6991): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 08:11:53.451 E/chromium( 6959): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.fakhritools.catalogue/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-18 08:11:53.452 E/chromium( 6959): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-18 08:11:53.483 I/ActivityManager(  481): Start proc 7028:com.google.android.webview:webview_apk/u0a123 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-18 08:11:53.513 I/iew:webview_apk( 7028): Using CollectorTypeCC GC.
+12-18 08:11:53.517 W/iew:webview_apk( 7028): Unexpected CPU variant for x86: x86_64.
+12-18 08:11:53.517 W/iew:webview_apk( 7028): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 08:11:53.585 D/ConnectivityService(  481): requestNetwork for uid/pid:10174/6959 activeRequest: null callbackRequest: 147 [NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 08:11:53.594 D/WifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:11:53.594 D/UntrustedWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:11:53.596 D/OemPaidWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:11:53.596 D/MultiInternetWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:11:53.614 W/iew:webview_apk( 7028): Entry not found
+12-18 08:11:53.615 D/nativeloader( 7028): Configuring classloader-namespace for other apk /data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-18 08:11:53.618 D/nativeloader( 7028): Configuring classloader-namespace for other apk /data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-18 08:11:53.624 V/GraphicsEnvironment( 7028): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+12-18 08:11:53.625 V/GraphicsEnvironment( 7028): ANGLE GameManagerService for com.google.android.webview: false
+12-18 08:11:53.630 I/cr_WebViewApkApp( 7028): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-18 08:11:53.824 D/CoreBackPreview(  481): Window{3844060 u0 com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@943dde, mPriority=0}
+12-18 08:11:54.510 W/cr_AWNetworkFetcherTask( 7028): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-18 08:11:54.779 W/cr_AWNetworkFetcherTask( 7028): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-18 08:11:54.780 W/cr_AWNetworkFetcherTask( 7028): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-18 08:11:54.829 W/cr_AWNetworkFetcherTask( 7028): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-18 08:11:54.965 W/ziparchive(  481): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:11:55.101 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:11:55.267 I/ActivityTaskManager(  481): Displayed com.fakhritools.catalogue/.MainActivity: +3s664ms
+12-18 08:11:56.807 W/InputManager-JNI(  481): Input channel object 'c241a55 Splash Screen com.fakhritools.catalogue (client)' was disposed without first being removed with the input manager!
+12-18 08:11:56.812 D/CoreBackPreview(  481): Window{c241a55 u0 Splash Screen com.fakhritools.catalogue EXITING}: Setting back callback null
+12-18 08:12:03.425 I/ActivityManager(  481): Start proc 7182:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:12:03.818 I/AndroidRuntime( 7182): VM exiting with result code 0, cleanup skipped.
+12-18 08:12:03.840 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 7182) has died: fg  RCVR
+12-18 08:12:12.548 D/CoreBackPreview(  481): Window{3844060 u0 com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}: Setting back callback null
+12-18 08:12:12.701 W/system_server(  481): Long monitor contention with owner ActivityManager (517) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=2 in int com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(java.lang.String, java.lang.String, int, int, int, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String, android.os.Bundle, boolean, boolean, int, boolean, android.os.IBinder, int[]) for 132ms
+12-18 08:12:12.779 D/MediaPlayerList(  956): Name of package changed: com.fakhritools.catalogue
+12-18 08:12:12.984 W/InputManager-JNI(  481): Input channel object '3844060 com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity (client)' was disposed without first being removed with the input manager!
+12-18 08:12:13.068 D/CarrierSvcBindHelper(  983): onPackageModified: com.fakhritools.catalogue
+12-18 08:12:13.087 D/ImsResolver(  983): maybeAddedImsService, packageName: com.fakhritools.catalogue
+12-18 08:12:13.459 W/UsageStatsService(  481): Unexpected activity event reported! (com.fakhritools.catalogue/com.fakhritools.catalogue.CatalogueActivity event : 23 instanceId : 71153884)
+12-18 08:12:13.568 D/ModelWriter( 1018): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=2 removedPackages=[] removedComponents=[{com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}]]
+12-18 08:12:13.744 I/ActivityManager(  481): Force stopping com.fakhritools.catalogue appid=10174 user=0: from pid 7273
+12-18 08:12:13.749 I/ActivityManager(  481): Killing 6959:com.fakhritools.catalogue/u0a174 (adj 905): stop com.fakhritools.catalogue due to from pid 7273
+12-18 08:12:13.766 I/ActivityManager(  481): Killing 6991:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i0 (adj 0): isolated not needed
+12-18 08:12:13.787 V/ActivityManager(  481): Got obituary of 6959:com.fakhritools.catalogue
+12-18 08:12:13.787 W/ActivityManager(  481): setHasOverlayUi called on unknown pid: 6959
+12-18 08:12:13.797 D/CarrierSvcBindHelper(  983): onHandleForceStop: [com.fakhritools.catalogue]
+12-18 08:12:13.881 D/ConnectivityService(  481): releasing NetworkRequest [ REQUEST id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ] (release request)
+12-18 08:12:13.976 D/AndroidRuntime( 7277): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 08:12:13.980 I/AndroidRuntime( 7277): Using default boot image
+12-18 08:12:13.980 I/AndroidRuntime( 7277): Leaving lock profiling enabled
+12-18 08:12:14.110 D/AndroidRuntime( 7277): Calling main entry com.android.commands.monkey.Monkey
+12-18 08:12:14.111 W/Monkey  ( 7277): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-18 08:12:14.111 W/Monkey  ( 7277):  arg: "com.fakhritools.catalogue"
+12-18 08:12:14.112 W/Monkey  ( 7277): data="com.fakhritools.catalogue"
+12-18 08:12:14.131 I/ActivityTaskManager(  481): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.BrandBam} from uid 2000
+12-18 08:12:14.150 D/CoreBackPreview(  481): Window{f947260 u0 Splash Screen com.fakhritools.catalogue}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@54cbfde, mPriority=0}
+12-18 08:12:14.245 I/AndroidRuntime( 7277): VM exiting with result code 0.
+12-18 08:12:14.256 W/ActivityManager(  481): Slow operation: 116ms so far, now at startProcess: asking zygote to start proc
+12-18 08:12:14.273 W/ActivityManager(  481): Slow operation: 133ms so far, now at startProcess: returned from zygote!
+12-18 08:12:14.278 W/ActivityManager(  481): Slow operation: 138ms so far, now at startProcess: done updating battery stats
+12-18 08:12:14.278 W/ActivityManager(  481): Slow operation: 138ms so far, now at startProcess: building log message
+12-18 08:12:14.278 I/ActivityManager(  481): Start proc 7293:com.fakhritools.catalogue/u0a174 for next-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.BrandBam}
+12-18 08:12:14.278 W/ActivityManager(  481): Slow operation: 139ms so far, now at startProcess: starting to update pids map
+12-18 08:12:14.278 W/ActivityManager(  481): Slow operation: 139ms so far, now at startProcess: done updating pids map
+12-18 08:12:14.556 W/ziparchive( 7293): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:12:14.556 W/ziparchive( 7293): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:12:14.558 D/nativeloader( 7293): Configuring classloader-namespace for other apk /data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fakhritools.catalogue
+12-18 08:12:14.811 V/GraphicsEnvironment( 7293): ANGLE Developer option for 'com.fakhritools.catalogue' set to: 'default'
+12-18 08:12:14.815 V/GraphicsEnvironment( 7293): ANGLE GameManagerService for com.fakhritools.catalogue: false
+12-18 08:12:15.154 I/WebViewFactory( 7293): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-18 08:12:15.160 D/nativeloader( 7293): Configuring classloader-namespace for other apk /data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:12:15.163 D/nativeloader( 7293): Configuring classloader-namespace for other apk /data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:12:15.316 E/adbd    (  384): failed to connect to socket 'localabstract:webview_devtools_remote_7293': could not connect to localabstract address 'localabstract:webview_devtools_remote_7293'
+12-18 08:12:15.422 W/ActivityManager(  481): Slow operation: 74ms so far, now at startProcess: returned from zygote!
+12-18 08:12:15.422 W/ActivityManager(  481): Slow operation: 74ms so far, now at startProcess: done updating battery stats
+12-18 08:12:15.422 W/ActivityManager(  481): Slow operation: 74ms so far, now at startProcess: building log message
+12-18 08:12:15.422 I/ActivityManager(  481): Start proc 7328:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 08:12:15.422 W/ActivityManager(  481): Slow operation: 74ms so far, now at startProcess: starting to update pids map
+12-18 08:12:15.422 W/ActivityManager(  481): Slow operation: 74ms so far, now at startProcess: done updating pids map
+12-18 08:12:15.513 I/cr_WebViewApkApp( 7328): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 08:12:15.811 D/ConnectivityService(  481): requestNetwork for uid/pid:10174/7293 activeRequest: null callbackRequest: 152 [NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 08:12:15.822 D/WifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:12:15.828 D/UntrustedWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:12:15.830 D/OemPaidWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:12:15.830 D/MultiInternetWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:12:16.239 D/CoreBackPreview(  481): Window{7e97e5b u0 com.fakhritools.catalogue/com.fakhritools.catalogue.BrandBam}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2b7a537, mPriority=0}
+12-18 08:12:17.249 W/ziparchive(  481): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:12:17.250 I/ActivityTaskManager(  481): Displayed com.fakhritools.catalogue/.BrandBam: +3s117ms
+12-18 08:12:17.261 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:12:18.112 W/InputManager-JNI(  481): Input channel object 'f947260 Splash Screen com.fakhritools.catalogue (client)' was disposed without first being removed with the input manager!
+12-18 08:12:18.114 D/CoreBackPreview(  481): Window{f947260 u0 Splash Screen com.fakhritools.catalogue EXITING}: Setting back callback null
+12-18 08:12:19.906 I/ActivityManager(  481): Start proc 7417:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:12:19.987 I/AndroidRuntime( 7417): VM exiting with result code 0, cleanup skipped.
+12-18 08:12:19.997 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 7417) has died: fg  RCVR
+12-18 08:12:20.011 I/ActivityManager(  481): Start proc 7434:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:12:20.073 I/AndroidRuntime( 7434): VM exiting with result code 0, cleanup skipped.
+12-18 08:12:20.096 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 7434) has died: fg  RCVR
+12-18 08:12:20.189 I/ActivityManager(  481): Start proc 7451:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:12:20.448 I/AndroidRuntime( 7451): VM exiting with result code 0, cleanup skipped.
+12-18 08:12:20.454 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 7451) has died: fg  RCVR
+12-18 08:12:20.532 I/ActivityManager(  481): Start proc 7468:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:12:20.656 I/AndroidRuntime( 7468): VM exiting with result code 0, cleanup skipped.
+12-18 08:12:20.661 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 7468) has died: fg  RCVR
+12-18 08:12:20.728 I/ActivityManager(  481): Start proc 7485:com.google.android.apps.maps:server_recovery_process/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-18 08:12:20.919 I/AndroidRuntime( 7485): VM exiting with result code 0, cleanup skipped.
+12-18 08:12:20.971 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process (pid 7485) has died: fg  RCVR
+12-18 08:12:31.666 W/system_server(  481): Long monitor contention with owner binder:481_20 (1834) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int)(ActivityManagerService.java:12593) waiters=0 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int) for 145ms
+12-18 08:13:41.356 W/ActivityManager(  481): Slow operation: 133ms so far, now at startProcess: done creating new process record
+12-18 08:13:41.356 W/ActivityManager(  481): Slow operation: 133ms so far, now at startProcess: stepping in to startProcess
+12-18 08:13:41.375 W/ActivityManager(  481): Slow operation: 152ms so far, now at startProcess: done starting proc!
+12-18 08:13:41.392 I/ActivityManager(  481): Start proc 7866:android:ui/1000 for next-top-activity {android/com.android.internal.app.ChooserActivity}
+12-18 08:13:45.345 I/ActivityManager(  481): PendingStartActivityUids startActivity to updateOomAdj delay:3851ms, uid:1000
+12-18 08:13:46.698 I/InputDispatcher(  481): 7e97e5b com.fakhritools.catalogue/com.fakhritools.catalogue.BrandBam (server) spent 4930ms processing FocusEvent(hasFocus=false)
+12-18 08:13:47.832 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:13:47.843 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:14:03.367 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:14:22.217 I/ActivityTaskManager(  481): START u0 {act=android.intent.action.VIEW dat=content://com.fakhritools.catalogue.photos/... typ=application/pdf flg=0x1 cmp=com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity clip={text/uri-list hasLabel(31) {U(content)}}} from uid 10174
+12-18 08:14:23.468 W/ActivityManager(  481): Slow operation: 63ms so far, now at startProcess: returned from zygote!
+12-18 08:14:23.468 W/ActivityManager(  481): Slow operation: 63ms so far, now at startProcess: done updating battery stats
+12-18 08:14:23.468 W/ActivityManager(  481): Slow operation: 63ms so far, now at startProcess: building log message
+12-18 08:14:23.468 I/ActivityManager(  481): Start proc 8041:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0i2 for service {com.google.android.apps.docs/com.google.android.apps.viewer.pdflib.PdfDocumentService}
+12-18 08:14:23.582 W/ActivityManager(  481): Slow operation: 178ms so far, now at startProcess: starting to update pids map
+12-18 08:14:23.584 W/ActivityManager(  481): Slow operation: 180ms so far, now at startProcess: done updating pids map
+12-18 08:14:28.695 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:14:29.191 I/ActivityManager(  481): Killing 8041:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0a125i2 (adj 0): isolated not needed
+12-18 08:14:29.462 I/lowmemorykiller(  124): lmkd data connection established
+12-18 08:14:29.496 I/lowmemorykiller(  124): Using psi monitors for memory pressure detection
+12-18 08:14:29.496 I/lowmemorykiller(  124): Properties reinitilized
+12-18 08:14:29.496 I/lowmemorykiller( 8101): lmkd updated properties successfully
+12-18 08:14:29.496 I/lowmemorykiller(  124): lmkd data connection dropped
+12-18 08:14:29.496 I/lowmemorykiller(  124): closing lmkd data connection
+12-18 08:14:36.665 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:14:40.622 I/ActivityTaskManager(  481): START u0 {act=android.intent.action.VIEW dat=content://com.fakhritools.catalogue.photos/... typ=application/pdf flg=0x1 cmp=com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity clip={text/uri-list hasLabel(20) {U(content)}}} from uid 10174
+12-18 08:14:41.551 I/ActivityManager(  481): Start proc 8155:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0i3 for service {com.google.android.apps.docs/com.google.android.apps.viewer.pdflib.PdfDocumentService}
+12-18 08:14:46.710 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:14:47.181 I/ActivityManager(  481): Killing 8155:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0a125i3 (adj 0): isolated not needed
+12-18 08:15:20.543 D/CoreBackPreview(  481): Window{7e97e5b u0 com.fakhritools.catalogue/com.fakhritools.catalogue.BrandBam}: Setting back callback null
+12-18 08:15:20.592 D/MediaPlayerList(  956): Name of package changed: com.fakhritools.catalogue
+12-18 08:15:20.621 D/CarrierSvcBindHelper(  983): onPackageModified: com.fakhritools.catalogue
+12-18 08:15:20.626 D/ImsResolver(  983): maybeAddedImsService, packageName: com.fakhritools.catalogue
+12-18 08:15:20.817 W/system_server(  481): Long monitor contention with owner binder:481_A (1377) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int)(ActivityManagerService.java:12593) waiters=1 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int) for 116ms
+12-18 08:15:20.950 W/InputManager-JNI(  481): Input channel object '7e97e5b com.fakhritools.catalogue/com.fakhritools.catalogue.BrandBam (client)' was disposed without first being removed with the input manager!
+12-18 08:15:21.110 W/UsageStatsService(  481): Unexpected activity event reported! (com.fakhritools.catalogue/com.fakhritools.catalogue.CatalogueActivity event : 23 instanceId : 82625735)
+12-18 08:15:21.310 D/ModelWriter( 1018): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=2 removedPackages=[] removedComponents=[{com.fakhritools.catalogue/com.fakhritools.catalogue.BrandBam}]]
+12-18 08:15:21.800 I/ActivityManager(  481): Force stopping com.fakhritools.catalogue appid=10174 user=0: from pid 8361
+12-18 08:15:21.800 I/ActivityManager(  481): Killing 7293:com.fakhritools.catalogue/u0a174 (adj 905): stop com.fakhritools.catalogue due to from pid 8361
+12-18 08:15:21.801 I/ActivityManager(  481): Killing 7328:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i1 (adj 0): isolated not needed
+12-18 08:15:21.863 D/CarrierSvcBindHelper(  983): onHandleForceStop: [com.fakhritools.catalogue]
+12-18 08:15:21.883 V/ActivityManager(  481): Got obituary of 7293:com.fakhritools.catalogue
+12-18 08:15:21.884 W/ActivityManager(  481): setHasOverlayUi called on unknown pid: 7293
+12-18 08:15:21.886 D/ConnectivityService(  481): releasing NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ] (release request)
+12-18 08:15:22.048 D/AndroidRuntime( 8365): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 08:15:22.053 I/AndroidRuntime( 8365): Using default boot image
+12-18 08:15:22.053 I/AndroidRuntime( 8365): Leaving lock profiling enabled
+12-18 08:15:22.164 D/AndroidRuntime( 8365): Calling main entry com.android.commands.monkey.Monkey
+12-18 08:15:22.164 W/Monkey  ( 8365): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-18 08:15:22.165 W/Monkey  ( 8365):  arg: "com.fakhritools.catalogue"
+12-18 08:15:22.166 W/Monkey  ( 8365): data="com.fakhritools.catalogue"
+12-18 08:15:22.177 I/ActivityTaskManager(  481): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.MainActivity} from uid 2000
+12-18 08:15:22.218 D/CoreBackPreview(  481): Window{2975825 u0 Splash Screen com.fakhritools.catalogue}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ad1a608, mPriority=0}
+12-18 08:15:22.312 W/ActivityManager(  481): Slow operation: 127ms so far, now at startProcess: done creating new process record
+12-18 08:15:22.314 W/ActivityManager(  481): Slow operation: 129ms so far, now at startProcess: stepping in to startProcess
+12-18 08:15:22.326 W/ActivityManager(  481): Slow operation: 141ms so far, now at startProcess: done starting proc!
+12-18 08:15:22.478 W/ActivityManager(  481): Slow operation: 163ms so far, now at startProcess: asking zygote to start proc
+12-18 08:15:22.530 W/ActivityManager(  481): Slow operation: 215ms so far, now at startProcess: returned from zygote!
+12-18 08:15:22.532 W/ActivityManager(  481): Slow operation: 217ms so far, now at startProcess: done updating battery stats
+12-18 08:15:22.532 W/ActivityManager(  481): Slow operation: 217ms so far, now at startProcess: building log message
+12-18 08:15:22.532 I/ActivityManager(  481): Start proc 8383:com.fakhritools.catalogue/u0a174 for next-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}
+12-18 08:15:22.532 W/ActivityManager(  481): Slow operation: 217ms so far, now at startProcess: starting to update pids map
+12-18 08:15:22.543 W/ActivityManager(  481): Slow operation: 229ms so far, now at startProcess: done updating pids map
+12-18 08:15:22.545 I/AndroidRuntime( 8365): VM exiting with result code 0.
+12-18 08:15:22.661 W/ziparchive( 8383): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:15:22.661 W/ziparchive( 8383): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:15:22.666 D/nativeloader( 8383): Configuring classloader-namespace for other apk /data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fakhritools.catalogue
+12-18 08:15:22.767 V/GraphicsEnvironment( 8383): ANGLE Developer option for 'com.fakhritools.catalogue' set to: 'default'
+12-18 08:15:22.768 V/GraphicsEnvironment( 8383): ANGLE GameManagerService for com.fakhritools.catalogue: false
+12-18 08:15:22.991 I/WebViewFactory( 8383): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-18 08:15:22.997 D/nativeloader( 8383): Configuring classloader-namespace for other apk /data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:15:23.004 D/nativeloader( 8383): Configuring classloader-namespace for other apk /data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:15:23.049 I/cr_VariationsUtils( 8383): Failed reading seed file "/data/user/0/com.fakhritools.catalogue/app_webview/variations_seed_new"
+12-18 08:15:23.142 I/ActivityManager(  481): Start proc 8408:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 08:15:23.293 I/cr_WebViewApkApp( 8408): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 08:15:23.349 D/ConnectivityService(  481): requestNetwork for uid/pid:10174/8383 activeRequest: null callbackRequest: 159 [NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 08:15:23.354 D/WifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:15:23.354 D/UntrustedWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:15:23.354 D/OemPaidWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:15:23.354 D/MultiInternetWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:15:23.672 D/CoreBackPreview(  481): Window{4f90e u0 com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a94a93c, mPriority=0}
+12-18 08:15:24.504 W/ziparchive(  481): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:15:24.505 I/ActivityTaskManager(  481): Displayed com.fakhritools.catalogue/.MainActivity: +2s321ms
+12-18 08:15:24.702 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:15:25.265 W/InputManager-JNI(  481): Input channel object '2975825 Splash Screen com.fakhritools.catalogue (client)' was disposed without first being removed with the input manager!
+12-18 08:15:25.268 D/CoreBackPreview(  481): Window{2975825 u0 Splash Screen com.fakhritools.catalogue EXITING}: Setting back callback null
+12-18 08:15:59.110 I/ActivityTaskManager(  481): moveTaskToBack: Task{3a5a8f0 #13 type=standard A=10174:com.fakhritools.catalogue}
+12-18 08:16:06.469 I/ActivityManager(  481): Force stopping com.fakhritools.catalogue appid=10174 user=0: from pid 8643
+12-18 08:16:06.470 I/ActivityManager(  481): Killing 8383:com.fakhritools.catalogue/u0a174 (adj 700): stop com.fakhritools.catalogue due to from pid 8643
+12-18 08:16:06.471 I/ActivityManager(  481): Killing 8408:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i4 (adj 0): isolated not needed
+12-18 08:16:06.472 W/ActivityTaskManager(  481): Force removing ActivityRecord{24ec0ee u0 com.fakhritools.catalogue/.MainActivity} t13 f}}: app died, no saved state
+12-18 08:16:06.473 W/InputManager-JNI(  481): Input channel object '4f90e com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity (client)' was disposed without first being removed with the input manager!
+12-18 08:16:06.474 W/UsageStatsService(  481): Unexpected activity event reported! (com.fakhritools.catalogue/com.fakhritools.catalogue.CatalogueActivity event : 23 instanceId : 10632809)
+12-18 08:16:06.480 D/CarrierSvcBindHelper(  983): onHandleForceStop: [com.fakhritools.catalogue]
+12-18 08:16:06.515 V/ActivityManager(  481): Got obituary of 8383:com.fakhritools.catalogue
+12-18 08:16:06.519 W/ActivityManager(  481): setHasOverlayUi called on unknown pid: 8383
+12-18 08:16:06.563 D/ConnectivityService(  481): releasing NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ] (release request)
+12-18 08:16:06.668 D/AndroidRuntime( 8646): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 08:16:06.672 I/AndroidRuntime( 8646): Using default boot image
+12-18 08:16:06.672 I/AndroidRuntime( 8646): Leaving lock profiling enabled
+12-18 08:16:06.782 D/AndroidRuntime( 8646): Calling main entry com.android.commands.monkey.Monkey
+12-18 08:16:06.783 W/Monkey  ( 8646): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-18 08:16:06.784 W/Monkey  ( 8646):  arg: "com.fakhritools.catalogue"
+12-18 08:16:06.787 W/Monkey  ( 8646): data="com.fakhritools.catalogue"
+12-18 08:16:06.798 I/ActivityTaskManager(  481): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.MainActivity} from uid 2000
+12-18 08:16:06.814 I/ActivityManager(  481): Start proc 8659:com.fakhritools.catalogue/u0a174 for next-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}
+12-18 08:16:06.863 D/CoreBackPreview(  481): Window{45b0ffb u0 Splash Screen com.fakhritools.catalogue}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7a8a271, mPriority=0}
+12-18 08:16:06.965 I/AndroidRuntime( 8646): VM exiting with result code 0.
+12-18 08:16:07.304 W/ziparchive( 8659): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:16:07.305 W/ziparchive( 8659): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:16:07.311 D/nativeloader( 8659): Configuring classloader-namespace for other apk /data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fakhritools.catalogue
+12-18 08:16:07.324 V/GraphicsEnvironment( 8659): ANGLE Developer option for 'com.fakhritools.catalogue' set to: 'default'
+12-18 08:16:07.324 V/GraphicsEnvironment( 8659): ANGLE GameManagerService for com.fakhritools.catalogue: false
+12-18 08:16:07.409 I/WebViewFactory( 8659): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-18 08:16:07.428 D/nativeloader( 8659): Configuring classloader-namespace for other apk /data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:16:07.493 D/nativeloader( 8659): Configuring classloader-namespace for other apk /data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:16:07.649 I/cr_VariationsUtils( 8659): Failed reading seed file "/data/user/0/com.fakhritools.catalogue/app_webview/variations_seed_new"
+12-18 08:16:07.703 I/ActivityManager(  481): Start proc 8694:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 08:16:07.757 W/chromium( 8659): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-18 08:16:07.953 I/cr_WebViewApkApp( 8694): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 08:16:07.981 D/ConnectivityService(  481): requestNetwork for uid/pid:10174/8659 activeRequest: null callbackRequest: 162 [NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 08:16:07.983 D/WifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:16:07.983 D/UntrustedWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:16:08.022 D/OemPaidWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:16:08.023 D/MultiInternetWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:16:08.307 D/CoreBackPreview(  481): Window{8c101d9 u0 com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@436e295, mPriority=0}
+12-18 08:16:09.415 W/ziparchive(  481): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:16:09.421 I/ActivityTaskManager(  481): Displayed com.fakhritools.catalogue/.MainActivity: +2s615ms
+12-18 08:16:09.781 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:16:10.686 W/InputManager-JNI(  481): Input channel object '45b0ffb Splash Screen com.fakhritools.catalogue (client)' was disposed without first being removed with the input manager!
+12-18 08:16:10.687 D/CoreBackPreview(  481): Window{45b0ffb u0 Splash Screen com.fakhritools.catalogue EXITING}: Setting back callback null
+12-18 08:16:22.028 I/ActivityManager(  481): Start proc 8783:com.google.android.apps.maps:server_recovery_process_scheduled/u0a139 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.ScheduledRecoverySignalHandlerImpl}
+12-18 08:16:22.374 I/AndroidRuntime( 8783): VM exiting with result code 0, cleanup skipped.
+12-18 08:16:22.392 I/ActivityManager(  481): Process com.google.android.apps.maps:server_recovery_process_scheduled (pid 8783) has died: cch+5 CEM 
+12-18 08:16:22.626 W/HeterodyneSyncer( 6289): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-18 08:16:22.842 E/bwfc    ( 6289): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-18 08:16:46.936 D/MediaPlayerList(  956): Name of package changed: com.fakhritools.catalogue
+12-18 08:16:46.948 D/CoreBackPreview(  481): Window{8c101d9 u0 com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}: Setting back callback null
+12-18 08:16:46.997 D/CarrierSvcBindHelper(  983): onPackageModified: com.fakhritools.catalogue
+12-18 08:16:47.007 D/ImsResolver(  983): maybeAddedImsService, packageName: com.fakhritools.catalogue
+12-18 08:16:47.017 W/InputManager-JNI(  481): Input channel object '8c101d9 com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity (client)' was disposed without first being removed with the input manager!
+12-18 08:16:47.300 W/UsageStatsService(  481): Unexpected activity event reported! (com.fakhritools.catalogue/com.fakhritools.catalogue.CatalogueActivity event : 23 instanceId : 238585145)
+12-18 08:16:47.817 D/ModelWriter( 1018): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=2 removedPackages=[] removedComponents=[{com.fakhritools.catalogue/com.fakhritools.catalogue.MainActivity}]]
+12-18 08:16:48.043 I/ActivityManager(  481): Force stopping com.fakhritools.catalogue appid=10174 user=0: from pid 8915
+12-18 08:16:48.044 I/ActivityManager(  481): Killing 8659:com.fakhritools.catalogue/u0a174 (adj 905): stop com.fakhritools.catalogue due to from pid 8915
+12-18 08:16:48.052 I/ActivityManager(  481): Killing 8694:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i5 (adj 0): isolated not needed
+12-18 08:16:48.080 D/CarrierSvcBindHelper(  983): onHandleForceStop: [com.fakhritools.catalogue]
+12-18 08:16:48.094 V/ActivityManager(  481): Got obituary of 8659:com.fakhritools.catalogue
+12-18 08:16:48.094 D/ConnectivityService(  481): releasing NetworkRequest [ REQUEST id=163, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ] (release request)
+12-18 08:16:48.101 W/ActivityManager(  481): setHasOverlayUi called on unknown pid: 8659
+12-18 08:16:48.279 D/AndroidRuntime( 8919): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 08:16:48.288 I/AndroidRuntime( 8919): Using default boot image
+12-18 08:16:48.288 I/AndroidRuntime( 8919): Leaving lock profiling enabled
+12-18 08:16:48.436 D/AndroidRuntime( 8919): Calling main entry com.android.commands.monkey.Monkey
+12-18 08:16:48.437 W/Monkey  ( 8919): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-18 08:16:48.437 W/Monkey  ( 8919):  arg: "com.fakhritools.catalogue"
+12-18 08:16:48.437 W/Monkey  ( 8919): data="com.fakhritools.catalogue"
+12-18 08:16:48.454 I/ActivityTaskManager(  481): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.BrandModern} from uid 2000
+12-18 08:16:48.486 I/ActivityManager(  481): Start proc 8932:com.fakhritools.catalogue/u0a174 for next-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.BrandModern}
+12-18 08:16:48.550 I/AndroidRuntime( 8919): VM exiting with result code 0.
+12-18 08:16:48.551 W/ActivityManager(  481): Slow operation: 87ms so far, now at startProcess: done updating pids map
+12-18 08:16:48.563 D/CoreBackPreview(  481): Window{956b146 u0 Splash Screen com.fakhritools.catalogue}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@95ae834, mPriority=0}
+12-18 08:16:48.770 W/ziparchive( 8932): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:16:48.773 W/ziparchive( 8932): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:16:48.776 D/nativeloader( 8932): Configuring classloader-namespace for other apk /data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fakhritools.catalogue
+12-18 08:16:48.787 V/GraphicsEnvironment( 8932): ANGLE Developer option for 'com.fakhritools.catalogue' set to: 'default'
+12-18 08:16:48.787 V/GraphicsEnvironment( 8932): ANGLE GameManagerService for com.fakhritools.catalogue: false
+12-18 08:16:49.020 I/WebViewFactory( 8932): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-18 08:16:49.031 D/nativeloader( 8932): Configuring classloader-namespace for other apk /data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:16:49.044 D/nativeloader( 8932): Configuring classloader-namespace for other apk /data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:16:49.132 I/cr_VariationsUtils( 8932): Failed reading seed file "/data/user/0/com.fakhritools.catalogue/app_webview/variations_seed_new"
+12-18 08:16:49.237 W/ActivityManager(  481): Slow operation: 86ms so far, now at startProcess: returned from zygote!
+12-18 08:16:49.237 W/ActivityManager(  481): Slow operation: 87ms so far, now at startProcess: done updating battery stats
+12-18 08:16:49.238 W/ActivityManager(  481): Slow operation: 87ms so far, now at startProcess: building log message
+12-18 08:16:49.238 I/ActivityManager(  481): Start proc 8961:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 08:16:49.238 W/ActivityManager(  481): Slow operation: 87ms so far, now at startProcess: starting to update pids map
+12-18 08:16:49.238 W/ActivityManager(  481): Slow operation: 87ms so far, now at startProcess: done updating pids map
+12-18 08:16:49.265 I/cr_WebViewApkApp( 8961): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 08:16:49.312 W/chromium( 8932): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-18 08:16:49.430 D/ConnectivityService(  481): requestNetwork for uid/pid:10174/8932 activeRequest: null callbackRequest: 165 [NetworkRequest [ REQUEST id=166, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 08:16:49.435 D/WifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=166, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:16:49.438 D/UntrustedWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=166, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:16:49.442 D/OemPaidWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=166, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:16:49.443 D/MultiInternetWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=166, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:16:49.578 D/CoreBackPreview(  481): Window{22086bc u0 com.fakhritools.catalogue/com.fakhritools.catalogue.BrandModern}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f38719a, mPriority=0}
+12-18 08:16:50.324 W/ziparchive(  481): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:16:50.325 I/ActivityTaskManager(  481): Displayed com.fakhritools.catalogue/.BrandModern: +1s868ms
+12-18 08:16:50.459 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:16:51.150 D/CoreBackPreview(  481): Window{956b146 u0 Splash Screen com.fakhritools.catalogue EXITING}: Setting back callback null
+12-18 08:16:51.151 W/InputManager-JNI(  481): Input channel object '956b146 Splash Screen com.fakhritools.catalogue (client)' was disposed without first being removed with the input manager!
+12-18 08:17:05.487 D/CoreBackPreview(  481): Window{22086bc u0 com.fakhritools.catalogue/com.fakhritools.catalogue.BrandModern}: Setting back callback null
+12-18 08:17:05.553 D/MediaPlayerList(  956): Name of package changed: com.fakhritools.catalogue
+12-18 08:17:05.662 W/InputManager-JNI(  481): Input channel object '22086bc com.fakhritools.catalogue/com.fakhritools.catalogue.BrandModern (client)' was disposed without first being removed with the input manager!
+12-18 08:17:05.683 D/CarrierSvcBindHelper(  983): onPackageModified: com.fakhritools.catalogue
+12-18 08:17:05.783 D/ImsResolver(  983): maybeAddedImsService, packageName: com.fakhritools.catalogue
+12-18 08:17:05.799 W/UsageStatsService(  481): Unexpected activity event reported! (com.fakhritools.catalogue/com.fakhritools.catalogue.CatalogueActivity event : 23 instanceId : 266994076)
+12-18 08:17:06.177 D/ModelWriter( 1018): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=2 removedPackages=[] removedComponents=[{com.fakhritools.catalogue/com.fakhritools.catalogue.BrandModern}]]
+12-18 08:17:06.875 I/ActivityManager(  481): Force stopping com.fakhritools.catalogue appid=10174 user=0: from pid 9083
+12-18 08:17:06.884 I/ActivityManager(  481): Killing 8932:com.fakhritools.catalogue/u0a174 (adj 905): stop com.fakhritools.catalogue due to from pid 9083
+12-18 08:17:06.890 I/ActivityManager(  481): Killing 8961:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i6 (adj 0): isolated not needed
+12-18 08:17:06.910 D/CarrierSvcBindHelper(  983): onHandleForceStop: [com.fakhritools.catalogue]
+12-18 08:17:06.928 W/ActivityManager(  481): setHasOverlayUi called on unknown pid: 8932
+12-18 08:17:06.928 D/ConnectivityService(  481): releasing NetworkRequest [ REQUEST id=166, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ] (release request)
+12-18 08:17:06.928 V/ActivityManager(  481): Got obituary of 8932:com.fakhritools.catalogue
+12-18 08:17:06.995 D/AndroidRuntime( 9086): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 08:17:06.999 I/AndroidRuntime( 9086): Using default boot image
+12-18 08:17:06.999 I/AndroidRuntime( 9086): Leaving lock profiling enabled
+12-18 08:17:07.111 D/AndroidRuntime( 9086): Calling main entry com.android.commands.monkey.Monkey
+12-18 08:17:07.112 W/Monkey  ( 9086): args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+12-18 08:17:07.117 W/Monkey  ( 9086):  arg: "com.fakhritools.catalogue"
+12-18 08:17:07.119 W/Monkey  ( 9086): data="com.fakhritools.catalogue"
+12-18 08:17:07.134 I/ActivityTaskManager(  481): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.fakhritools.catalogue/.BrandMabrook} from uid 2000
+12-18 08:17:07.151 D/CoreBackPreview(  481): Window{5ee6f52 u0 Splash Screen com.fakhritools.catalogue}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7831320, mPriority=0}
+12-18 08:17:07.198 I/AndroidRuntime( 9086): VM exiting with result code 0.
+12-18 08:17:07.242 W/ActivityManager(  481): Slow operation: 88ms so far, now at startProcess: returned from zygote!
+12-18 08:17:07.242 W/ActivityManager(  481): Slow operation: 88ms so far, now at startProcess: done updating battery stats
+12-18 08:17:07.243 W/ActivityManager(  481): Slow operation: 89ms so far, now at startProcess: building log message
+12-18 08:17:07.243 I/ActivityManager(  481): Start proc 9100:com.fakhritools.catalogue/u0a174 for next-top-activity {com.fakhritools.catalogue/com.fakhritools.catalogue.BrandMabrook}
+12-18 08:17:07.243 W/ActivityManager(  481): Slow operation: 89ms so far, now at startProcess: starting to update pids map
+12-18 08:17:07.282 W/ActivityManager(  481): Slow operation: 128ms so far, now at startProcess: done updating pids map
+12-18 08:17:07.810 W/ziparchive( 9100): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:17:07.810 W/ziparchive( 9100): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:17:07.813 D/nativeloader( 9100): Configuring classloader-namespace for other apk /data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.fakhritools.catalogue
+12-18 08:17:07.823 V/GraphicsEnvironment( 9100): ANGLE Developer option for 'com.fakhritools.catalogue' set to: 'default'
+12-18 08:17:07.824 V/GraphicsEnvironment( 9100): ANGLE GameManagerService for com.fakhritools.catalogue: false
+12-18 08:17:08.148 I/WebViewFactory( 9100): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-18 08:17:08.284 D/nativeloader( 9100): Configuring classloader-namespace for other apk /data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:17:08.340 D/nativeloader( 9100): Configuring classloader-namespace for other apk /data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/lib/x86_64:/data/app/~~rXZJ2i2mK3P7_dNV6nPJtQ==/com.google.android.webview-oWUxu3BmQ7xOxCJiAHUICQ==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~y64BA_HLwqaht3gtThPFHQ==/com.google.android.trichromelibrary_541412337-rjkCV5DzVItmvrkUfpgVFA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 08:17:08.548 I/cr_VariationsUtils( 9100): Failed reading seed file "/data/user/0/com.fakhritools.catalogue/app_webview/variations_seed_new"
+12-18 08:17:08.689 E/adbd    (  384): failed to connect to socket 'localabstract:webview_devtools_remote_9100': could not connect to localabstract address 'localabstract:webview_devtools_remote_9100'
+12-18 08:17:08.714 I/ActivityManager(  481): Start proc 9134:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.fakhritools.catalogue/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 08:17:08.794 I/cr_WebViewApkApp( 9134): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 08:17:08.830 W/chromium( 9100): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-18 08:17:08.880 D/ConnectivityService(  481): requestNetwork for uid/pid:10174/9100 activeRequest: null callbackRequest: 168 [NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 08:17:08.881 D/WifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:17:08.881 D/UntrustedWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:17:08.881 D/OemPaidWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:17:08.881 D/MultiInternetWifiNetworkFactory(  481): got request NetworkRequest [ REQUEST id=169, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: com.fakhritools.catalogue UnderlyingNetworks: Null] ]
+12-18 08:17:09.079 D/CoreBackPreview(  481): Window{15f6e27 u0 com.fakhritools.catalogue/com.fakhritools.catalogue.BrandMabrook}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ef1ba7d, mPriority=0}
+12-18 08:17:10.026 W/ziparchive(  481): Unable to open '/data/app/~~YKLfHedVCr2AY1dZp6YeFw==/com.fakhritools.catalogue-5TrzAqL99LtjVYwoDtAkiQ==/base.dm': No such file or directory
+12-18 08:17:10.027 I/ActivityTaskManager(  481): Displayed com.fakhritools.catalogue/.BrandMabrook: +2s891ms
+12-18 08:17:10.123 I/GoogleInputMethodService( 1515): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.fakhritools.catalogue fieldId=-1 fieldName=null extras=null}, false)
+12-18 08:17:11.300 W/InputManager-JNI(  481): Input channel object '5ee6f52 Splash Screen com.fakhritools.catalogue (client)' was disposed without first being removed with the input manager!
+12-18 08:17:11.309 D/CoreBackPreview(  481): Window{5ee6f52 u0 Splash Screen com.fakhritools.catalogue EXITING}: Setting back callback null
