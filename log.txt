@@ -1,0 +1,164 @@
+08:09:50 devices List of devices attached emulator-5554 device 
+08:09:50 boot 1
+08:09:50 icons after install: .MainActivity
+args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.fakhritools.catalogue"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.fakhritools.catalogue"
+data="android.intent.category.LAUNCHER"
+08:09:55 shot 00-opening
+08:09:58 shot 01-pick-branch
+08:09:58 PASS first start asks which of the 4 shops
+08:10:09 PASS Bait Al Maqdis picked: the app turns orange, light look
+08:10:10 shot 02-bam-home
+08:10:10 PASS home shows only the Bait Al Maqdis categories
+08:10:12 shot 03-bam-home-end
+08:10:12 PASS category pictures load from inside the app (18)
+08:10:17 icons after picking Bait Al Maqdis: .BrandBam
+08:10:17 PASS home-screen icon and name switched to Bait Al Maqdis
+args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.fakhritools.catalogue"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.fakhritools.catalogue"
+data="android.intent.category.LAUNCHER"
+08:10:25 PASS the Bait Al Maqdis icon opens the app
+08:10:27 shot 04-bam-reopened
+08:10:33 shot 05-bam-category
+08:10:53 shot 05b-bam-category-end
+08:10:53 PASS every photo in a 250-product category shows (251 of 251)
+08:10:55 shot 06-flip-prices
+08:10:55 PASS a tap on a card opens that product full screen with its photo and sizes
+08:10:57 shot 07-flip-added
+08:10:57 PASS a size went into the cart from the product view
+08:10:57 PASS after + Add the card shows − 1 + (1,1)
+08:10:58 PASS + twice shows 3 and the cart has 3 (3,3)
+08:11:00 PASS − twice goes back to 1 (1,1)
+08:11:00 shot 07b-flip-stepper
+08:11:02 PASS phone Back closes the product view first
+08:11:02 PASS Ordering is the default mode
+08:11:04 shot 07h-preview-flip
+08:11:04 PASS Preview: a tap turns the card over in place, not full screen
+08:11:06 PASS phone Back turns the card back
+08:11:10 shot 07c-chosen
+08:11:10 PASS Select: two products chosen and the send bar shows
+08:11:14 PASS the send sheet draws the picture of the 2 products
+08:11:15 shot 07d-send-picture
+08:11:20 shot 07e-send-pdf
+08:11:26 shot 07f-send-menu
+08:11:26 PASS the 2 products go out as a PDF ({"kind":"pdf","how":"any","size":134992,"name":"BAM-products-20261218-0811.pdf"})
+08:11:29 PASS after sending, choosing ends
+08:11:43 shot 07g-send-one
+08:11:43 PASS the share button on a card sends one product as a picture ({"kind":"pic","how":"any","size":90032,"name":"BAM-products-20261218-0811.jpg"})
+08:11:49 PASS no Fakhri Tools category in the Bait Al Maqdis app
+08:11:53 shot 12-search-part-no
+08:11:53 PASS search finds part number K-0026
+08:11:54 shot 13-item-sheet
+08:11:56 PASS Back closes the sizes sheet
+08:11:59 shot 14-cart
+08:12:00 shot 15-checkout
+08:12:03 shot 16-placed
+08:12:03 PASS order saved and cart emptied, without WhatsApp
+08:12:04 PASS placing the order stays in the app
+08:12:04 PASS order form PDF is made (20892 chars)
+08:12:09 shot 17-pdf-open
+08:12:09 PASS Order form button hands the PDF to the phone
+08:12:09 after PDF:     mResumedActivity: ActivityRecord{23c5d3b u0 com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity t11}   ResumedActivity: ActivityRecord{23c5d3b u0 com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity t11}
+08:12:16 shot 18-send-whatsapp
+08:12:21 shot 19-pdfs
+08:12:21 PASS PDFs tab lists the catalogues
+08:12:26 shot 20-catalogue-open
+08:12:26 after catalogue:     mResumedActivity: ActivityRecord{f4e2904 u0 com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity t12}   ResumedActivity: ActivityRecord{f4e2904 u0 com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity t12}
+08:12:31 shot 21-orders
+08:12:32 shot 22-order-details
+08:12:39 PASS Arabic turns the screens right to left
+08:12:39 shot 23-arabic
+08:12:45 shot 24-settings
+08:12:46 shot 24b-dark-look
+08:12:46 PASS Settings turns on the dark look
+08:12:48 shot 25-switch-confirm
+08:12:54 PASS switched to Fakhri Tools: white and red
+08:12:54 shot 26-fakhri-home
+08:12:54 PASS each branch keeps its own cart and orders
+08:12:55 shot 27-fakhri-home-end
+08:13:00 icons after switching to Fakhri Tools: .MainActivity
+08:13:00 PASS home-screen icon and name switched to Fakhri Tools
+args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.fakhritools.catalogue"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.fakhritools.catalogue"
+data="android.intent.category.LAUNCHER"
+08:13:05 PASS the Fakhri Tools icon opens the app
+08:13:07 PASS the phone offers voice typing to the app
+08:13:08 PASS Home shows the Order by voice button and the mic in the search box
+08:13:08 PASS voice: "two inch brass ball valve 10 pieces and dedh inch GI elbow 90 bees piece" gives the 2 right lines
+08:13:08 PASS voice: the same in Hindi
+08:13:08 PASS Fakhri Tools home shows only its own categories
+08:13:10 shot 08-fakhri-category
+08:13:12 shot 09-fakhri-product
+08:13:14 PASS Add asks for the size first
+08:13:16 shot 10-fakhri-added
+08:13:16 PASS Fakhri Tools product went into the cart
+08:13:18 shot 11-zoom
+08:13:20 PASS Back closes the zoom
+08:13:24 shot 28-fakhri-cart
+08:13:27 PASS Fakhri Tools asks for the phone number first
+08:13:29 shot 29-fakhri-checkout
+08:13:32 shot 30-fakhri-placed
+08:13:32 PASS Fakhri Tools order saved, without WhatsApp
+08:13:32 PASS no screen scrolls sideways
+08:13:36 PASS checked the website for a newer Fakhri Tools list
+08:13:44 PASS Back on Home leaves the app
+args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.fakhritools.catalogue"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.fakhritools.catalogue"
+data="android.intent.category.LAUNCHER"
+08:13:52 shot 31-offline-home
+08:13:58 shot 32-offline-fakhri
+08:13:58 PASS Fakhri Tools photos show with no internet (17)
+08:14:13 shot 33-offline-bam
+08:14:13 PASS Bait Al Maqdis photos show with no internet (9)
+08:14:13 PASS orders kept after closing the app
+08:14:24 PASS switched to Modern Electric
+08:14:24 PASS Modern Electric home shows only its own categories
+08:14:24 shot 34-me-home
+08:14:29 icons after picking Modern Electric: .BrandModern
+08:14:29 PASS home-screen icon and name switched to Modern Electric
+args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.fakhritools.catalogue"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.fakhritools.catalogue"
+data="android.intent.category.LAUNCHER"
+08:14:34 PASS the Modern Electric icon opens the app
+08:14:45 PASS switched to Mabrook
+08:14:45 PASS Mabrook home shows only its own categories
+08:14:45 shot 34-mabrook-home
+08:14:50 icons after picking Mabrook: .BrandMabrook
+08:14:50 PASS home-screen icon and name switched to Mabrook
+args: [-p, com.fakhritools.catalogue, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.fakhritools.catalogue"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.fakhritools.catalogue"
+data="android.intent.category.LAUNCHER"
+08:14:55 PASS the Mabrook icon opens the app
+08:15:00 PASS a PDF viewer can open a catalogue PDF (bam/pdf/castor-catalogue.pdf, 9937 bytes)
+08:15:01 PASS a PDF viewer can open an order form PDF (share/BAM-products-20261218-0811.pdf, 101244 bytes)
+08:15:01 ALL CHECKS PASSED
