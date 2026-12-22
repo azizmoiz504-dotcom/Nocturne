@@ -109,7 +109,7 @@ PY
 fi
 aapt2 compile --dir android/res -o "$STAGE/res.zip"
 aapt2 link -I "$JAR" --manifest "$MANIFEST" --custom-package com.fakhritools.catalogue -o "$STAGE/base.apk" "$STAGE/res.zip" \
-  -A "$STAGE/apk/assets" --java "$STAGE/gen" --min-sdk-version 21 --target-sdk-version 34 \
+  -A "$STAGE/apk/assets" --java "$STAGE/gen" --min-sdk-version 21 --target-sdk-version 36 \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" -0 jpg -0 png -0 woff2 -0 pdf ${DEBUG:+--debug-mode}
 javac -nowarn -source 8 -target 8 -bootclasspath "$JAR" -d "$STAGE/classes" $(find android/src "$STAGE/gen" -name '*.java') 2>&1 | grep -v -e 'bootstrap classpath' -e '^warning' -e '^1 warning' -e 'JAVA_TOOL_OPTIONS' || true
 dalvik-exchange --dex --min-sdk-version=21 --output="$STAGE/classes.dex" "$STAGE/classes"
@@ -118,3 +118,19 @@ zipalign -f -p 4 "$STAGE/unsigned.apk" "$STAGE/aligned.apk"
 apksigner sign --ks "$KS" --ks-pass "pass:$PASS" --ks-key-alias fakhri --out "$APK" "$STAGE/aligned.apk"
 apksigner verify --print-certs "$APK" | head -2
 ls -la "$APK"
+
+# Google Play wants an app bundle (.aab) next to the .apk: the same app, laid out for Play, signed with the same key.
+# Needs Google's bundletool jar: BUNDLETOOL=/path/to/bundletool-all.jar (a copy is in the project files, fakhri/app/tools/).
+BT=${BUNDLETOOL:-/mnt/project-files/fakhri/app/tools/bundletool-all-1.18.1.jar}
+if [ -z "${DEBUG:-}" ] && [ -f "$BT" ]; then
+  AAB=${APK%.apk}.aab; M="$STAGE/module"; rm -rf "$M" "$STAGE/proto.apk" "$STAGE/base.zip" "$AAB"
+  aapt2 link --proto-format -I "$JAR" --manifest "$MANIFEST" --custom-package com.fakhritools.catalogue -o "$STAGE/proto.apk" "$STAGE/res.zip" \
+    -A "$STAGE/apk/assets" --min-sdk-version 21 --target-sdk-version 36 \
+    --version-code "$VERSION_CODE" --version-name "$VERSION_NAME"
+  mkdir -p "$M/manifest" "$M/dex" && (cd "$M" && unzip -q ../proto.apk && mv AndroidManifest.xml manifest/ && cp ../classes.dex dex/)
+  (cd "$M" && zip -q -r -D ../base.zip .)
+  printf '{"compression":{"uncompressedGlob":["**/*.jpg","**/*.png","**/*.woff2","**/*.pdf"]}}' > "$STAGE/bundle.json"
+  java -jar "$BT" build-bundle --modules="$STAGE/base.zip" --config="$STAGE/bundle.json" --output="$AAB" 2>&1 | grep -v JAVA_OPTIONS | grep -v '^Picked up' || true
+  jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$KS" -storepass "$PASS" "$AAB" fakhri > /dev/null
+  jarsigner -verify "$AAB" 2>&1 | grep -q 'jar verified' && ls -la "$AAB" || { echo "the app bundle did not verify" >&2; exit 1; }
+fi

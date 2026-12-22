@@ -28,6 +28,11 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
 import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -78,6 +83,7 @@ public class CatalogueActivity extends Activity {
     File root;
     SharedPreferences prefs;
     final Handler ui = new Handler(Looper.getMainLooper());
+    FrameLayout frame;   // holds the page; padded clear of the bars on Android 15+
     volatile boolean syncing = false;
     final Set<String> bundled = new HashSet<>();
 
@@ -123,7 +129,21 @@ public class CatalogueActivity extends Activity {
                 return true;
             }
         });
-        setContentView(web);
+        // Android 15+ draws apps under the status and navigation bars (edge to edge): keep the page inside them,
+        // with the page's colour behind the bars; the keyboard pushes the page up the same way.
+        frame = new FrameLayout(this);
+        frame.setBackgroundColor(bg());
+        frame.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        if (Build.VERSION.SDK_INT >= 35) {
+            frame.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
+                    v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+                    return in.consumeSystemWindowInsets();
+                }
+            });
+        }
+        setContentView(frame);
+        backGesture();
         if (state != null) web.restoreState(state);
         else web.loadUrl(BASE + "index.html");
 
@@ -157,6 +177,31 @@ public class CatalogueActivity extends Activity {
                 if (!"true".equals(v)) CatalogueActivity.super.onBackPressed();
             }
         });
+    }
+
+    /** Android 16+ (apps made for it) no longer calls onBackPressed: the Back gesture goes to a callback instead.
+     *  Built with reflection, so the app still builds against the old Android library and runs on old phones. */
+    void backGesture() {
+        if (Build.VERSION.SDK_INT < 36) return;
+        try {
+            final Class<?> cb = Class.forName("android.window.OnBackInvokedCallback");
+            Object handler = Proxy.newProxyInstance(cb.getClassLoader(), new Class<?>[] { cb }, new InvocationHandler() {
+                public Object invoke(Object proxy, Method m, Object[] args) {
+                    if ("onBackInvoked".equals(m.getName())) {
+                        web.evaluateJavascript("window.FT && FT.back ? FT.back() : false", new ValueCallback<String>() {
+                            public void onReceiveValue(String v) { if (!"true".equals(v)) moveTaskToBack(true); }
+                        });
+                        return null;
+                    }
+                    if ("hashCode".equals(m.getName())) return System.identityHashCode(proxy);
+                    if ("equals".equals(m.getName())) return proxy == args[0];
+                    if ("toString".equals(m.getName())) return "FT back";
+                    return null;
+                }
+            });
+            Object d = Activity.class.getMethod("getOnBackInvokedDispatcher").invoke(this);
+            d.getClass().getMethod("registerOnBackInvokedCallback", int.class, cb).invoke(d, 0, handler);
+        } catch (Exception e) { /* onBackPressed still works where the phone calls it */ }
     }
 
     /* ---------------- branch: Fakhri Tools, Bait Al Maqdis, Mabrook or Modern Electric ---------------- */
@@ -198,6 +243,7 @@ public class CatalogueActivity extends Activity {
             else w.setNavigationBarColor(Color.parseColor("#0B1620"));
         }
         w.getDecorView().setSystemUiVisibility(bars);
+        if (frame != null) frame.setBackgroundColor(bg());
         try {
             int i = brandIndex();
             Bitmap icon = BitmapFactory.decodeResource(getResources(), new int[] { R.mipmap.ic_launcher, R.mipmap.ic_bam, R.mipmap.ic_mabrook, R.mipmap.ic_me }[i]);

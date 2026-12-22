@@ -18,6 +18,7 @@ jobs:
         include:
           - { name: a33-swangle, api: 33, gpu: swangle_indirect }
           - { name: a30-swiftshader, api: 30, gpu: swiftshader_indirect }
+          - { name: a36-swangle, api: 36, gpu: swangle_indirect }   # Android 16: edge to edge, Back gesture callback
     steps:
       - uses: actions/checkout@v4
       - name: Install the build tools
@@ -71,6 +72,7 @@ jobs:
         include:
           - { api: 34, gpu: swiftshader_indirect }
           - { api: 35, gpu: swangle_indirect }   # its emulator stopped answering with swiftshader
+          - { api: 36, gpu: swangle_indirect }
     steps:
       - uses: actions/checkout@v4
         with:
