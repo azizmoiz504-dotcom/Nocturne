@@ -206,7 +206,7 @@ function applyOp_(me, o, rev) {
     if (me.role === 'salesman' && ['sale', 'unsale'].indexOf(o.why) < 0) throw new Error('not allowed');
     if (o.why === 'unsale' && /\|back$/.test(String(o.id || ''))) {   // a cancelled sale gives back what that sale really took
       var sale = logByOp_(String(o.id).replace(/\|back$/, ''));
-      if (sale) { d = -num_(sale[COL.Log.change - 1]); if (/^over /.test(String(sale[COL.Log.note - 1])) && !otherOver_(o.key, String(o.ref || ''))) setCheck_(o.key, 'over', false, me.name, rev); if (!d) { log_(t, me.name, 'unsale', o.key, 0, '', o.ref || '', '', o.id); return true; } }
+      if (sale) { d = -num_(sale[COL.Log.change - 1]); if (/^over /.test(String(sale[COL.Log.note - 1])) && !otherOver_(o.key, okOfOp_(o.id))) setCheck_(o.key, 'over', false, me.name, rev); if (!d) { log_(t, me.name, 'unsale', o.key, 0, '', o.ref || '', '', o.id); return true; } }
     }
     addChange_(o, d, t, me.name, o.why || 'change', o.ref || '', o.note || '', rev);
     return true;
@@ -234,7 +234,7 @@ function applyOp_(me, o, rev) {
   if (o.kind === 'order') {
     var x = o.order || {}; if (!x.id) return false;
     var OC = COL.Orders, ex = find_('Orders', 'id', x.id), sh3 = sheet_('Orders');
-    (x.lines || []).forEach(function (l) { var ov = OVER_[String(x.no || '') + '|' + l.k] || (l.k && x.no ? overFromLog_(String(x.no), String(l.k)) : 0); if (ov) l.over = ov; else if (l.k) delete l.over; });   // the sale may have come in an earlier sync   // what the sheet found oversold
+    (x.lines || []).forEach(function (l) { var xk = okOfOrder_(x.id), ov = xk ? (OVER_[xk + '|' + l.k] || (l.k ? overFromLog_(xk, String(l.k)) : 0)) : 0; if (ov) l.over = ov; else if (l.k) delete l.over; });   // the sale may have come in an earlier sync   // what the sheet found oversold
     var vals = [x.id, x.no || '', x.sec || '', me.name, x.cust || '', JSON.stringify(x.lines || []), x.st || 'to load', ex ? ex.values[OC.loaded - 1] : '{}', ex ? ex.values[OC.created - 1] : new Date(x.at || Date.now()), new Date(), rev];
     if (x.st === 'deleted' && ex) vals[OC.status - 1] = 'deleted';
     if (ex) sh3.getRange(ex.row, 1, 1, vals.length).setValues([vals]); else sh3.appendRow(vals);
@@ -280,7 +280,7 @@ function addChange_(o, d, t, person, why, ref, note, rev, opId) {
   var at = v[C.counted_at - 1], counts = at === '' || t > new Date(at);
   if (why === 'sale' && d < 0 && at !== '' && counts) {   // never below 0: take what the racks hold, the rest is oversold
     var have = Math.max(0, num_(v[C.qty - 1])), over = -d - Math.min(-d, have);
-    if (over > 0) { d += over; note = 'over ' + over; OVER_[String(ref) + '|' + o.key] = over; setCheck_(o.key, 'over', true, person, rev); }
+    if (over > 0) { d += over; note = 'over ' + over; OVER_[okOfOp_(o.id) + '|' + o.key] = over; setCheck_(o.key, 'over', true, person, rev); }
   }
   log_(t, person, why, o.key, d, '', ref, note, opId || o.id);
   if (!d) { sh.getRange(s.row, C.updated, 1, 2).setValues([[new Date(), rev]]); return; }
@@ -313,15 +313,19 @@ function logByOp_(opId) {
   var hit = sh.getRange(2, C.op_id, sh.getLastRow() - 1, 1).createTextFinder(opId).matchEntireCell(true).findNext();
   return hit ? sh.getRange(hit.getRow(), 1, 1, SHEETS.Log.length).getValues()[0] : null;
 }
-function overFromLog_(no, key) {   // the 'over N' note of this order's sale of this item
+// an order is matched to its sales by the phone's own order id, never by its number: "dev:xid" from
+// the sale's op id "dev:xid|line" and from the order row id "sec-dev-xid"
+function okOfOp_(id) { var m = /^([a-z0-9]+:[a-z0-9]+)\|/.exec(String(id || '')); return m ? m[1] : ''; }
+function okOfOrder_(id) { var m = /-([a-z0-9]+)-([a-z0-9]+)$/.exec(String(id || '')); return m ? m[1] + ':' + m[2] : ''; }
+function overFromLog_(ok, key) {   // the 'over N' note of this order's sale of this item
   var sh = sheet_('Log'), C = COL.Log; if (sh.getLastRow() < 2) return 0;
-  var hits = sh.getRange(2, C.ref, sh.getLastRow() - 1, 1).createTextFinder(no).matchEntireCell(true).findAll(), n = 0;
-  hits.forEach(function (c) { var r = sh.getRange(c.getRow(), 1, 1, SHEETS.Log.length).getValues()[0]; var m = /^over (\d+)/.exec(String(r[C.note - 1])); if (r[C.kind - 1] === 'sale' && String(r[C.key - 1]) === key && m) n += +m[1]; });
+  var hits = sh.getRange(2, C.op_id, sh.getLastRow() - 1, 1).createTextFinder(ok + '|').matchEntireCell(false).findAll(), n = 0;
+  hits.forEach(function (c) { var r = sh.getRange(c.getRow(), 1, 1, SHEETS.Log.length).getValues()[0]; var m = /^over (\d+)/.exec(String(r[C.note - 1])); if (r[C.kind - 1] === 'sale' && String(r[C.key - 1]) === key && String(r[C.op_id - 1]).indexOf(ok + '|') === 0 && m) n += +m[1]; });
   return n;
 }
-function otherOver_(key, exceptNo) {   // another open order oversold this item too: keep it on Count again
+function otherOver_(key, exceptOk) {   // another open order oversold this item too: keep it on Count again
   var C = COL.Orders;
-  return rows_('Orders').some(function (r) { if (String(r[C.no - 1]) === exceptNo || r[C.status - 1] === 'deleted' || r[C.status - 1] === 'loaded') return false; return (parse_(r[C.lines - 1]) || []).some(function (l) { return l.k === key && l.over > 0; }); });
+  return rows_('Orders').some(function (r) { if ((exceptOk && okOfOrder_(r[C.id - 1]) === exceptOk) || r[C.status - 1] === 'deleted' || r[C.status - 1] === 'loaded') return false; return (parse_(r[C.lines - 1]) || []).some(function (l) { return l.k === key && l.over > 0; }); });
 }
 function setCheck_(key, why, on, person, rev) {   // the Count again list (Places kind 'check', one row per item)
   var P = COL.Places, psh = sheet_('Places'), pr = rows_('Places'), row = 0;

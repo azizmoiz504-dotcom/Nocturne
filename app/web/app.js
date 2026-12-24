@@ -595,11 +595,18 @@
   /* ================= orders ================= */
   const getOrders = () => store.get(K.orders, []);
   const putOrders = list => store.set(K.orders, list.slice(0, 300));
+  // a short code for the person who makes the order, so two salesmen never make the same number on the same day
+  function whoCode() {
+    const me = STK && ST.session && ST.session(); if (!me || !me.name) return '';
+    const nm = String(me.name), L = (nm.toUpperCase().replace(/[^A-Z]/g, '') + 'XXX').slice(0, 3);
+    let h = 0; for (let i = 0; i < nm.length; i++) h = (h * 31 + nm.charCodeAt(i)) % 1296;
+    return L + h.toString(36).toUpperCase().padStart(2, '0') + '-';
+  }
   function nextOrderNo() {
     const d = new Date(Date.now() + 4 * 3600e3), p2 = n => String(n).padStart(2, '0');
     const OR = BR.order;
     const stamp = OR.date === 'ymd' ? d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()) : p2(d.getUTCDate()) + p2(d.getUTCMonth() + 1) + String(d.getUTCFullYear()).slice(2);
-    const pre = OR.pre + stamp + '-';
+    const pre = OR.pre + stamp + '-' + whoCode();
     const used = getOrders().filter(o => o.no.indexOf(pre) === 0).map(o => +o.no.slice(pre.length) || 0), last = store.get(K.seq, {});
     const n = Math.max(used.length ? Math.max.apply(null, used) : 0, last.pre === pre ? +last.n || 0 : 0) + 1;   // a deleted order's number is not used again
     store.set(K.seq, { pre, n });
@@ -2761,8 +2768,12 @@
       '<p class="wk-ask" data-ask></p>' +
       '<div data-padbox>' + padHTML('') + '</div>' +
       '<button class="btn btn--main btn--full wk-save" data-save disabled>' + I.check + '<span data-savet></span></button>' +
-      (opts.skip || opts.back ? '<div class="prow2 wk-walkb">' + (opts.back ? '<button class="btn btn--ghost" data-back1>' + esc(t('Back to the last one')) + '</button>' : '') + (opts.skip ? '<button class="btn btn--ghost" data-skip>' + esc(t('Skip')) + '</button>' : '') + '</div>' : '') + '</div>');
-    if (opts.step) body.insertBefore(h('<p class="wk-step">' + esc(opts.step) + '</p>'), body.firstChild);
+      '</div>');
+    // walking a rack: Back, "3 of 18" and Skip sit at the very top, where they show without scrolling
+    if (opts.step || opts.skip || opts.back) body.insertBefore(h('<div class="wk-walkb">' +
+      (opts.back ? '<button class="wk-walkb__b" data-back1 aria-label="' + esc(t('Back to the last one')) + '">‹ ' + esc(t('Back')) + '</button>' : '<span class="wk-walkb__b wk-walkb__b--off"></span>') +
+      '<p class="wk-step">' + esc(opts.step || '') + '</p>' +
+      (opts.skip ? '<button class="wk-walkb__b" data-skip>' + esc(t('Skip')) + ' ›</button>' : '<span class="wk-walkb__b wk-walkb__b--off"></span>') + '</div>'), body.firstChild);
     const ask = $('[data-ask]', body), save = $('[data-save]', body), savet = $('[data-savet]', body);
     function paint() {
       $$('[data-m]', body).forEach(b => b.classList.toggle('is-on', b.dataset.m === mode));
@@ -3075,7 +3086,7 @@
     L.push(t('Today') + ' · ' + new Date().toLocaleDateString('en-GB'));
     L.push(t('Orders: {n}', { n: ords.length }) + (Object.keys(by).length ? ' (' + Object.keys(by).map(n => n + ' ' + by[n].n).join(', ') + ')' : ''));
     if (today.length) L.push(t('Lost sales today: {n}', { n: today.length }) + ' · ' + today.slice(0, 5).map(w => nm(w.item, w.size) + ' ×' + w.q).join(', '));
-    L.push(t('Out of stock: {n} sizes', { n: out.length }));
+    L.push(out.length === 1 ? t('Out of stock: 1 size') : t('Out of stock: {n} sizes', { n: out.length }));
     if (ck) L.push(t('Count again: {n}', { n: ck }));
     if (loadN) L.push(t('Orders still to load: {n}', { n: loadN }));
     if (order.length) { L.push(''); L.push(t('Order now (customers asked, last 30 days):')); order.forEach(x => L.push('• ' + nm(x.item, x.size) + ' ×' + x.q)); }

@@ -197,6 +197,15 @@ if (require.main === module) (async () => {
   b.S.change(key, -4, 'sale', Object.assign({ ref: 'BAM-11' }, about), 'dev:o11|0'); b.S.order({ id: 'bam-dev-o11', no: 'BAM-11', sec: 'bam', lines: [{ n: 'Bar', q: 4, k: key }] }); await b.S.sync();
   b.S.change(key, 5, 'unsale', Object.assign({ ref: 'BAM-10' }, about), 'dev:o10|0|back'); b.S.order({ id: 'bam-dev-o10', no: 'BAM-10', sec: 'bam', st: 'deleted', lines: [] }); await b.S.sync(); await a.S.sync();
   ok(a.S.places().check[key] === 'over', 'cancelling one oversold order keeps the flag while another oversold order is open');
+  let d0;
+  // two phones make the same order number: each order gets only its own oversale
+  a.S.count(key, 1, about); await a.S.sync(); await new Promise(r => setTimeout(r, 5));
+  b.S.change(key, -3, 'sale', Object.assign({ ref: 'BAM-SAME' }, about), 'pb:x1|0'); b.S.order({ id: 'bam-pb-x1', no: 'BAM-SAME', sec: 'bam', lines: [{ n: 'Bar', q: 3, k: key }] }); await b.S.sync();
+  a.S.count(key, 5, about); await a.S.sync(); await new Promise(r => setTimeout(r, 5));
+  d0 = makePhone(srv); d0.S.setUrl('https://x'); await d0.S.login('333333');
+  d0.S.change(key, -1, 'sale', Object.assign({ ref: 'BAM-SAME' }, about), 'pd:x1|0'); d0.S.order({ id: 'bam-pd-x1', no: 'BAM-SAME', sec: 'bam', lines: [{ n: 'Bar', q: 1, k: key }] }); await d0.S.sync();
+  const l1 = JSON.parse(srv.sheets.Orders.rows.find(r => r[0] === 'bam-pb-x1')[5])[0], l2 = JSON.parse(srv.sheets.Orders.rows.find(r => r[0] === 'bam-pd-x1')[5])[0];
+  ok(l1.over === 2 && !l2.over, 'two orders with the same number: only the oversold one shows over (' + l1.over + '/' + l2.over + ')');
   // a lost sale reaches the owner only
   b.S.want(key, 20, { sec: 'bam', item: 'Bar', size: '' }); await b.S.sync(); await c.S.sync(); await a.S.sync();
   ok(c.S.missed().some(w => w.k === key && w.q === 20 && w.by) && a.S.missed().length === 0, 'Customer wanted 20: the owner sees it, the warehouse does not');
