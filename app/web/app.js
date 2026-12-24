@@ -2820,6 +2820,8 @@
   function tile(go, icon, label, sub, n, cls) {
     return '<button class="wk-tile ' + (cls || '') + '" ' + go + '><span class="wk-tile__i">' + icon + '</span><span class="wk-tile__t"><b>' + esc(label) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (n ? '<i class="wk-badge" data-whn="' + n + '" hidden></i>' : '') + '</button>';
   }
+  const NOTH = {};   // order|line the map's picker said is not on the rack
+  const PART = {};   // order|line -> how many the map's picker found when it was fewer than ordered (this phone only)
   const whOrders = () => ST.orders().filter(o => !o.sec || o.sec === 'bam');   // only Building Materials orders are loaded from this warehouse
   const racksHere = () => !!(window.BAM_PLACES && window.BAM_PLACES.spots && brandId === 'bam');
   function viewWh() {
@@ -2938,12 +2940,18 @@
 
   /* ---- Load orders: salesmen's orders, ticked line by line as they go on the truck ---- */
   // the lines of an order in walking order: ground floor first, rack by rack (1A, 1B … 6E), the lowest shelf first; no place last
+  // the walking order of a pick: the same as the warehouse map walks it (pack v7): first everything upstairs,
+  // then ground-floor goods under 20 kg, then the heavy ones (20 kg and more); inside each part by the place's number o
+  const itemOf = key => { const PL = window.BAM_PLACES; return PL && PL.items && key && key.indexOf('bam:') === 0 ? PL.items[key.slice(4)] || null : null; };
+  const HEAVY = 20;
   function walkOrder(lines) {
-    const POS = { L: 0, M: 1, R: 2 };
-    return lines.map((x, i) => { const pl = x.k ? placeOf(x.k) : null; return { x, i, pl: pl && pl.spot ? pl : null }; })
-      .map(w => Object.assign(w, { g: w.pl ? w.pl.spot.floor + '-' + w.pl.spot.rack : '~' }))
-      .sort((a, b) => !a.pl - !b.pl || (a.pl && b.pl ? (a.pl.spot.floor === b.pl.spot.floor ? 0 : a.pl.spot.floor === 'G' ? -1 : 1) || String(a.pl.spot.rack).localeCompare(String(b.pl.spot.rack), 'en', { numeric: true }) || a.pl.spot.level - b.pl.spot.level || (POS[a.pl.spot.pos] || 0) - (POS[b.pl.spot.pos] || 0) : 0) || a.i - b.i);
+    return lines.map((x, i) => { const pl = x.k ? placeOf(x.k) : null, it = itemOf(x.k), kg = it && it.kg || 0;
+      const sp = pl && pl.spot, part = !sp ? 3 : sp.floor !== 'G' ? 0 : kg >= HEAVY ? 2 : 1;
+      return { x, i, pl: sp ? pl : null, kg, heavy: kg >= HEAVY, part, g: sp ? sp.floor + '-' + sp.rack : '~' }; })
+      .sort((a, b) => a.part - b.part || (a.pl && b.pl ? (+a.pl.spot.o || 0) - (+b.pl.spot.o || 0) : 0) || a.i - b.i);
   }
+  // a line's photo: the one saved with the order, else the product's own photo from the map list
+  const linePhoto = x => { if (x.img) return x.img; const it = itemOf(x.k), PL = window.BAM_PLACES; const pr = it && PL.products && PL.products[it.p]; return pr && pr.img ? 'bam/' + pr.img : ''; };
   function viewWhLoad() {
     const el = h('<section class="wk">' + bar(t('Load orders')) + '<div class="view__pad"><div class="wk-net" data-net></div><div data-list></div></div></section>');
     const list = $('[data-list]', el);
@@ -2956,9 +2964,9 @@
         return '<div class="wk-ord' + (o.st === 'loaded' ? ' is-done' : '') + (isOpen ? ' is-open' : '') + '" data-ord="' + esc(o.id) + '">' +
           '<button class="wk-ord__h" data-tog><span class="wk-ord__ic">' + (o.st === 'loaded' ? I.check : I.load) + '</span><span><b>' + esc(o.cust || o.no) + '</b><small>' + bd(o.no) + ' · ' + esc(o.by || '') + (o.at ? ' · ' + esc(when2(o.at)) : '') + '</small></span><em>' + nfmt(done) + '/' + nfmt(n) + '</em></button>' +
           (isOpen ? '<div class="wk-ord__l">' + walkOrder(o.lines || []).map((w, j, W) => { const x = w.x, i = w.i, xs = x.k ? extrasOf(x.k) : [];
-            return (j === 0 || w.g !== W[j - 1].g ? '<h3 class="wk-walk">' + (w.pl ? '<b>' + esc(rackShort(w.pl.spot.floor, w.pl.spot.rack)) + '</b><span>' + esc(t('Rack {r}', { r: rackShort(w.pl.spot.floor, w.pl.spot.rack) })) + ' · ' + esc(t(FLOOR[w.pl.spot.floor] || FLOOR.G)) + '</span>' : '<span>' + esc(t('No rack place')) + '</span>') + '</h3>' : '') +
-            '<button class="wk-tick' + (ld[i] != null ? ' is-on' : '') + '" data-tick="' + i + '">' + (x.img ? photo(x.img, x.n) : '<span class="wk-in__ic">' + I.box + '</span>') +
-            '<span class="wk-tick__t"><b dir="auto">' + esc(tn(x.n)) + '</b>' + (x.s ? '<span class="wk-size">' + bd(ts(x.s)) + '</span>' : '') + (w.pl ? '<small>' + I.pin + esc(t('Shelf {n}', { n: w.pl.spot.level })) + (xs.length ? ' · ' + esc(t('also at {p}', { p: xs.map(z => placeText(z, true)).join(', ') })) : '') + '</small>' : '') + '</span><span class="wk-tick__q">× ' + nfmt(x.q) + '</span><i class="wk-tick__box">' + I.check + '</i></button>'; }).join('') +
+            return (j === 0 || w.g !== W[j - 1].g ? '<h3 class="wk-walk' + (w.pl && w.pl.spot.floor !== 'G' ? ' is-up' : '') + '">' + (w.pl ? (w.pl.spot.floor !== 'G' ? '<i class="wk-up">&#8593;</i>' : '') + '<b>' + esc(rackShort(w.pl.spot.floor, w.pl.spot.rack)) + '</b><span>' + esc(t('Rack {r}', { r: rackShort(w.pl.spot.floor, w.pl.spot.rack) })) + ' · ' + esc(t(FLOOR[w.pl.spot.floor] || FLOOR.G)) + '</span>' : '<span>' + esc(t('No rack place')) + '</span>') + '</h3>' : '') +
+            '<button class="wk-tick' + (ld[i] != null ? ' is-on' : '') + '" data-tick="' + i + '">' + (linePhoto(x) ? photo(linePhoto(x), x.n) : '<span class="wk-in__ic">' + I.box + '</span>') +
+            '<span class="wk-tick__t"><b dir="auto">' + esc(tn(x.n)) + '</b>' + (x.s ? '<span class="wk-size">' + bd(ts(x.s)) + '</span>' : '') + (w.pl ? '<small>' + I.pin + esc(t('Shelf {n}', { n: w.pl.spot.level })) + (xs.length ? ' · ' + esc(t('also at {p}', { p: xs.map(z => placeText(z, true)).join(', ') })) : '') + '</small>' : '') + (w.heavy ? '<em class="wk-heavy">' + esc(t('Careful, heavy')) + '</em>' : '') + (PART[o.id + '|' + i] != null && ld[i] == null ? '<em class="wk-part">' + esc(NOTH[o.id + '|' + i] ? t('Not found on the rack: tell the owner') : t('Picked {n} of {m}', { n: PART[o.id + '|' + i], m: x.q })) + '</em>' : '') + '</span><span class="wk-tick__q">× ' + nfmt(x.q) + '</span><i class="wk-tick__box">' + I.check + '</i></button>'; }).join('') +
             (done < n ? (has3D() && o.sec === 'bam' ? '<button class="btn btn--ghost btn--full" data-pick3d>' + I.cube + esc(t('Pick with the warehouse map')) + '</button>' : '') + '<button class="btn btn--main btn--full" data-allld>' + I.check + esc(t('All loaded')) + '</button>' : '') + '</div>' : '') + '</div>';
       }).join('');
       wirePhotos(list);
@@ -3158,8 +3166,14 @@
       if (m.t === 'ready') { const x = $('.wh3d__x', f); if (x) x.hidden = true;   // the map has its own back button (back on its home closes it)
         post(Object.assign({ t: 'init', lang: LANG, stock: stock(), can }, placesMsg())); if (what.key) post({ t: 'show', key: what.key.replace(/^bam:/, '') }); if (what.order) pick(what.order); if (what.put && CAN_COUNT) toPut().forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }
       else if (m.t === 'speak') speak(m.text);
-      else if (m.t === 'picked') { const o = ST.orders().find(x => x.id === m.id); if (o) { const i = (o.lines || []).findIndex((x, j) => String(x.k || '').replace(/^bam:/, '') === m.key && !(o.loaded && o.loaded[j] != null)); if (i > -1) ST.load(o.id, i, true); } }
-      else if (m.t === 'missing') toast(t('Not found on the rack: tell the owner'), '', null, 4000);
+      else if (m.t === 'picked') { const o = ST.orders().find(x => x.id === m.id); if (o) { const i = (o.lines || []).findIndex((x, j) => String(x.k || '').replace(/^bam:/, '') === m.key && !(o.loaded && o.loaded[j] != null)); if (i > -1) {
+        const want = +o.lines[i].q || 0, got = m.qty == null ? want : Math.max(0, +m.qty || 0);
+        delete NOTH[o.id + '|' + i]; if (got >= want) { delete PART[o.id + '|' + i]; ST.load(o.id, i, true); }
+        else { PART[o.id + '|' + i] = got; toast(t('Picked {n} of {m}', { n: got, m: want }) + ': ' + tn(o.lines[i].n)); }   // found fewer: the line stays open, the rest is not picked
+      } } }
+      else if (m.t === 'missing') { const o = ST.orders().find(x => x.id === m.id), i = o ? (o.lines || []).findIndex((x, j) => String(x.k || '').replace(/^bam:/, '') === m.key && !(o.loaded && o.loaded[j] != null)) : -1;
+        if (i > -1) { PART[o.id + '|' + i] = 0; NOTH[o.id + '|' + i] = 1; }   // the line stays open and says so
+        toast(t('Not found on the rack: tell the owner'), '', null, 4000); }
       else if (m.t === 'done') toast(t('Order picked'));
       else if (m.t === 'orders') chooseOrder();
       else if (m.t === 'exit') close();
