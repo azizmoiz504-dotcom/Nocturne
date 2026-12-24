@@ -1706,7 +1706,8 @@
     const tag = (c, txt) => '<em class="' + c + '">' + esc(txt) + '</em>';
     if (so && so.loaded && so.loaded[i] != null) return tag('wk-ok', t('Loaded on the truck'));
     if (sh) return tag('wk-part', sh.miss ? t('Not found on the rack') : t('Picked {n} of {m}', { n: sh.got, m: l.q }));
-    if (l.over) return tag('wk-part', t('Sold more than the count') + ' (' + nfmt(l.over) + ')');
+    const ov = so ? (so.lines && so.lines[i] || {}).over : l.over;
+    if (ov) return tag('wk-part', t('Sold more than the count') + ' (' + nfmt(ov) + ')');
     return '';
   }
   function viewOrder(id) {
@@ -2793,7 +2794,8 @@
     if (!STK) return;
     // never below 0: take off only what the racks hold; the rest is 'oversold' and the item goes on the Count again list
     x.lines.forEach((l, i) => { const k = lineStockKey(l); if (!k || !(l.q > 0)) return;
-      const have = ST.info(k).qty, d = have == null ? l.q : Math.min(l.q, have);
+      // with the sheet, the sheet decides (its count is newer than this phone's); without it, this phone does
+      const have = ST.status().url ? null : ST.info(k).qty, d = have == null ? l.q : Math.min(l.q, have);
       l.tk = d; if (d < l.q) { l.over = l.q - d; ST.place('check', k, 'over', true); }
       if (d > 0) ST.change(k, -d, 'sale', { sec: brandId, item: l.n, size: l.s || '', ref: x.no }, ST.dev() + ':' + x.id + '|' + i); });
     ST.order({ id: brandId + '-' + ST.dev() + '-' + x.id, no: x.no, sec: brandId, at: x.at, cust: (x.cust && x.cust.name) || '', lines: x.lines.map(l => ({ n: l.n, s: l.s || '', c: l.c || '', q: l.q, k: lineStockKey(l), img: (lineProduct(l) || {}).img || '', over: l.over || 0 })) });
@@ -2866,7 +2868,7 @@
         tile('data-go="whlow"', I.warn, t('Low and out of stock'), t('What to order'), '', 'wk-tile--low') +
         tile('data-go="search"', I.search, t('Find an item'), t('Search or say it'), '', 'wk-tile--find') +
         (has3D() ? tile('data-3d', I.cube, t('Warehouse map'), t('See where things go in 3D'), '', 'wk-tile--3d') : '') +
-        (CAN_COUNT && Object.keys(ST.places().check).length ? tile('data-go="whlow/ck"', I.warn, t('Count again'), t('{n} items: not found or sold out', { n: Object.keys(ST.places().check).length }), '', 'wk-tile--low') : '') +
+        (CAN_COUNT && Object.keys(ST.places().check).length ? tile('data-go="whlow/ck"', I.warn, t('Count again'), t('{n}: not found or sold out', { n: cnt(Object.keys(ST.places().check).length, 'item') }), '', 'wk-tile--low') : '') +
         (racksHere() ? tile('data-go="whlow/na"', I.pin, t('Not counted yet'), t('Every item still to count'), '', 'wk-tile--rack') : '') +
         tile('data-go="whlog"', I.clock, t('My last changes'), '', '', 'wk-tile--log') +
         (ROLE === 'owner' ? tile('data-go="whppl"', I.user, t('People and PINs'), t('Who can open the app'), '', 'wk-tile--ppl') + tile('data-go="whlink"', I.sync, t('Stock list link'), t('The office Google Sheet'), '', 'wk-tile--link') : '') +

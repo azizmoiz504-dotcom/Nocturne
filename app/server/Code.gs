@@ -155,7 +155,7 @@ function sync_(me, req) {
   return lock_(function () { return syncLocked_(me, req); });
 }
 function syncLocked_(me, req) {
-  var ops = req.ops || [], results = [];
+  var ops = req.ops || [], results = []; OVER_ = {};
   if (ops.length) {
     var rev = nextRev_();
     ops.slice(0, 500).forEach(function (o) {
@@ -202,6 +202,10 @@ function applyOp_(me, o, rev) {
   if (o.kind === 'change') {
     var d = Math.round(+o.d || 0); if (!d) return true;
     if (me.role === 'salesman' && ['sale', 'unsale'].indexOf(o.why) < 0) throw new Error('not allowed');
+    if (o.why === 'unsale' && /\|back$/.test(String(o.id || ''))) {   // a cancelled sale gives back what that sale really took
+      var sale = logByOp_(String(o.id).replace(/\|back$/, ''));
+      if (sale) { d = -num_(sale[COL.Log.change - 1]); if (/^over /.test(String(sale[COL.Log.note - 1]))) setCheck_(o.key, 'over', false, me.name, rev); if (!d) { log_(t, me.name, 'unsale', o.key, 0, '', o.ref || '', '', o.id); return true; } }
+    }
     addChange_(o, d, t, me.name, o.why || 'change', o.ref || '', o.note || '', rev);
     return true;
   }
@@ -228,6 +232,7 @@ function applyOp_(me, o, rev) {
   if (o.kind === 'order') {
     var x = o.order || {}; if (!x.id) return false;
     var OC = COL.Orders, ex = find_('Orders', 'id', x.id), sh3 = sheet_('Orders');
+    (x.lines || []).forEach(function (l) { var ov = OVER_[String(x.no || '') + '|' + l.k]; if (ov) l.over = ov; else if (l.k) delete l.over; });   // what the sheet found oversold
     var vals = [x.id, x.no || '', x.sec || '', me.name, x.cust || '', JSON.stringify(x.lines || []), x.st || 'to load', ex ? ex.values[OC.loaded - 1] : '{}', ex ? ex.values[OC.created - 1] : new Date(x.at || Date.now()), new Date(), rev];
     if (x.st === 'deleted' && ex) vals[OC.status - 1] = 'deleted';
     if (ex) sh3.getRange(ex.row, 1, 1, vals.length).setValues([vals]); else sh3.appendRow(vals);
@@ -264,9 +269,14 @@ function applyOp_(me, o, rev) {
 
 function addChange_(o, d, t, person, why, ref, note, rev, opId) {
   var s = stockRow_(o, rev), C = COL.Stock, sh = sheet_('Stock'), v = s.values;
+  var at = v[C.counted_at - 1], counts = at === '' || t > new Date(at);
+  if (why === 'sale' && d < 0 && at !== '' && counts) {   // never below 0: take what the racks hold, the rest is oversold
+    var have = Math.max(0, num_(v[C.qty - 1])), over = -d - Math.min(-d, have);
+    if (over > 0) { d += over; note = 'over ' + over; OVER_[String(ref) + '|' + o.key] = over; setCheck_(o.key, 'over', true, person, rev); }
+  }
   log_(t, person, why, o.key, d, '', ref, note, opId || o.id);
-  var at = v[C.counted_at - 1];
-  if (at === '' || t > new Date(at)) {
+  if (!d) { sh.getRange(s.row, C.updated, 1, 2).setValues([[new Date(), rev]]); return; }
+  if (counts) {
     sh.getRange(s.row, C.qty, 1, 1).setValue(num_(v[C.qty - 1]) + d);
     sh.getRange(s.row, C.changes_since_count, 1, 1).setValue(num_(v[C.changes_since_count - 1]) + d);
   }
@@ -288,6 +298,19 @@ function stockRow_(o, rev) {
   if (!o.key) throw new Error('no item');
   sheet_('Stock').appendRow([o.key, o.sec || '', o.item || '', o.size || '', 0, '', '', 0, '', new Date(), rev]);
   return find_('Stock', 'key', o.key);
+}
+var OVER_ = {};   // this sync's oversold lines: 'order no|key' -> pieces sold beyond the stock (written onto the order's lines)
+function logByOp_(opId) {
+  var sh = sheet_('Log'), C = COL.Log; if (!opId || sh.getLastRow() < 2) return null;
+  var hit = sh.getRange(2, C.op_id, sh.getLastRow() - 1, 1).createTextFinder(opId).matchEntireCell(true).findNext();
+  return hit ? sh.getRange(hit.getRow(), 1, 1, SHEETS.Log.length).getValues()[0] : null;
+}
+function setCheck_(key, why, on, person, rev) {   // the Count again list (Places kind 'check', one row per item)
+  var P = COL.Places, psh = sheet_('Places'), pr = rows_('Places'), row = 0;
+  for (var q = 0; q < pr.length; q++) if (pr[q][P.kind - 1] === 'check' && String(pr[q][P.key - 1]) === key) { row = q + 2; break; }
+  if (!row && !on) return;
+  var pv = ['check', key, why, on ? 'yes' : 'no', person, new Date(), rev];
+  if (row) psh.getRange(row, 1, 1, pv.length).setValues([pv]); else psh.appendRow(pv);
 }
 function log_(t, person, kind, key, change, value, ref, note, opId) {
   sheet_('Log').appendRow([t, new Date(), person, kind, key || '', change === '' ? '' : change, value === '' ? '' : value, ref || '', note || '', opId || '']);

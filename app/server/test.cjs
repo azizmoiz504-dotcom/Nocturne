@@ -136,6 +136,14 @@ if (require.main === module) (async () => {
   await new Promise(r => setTimeout(r, 5));
   b.S.change(key, -1, 'sale', about, 'BAM-5|0'); await b.S.sync(); await a.S.sync();
   ok(a.S.qty(key) === 49, 'a sale after the recount lowers it');
+  // the sheet clamps a sale at what the racks hold (a phone behind the sheet sends the full sale)
+  await new Promise(r => setTimeout(r, 5));
+  a.S.count(key, 3, about); await a.S.sync(); await new Promise(r => setTimeout(r, 5));
+  b.S.change(key, -10, 'sale', Object.assign({ ref: 'BAM-9' }, about), 'dev:o9|0'); await b.S.sync(); await a.S.sync();
+  ok(a.S.qty(key) === 0 && a.S.places().check[key] === 'over', 'selling 10 of 3: the sheet takes 3, stock 0, item on Count again');
+  b.S.change(key, 10, 'unsale', Object.assign({ ref: 'BAM-9' }, about), 'dev:o9|0|back'); await b.S.sync(); await a.S.sync();
+  ok(a.S.qty(key) === 3 && !a.S.places().check[key], 'cancelling it gives back the 3 and takes it off Count again');
+  a.S.count(key, 49, about); await a.S.sync(); await new Promise(r => setTimeout(r, 5));
 
   // a deleted order puts the stock back
   b.S.change(key, 1, 'unsale', about, 'BAM-5|0|undo'); await b.S.sync(); await a.S.sync();
