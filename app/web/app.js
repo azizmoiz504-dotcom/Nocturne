@@ -2814,6 +2814,7 @@
   }
   function stockUnsold(x) {
     if (!STK) return;
+    if (!ST.status().url) x.lines.forEach(l => { const k = lineStockKey(l); if (k && l.over && ST.places().check[k] === 'over') ST.place('check', k, 'ok', false); });   // no sheet: this phone clears its own oversold flag
     x.lines.forEach((l, i) => { const k = lineStockKey(l), back = l.tk != null ? l.tk : l.q; if (k && back > 0) ST.change(k, back, 'unsale', { sec: brandId, item: l.n, size: l.s || '', ref: x.no }, ST.dev() + ':' + x.id + '|' + i + '|back'); });
     ST.order({ id: brandId + '-' + ST.dev() + '-' + x.id, no: x.no, sec: brandId, st: 'deleted', lines: [] });
   }
