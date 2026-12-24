@@ -105,7 +105,7 @@
   var snap = LS.get(K.snap, { rev: 0, q: {}, c: {} });   // q: key -> qty on the sheet; c: key -> counted at least once
   var queue = LS.get(K.q, []);                          // changes not yet on the sheet
   var inc = LS.get(K.inc, {});                          // LPO lines: id -> line
-  var plc = LS.get(K.pl, { extra: {}, full: {}, moves: {}, fits: {} }); if (!plc.fits) plc.fits = {};   // rack places changed on the map: extra[key][spot], full[spot], moves[key] = spot
+  var plc = LS.get(K.pl, { extra: {}, full: {}, moves: {}, fits: {} }); if (!plc.fits) plc.fits = {}; if (!plc.check) plc.check = {};   // check[key] = why ('miss' | 'over'): count it again   // rack places changed on the map: extra[key][spot], full[spot], moves[key] = spot
   var ords = LS.get(K.ord, {});                         // orders to load: id -> order
   var mine = LS.get(K.mine, []);                        // this phone's last changes, newest first (for "Recent")
   var subs = [];
@@ -170,12 +170,14 @@
     else if (pk === 'full') { if (on) plc.full[s] = 1; else delete plc.full[s]; }
     else if (pk === 'move') { if (on) plc.moves[key] = s; else delete plc.moves[key]; }
     else if (pk === 'fits') { if (on && +s >= 0) plc.fits[key] = +s; else delete plc.fits[key]; }
+    else if (pk === 'check') { if (on) plc.check[key] = s; else delete plc.check[key]; }
   }
   function places() {
     var ex = {}; Object.keys(plc.extra).forEach(function (k) { ex[k] = Object.keys(plc.extra[k]); });
     var mv = {}; Object.keys(plc.moves).forEach(function (k) { mv[k] = plc.moves[k]; });
     var ft = {}; Object.keys(plc.fits).forEach(function (k) { ft[k] = plc.fits[k]; });
-    return { extra: ex, full: Object.keys(plc.full), moves: mv, fits: ft };
+    var ck = {}; Object.keys(plc.check).forEach(function (k) { ck[k] = plc.check[k]; });
+    return { extra: ex, full: Object.keys(plc.full), moves: mv, fits: ft, check: ck };
   }
   // short: {got, miss} when the picker found fewer (or nothing: miss) and the line stays open; every phone sees it
   function load(orderId, line, done, short) { var o = { kind: 'load', order: orderId, line: line, done: !!done }; if (!done && short) { o.got = Math.max(0, +short.got || 0); o.miss = !!short.miss; } return add(o); }
@@ -219,9 +221,8 @@
     }
     var send = queue.slice(0, 200);
     // the orders to load: only the warehouse and the owner get them, from where this phone's copy of them stops
-    var seesOrders = me.role !== 'salesman';
-    if (seesOrders && snap.orole !== me.role) { snap.orev = 0; ords = {}; snap.orole = me.role; }
-    if (!seesOrders) { snap.orole = ''; ords = {}; }
+    var seesOrders = true;   // a salesman gets his own orders back (loaded, short), the warehouse and the owner get all
+    if (snap.orole !== me.role + ':' + me.name) { snap.orev = 0; ords = {}; snap.orole = me.role + ':' + me.name; }
     return post({ op: 'sync', token: me.token, since: snap.rev || 0, osince: seesOrders ? snap.orev || 0 : 0, ops: send.map(clean) }).then(function (r) {
       busy = false;
       if (!r || !r.ok) {
@@ -262,6 +263,6 @@
     dev: function () { return dev; }, place: place, places: places, rowKey: rowKey, fkKey: fkKey, session: session, login: login, logout: logout, url: url, setUrl: setUrl, test: test,
     info: info, qty: qty, count: count, change: change, receive: receive, order: order, load: load,
     sync: sync, start: start, onChange: onChange, people: people, status: status, incoming: incoming, orders: orders,
-    recent: function () { return mine.slice(); }, sha: sha, _reset: function () { snap = { rev: 0, q: {}, c: {} }; queue = []; inc = {}; ords = {}; mine = []; plc = { extra: {}, full: {}, moves: {}, fits: {} }; save(); }
+    recent: function () { return mine.slice(); }, sha: sha, _reset: function () { snap = { rev: 0, q: {}, c: {} }; queue = []; inc = {}; ords = {}; mine = []; plc = { extra: {}, full: {}, moves: {}, fits: {}, check: {} }; save(); }
   };
 })();

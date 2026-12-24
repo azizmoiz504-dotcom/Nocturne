@@ -545,13 +545,13 @@
   const qtyOf = (o, j) => { const l = rowLine(o, j); return l ? l.q : 0; };
   const qtyAll = o => isB(o) ? o.r.reduce((s, r, j) => s + qtyOf(o, j), 0) : lines.filter(l => !lb(l) && l.k === o.c.id && l.n === o.n && l.m === o.matSet && (l.z == null || l.z === o.size)).reduce((s, l) => s + l.q, 0);
   function setRowQty(o, j, q) {
-    const r = o.r[j], l = rowLine(o, j);
+    const r = o.r[j], l = rowLine(o, j), prev = l ? l.q : 0;
     q = Math.max(0, Math.min(99999, q | 0));
     if (l && !q) lines.splice(lines.indexOf(l), 1);
     else if (l) l.q = q;
     else if (q) { const nl = { src: 'bam', k: o.c.id, n: o.n, c: r[0], s: r[1], p: r[2], q }; if (o.x) nl.x = o.x; lines.push(nl); }
     saveLines(); paintItem(o); markDirty();
-    if (q) stockWarn(o, j, q);
+    if (q) stockWarn(o, j, q, prev);
   }
   function addFk(o, pick, q) {
     const l = { src: 'fk', k: o.c.id, n: o.n, m: o.matSet, z: o.size, s: pick.s, sp: pick.sp, mt: pick.mt, q };
@@ -850,7 +850,7 @@
   const catLabel = c => c.src === 'bam' ? tn(c.name) : shortCat(c.name);   // short name, for tiles and lists
   const prodRow = (o, mark) => '<button class="prow" ' + openAttr(o) + '>' + photo(o.img, o.n) +
     '<div class="prow__t"><small>' + esc(catLabel(o.c)) + '</small><b>' + (mark ? mark(pName(o)) : esc(pName(o))) + '</b>' +
-    (isB(o) ? '<span>' + bd(sizesLine(o)) + ' · ' + priceLine(o) + '</span>' : (o.size ? '<span>' + bd(o.size.split(' · ')[0]) + '</span>' : '')) + '</div>' + I.chev + '</button>';
+    (isB(o) ? '<span>' + bd(sizesLine(o)) + ' · ' + priceLine(o) + '</span>' : (o.size ? '<span>' + bd(o.size.split(' · ')[0]) + '</span>' : '')) + '</div>' + (STK && isB(o) ? '<i class="stkr" data-s="' + frontState(o) + '"></i>' : '') + I.chev + '</button>';   // the stock dot: green, orange, red, without opening the product
 
   /* ================= views and tabs ================= */
   const stage = $('#stage');
@@ -1624,7 +1624,7 @@
       if (totals(x.lines, true).priced) x.total = totals(x.lines, true).sum;
       const all = getOrders(); all.unshift(x);
       if (!putOrders(all)) { toast(t('The order could not be saved: the phone is full. Delete some old orders, then try again.'), '', null, 9000); return; }
-      try { stockSold(x); } catch (er) {}
+      try { stockSold(x); putOrders(all); } catch (er) {}   // stockSold notes on each line what it took off
       const was = lines; lines = []; saveLines(); was.forEach(afterChange);
       cust = ROWS ? {} : { delivery: 'pickup' }; saveCust();
       const ov = stacks.orders[0]; if (ov) ov.dirty = true;
@@ -1699,6 +1699,16 @@
     v.onShow = () => { if (v.dirty) draw(); };
     return v;
   }
+  // what the warehouse did with a line of this phone's order (the sheet sends it back): loaded, picked fewer, not found, oversold
+  function lineState(x, i, l) {
+    if (!STK || x.cancelled) return '';
+    const so = ST.orders().find(z => z.id === brandId + '-' + ST.dev() + '-' + x.id), sh = so ? shortOf(so, i) : null;
+    const tag = (c, txt) => '<em class="' + c + '">' + esc(txt) + '</em>';
+    if (so && so.loaded && so.loaded[i] != null) return tag('wk-ok', t('Loaded on the truck'));
+    if (sh) return tag('wk-part', sh.miss ? t('Not found on the rack') : t('Picked {n} of {m}', { n: sh.got, m: l.q }));
+    if (l.over) return tag('wk-part', t('Sold more than the count') + ' (' + nfmt(l.over) + ')');
+    return '';
+  }
   function viewOrder(id) {
     const x = getOrders().find(z => z.id === id);
     if (!x) return null;
@@ -1709,8 +1719,8 @@
       '<div class="card kv2">' + kv.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') +
         '<div class="sum__r sum__r--total"><span>' + esc(t('Total')) + '</span><b>' + (tt.priced ? money(tt.sum) : esc(cnt(tt.items, 'item') + ' · ' + pcs(tt.q))) + '</b></div>' +
         (tt.priced && tt.ask ? '<p class="sum__n">' + esc(t('{n} on request, quoted separately', { n: cnt(tt.ask, 'item') })) + '</p>' : '') + '</div>' +
-      '<div class="lines lines--ro">' + x.lines.map(l => { const o = lineProduct(l);
-        return '<div class="line">' + photo(lineImg(l, o), l.n) + '<div class="line__t"' + (o ? ' ' + openAttr(o) : '') + '><b>' + esc(lineName(l)) + '</b><span class="line__s">' + (lb(l) ? bd([l.c, ts(l.s), 'qty ' + nfmt(l.q)].filter(Boolean).join(' · ')) : lineSub(l, o, true)) + '</span>' +
+      '<div class="lines lines--ro">' + x.lines.map((l, li) => { const o = lineProduct(l);
+        return '<div class="line">' + photo(lineImg(l, o), l.n) + '<div class="line__t"' + (o ? ' ' + openAttr(o) : '') + '><b>' + esc(lineName(l)) + '</b><span class="line__s">' + (lb(l) ? bd([l.c, ts(l.s), 'qty ' + nfmt(l.q)].filter(Boolean).join(' · ')) : lineSub(l, o, true)) + '</span>' + lineState(x, li, l) +
           (lb(l) ? '<span class="line__p">' + (l.p != null ? money(round2(l.p * l.q)) : '<em>' + esc(t('On request')) + '</em>') + '</span>' : '<span class="line__q">× ' + nfmt(l.q) + '</span>') + '</div></div>'; }).join('') + '</div>' +
       '<button class="btn btn--main btn--full btn--big" data-k="pdf">' + I.pdf + esc(t('Order form (PDF)')) + '</button>' +
       '<button class="btn btn--wa btn--full" data-k="wa">' + I.wa + esc(t(BR.wa ? 'Send to the shop on WhatsApp' : 'Send on WhatsApp')) + '</button>' +
@@ -1734,6 +1744,7 @@
         };
         if (lines.length) confirmSheet(t('Replace the cart?'), t('The cart already has {n}. They will be replaced by this order.', { n: cnt(lines.length, 'item') }), t('Replace'), load); else load();
       }
+      else if (k === 'cancel' && canCancel(x) && !freshEnough(x)) toast(t('Connect to the internet first, so the app knows the warehouse has not loaded it.'), '', null, 6000);
       else if (k === 'cancel' && canCancel(x)) confirmSheet(t('Cancel order {no}?', { no: x.no }), t('The customer does not want it. The goods go back into stock for everyone, and the warehouse will not load it.'), t('Cancel order'), () => {
         try { stockUnsold(x); } catch (er) {}
         putOrders(getOrders().map(z => z.id === id ? Object.assign({}, z, { cancelled: Date.now() }) : z)); const ov = stacks.orders[0]; if (ov) ov.dirty = true; pop(); toast(t('Order cancelled'));
@@ -2741,7 +2752,7 @@
       if (xo) { buzz(); ST.place('extra', key, xo.dataset.xoff, false); xo.closest('.wk-xpl').remove(); toast(t('Extra place is free again')); paintStock(); return; }
       if (e.target.closest('[data-save]') && val != null) {
         const a = aboutOf(o, size);
-        if (mode === 'count') ST.count(key, val, a);
+        if (mode === 'count') { ST.count(key, val, a); checked(key); }
         else { const cur = ST.info(key).qty, d = mode === 'add' ? val : -(cur != null ? Math.min(val, cur) : val); if (d) ST.change(key, d, mode === 'add' ? 'found' : 'damaged', a); }   // never below 0
         const q = ST.info(key).qty;
         buzz(); closeSheet(); paintStock();
@@ -2780,8 +2791,12 @@
   /* ---- a sale takes it off for everyone; a deleted order puts it back ---- */
   function stockSold(x) {
     if (!STK) return;
-    x.lines.forEach((l, i) => { const k = lineStockKey(l); if (k && l.q > 0) ST.change(k, -l.q, 'sale', { sec: brandId, item: l.n, size: l.s || '', ref: x.no }, ST.dev() + ':' + x.id + '|' + i); });
-    ST.order({ id: brandId + '-' + ST.dev() + '-' + x.id, no: x.no, sec: brandId, at: x.at, cust: (x.cust && x.cust.name) || '', lines: x.lines.map(l => ({ n: l.n, s: l.s || '', c: l.c || '', q: l.q, k: lineStockKey(l), img: (lineProduct(l) || {}).img || '' })) });
+    // never below 0: take off only what the racks hold; the rest is 'oversold' and the item goes on the Count again list
+    x.lines.forEach((l, i) => { const k = lineStockKey(l); if (!k || !(l.q > 0)) return;
+      const have = ST.info(k).qty, d = have == null ? l.q : Math.min(l.q, have);
+      l.tk = d; if (d < l.q) { l.over = l.q - d; ST.place('check', k, 'over', true); }
+      if (d > 0) ST.change(k, -d, 'sale', { sec: brandId, item: l.n, size: l.s || '', ref: x.no }, ST.dev() + ':' + x.id + '|' + i); });
+    ST.order({ id: brandId + '-' + ST.dev() + '-' + x.id, no: x.no, sec: brandId, at: x.at, cust: (x.cust && x.cust.name) || '', lines: x.lines.map(l => ({ n: l.n, s: l.s || '', c: l.c || '', q: l.q, k: lineStockKey(l), img: (lineProduct(l) || {}).img || '', over: l.over || 0 })) });
   }
   // an order can be cancelled (goods back) while the warehouse has not started loading it
   function canCancel(x) {
@@ -2789,16 +2804,31 @@
     const o = ST.orders().find(z => z.id === brandId + '-' + ST.dev() + '-' + x.id);
     return !o || (o.st !== 'loaded' && o.st !== 'deleted' && !(o.loaded && Object.keys(o.loaded).some(i => /^\d+$/.test(i) ? o.loaded[i] != null : !!(o.loaded[i] && o.loaded[i].got > 0))));
   }
+  // cancelling needs the sheet's latest word on the order (the warehouse may have loaded it meanwhile); no sheet set up: this phone decides
+  function freshEnough(x) {
+    const s = ST.status(); if (!s.url) return true;
+    if (!ST.orders().find(z => z.id === brandId + '-' + ST.dev() + '-' + x.id) && s.waiting) return true;   // not sent yet: the warehouse never saw it
+    return !!s.lastOk && Date.now() - s.lastOk < 10 * 60 * 1000;
+  }
   function stockUnsold(x) {
     if (!STK) return;
-    x.lines.forEach((l, i) => { const k = lineStockKey(l); if (k && l.q > 0) ST.change(k, l.q, 'unsale', { sec: brandId, item: l.n, size: l.s || '', ref: x.no }, ST.dev() + ':' + x.id + '|' + i + '|back'); });
+    x.lines.forEach((l, i) => { const k = lineStockKey(l), back = l.tk != null ? l.tk : l.q; if (k && back > 0) ST.change(k, back, 'unsale', { sec: brandId, item: l.n, size: l.s || '', ref: x.no }, ST.dev() + ':' + x.id + '|' + i + '|back'); });
     ST.order({ id: brandId + '-' + ST.dev() + '-' + x.id, no: x.no, sec: brandId, st: 'deleted', lines: [] });
   }
   // a salesman adding more than the racks hold hears about it (the order still goes: the count may be old)
-  function stockWarn(o, j, q) {
+  // stock guard: crossing what the racks hold asks once: take what there is, order anyway, or leave it
+  function stockWarn(o, j, q, prev) {
     if (!STK || ROLE === 'warehouse') return;
     const i = ST.info(rowKeyOf(o, j));
-    if (i.qty != null && q > i.qty) toast(i.qty > 0 ? t('Only {n} in stock', { n: nfmt(i.qty) }) + (i.coming ? ' · ' + t('{n} coming', { n: nfmt(i.coming) }) : '') : t('Out of stock') + (i.coming ? ' · ' + t('{n} coming', { n: nfmt(i.coming) }) : ''), '', null, 3600);
+    if (i.qty == null || q <= i.qty || (prev || 0) > i.qty) return;
+    const msg = (i.qty > 0 ? t('Only {n} in stock', { n: nfmt(i.qty) }) : t('Out of stock')) + (i.coming ? ' · ' + t('{n} coming', { n: nfmt(i.coming) }) : '');
+    const b = h('<div><h3>' + esc(msg) + '</h3><p class="sub">' + esc(t('You asked for {n}.', { n: nfmt(q) })) + '</p><div class="prow2">' +
+      (i.qty > 0 ? '<button class="btn btn--main" data-take>' + esc(t('Add {n}', { n: nfmt(i.qty) })) + '</button>' : '<button class="btn btn--ghost" data-take>' + esc(t('Remove')) + '</button>') +
+      '<button class="btn btn--ghost" data-anyway>' + esc(t('Order anyway')) + '</button></div></div>');
+    $('[data-take]', b).onclick = () => { closeSheet(); setRowQty(o, j, i.qty); };
+    $('[data-anyway]', b).onclick = () => closeSheet();
+    if ($('#sheet').classList.contains('is-open')) { toast(msg, '', null, 3600); return; }   // another sheet (voice, a picker) is open: just say it
+    openSheet(b);
   }
 
   /* ================= STOCK tab (warehouse and owner) ================= */
@@ -2822,12 +2852,13 @@
     return '<button class="wk-tile ' + (cls || '') + '" ' + go + '><span class="wk-tile__i">' + icon + '</span><span class="wk-tile__t"><b>' + esc(label) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (n ? '<i class="wk-badge" data-whn="' + n + '" hidden></i>' : '') + '</button>';
   }
   const shortOf = (o, i) => { const s = o && o.loaded && o.loaded['s' + i]; return s && typeof s === 'object' && !(o.loaded[i] != null) ? s : null; };   // the picker found fewer: {got, miss}
+  const checked = key => { if (ST.places().check[key]) ST.place('check', key, 'ok', false); };   // counted again: off the Count again list
   const whOrders = () => ST.orders().filter(o => !o.sec || o.sec === 'bam');   // only Building Materials orders are loaded from this warehouse
   const racksHere = () => !!(window.BAM_PLACES && window.BAM_PLACES.spots && brandId === 'bam');
   function viewWh() {
     const el = h('<section class="wk">' +
       '<div class="wk-top"><div class="wk-hi"><small>' + esc(t('Hello')) + '</small><b>' + esc(ME.name) + '</b><span class="wk-role">' + esc(t(ROLE_NAME[ROLE])) + '</span></div><button class="ib ib--soft" data-go="settings" aria-label="' + esc(t('Settings')) + '">' + I.gear + '</button></div>' +
-      '<div class="wk-net" data-net></div>' + secBar() + '<div class="wk-sum" data-sum></div>' +
+      '<div class="wk-net" data-net></div>' + '<div class="wk-sum" data-sum></div>' +
       '<div class="wk-grid">' +
         (racksHere() ? tile('data-go="whrack"', I.count, t('Count stock'), t('Rack by rack, with photos'), '', 'wk-tile--count') : tile('data-whgo="count"', I.count, t('Count stock'), t('Tap a product, then Count'), '', 'wk-tile--count')) +
         tile('data-go="whin"', I.truck, t('Goods arrived'), t('From supplier LPOs'), 'in', 'wk-tile--in') +
@@ -2835,6 +2866,7 @@
         tile('data-go="whlow"', I.warn, t('Low and out of stock'), t('What to order'), '', 'wk-tile--low') +
         tile('data-go="search"', I.search, t('Find an item'), t('Search or say it'), '', 'wk-tile--find') +
         (has3D() ? tile('data-3d', I.cube, t('Warehouse map'), t('See where things go in 3D'), '', 'wk-tile--3d') : '') +
+        (CAN_COUNT && Object.keys(ST.places().check).length ? tile('data-go="whlow/ck"', I.warn, t('Count again'), t('{n} items: not found or sold out', { n: Object.keys(ST.places().check).length }), '', 'wk-tile--low') : '') +
         (racksHere() ? tile('data-go="whlow/na"', I.pin, t('Not counted yet'), t('Every item still to count'), '', 'wk-tile--rack') : '') +
         tile('data-go="whlog"', I.clock, t('My last changes'), '', '', 'wk-tile--log') +
         (ROLE === 'owner' ? tile('data-go="whppl"', I.user, t('People and PINs'), t('Who can open the app'), '', 'wk-tile--ppl') + tile('data-go="whlink"', I.sync, t('Stock list link'), t('The office Google Sheet'), '', 'wk-tile--link') : '') +
@@ -2990,15 +3022,16 @@
 
   /* ---- Low and out of stock, in this section ---- */
   function viewWhLow(start) {
-    const el = h('<section class="wk">' + bar(t('Low and out of stock')) + secBar() + '<div class="view__pad"><div class="segs" data-f><button class="seg is-on" data-lf="out">' + esc(t('Out of stock')) + '</button><button class="seg" data-lf="low">' + esc(t('Few left')) + '</button><button class="seg" data-lf="na">' + esc(t('Not counted')) + '</button></div><div data-list></div></div></section>');
+    const el = h('<section class="wk">' + bar(t('Low and out of stock')) + '<div class="view__pad"><div class="segs" data-f><button class="seg is-on" data-lf="out">' + esc(t('Out of stock')) + '</button><button class="seg" data-lf="low">' + esc(t('Few left')) + '</button><button class="seg" data-lf="na">' + esc(t('Not counted')) + '</button><button class="seg" data-lf="ck">' + esc(t('Count again')) + '</button></div><div data-list></div></div></section>');
     const list = $('[data-list]', el);
-    let f = /^(out|low|na)$/.test(start || '') ? start : 'out';
+    let f = /^(out|low|na|ck)$/.test(start || '') ? start : 'out';
     $$('[data-lf]', el).forEach(x => x.classList.toggle('is-on', x.dataset.lf === f));
     function draw() {
       const out = [];
-      keyIndex().forEach((m, key) => { const s = stkState(ST.info(key)).s; if (s === f) out.push({ key, m }); });
+      const ck = ST.places().check;   // Count again: not found on the rack when picking, or sold more than the count said
+      keyIndex().forEach((m, key) => { if (f === 'ck' ? ck[key] : stkState(ST.info(key)).s === f) out.push({ key, m, why: ck[key] }); });
       const shown = out.slice(0, 150);
-      list.innerHTML = '<p class="hint">' + esc(cnt(out.length, 'size')) + '</p>' + (shown.length ? '<div class="wk-lows">' + shown.map(x => '<button class="wk-low" data-lowk="' + esc(x.key) + '">' + photo(x.m.o.img, x.m.o.n) + '<span><b dir="auto">' + esc(pName(x.m.o)) + '</b>' + (x.m.size ? '<span class="wk-size">' + bd(ts(x.m.size)) + '</span>' : '') + placeChip(x.key) + '</span>' + stkTag(x.key) + '</button>').join('') + '</div>' : '<div class="empty">' + I.check + '<b>' + esc(t('Nothing here')) + '</b></div>');
+      list.innerHTML = '<p class="hint">' + esc(cnt(out.length, 'size')) + '</p>' + (shown.length ? '<div class="wk-lows">' + shown.map(x => '<button class="wk-low" data-lowk="' + esc(x.key) + '">' + photo(x.m.o.img, x.m.o.n) + '<span><b dir="auto">' + esc(pName(x.m.o)) + '</b>' + (x.m.size ? '<span class="wk-size">' + bd(ts(x.m.size)) + '</span>' : '') + placeChip(x.key) + (x.why ? '<em class="wk-part">' + esc(x.why === 'miss' ? t('Not found on the rack') : t('Sold more than the count')) + '</em>' : '') + '</span>' + stkTag(x.key) + '</button>').join('') + '</div>' : '<div class="empty">' + I.check + '<b>' + esc(t('Nothing here')) + '</b></div>');
       wirePhotos(list);
     }
     el.addEventListener('click', e => {
@@ -3025,7 +3058,7 @@
     return by;
   }
   function viewWhRack(id) {
-    const el = h('<section class="wk">' + bar(id ? rackName(id.split('-')[0], id.split('-').slice(1).join('-')) : t('Racks')) + (id ? '' : secBar()) + '<div class="view__pad" data-list></div></section>');
+    const el = h('<section class="wk">' + bar(id ? rackName(id.split('-')[0], id.split('-').slice(1).join('-')) : t('Racks')) + '<div class="view__pad" data-list></div></section>');
     const list = $('[data-list]', el);
     function draw() {
       const by = rackIndex(), keys = Object.keys(by);
@@ -3176,7 +3209,7 @@
         else { ST.load(o.id, i, false, { got: got }); toast(t('Picked {n} of {m}', { n: got, m: want }) + ': ' + tn(o.lines[i].n)); }   // found fewer: the line stays open, the rest is not picked
       } } }
       else if (m.t === 'missing') { const o = ST.orders().find(x => x.id === m.id), i = o ? (o.lines || []).findIndex((x, j) => String(x.k || '').replace(/^bam:/, '') === m.key && !(o.loaded && o.loaded[j] != null)) : -1;
-        if (i > -1) ST.load(o.id, i, false, { got: 0, miss: true });   // the line stays open and says so, on every phone
+        if (i > -1) { ST.load(o.id, i, false, { got: 0, miss: true }); ST.place('check', 'bam:' + m.key, 'miss', true); }   // the line stays open and says so; the item goes on Count again
         toast(t('Not found on the rack: tell the owner'), '', null, 4000); }
       else if (m.t === 'done') toast(t('Order picked'));
       else if (m.t === 'orders') chooseOrder();
@@ -3191,7 +3224,7 @@
       else if (m.t === 'moved' && m.key && m.s) { ST.place('move', wb(m.key), String(m.s), true); paintStock(); toast(t('New place saved')); }
       else if (m.t === 'count' && m.key && m.qty != null && isFinite(+m.qty)) {
         const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return;
-        ST.count(k, Math.max(0, Math.round(+m.qty)), aboutOf(mm.o, mm.size)); paintStock(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
+        ST.count(k, Math.max(0, Math.round(+m.qty)), aboutOf(mm.o, mm.size)); checked(k); paintStock(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
       }
       else if (m.t === 'arrivals') { const ls = toPut(); if (!ls.length) { toast(t('Nothing on the way')); return; } ls.forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }
       else if (m.t === 'placed' && m.id) {

@@ -171,7 +171,7 @@ function syncLocked_(me, req) {
     stock: changed_('Stock', since).map(function (r) { var C = COL.Stock; return { k: r[C.key - 1], q: num_(r[C.qty - 1]), c: r[C.counted_at - 1] !== '' }; }),
     incoming: changed_('Incoming', since).map(function (r) { var C = COL.Incoming; return { id: r[C.line_id - 1], lpo: r[C.lpo - 1], sup: r[C.supplier - 1], sec: r[C.section - 1], k: r[C.key - 1], text: r[C.item_text - 1], exp: num_(r[C.expected - 1]), got: num_(r[C.received - 1]), st: r[C.status - 1], at: time_(r[C.created - 1]) }; }),
     places: changed_('Places', since).map(function (r) { var C = COL.Places; return { pk: r[C.kind - 1], k: r[C.key - 1], s: r[C.spot - 1], on: r[C.on - 1] !== 'no' }; }),
-    orders: me.role === 'salesman' ? [] : changed_('Orders', req.osince != null ? +req.osince || 0 : since).map(function (r) { var C = COL.Orders; return { id: r[C.id - 1], no: r[C.no - 1], sec: r[C.section - 1], by: r[C.salesman - 1], cust: r[C.customer - 1], lines: parse_(r[C.lines - 1]), st: r[C.status - 1], loaded: parse_(r[C.loaded - 1]) || {}, at: time_(r[C.created - 1]) }; })
+    orders: changed_('Orders', req.osince != null ? +req.osince || 0 : since).filter(function (r) { return me.role !== 'salesman' || String(r[COL.Orders.salesman - 1]) === me.name; }).map(function (r) { var C = COL.Orders; return { id: r[C.id - 1], no: r[C.no - 1], sec: r[C.section - 1], by: r[C.salesman - 1], cust: r[C.customer - 1], lines: parse_(r[C.lines - 1]), st: r[C.status - 1], loaded: parse_(r[C.loaded - 1]) || {}, at: time_(r[C.created - 1]) }; })
   };
 }
 
@@ -235,11 +235,12 @@ function applyOp_(me, o, rev) {
     return true;
   }
   if (o.kind === 'place') {   // {pk: extra | full | move | fits, key, s, on}; fits: s is the most that fitted at the item's home place
-    if (me.role === 'salesman') throw new Error('not allowed');
-    var pk = String(o.pk || ''), pkey = pk === 'full' ? '' : String(o.key || ''), spot = String(o.s || '');
-    if (['extra', 'full', 'move', 'fits'].indexOf(pk) < 0 || !spot || (pk !== 'full' && !pkey) || (pk === 'fits' && !(+spot >= 0))) throw new Error('bad place');
+    var pk = String(o.pk || '');
+    if (me.role === 'salesman' && !(pk === 'check' && o.s === 'over' && o.on !== false)) throw new Error('not allowed');   // a salesman may only flag an oversold item
+    var pkey = pk === 'full' ? '' : String(o.key || ''), spot = String(o.s || '');
+    if (['extra', 'full', 'move', 'fits', 'check'].indexOf(pk) < 0 || !spot || (pk !== 'full' && !pkey) || (pk === 'fits' && !(+spot >= 0))) throw new Error('bad place');
     var P = COL.Places, psh = sheet_('Places'), prow = 0, pr = rows_('Places');
-    for (var q = 0; q < pr.length; q++) if (pr[q][P.kind - 1] === pk && String(pr[q][P.key - 1]) === pkey && (pk === 'move' || pk === 'fits' || String(pr[q][P.spot - 1]) === spot)) { prow = q + 2; break; }
+    for (var q = 0; q < pr.length; q++) if (pr[q][P.kind - 1] === pk && String(pr[q][P.key - 1]) === pkey && (pk === 'move' || pk === 'fits' || pk === 'check' || String(pr[q][P.spot - 1]) === spot)) { prow = q + 2; break; }
     var pv = [pk, pkey, spot, o.on === false ? 'no' : 'yes', me.name, new Date(), rev];
     if (prow) psh.getRange(prow, 1, 1, pv.length).setValues([pv]); else psh.appendRow(pv);
     log_(t, me.name, 'place', pkey, '', '', pk, spot + (o.on === false ? ' off' : ''), o.id);

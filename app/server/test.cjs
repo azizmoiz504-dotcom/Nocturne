@@ -170,11 +170,17 @@ if (require.main === module) (async () => {
   // orders to load
   b.S.order({ id: 'o1', no: 'BAM-20261224-001', sec: 'bam', cust: 'Test customer', lines: [{ n: 'Bar', s: '', q: 5 }, { n: 'Bar', s: '5"', q: 2 }] });
   await b.S.sync(); await a.S.sync();
-  ok(a.S.orders().length === 1 && b.S.orders().length === 0, 'the warehouse sees the order to load; salesmen are not sent everyone\'s orders');
+  ok(a.S.orders().length === 1 && b.S.orders().length === 1, 'the warehouse sees the order to load; the salesman gets his own order back');
   a.S.load('o1', 0, false, { got: 1 }); await a.S.sync(); await a.S.sync();
   ok(a.S.orders()[0].st !== 'loaded' && a.S.orders()[0].loaded.s0 && a.S.orders()[0].loaded.s0.got === 1 && /"s0":\{"got":1/.test(String(srv.sheets.Orders.rows[1][7])), 'a short pick is kept on the sheet and the line stays open');
   a.S.load('o1', 0, true); a.S.load('o1', 1, true); await a.S.sync(); await a.S.sync();
   ok(!a.S.orders()[0].loaded.s0, 'loading the line clears its short mark');
+  await b.S.sync();
+  ok(b.S.orders()[0].loaded[0] != null, 'the salesman sees his lines loaded');
+  b.S.place('check', 'bam:x1', 'over', true); b.S.place('check', 'bam:x2', 'miss', true); await b.S.sync(); await a.S.sync();
+  ok(a.S.places().check['bam:x1'] === 'over' && !a.S.places().check['bam:x2'], 'a salesman can flag an oversold item, nothing else');
+  a.S.place('check', 'bam:x1', 'ok', false); await a.S.sync(); await b.S.sync();
+  ok(!b.S.places().check['bam:x1'], 'counting again takes it off the list for everyone');
   ok(a.S.orders()[0].st === 'loaded', 'both lines ticked: loaded');
 
   // people: only the owner adds them
@@ -220,13 +226,13 @@ if (require.main === module) (async () => {
     await w1.S.sync(); await w2.S.sync();
     const p2 = w2.S.places();
     ok(p2.extra['bam:K-2'] && p2.extra['bam:K-2'][0] === 'U-E01-2-M' && p2.full[0] === 'G-C01-1-L' && p2.moves['bam:K-9'] === 'G-A02-1-L', 'another phone gets the extra place, the full shelf and the move');
-    ok(srv.sheets.Places.rows.length === 4, 'the Places sheet has the three rows');
+    ok(srv.sheets.Places.rows.filter(r => r[0] !== 'check').length === 4, 'the Places sheet has the three rows');
     w2.S.place('extra', 'bam:K-2', 'U-E01-2-M', false); await w2.S.sync(); await w1.S.sync();
-    ok(!w1.S.places().extra['bam:K-2'] && srv.sheets.Places.rows.length === 4, 'emptying the extra place reaches the first phone (same row, not a new one)');
+    ok(!w1.S.places().extra['bam:K-2'] && srv.sheets.Places.rows.filter(r => r[0] !== 'check').length === 4, 'emptying the extra place reaches the first phone (same row, not a new one)');
     w1.S.place('fits', 'bam:K-2', '40', true); w1.S.place('fits', 'bam:K-2', '35', true); await w1.S.sync(); await w2.S.sync();
-    ok(w2.S.places().fits['bam:K-2'] === 35 && srv.sheets.Places.rows.length === 5, 'how many fitted at home reaches the other phone (one row per item)');
+    ok(w2.S.places().fits['bam:K-2'] === 35 && srv.sheets.Places.rows.filter(r => r[0] !== 'check').length === 5, 'how many fitted at home reaches the other phone (one row per item)');
     sm.S.place('full', '', 'G-B01-1-L', true); await sm.S.sync();
-    ok(srv.sheets.Places.rows.length === 5, 'a salesman cannot change places');
+    ok(srv.sheets.Places.rows.filter(r => r[0] !== 'check').length === 5, 'a salesman cannot change places');
   }
 
   // the log keeps every change

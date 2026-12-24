@@ -1439,6 +1439,7 @@ html.role-warehouse .stk,html.role-owner .stk{cursor:pointer}
 html[dir=rtl] .stkf{left:auto;right:8px}
 .stkf i{width:8px;height:8px;border-radius:50%;background:var(--na)}
 .stkf[data-s=na]{display:none}
+.stkr{flex:none;width:12px;height:12px;border-radius:50%;background:var(--na)}.stkr[data-s=na]{display:none}.stkr[data-s=ok]{background:var(--ok)}.stkr[data-s=low]{background:var(--low)}.stkr[data-s=out]{background:var(--out)}
 .stkf[data-s=ok] i{background:var(--ok)} .stkf[data-s=low] i{background:var(--low)} .stkf[data-s=out] i{background:var(--out)}
 
 /* the warehouse: a Count button on every size, no prices */
@@ -1691,5 +1692,7 @@ html.role-warehouse .vfab{display:none!important}
 .wk-walk.is-up b{background:#7a3fb0}
 .wk-up{display:inline-block;margin-inline-end:6px;color:#7a3fb0;font-style:normal;font-size:20px;font-weight:900;line-height:1}
 .wk-heavy,.wk-part{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:8px;font-style:normal;font-size:12px;font-weight:800}
+.wk-ok{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:8px;font-style:normal;font-size:12px;font-weight:800;background:#dff3e4;color:#14692e}
+.line__t .wk-part,.line__t .wk-ok{display:table;margin-inline-start:0}
 .wk-heavy{background:#fdecc8;color:#8a4b00}
 .wk-part{background:#fde2e2;color:#a01818;margin-inline-start:4px}
