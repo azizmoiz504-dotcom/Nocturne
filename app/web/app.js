@@ -757,7 +757,7 @@
     const r = o.r[j], q = qtyOf(o, j);
     if (ROLE === 'warehouse') return '<div class="row row--wh" data-row="' + o.id + '|' + j + '"><div class="row__l"><b>' + bd(ts(r[1]) || r[0]) + '</b>' + (r[1] && r[0] ? '<small>' + bd(r[0]) + '</small>' : '') + stkTag(rowKeyOf(o, j)) + placeChip(rowKeyOf(o, j)) + '</div>' +
       '<div class="row__r"><button class="rcount" data-count="' + o.id + '|' + j + '">' + I.count + '<span>' + esc(t('Count')) + '</span></button></div></div>';
-    return '<div class="row' + (q ? ' is-in' : '') + '" data-row="' + o.id + '|' + j + '"><div class="row__l"><b>' + bd(ts(r[1]) || r[0]) + '</b>' + (r[1] && r[0] ? '<small>' + bd(r[0]) + '</small>' : '') + (STK ? stkTag(rowKeyOf(o, j)) + placeChip(rowKeyOf(o, j)) : '') + '</div>' +
+    return '<div class="row' + (q ? ' is-in' : '') + '" data-row="' + o.id + '|' + j + '"><div class="row__l"><b>' + bd(ts(r[1]) || r[0]) + '</b>' + (r[1] && r[0] ? '<small>' + bd(r[0]) + '</small>' : '') + (STK ? stkTag(rowKeyOf(o, j)) + placeChip(rowKeyOf(o, j)) + wantBtn(rowKeyOf(o, j)) : '') + '</div>' +
       '<div class="row__r"><span class="row__p">' + (r[2] != null ? money(r[2]) : '<em>' + esc(t('On request')) + '</em>') + '</span>' +
       (q ? stepper(q) : '<span class="raddw"><input class="rqty" inputmode="numeric" pattern="[0-9]*" placeholder="' + esc(t('Qty')) + '" aria-label="' + esc(t('Quantity')) + '"><button class="radd" data-radd>+ ' + esc(t('Add')) + '</button></span>') + '</div></div>';
   }
@@ -805,6 +805,7 @@
   document.addEventListener('click', e => {
     const row = e.target.closest('[data-row]'); if (!row) return;
     const [id, j] = row.dataset.row.split('|'), o = byId.get(id); if (!o) return;
+    if (e.target.closest('[data-want]')) { e.stopPropagation(); const [id2, j2] = e.target.closest('[data-row]').dataset.row.split('|'), o2 = byId.get(id2); if (o2) wantSheet(o2, +j2); return; }
     if (e.target.closest('[data-radd]')) { e.stopPropagation(); const qi = $('.rqty', row), want = qi ? qtyIn(qi.value) : null; setRowQty(o, +j, want && want > 0 ? Math.min(99999, want) : 1); flyToCart($('.ph img.is-in', row.closest('[data-item]') || document.body)); toast(t('Added to the cart'), t('Open cart'), () => switchTab('cart')); return; }
     const st = e.target.closest('[data-st]'); if (st) { e.stopPropagation(); buzz(); setRowQty(o, +j, qtyOf(o, +j) + +st.dataset.st); }
   });
@@ -901,6 +902,7 @@
     else if (STK && kind === 'whlow') v = viewWhLow(a);
     else if (STK && kind === 'whrack') v = viewWhRack(a ? decodeURIComponent(a) : '');
     else if (STK && kind === 'whlog') v = viewWhLog();
+    else if (STK && kind === 'whday' && ROLE === 'owner') v = viewWhDay();
     else if (STK && kind === 'whppl' && ROLE === 'owner') v = viewWhPeople();
     else if (STK && kind === 'whlink' && ROLE === 'owner') v = viewWhLink();
     if (!v && STK && kind === 'wh') v = viewHome();
@@ -1578,8 +1580,8 @@
         (!lines.length ? '<div class="empty">' + I.cartBig.replace('<svg', '<svg width="60" height="60"') + '<b>' + esc(t('Your cart is empty')) + '</b><br><button class="btn btn--main" data-tab="home">' + esc(t('Browse products')) + '</button></div></div>' :
         '<div class="card sum">' + sumRows(tt) + '</div>' +
         (ROWS ? '<div id="book">' + book() + '</div>' +
-          field('name', t('Customer name'), t('Full name'), 'text', true) + balNote(cust.name) + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('note', t('Note (optional)'), t('Delivery address, site name, anything else'), 'area')
-          : field('name', t('Customer (company or workshop)'), '', 'text', true) + balNote(cust.name) + field('phone', t('Phone / WhatsApp'), '05X XXX XXXX', 'tel', true) + field('site', t('Location or site (optional)'), '', 'text') +
+          field('name', t('Customer name'), t('Full name'), 'text', true) + balNote(cust.name) + lastNote(cust.name) + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('note', t('Note (optional)'), t('Delivery address, site name, anything else'), 'area')
+          : field('name', t('Customer (company or workshop)'), '', 'text', true) + balNote(cust.name) + lastNote(cust.name) + field('phone', t('Phone / WhatsApp'), '05X XXX XXXX', 'tel', true) + field('site', t('Location or site (optional)'), '', 'text') +
             '<p class="flab">' + esc(t('Delivery')) + '</p><div class="segs">' + seg('delivery', 'pickup', 'Collect from shop') + seg('delivery', 'deliver', 'Deliver') + '</div>' +
             (cust.delivery === 'deliver' && BR.deliveryNote ? '<p class="note">' + esc(t('Delivery anywhere in the UAE is for orders from AED 5,000. The shop confirms it with the price.')) + '</p>' : '') +
             '<p class="flab">' + esc(t('Payment (optional)')) + '</p><div class="segs segs--wrap">' + PAY.map(p => seg('pay', p, p)).join('') + '</div>' +
@@ -1590,11 +1592,12 @@
     }
     const redrawBook = () => { const b = $('#book', el); if (!b) return; const y = $('.book__list', b) ? $('.book__list', b).scrollTop : 0; b.innerHTML = book(); const l = $('.book__list', b); if (l) l.scrollTop = y; };
     el.addEventListener('input', e => {
-      const f = e.target.closest('[data-c]'); if (f) { cust[f.dataset.c] = f.value; f.classList.remove('is-bad'); saveCust(); return; }
+      const f = e.target.closest('[data-c]'); if (f) { cust[f.dataset.c] = f.value; f.classList.remove('is-bad'); saveCust(); if (f.dataset.c === 'name') { const ln = $('[data-last]', el); if (ln) ln.outerHTML = lastNote(cust.name); } return; }
       if (e.target.matches('[data-bq]')) { bq = e.target.value; const b = $('#book', el); const list = h(book()); $('.book__list', b).replaceWith($('.book__list', list)); }
     });
     el.addEventListener('click', e => {
       const tg = e.target;
+      const rl = tg.closest('[data-replast]'); if (rl) { const x = getOrders().find(z => z.id === rl.dataset.replast); if (x) { buzz(); const go = () => { lines = x.lines.filter(l => lineProduct(l)).map(l => { const z = Object.assign({}, l); if (lb(l)) z.p = linePrice(l); return z; }); saveLines(); lines.forEach(afterChange); const cv = stacks.cart[0]; if (cv) cv.dirty = true; draw(); toast(t('Order copied into the cart')); }; if (lines.length) confirmSheet(t('Replace the cart?'), t('The cart already has {n}. They will be replaced by this order.', { n: cnt(lines.length, 'item') }), t('Replace'), go); else go(); } return; }
       const o = tg.closest('[data-opt]');
       if (o) { const k = o.dataset.opt; cust[k] = cust[k] === o.dataset.val && k === 'pay' ? '' : o.dataset.val; saveCust(); buzz(); const y = el.scrollTop; draw(); el.scrollTop = y; return; }
       if (tg.closest('[data-book]')) { bookOpen = !bookOpen; redrawBook(); return; }
@@ -2068,6 +2071,18 @@
     openSheet(body); sheetBack = paysSheet;
   }
 
+  // the last order for this customer on this phone: when, what it held, one tap to repeat it; and what each cart line cost last time
+  function lastOrderOf(name) {
+    const n = String(name || '').trim().toLowerCase(); if (n.length < 2) return null;
+    return getOrders().find(x => !x.cancelled && String((x.cust && x.cust.name) || '').trim().toLowerCase() === n) || null;
+  }
+  function lastNote(name) {
+    const x = lastOrderOf(name); if (!x) return '<div data-last></div>';
+    const day = new Date(x.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    const same = lines.map(l => { const p = x.lines.find(z => lineKey(z) === lineKey(l)); return p ? { l, p } : null; }).filter(Boolean);
+    return '<div data-last class="lastn"><p>' + I.clock + '<span><b>' + esc(t('Last order {d}', { d: day })) + '</b> · ' + esc(cnt(x.lines.length, 'item')) + '</span><button class="btn btn--ghost" data-replast="' + x.id + '">' + esc(t('Repeat it')) + '</button></p>' +
+      same.slice(0, 6).map(z => '<small dir="auto">' + esc(lineName(z.l)) + (z.l.s ? ' ' + bd(ts(z.l.s)) : '') + ': ' + esc(t('last time {q} pcs', { q: nfmt(z.p.q) })) + (z.p.p != null ? ' @ ' + money(z.p.p) : '') + (z.p.p != null && z.l.p != null && z.l.p < z.p.p ? ' · <b class="lastn__lo">' + esc(t('cheaper now')) + '</b>' : '') + '</small>').join('') + '</div>';
+  }
   function balNote(name) {
     const b = balOf(name);
     if (!b) return '';
@@ -2643,9 +2658,9 @@
     return { s: 'ok', txt: t('Live stock') };
   }
   function whCounts() {
-    const inc = ST.incoming().filter(l => l.st !== 'arrived' && !l.wait).length;
-    const ld = whOrders().filter(o => o.st !== 'loaded').length;
-    return { in: inc, load: ld };
+    const inc = ST.incoming().filter(l => l.st !== 'arrived' && !l.wait && (!l.sec || l.sec === 'bam')).length;
+    const ld = whOrders().filter(o => o.st !== 'loaded' && o.st !== 'deleted').length;
+    return { in: inc, load: ld, ck: Object.keys(ST.places().check).length };
   }
 
   // the phone reads a line out (the warehouse may not read well)
@@ -2699,6 +2714,16 @@
   }, true);
 
   /* ---- a big number pad (counts and deliveries) ---- */
+  // a lost sale: none on the racks, the customer wanted some. One tap and a number; the owner sees it in Today
+  const wantBtn = key => { const i = STK && key && ROLE !== 'warehouse' ? ST.info(key) : null; return i && i.qty === 0 ? '<button class="wantb" data-want>' + esc(t('Customer wanted it')) + '</button>' : ''; };
+  function wantSheet(o, j) {
+    const key = rowKeyOf(o, j), size = o.r[j][1] || o.r[j][0] || ''; let val = null;
+    const b = h('<div><h3>' + esc(t('Customer wanted it')) + '</h3><p class="sub" dir="auto">' + esc(pName(o)) + (size ? ' · ' + bd(ts(size)) : '') + '</p><p class="wk-ask">' + esc(t('How many did the customer want?')) + '</p><div data-padbox>' + padHTML('') + '</div>' +
+      '<button class="btn btn--main btn--full" data-ok disabled>' + esc(t('Save the lost sale')) + '</button></div>');
+    wirePad($('[data-padbox]', b), null, v => { val = v; $('[data-ok]', b).disabled = !(val > 0); });
+    $('[data-ok]', b).onclick = () => { if (!(val > 0)) return; ST.want(key, val, aboutOf(o, size)); buzz(); closeSheet(); toast(t('Saved. The owner will see it.')); };
+    openSheet(b);
+  }
   function padHTML(v) {
     return '<div class="wk-num" data-padv>' + (v === '' || v == null ? '<span class="wk-num__ph">0</span>' : esc(nfmt(+v))) + '</div>' +
       '<div class="wk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button data-pad="' + n + '">' + n + '</button>').join('') +
@@ -2735,7 +2760,9 @@
         '<button data-m="take">' + I.minus + '<span>' + esc(t('Take off')) + '</span></button></div>' +
       '<p class="wk-ask" data-ask></p>' +
       '<div data-padbox>' + padHTML('') + '</div>' +
-      '<button class="btn btn--main btn--full wk-save" data-save disabled>' + I.check + '<span data-savet></span></button></div>');
+      '<button class="btn btn--main btn--full wk-save" data-save disabled>' + I.check + '<span data-savet></span></button>' +
+      (opts.skip || opts.back ? '<div class="prow2 wk-walkb">' + (opts.back ? '<button class="btn btn--ghost" data-back1>' + esc(t('Back to the last one')) + '</button>' : '') + (opts.skip ? '<button class="btn btn--ghost" data-skip>' + esc(t('Skip')) + '</button>' : '') + '</div>' : '') + '</div>');
+    if (opts.step) body.insertBefore(h('<p class="wk-step">' + esc(opts.step) + '</p>'), body.firstChild);
     const ask = $('[data-ask]', body), save = $('[data-save]', body), savet = $('[data-savet]', body);
     function paint() {
       $$('[data-m]', body).forEach(b => b.classList.toggle('is-on', b.dataset.m === mode));
@@ -2748,6 +2775,8 @@
     body.addEventListener('click', e => {
       const m = e.target.closest('[data-m]'); if (m) { mode = m.dataset.m; pad.set(null); buzz(); paint(); return; }
       if (e.target.closest('[data-say]')) { sayStock(name, size, key); return; }
+      if (e.target.closest('[data-skip]') && opts.skip) { buzz(); closeSheet(); setTimeout(opts.skip, 300); return; }
+      if (e.target.closest('[data-back1]') && opts.back) { buzz(); closeSheet(); setTimeout(opts.back, 300); return; }
       if (e.target.closest('[data-3d]') && has3D()) { closeSheet(); open3D({ key }); return; }
       const xo = e.target.closest('[data-xoff]');
       if (xo) { buzz(); ST.place('extra', key, xo.dataset.xoff, false); xo.closest('.wk-xpl').remove(); toast(t('Extra place is free again')); paintStock(); return; }
@@ -2862,16 +2891,19 @@
     const el = h('<section class="wk">' +
       '<div class="wk-top"><div class="wk-hi"><small>' + esc(t('Hello')) + '</small><b>' + esc(ME.name) + '</b><span class="wk-role">' + esc(t(ROLE_NAME[ROLE])) + '</span></div><button class="ib ib--soft" data-go="settings" aria-label="' + esc(t('Settings')) + '">' + I.gear + '</button></div>' +
       '<div class="wk-net" data-net></div>' + '<div class="wk-sum" data-sum></div>' +
-      '<div class="wk-grid">' +
-        (racksHere() ? tile('data-go="whrack"', I.count, t('Count stock'), t('Rack by rack, with photos'), '', 'wk-tile--count') : tile('data-whgo="count"', I.count, t('Count stock'), t('Tap a product, then Count'), '', 'wk-tile--count')) +
-        tile('data-go="whin"', I.truck, t('Goods arrived'), t('From supplier LPOs'), 'in', 'wk-tile--in') +
-        tile('data-go="whld"', I.load, t('Load orders'), t('Orders to put on the truck'), 'load', 'wk-tile--load') +
+      // the 4 jobs first, big, with a red number where work is waiting; the name is read out as the screen opens
+      '<div class="wk-grid wk-grid--big">' +
+        (racksHere() ? tile('data-go="whrack"', I.count, t('Count stock'), t('Rack by rack, with photos'), 'ck', 'wk-tile--count wk-tile--big') : tile('data-whgo="count"', I.count, t('Count stock'), t('Tap a product, then Count'), 'ck', 'wk-tile--count wk-tile--big')) +
+        tile('data-go="whin"', I.truck, t('Goods arrived'), t('From supplier LPOs'), 'in', 'wk-tile--in wk-tile--big') +
+        tile('data-go="whld"', I.load, t('Load orders'), t('Orders to put on the truck'), 'load', 'wk-tile--load wk-tile--big') +
+        tile('data-go="search"', I.search, t('Find an item'), t('Search or say it'), '', 'wk-tile--find wk-tile--big') +
+      '</div><div class="wk-grid">' +
         tile('data-go="whlow"', I.warn, t('Low and out of stock'), t('What to order'), '', 'wk-tile--low') +
-        tile('data-go="search"', I.search, t('Find an item'), t('Search or say it'), '', 'wk-tile--find') +
         (has3D() ? tile('data-3d', I.cube, t('Warehouse map'), t('See where things go in 3D'), '', 'wk-tile--3d') : '') +
         (CAN_COUNT && Object.keys(ST.places().check).length ? tile('data-go="whlow/ck"', I.warn, t('Count again'), t('{n}: not found or sold out', { n: cnt(Object.keys(ST.places().check).length, 'item') }), '', 'wk-tile--low') : '') +
         (racksHere() ? tile('data-go="whlow/na"', I.pin, t('Not counted yet'), t('Every item still to count'), '', 'wk-tile--rack') : '') +
         tile('data-go="whlog"', I.clock, t('My last changes'), '', '', 'wk-tile--log') +
+        (ROLE === 'owner' ? tile('data-go="whday"', I.clock, t('Today'), t('Sales, lost sales, what to order'), '', 'wk-tile--day') : '') +
         (ROLE === 'owner' ? tile('data-go="whppl"', I.user, t('People and PINs'), t('Who can open the app'), '', 'wk-tile--ppl') + tile('data-go="whlink"', I.sync, t('Stock list link'), t('The office Google Sheet'), '', 'wk-tile--link') : '') +
       '</div>' +
       '<p class="foot">' + esc(t('Stock is counted once. Every sale takes it off for everyone; goods that arrive put it back up.')) + '</p></section>');
@@ -2879,6 +2911,7 @@
       const c = e.target.closest('[data-whgo="count"]');
       if (c) { buzz(); switchTab('home'); toast(t('Tap a product, then Count'), '', null, 4000); speak(t('Tap a product, then Count')); return; }
       if (e.target.closest('[data-3d]')) { buzz(); open3D({}); }
+      const tl = e.target.closest('.wk-tile--big'); if (tl && ROLE === 'warehouse') { const b = $('b', tl); if (b) speak(b.textContent); }
     });
     // out / few left / not counted in this section, and what is on the way: a tap opens that list
     function sum() {
@@ -2898,13 +2931,14 @@
     const el = h('<section class="wk">' + bar(t('Goods arrived')) + '<div class="view__pad"><div class="wk-net" data-net></div><div data-list></div></div></section>');
     const list = $('[data-list]', el);
     function draw() {
-      const all = ST.incoming().filter(l => l.st !== 'arrived').sort((a, b) => (a.at || 0) - (b.at || 0));
+      const all = ST.incoming().filter(l => l.st !== 'arrived' && (!l.sec || l.sec === 'bam')).sort((a, b) => (a.at || 0) - (b.at || 0));
       if (!all.length) { list.innerHTML = '<div class="empty">' + I.truck + '<b>' + esc(t('Nothing on the way')) + '</b><p>' + esc(t('Supplier LPOs from the WhatsApp group show here. When the goods come, tap what came.')) + '</p></div>'; return; }
       const by = {}; all.forEach(l => { (by[l.lpo] = by[l.lpo] || []).push(l); });
       const nPut = has3D() && CAN_COUNT ? all.filter(l => l.k && String(l.k).indexOf('bam:') === 0 && keyIndex().get(l.k) && (l.exp || 0) - (l.got || 0) - (l.pend || 0) > 0).length : 0;
       list.innerHTML = (nPut ? '<button class="btn btn--main btn--full wk-put3d" data-put3d>' + I.cube + esc(t('Put away with the map')) + ' · ' + bd(nfmt(nPut)) + '</button>' : '') + Object.keys(by).map(no => {
         const ls = by[no], f = ls[0];
-        return '<div class="wk-lpo"><div class="wk-lpo__h"><b>' + (/^lpo/i.test(no) ? '' : esc(t('LPO')) + ' ') + bd(no) + '</b><span>' + esc(f.sup || '') + (f.at ? ' · ' + esc(when2(f.at)) : '') + '</span></div>' + ls.map(inLine).join('') + '</div>';
+        const ready = ls.filter(l => l.k && keyIndex().get(l.k) && Math.max(0, (l.exp || 0) - (l.got || 0) - (l.pend || 0)) > 0);
+        return '<div class="wk-lpo"><div class="wk-lpo__h"><b>' + (/^lpo/i.test(no) ? '' : esc(t('LPO')) + ' ') + bd(no) + '</b><span>' + esc(f.sup || '') + (f.at ? ' · ' + esc(when2(f.at)) : '') + '</span></div>' + (ready.length > 1 && ready.length === ls.length ? '<button class="btn btn--main btn--full wk-lpoall" data-lpoall="' + esc(no) + '">' + I.check + esc(t('Everything on this LPO came')) + '</button>' : '') + ls.map(inLine).join('') + '</div>';
       }).join('');
       wirePhotos(list);
     }
@@ -2921,6 +2955,9 @@
     }
     el.addEventListener('click', e => {
       if (e.target.closest('[data-put3d]')) { buzz(); open3D({ put: true }); return; }
+      const la = e.target.closest('[data-lpoall]');
+      if (la) { const ls = ST.incoming().filter(l => l.lpo === la.dataset.lpoall && l.st !== 'arrived'); confirmSheet(t('Everything on this LPO came?'), t('{n} lines, each with the full number ordered.', { n: ls.length }), t('Yes, all came'), () => {
+        ls.forEach(l => { const m = l.k ? keyIndex().get(l.k) : null, left = Math.max(0, (l.exp || 0) - (l.got || 0) - (l.pend || 0)); if (m && left > 0) { ST.receive(l.id, left, '', aboutOf(m.o, m.size)); } }); buzz(); toast(t('Added to the stock')); draw(); paintStock(); }); return; }
       const row = e.target.closest('[data-line]'); if (!row) return;
       const l = ST.incoming().find(x => x.id === row.dataset.line); if (!l) return;
       const m = l.k ? keyIndex().get(l.k) : null, left = Math.max(0, (l.exp || 0) - (l.got || 0) - (l.pend || 0));
@@ -3023,6 +3060,41 @@
     return { el, live: draw, onShow() { draw(); paintNet(); ST.sync(); } };
   }
 
+  /* ---- Today (owner): sales per salesman, lost sales, out of stock, what to order. Shared only when the owner taps Send ---- */
+  function dayText() {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0); const since = d0.getTime(), m30 = Date.now() - 30 * 864e5;
+    const ords = ST.orders().filter(o => o.st !== 'deleted' && (o.at || 0) >= since);
+    const by = {}; ords.forEach(o => { const p = by[o.by || '?'] = by[o.by || '?'] || { n: 0, q: 0 }; p.n++; (o.lines || []).forEach(l => { p.q += +l.q || 0; }); });
+    const miss = ST.missed(), today = miss.filter(w => w.at >= since), lost = {};
+    miss.filter(w => w.at >= m30).forEach(w => { const k = w.k; lost[k] = lost[k] || { item: w.item, size: w.size, q: 0 }; lost[k].q += w.q; });
+    const out = [], idx = keyIndex(); idx.forEach((m, key) => { if (stkState(ST.info(key)).s === 'out') out.push({ key, m }); });
+    const ck = Object.keys(ST.places().check).length, loadN = ST.orders().filter(o => o.st !== 'loaded' && o.st !== 'deleted').length;
+    const nm = (item, size) => tn(item || '') + (size ? ' ' + size : '');
+    const order = Object.keys(lost).map(k => ({ k, ...lost[k] })).sort((a, b) => b.q - a.q).slice(0, 10);
+    const L = [];
+    L.push(t('Today') + ' · ' + new Date().toLocaleDateString('en-GB'));
+    L.push(t('Orders: {n}', { n: ords.length }) + (Object.keys(by).length ? ' (' + Object.keys(by).map(n => n + ' ' + by[n].n).join(', ') + ')' : ''));
+    if (today.length) L.push(t('Lost sales today: {n}', { n: today.length }) + ' · ' + today.slice(0, 5).map(w => nm(w.item, w.size) + ' ×' + w.q).join(', '));
+    L.push(t('Out of stock: {n} sizes', { n: out.length }));
+    if (ck) L.push(t('Count again: {n}', { n: ck }));
+    if (loadN) L.push(t('Orders still to load: {n}', { n: loadN }));
+    if (order.length) { L.push(''); L.push(t('Order now (customers asked, last 30 days):')); order.forEach(x => L.push('• ' + nm(x.item, x.size) + ' ×' + x.q)); }
+    return { text: L.join('\n'), ords, by, today, out, ck, loadN, order };
+  }
+  function viewWhDay() {
+    const el = h('<section class="wk">' + bar(t('Today')) + '<div class="view__pad"><div data-list></div>' +
+      '<button class="btn btn--wa btn--full" data-dwa>' + I.wa + esc(t('Send on WhatsApp')) + '</button>' +
+      '<button class="btn btn--ghost btn--full" data-dcp>' + I.copy + esc(t('Copy')) + '</button>' +
+      '<p class="foot">' + esc(t('Nothing is sent by itself. You choose who gets it.')) + '</p></div></section>');
+    function draw() { const d = dayText(); $('[data-list]', el).innerHTML = '<pre class="wk-day">' + esc(d.text) + '</pre>'; }
+    el.addEventListener('click', e => {
+      if (e.target.closest('[data-dwa]')) { buzz(); open(waLink('', dayText().text)); }
+      else if (e.target.closest('[data-dcp]')) { buzz(); copy(dayText().text, t('Copied')); }
+    });
+    draw();
+    return { el, live: draw, onShow: draw };
+  }
+
   /* ---- Low and out of stock, in this section ---- */
   function viewWhLow(start) {
     const el = h('<section class="wk">' + bar(t('Low and out of stock')) + '<div class="view__pad"><div class="segs" data-f><button class="seg is-on" data-lf="out">' + esc(t('Out of stock')) + '</button><button class="seg" data-lf="low">' + esc(t('Few left')) + '</button><button class="seg" data-lf="na">' + esc(t('Not counted')) + '</button><button class="seg" data-lf="ck">' + esc(t('Count again')) + '</button></div><div data-list></div></div></section>');
@@ -3087,14 +3159,21 @@
       wirePhotos(list);
     }
     // one item after another: the pad opens for the next one as soon as one is saved
-    function seq(i, all) {
+    // with "3 of 18", Skip (come back later) and Back to the last one (fix a wrong number)
+    function seq(i, all, hist, exact) {
       const r = rackIndex()[id]; if (!r) return;
+      hist = hist || [];
       let k = i;
-      while (k < r.items.length && (r.items[k].extra || (!all && ST.info(r.items[k].key).counted))) k++;
+      if (!exact) while (k < r.items.length && (r.items[k].extra || (!all && ST.info(r.items[k].key).counted))) k++;
       if (k >= r.items.length) { toast(t('Rack done')); speak(t('Rack done')); draw(); return; }
-      const x = r.items[k];
+      const x = r.items[k], mine = r.items.map((y, n) => n).filter(n => !r.items[n].extra);
       speak(pName(x.m.o) + (x.m.size ? ', ' + sizeSay(x.m.size) : '') + '. ' + t('Shelf {n}', { n: x.sp.level }));
-      countSheet(x.m.o, x.m.j, x.m.size, x.key, { done: () => { draw(); setTimeout(() => seq(k + 1, all), 450); } });
+      countSheet(x.m.o, x.m.j, x.m.size, x.key, {
+        step: t('{a} of {b}', { a: mine.indexOf(k) + 1, b: mine.length }),
+        done: () => { draw(); setTimeout(() => seq(k + 1, all, hist.concat(k)), 450); },
+        skip: () => seq(k + 1, all, hist.concat(k)),
+        back: hist.length ? () => seq(hist[hist.length - 1], all, hist.slice(0, -1), true) : null
+      });
     }
     el.addEventListener('click', e => {
       if (e.target.closest('[data-seq]')) { buzz(); const r = rackIndex()[id]; seq(0, r && r.items.every(x => ST.info(x.key).counted)); return; }

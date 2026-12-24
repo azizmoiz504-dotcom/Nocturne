@@ -111,7 +111,8 @@
   var subs = [];
   function changed(what) { subs.forEach(function (f) { try { f(what); } catch (e) {} }); }
   function onChange(f) { subs.push(f); }
-  function save() { LS.set(K.snap, snap); LS.set(K.q, queue); LS.set(K.inc, inc); LS.set(K.ord, ords); LS.set(K.pl, plc); }
+  var wants = LS.get('st-wants', []);   // lost sales the sheet sent (owner), newest last, the last 60 days
+  function save() { LS.set(K.snap, snap); LS.set(K.q, queue); LS.set(K.inc, inc); LS.set(K.ord, ords); LS.set(K.pl, plc); LS.set('st-wants', wants); }
 
   // what the phone shows: the sheet's number, then every change still waiting on the phone
   function info(key) {
@@ -180,6 +181,9 @@
     return { extra: ex, full: Object.keys(plc.full), moves: mv, fits: ft, check: ck };
   }
   // short: {got, miss} when the picker found fewer (or nothing: miss) and the line stays open; every phone sees it
+  // a customer wanted it and there was none (a lost sale): the owner sees them in Today
+  function want(key, qty, about) { about = about || {}; return add({ kind: 'want', key: key, qty: Math.round(+qty || 0), sec: about.sec || '', item: about.item || '', size: about.size || '' }); }
+  function missed() { var mineQ = queue.filter(function (o) { return o.kind === 'want'; }).map(function (o) { return { at: o.t, by: me ? me.name : '', k: o.key, sec: o.sec, item: o.item, size: o.size, q: o.qty, wait: 1 }; }); return wants.concat(mineQ); }
   function load(orderId, line, done, short) { var o = { kind: 'load', order: orderId, line: line, done: !!done }; if (!done && short) { o.got = Math.max(0, +short.got || 0); o.miss = !!short.miss; } return add(o); }
 
   /* ---------------- sync ---------------- */
@@ -223,7 +227,8 @@
     // the orders to load: only the warehouse and the owner get them, from where this phone's copy of them stops
     var seesOrders = true;   // a salesman gets his own orders back (loaded, short), the warehouse and the owner get all
     if (snap.orole !== me.role + ':' + me.name) { snap.orev = 0; ords = {}; snap.orole = me.role + ':' + me.name; }
-    return post({ op: 'sync', token: me.token, since: snap.rev || 0, osince: seesOrders ? snap.orev || 0 : 0, ops: send.map(clean) }).then(function (r) {
+    if (snap.mrole !== me.role + ':' + me.name) { snap.mrev = 0; snap.mrole = me.role + ':' + me.name; }   // lost sales come to the owner from the start
+    return post({ op: 'sync', token: me.token, since: snap.rev || 0, osince: seesOrders ? snap.orev || 0 : 0, msince: me.role === 'owner' ? snap.mrev || 0 : 0, ops: send.map(clean) }).then(function (r) {
       busy = false;
       if (!r || !r.ok) {
         if (r && r.error === 'login') { var dead = me.token; me.token = ''; LS.set(K.me, me); queue.forEach(function (o) { if (o.tk === dead) o.tk = ''; }); if (me.p) soon(); }
@@ -234,10 +239,11 @@
       (r.stock || []).forEach(function (s) { snap.q[s.k] = s.q; if (s.c) snap.c[s.k] = 1; });
       (r.incoming || []).forEach(function (l) { var old = inc[l.id]; inc[l.id] = l; if (old && old.k && !l.k) l.k = old.k; });
       (r.places || []).forEach(function (x) { setPlace(x.pk, x.k, x.s, x.on); });
+      if (r.missed && r.missed.length) { var seen = {}; wants.forEach(function (w) { seen[w.at + '|' + w.by + '|' + w.k] = 1; }); r.missed.forEach(function (w) { if (!seen[w.at + '|' + w.by + '|' + w.k]) wants.push(w); }); var cut = Date.now() - 60 * 864e5; wants = wants.filter(function (w) { return w.at > cut; }).slice(-1000); }
       (r.orders || []).forEach(function (o) { if (o.st === 'deleted') delete ords[o.id]; else ords[o.id] = o; });
       Object.keys(inc).forEach(function (id) { if (inc[id].st === 'arrived' && Date.now() - (inc[id].at || 0) > 30 * 864e5) delete inc[id]; });
       if (r.person && (r.person.role !== me.role)) { me.role = r.person.role; LS.set(K.me, me); changed('me'); }
-      snap.rev = r.rev || snap.rev; if (seesOrders) snap.orev = r.rev || snap.orev;
+      snap.rev = r.rev || snap.rev; if (seesOrders) snap.orev = r.rev || snap.orev; if (me.role === 'owner') snap.mrev = r.rev || snap.mrev;
       save(); lastOk = Date.now(); LS.set('st-lastok', lastOk); lastErr = '';
       changed('stock');
       if (queue.some(function (o) { return send.indexOf(o) < 0; })) soon();   // changes made while this sync was on its way
@@ -261,8 +267,8 @@
 
   W.FT_STOCK = {
     dev: function () { return dev; }, place: place, places: places, rowKey: rowKey, fkKey: fkKey, session: session, login: login, logout: logout, url: url, setUrl: setUrl, test: test,
-    info: info, qty: qty, count: count, change: change, receive: receive, order: order, load: load,
+    want: want, missed: missed, info: info, qty: qty, count: count, change: change, receive: receive, order: order, load: load,
     sync: sync, start: start, onChange: onChange, people: people, status: status, incoming: incoming, orders: orders,
-    recent: function () { return mine.slice(); }, sha: sha, _reset: function () { snap = { rev: 0, q: {}, c: {} }; queue = []; inc = {}; ords = {}; mine = []; plc = { extra: {}, full: {}, moves: {}, fits: {}, check: {} }; save(); }
+    recent: function () { return mine.slice(); }, sha: sha, _reset: function () { wants = []; snap = { rev: 0, q: {}, c: {} }; queue = []; inc = {}; ords = {}; mine = []; plc = { extra: {}, full: {}, moves: {}, fits: {}, check: {} }; save(); }
   };
 })();

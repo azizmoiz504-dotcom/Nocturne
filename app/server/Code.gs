@@ -30,6 +30,7 @@ var SHEETS = {
   Orders: ['id', 'no', 'section', 'salesman', 'customer', 'lines', 'status', 'loaded', 'created', 'updated', 'rev'],
   People: ['name', 'role', 'pin_hash', 'active', 'added', 'last_seen'],
   Places: ['kind', 'key', 'spot', 'on', 'by', 'updated', 'rev'],   // extra: an item also sits at spot; full: that shelf is full; move: the item's new home; fits: spot holds how many fitted at home
+  Missed: ['time', 'person', 'key', 'section', 'item', 'size', 'qty', 'rev'],   // a customer wanted it but there was none: a lost sale
   Tokens: ['token', 'name', 'created', 'last_seen']
 };
 var COL = {};   // COL.Stock.key = 1 ... (1-based)
@@ -170,6 +171,7 @@ function syncLocked_(me, req) {
     person: me,
     stock: changed_('Stock', since).map(function (r) { var C = COL.Stock; return { k: r[C.key - 1], q: num_(r[C.qty - 1]), c: r[C.counted_at - 1] !== '' }; }),
     incoming: changed_('Incoming', since).map(function (r) { var C = COL.Incoming; return { id: r[C.line_id - 1], lpo: r[C.lpo - 1], sup: r[C.supplier - 1], sec: r[C.section - 1], k: r[C.key - 1], text: r[C.item_text - 1], exp: num_(r[C.expected - 1]), got: num_(r[C.received - 1]), st: r[C.status - 1], at: time_(r[C.created - 1]) }; }),
+    missed: me.role !== 'owner' ? [] : changed_('Missed', req.msince != null ? +req.msince || 0 : since).map(function (r) { var C = COL.Missed; return { at: time_(r[C.time - 1]), by: r[C.person - 1], k: r[C.key - 1], sec: r[C.section - 1], item: r[C.item - 1], size: r[C.size - 1], q: num_(r[C.qty - 1]) }; }),
     places: changed_('Places', since).map(function (r) { var C = COL.Places; return { pk: r[C.kind - 1], k: r[C.key - 1], s: r[C.spot - 1], on: r[C.on - 1] !== 'no' }; }),
     orders: changed_('Orders', req.osince != null ? +req.osince || 0 : since).filter(function (r) { return me.role !== 'salesman' || String(r[COL.Orders.salesman - 1]) === me.name; }).map(function (r) { var C = COL.Orders; return { id: r[C.id - 1], no: r[C.no - 1], sec: r[C.section - 1], by: r[C.salesman - 1], cust: r[C.customer - 1], lines: parse_(r[C.lines - 1]), st: r[C.status - 1], loaded: parse_(r[C.loaded - 1]) || {}, at: time_(r[C.created - 1]) }; })
   };
@@ -204,7 +206,7 @@ function applyOp_(me, o, rev) {
     if (me.role === 'salesman' && ['sale', 'unsale'].indexOf(o.why) < 0) throw new Error('not allowed');
     if (o.why === 'unsale' && /\|back$/.test(String(o.id || ''))) {   // a cancelled sale gives back what that sale really took
       var sale = logByOp_(String(o.id).replace(/\|back$/, ''));
-      if (sale) { d = -num_(sale[COL.Log.change - 1]); if (/^over /.test(String(sale[COL.Log.note - 1]))) setCheck_(o.key, 'over', false, me.name, rev); if (!d) { log_(t, me.name, 'unsale', o.key, 0, '', o.ref || '', '', o.id); return true; } }
+      if (sale) { d = -num_(sale[COL.Log.change - 1]); if (/^over /.test(String(sale[COL.Log.note - 1])) && !otherOver_(o.key, String(o.ref || ''))) setCheck_(o.key, 'over', false, me.name, rev); if (!d) { log_(t, me.name, 'unsale', o.key, 0, '', o.ref || '', '', o.id); return true; } }
     }
     addChange_(o, d, t, me.name, o.why || 'change', o.ref || '', o.note || '', rev);
     return true;
@@ -232,7 +234,7 @@ function applyOp_(me, o, rev) {
   if (o.kind === 'order') {
     var x = o.order || {}; if (!x.id) return false;
     var OC = COL.Orders, ex = find_('Orders', 'id', x.id), sh3 = sheet_('Orders');
-    (x.lines || []).forEach(function (l) { var ov = OVER_[String(x.no || '') + '|' + l.k]; if (ov) l.over = ov; else if (l.k) delete l.over; });   // what the sheet found oversold
+    (x.lines || []).forEach(function (l) { var ov = OVER_[String(x.no || '') + '|' + l.k] || (l.k && x.no ? overFromLog_(String(x.no), String(l.k)) : 0); if (ov) l.over = ov; else if (l.k) delete l.over; });   // the sale may have come in an earlier sync   // what the sheet found oversold
     var vals = [x.id, x.no || '', x.sec || '', me.name, x.cust || '', JSON.stringify(x.lines || []), x.st || 'to load', ex ? ex.values[OC.loaded - 1] : '{}', ex ? ex.values[OC.created - 1] : new Date(x.at || Date.now()), new Date(), rev];
     if (x.st === 'deleted' && ex) vals[OC.status - 1] = 'deleted';
     if (ex) sh3.getRange(ex.row, 1, 1, vals.length).setValues([vals]); else sh3.appendRow(vals);
@@ -249,6 +251,12 @@ function applyOp_(me, o, rev) {
     var pv = [pk, pkey, spot, o.on === false ? 'no' : 'yes', me.name, new Date(), rev];
     if (prow) psh.getRange(prow, 1, 1, pv.length).setValues([pv]); else psh.appendRow(pv);
     log_(t, me.name, 'place', pkey, '', '', pk, spot + (o.on === false ? ' off' : ''), o.id);
+    return true;
+  }
+  if (o.kind === 'want') {   // {key, qty, sec, item, size}: a customer wanted it, there was none
+    var wq = Math.round(+o.qty || 0); if (!o.key || wq <= 0) throw new Error('bad want');
+    sheet_('Missed').appendRow([t, me.name, String(o.key), o.sec || '', o.item || '', o.size || '', wq, rev]);
+    log_(t, me.name, 'wanted', o.key, '', wq, '', '', o.id);
     return true;
   }
   if (o.kind === 'load') {
@@ -304,6 +312,16 @@ function logByOp_(opId) {
   var sh = sheet_('Log'), C = COL.Log; if (!opId || sh.getLastRow() < 2) return null;
   var hit = sh.getRange(2, C.op_id, sh.getLastRow() - 1, 1).createTextFinder(opId).matchEntireCell(true).findNext();
   return hit ? sh.getRange(hit.getRow(), 1, 1, SHEETS.Log.length).getValues()[0] : null;
+}
+function overFromLog_(no, key) {   // the 'over N' note of this order's sale of this item
+  var sh = sheet_('Log'), C = COL.Log; if (sh.getLastRow() < 2) return 0;
+  var hits = sh.getRange(2, C.ref, sh.getLastRow() - 1, 1).createTextFinder(no).matchEntireCell(true).findAll(), n = 0;
+  hits.forEach(function (c) { var r = sh.getRange(c.getRow(), 1, 1, SHEETS.Log.length).getValues()[0]; var m = /^over (\d+)/.exec(String(r[C.note - 1])); if (r[C.kind - 1] === 'sale' && String(r[C.key - 1]) === key && m) n += +m[1]; });
+  return n;
+}
+function otherOver_(key, exceptNo) {   // another open order oversold this item too: keep it on Count again
+  var C = COL.Orders;
+  return rows_('Orders').some(function (r) { if (String(r[C.no - 1]) === exceptNo || r[C.status - 1] === 'deleted' || r[C.status - 1] === 'loaded') return false; return (parse_(r[C.lines - 1]) || []).some(function (l) { return l.k === key && l.over > 0; }); });
 }
 function setCheck_(key, why, on, person, rev) {   // the Count again list (Places kind 'check', one row per item)
   var P = COL.Places, psh = sheet_('Places'), pr = rows_('Places'), row = 0;

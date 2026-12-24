@@ -189,6 +189,17 @@ if (require.main === module) (async () => {
   ok(a.S.places().check['bam:x1'] === 'over' && !a.S.places().check['bam:x2'], 'a salesman can flag an oversold item, nothing else');
   a.S.place('check', 'bam:x1', 'ok', false); await a.S.sync(); await b.S.sync();
   ok(!b.S.places().check['bam:x1'], 'counting again takes it off the list for everyone');
+  // the sale and its order in two different syncs: the order still gets its 'over'; a second open oversale keeps the flag
+  a.S.count(key, 2, about); await a.S.sync(); await new Promise(r => setTimeout(r, 5));
+  b.S.change(key, -5, 'sale', Object.assign({ ref: 'BAM-10' }, about), 'dev:o10|0'); await b.S.sync();
+  b.S.order({ id: 'bam-dev-o10', no: 'BAM-10', sec: 'bam', lines: [{ n: 'Bar', q: 5, k: key }] }); await b.S.sync();
+  ok(JSON.parse(srv.sheets.Orders.rows.find(r => r[0] === 'bam-dev-o10')[5])[0].over === 3, 'the order line gets over 3 even when its sale came in an earlier sync');
+  b.S.change(key, -4, 'sale', Object.assign({ ref: 'BAM-11' }, about), 'dev:o11|0'); b.S.order({ id: 'bam-dev-o11', no: 'BAM-11', sec: 'bam', lines: [{ n: 'Bar', q: 4, k: key }] }); await b.S.sync();
+  b.S.change(key, 5, 'unsale', Object.assign({ ref: 'BAM-10' }, about), 'dev:o10|0|back'); b.S.order({ id: 'bam-dev-o10', no: 'BAM-10', sec: 'bam', st: 'deleted', lines: [] }); await b.S.sync(); await a.S.sync();
+  ok(a.S.places().check[key] === 'over', 'cancelling one oversold order keeps the flag while another oversold order is open');
+  // a lost sale reaches the owner only
+  b.S.want(key, 20, { sec: 'bam', item: 'Bar', size: '' }); await b.S.sync(); await c.S.sync(); await a.S.sync();
+  ok(c.S.missed().some(w => w.k === key && w.q === 20 && w.by) && a.S.missed().length === 0, 'Customer wanted 20: the owner sees it, the warehouse does not');
   ok(a.S.orders()[0].st === 'loaded', 'both lines ticked: loaded');
 
   // people: only the owner adds them
