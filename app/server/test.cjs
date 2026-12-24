@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto'), assert = require('assert');
 
 /* ---------------- a pretend Google Sheet ---------------- */
-function makeGoogle() {
+function makeGoogle(code) {
   const sheets = {};
   class Cell { constructor(sh, r) { this.sh = sh; this.r = r; } getRow() { return this.r; } }
   class Range {
@@ -31,7 +31,7 @@ function makeGoogle() {
   const props = {};
   let locked = false;
   const G = {
-    SpreadsheetApp: { getActiveSpreadsheet: () => ss, flush() {}, getUi: () => { throw new Error('no ui in tests'); } },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ss, flush() {}, getUi: () => ({ alert() {}, ButtonSet: {}, prompt() { throw new Error('asked for a PIN'); } }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); } }) },
     LockService: { getScriptLock: () => ({ waitLock() { if (locked) throw new Error('lock held'); locked = true; }, releaseLock() { locked = false; } }) },
     Utilities: {
@@ -44,7 +44,7 @@ function makeGoogle() {
     console, JSON, Math, Date, String, Number, Object, Array, isFinite, Error
   };
   vm.createContext(G);
-  vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), G);
+  vm.runInContext(code || fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), G);
   // what Set up does, without the sheet's pop-ups
   G.makeSheets_(); props.SALT = 'salt-test'; props.BOT_KEY = 'botkey-test'; props.REV = '0';
   const addPerson = (name, role, pin) => sheets.People.appendRow([name, role, G.hashPin_(pin), 'yes', new Date(), '']);
@@ -196,6 +196,13 @@ if (require.main === module) (async () => {
   const e = makePhone(srv, { auth: { people: [{ h, name: 'Warehouse', role: 'warehouse' }] } });
   ok((await e.S.login('555555')).ok && e.S.session().role === 'warehouse' && !e.S.session().online, 'a packed PIN works with no sheet');
   ok(!(await e.S.login('123456')).ok, 'a wrong PIN is refused with no sheet');
+  // Set up copies the packed people onto the People sheet: the same PIN then works on the sheet, online
+  const code2 = fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8').replace('var PACKED = [];', 'var PACKED = ' + JSON.stringify([{ h, name: 'Warehouse', role: 'warehouse' }, { h: crypto.createHash('sha256').update('bam-app|666666').digest('hex'), name: 'Boss', role: 'owner' }]) + ';');
+  const srv2 = makeGoogle(code2); srv2.G.setUp();
+  ok(srv2.sheets.People.rows.length === 3 && srv2.sheets.People.rows.slice(1).every(r => /^app:/.test(r[2])), 'Set up puts the packed people on the People sheet (owner too, no PIN asked)');
+  const f = makePhone(srv2, { auth: { people: [{ h, name: 'Warehouse', role: 'warehouse' }] } }); f.S.setUrl('https://x');
+  ok((await f.S.login('555555')).ok && f.S.session().online && f.S.session().role === 'warehouse', 'a packed PIN logs in online on the sheet');
+  ok(!(await f.S.login('777777')).ok, 'a PIN on neither list is refused');
   // a phone that logged in online once can log in again with no internet
   a.offline = true; a.S.logout();
   ok((await a.S.login('222222')).ok && a.S.session().role === 'warehouse', 'logs in again with no internet');

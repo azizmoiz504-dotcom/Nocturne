@@ -18,6 +18,9 @@
  */
 
 var VERSION = 1;
+// The people whose PINs are packed in the app (filled in only in the owner's private copy of this file, made by
+// app/tools/make_pins.py): Set up puts them on the People sheet, so the same PINs work on the sheet from day one.
+var PACKED = [];   // [{h: sha256('bam-app|' + pin), name, role}]
 var ROLES = ['owner', 'salesman', 'warehouse'];
 var SHEETS = {
   Stock: ['key', 'section', 'item', 'size', 'qty', 'counted_qty', 'counted_at', 'changes_since_count', 'counted_by', 'updated', 'rev'],
@@ -46,6 +49,8 @@ function setUp() {
   if (!p.getProperty('SALT')) p.setProperty('SALT', Utilities.getUuid());
   if (!p.getProperty('BOT_KEY')) p.setProperty('BOT_KEY', newKey_());
   if (!p.getProperty('REV')) p.setProperty('REV', '0');
+  var have = rows_('People').map(function (r) { return r[COL.People.name - 1]; });
+  PACKED.forEach(function (x) { if (x && x.h && x.name && ROLES.indexOf(x.role) >= 0 && have.indexOf(x.name) < 0) sheet_('People').appendRow([x.name, x.role, 'app:' + x.h, 'yes', new Date(), '']); });
   var owners = rows_('People').filter(function (r) { return r[COL.People.role - 1] === 'owner' && r[COL.People.active - 1] !== 'no'; });
   if (!owners.length) {
     var name = ui.prompt('Your name (the owner)', ui.ButtonSet.OK).getResponseText().trim() || 'Owner';
@@ -53,7 +58,7 @@ function setUp() {
     if (!/^\d{4,8}$/.test(pin)) { ui.alert('The PIN must be 4 to 8 numbers. Run Set up again.'); return; }
     sheet_('People').appendRow([name, 'owner', hashPin_(pin), 'yes', new Date(), '']);
   }
-  ui.alert('Ready. Open the app, tap Connect, and paste this web app link: ' + (ScriptApp.getService().getUrl() || '(Deploy > New deployment > Web app first)'));
+  ui.alert('Ready. Copy this link into the app (Stock > Stock list link), or send it to Claude:\n\n' + (ScriptApp.getService().getUrl() || '(first: Deploy > New deployment > Web app)'));
 }
 function showBotKey() { SpreadsheetApp.getUi().alert('Bot key (give it only to your WhatsApp bot):\n\n' + PropertiesService.getScriptProperties().getProperty('BOT_KEY')); }
 function newBotKey() { PropertiesService.getScriptProperties().setProperty('BOT_KEY', newKey_()); showBotKey(); }
@@ -94,13 +99,16 @@ function hashPin_(pin) {
   var salt = PropertiesService.getScriptProperties().getProperty('SALT') || '';
   return hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + '|' + pin, Utilities.Charset.UTF_8));
 }
+function appHash_(pin) {   // a PIN packed in the app, as Set up copied it onto the People sheet
+  return 'app:' + hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'bam-app|' + pin, Utilities.Charset.UTF_8));
+}
 function login_(req) {
   var pin = String(req.pin || '');
   if (!/^\d{4,8}$/.test(pin)) return { ok: false, error: 'pin' };
-  var h = hashPin_(pin), list = rows_('People'), C = COL.People;
+  var h = hashPin_(pin), ha = appHash_(pin), list = rows_('People'), C = COL.People;
   for (var i = 0; i < list.length; i++) {
     var r = list[i];
-    if (r[C.pin_hash - 1] === h && r[C.active - 1] !== 'no') {
+    if ((r[C.pin_hash - 1] === h || r[C.pin_hash - 1] === ha) && r[C.active - 1] !== 'no') {
       var tok = newKey_();
       lock_(function () { sheet_('Tokens').appendRow([tok, r[C.name - 1], new Date(), new Date()]); });
       return { ok: true, token: tok, person: { name: r[C.name - 1], role: r[C.role - 1] } };
@@ -124,8 +132,8 @@ function people_(me, req) {
     if (req.add) {
       var a = req.add, name = String(a.name || '').trim(), role = String(a.role || ''), pin = String(a.pin || '');
       if (!name || ROLES.indexOf(role) < 0 || !/^\d{4,8}$/.test(pin)) return { ok: false, error: 'name, role and a 4 to 8 number PIN' };
-      var h = hashPin_(pin);
-      if (rows_('People').some(function (r) { return r[C.pin_hash - 1] === h && r[C.active - 1] !== 'no' && r[C.name - 1] !== name; })) return { ok: false, error: 'pin taken' };
+      var h = hashPin_(pin), ha = appHash_(pin);
+      if (rows_('People').some(function (r) { return (r[C.pin_hash - 1] === h || r[C.pin_hash - 1] === ha) && r[C.active - 1] !== 'no' && r[C.name - 1] !== name; })) return { ok: false, error: 'pin taken' };
       var ex = find_('People', 'name', name);
       if (ex) sheet_('People').getRange(ex.row, 1, 1, 4).setValues([[name, role, h, 'yes']]);
       else sheet_('People').appendRow([name, role, h, 'yes', new Date(), '']);

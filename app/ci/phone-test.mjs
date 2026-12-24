@@ -252,12 +252,23 @@ await key(4);
 
 /* ---------- Arabic ---------- */
 await tap('#tabs [data-tab="home"]', 700); await tap('#tabs [data-tab="home"]', 700);
-await tap(L + '[data-lang]', 3000);
+await tap(L + '[data-go="settings"]', 1200);
+await tap(L + '[data-setlang="ar"]', 3000);
 pg = await attach(); await wait(1000);
 check(await pg.evaluate(() => document.documentElement.dir === 'rtl'), 'Arabic turns the screens right to left');
 await shot('23-arabic');
-await tap(L + '[data-lang]', 3000);
+await tap('#tabs [data-tab="home"]', 700); await tap('#tabs [data-tab="home"]', 700);
+await tap(L + '[data-go="settings"]', 1200);
+await tap(L + '[data-setlang="ur"]', 3000);
 pg = await attach(); await wait(1000);
+check(await pg.evaluate(() => document.documentElement.dir === 'rtl' && document.documentElement.lang === 'ur'), 'Urdu works too, right to left');
+await shot('23b-urdu');
+await tap('#tabs [data-tab="home"]', 700); await tap('#tabs [data-tab="home"]', 700);
+await tap(L + '[data-go="settings"]', 1200);
+await tap(L + '[data-setlang="en"]', 3000);
+pg = await attach(); await wait(1000);
+check(await pg.evaluate(() => document.documentElement.dir !== 'rtl'), 'back to English');
+await tap('#tabs [data-tab="home"]', 700); await tap('#tabs [data-tab="home"]', 700);
 
 /* ---------- switch to Fakhri Tools in Settings ---------- */
 await tap(L + '[data-go="settings"]', 1200); await shot('24-settings');

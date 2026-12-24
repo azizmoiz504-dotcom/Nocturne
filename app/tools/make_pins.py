@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Makes app/auth/people.js: the PINs packed in the app (only their hashes), and the office stock sheet's link.
 
-    python3 -I app/tools/make_pins.py <pins file> [app/auth/people.js]
+    python3 -I app/tools/make_pins.py <pins file> [app/auth/people.js] [ready Code.gs to write]
+
+With the third path it also writes the owner's private copy of app/server/Code.gs with these people in it, so
+"Set up" in the sheet puts them on the People list and the same PINs work on the sheet (keep that copy private).
 
 The pins file is private (fakhri/app/auth/PINS.txt in the project files, never in this repository). One line each:
     owner, Owner, 123456
@@ -36,3 +39,10 @@ if not any(p['role'] == 'owner' for p in people):
     sys.exit('there must be an owner PIN')
 open(out, 'w', encoding='utf-8').write('/* made by app/tools/make_pins.py: PIN hashes only */\nwindow.FT_AUTH = ' + json.dumps({'people': people, 'url': url}, ensure_ascii=False) + ';\n')
 print('%d people%s -> %s' % (len(people), ', with the sheet link' if url else '', out))
+if len(sys.argv) > 3:
+    here = __import__('os').path.dirname(__import__('os').path.abspath(__file__))
+    code = open(here + '/../server/Code.gs', encoding='utf-8').read()
+    assert code.count('var PACKED = [];') == 1
+    code = code.replace('var PACKED = [];', 'var PACKED = ' + json.dumps(people, ensure_ascii=False) + ';')
+    open(sys.argv[3], 'w', encoding='utf-8').write(code)
+    print('the sheet code with %d people -> %s' % (len(people), sys.argv[3]))
