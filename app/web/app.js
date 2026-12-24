@@ -324,7 +324,7 @@
     switchingShop = true;
     store.set('app-brand', id);
     try { sessionStorage.removeItem('ft-routes'); } catch (e) {}
-    if (APP) { location.reload(); return; }   // a section: same icon, same name
+    if (APP) { try { sessionStorage.setItem('ft-tab', tab); } catch (e) {} location.reload(); return; }   // a section: same icon, same name; stay on the same tab
     try { if (N && N.setBrand) N.setBrand(id); } catch (e) {}
     // Android applies the icon and shop preference on the UI thread.
     // Reload as soon as it acknowledges the choice, without a fixed pause.
@@ -1713,6 +1713,7 @@
       '<button class="btn btn--wa btn--full" data-k="wa">' + I.wa + esc(t(BR.wa ? 'Send to the shop on WhatsApp' : 'Send on WhatsApp')) + '</button>' +
       '<button class="btn btn--ghost btn--full" data-k="copy">' + I.copy + esc(t('Copy order as text')) + '</button>' +
       '<button class="btn btn--ghost btn--full" data-k="repeat">' + I.sync + esc(t('Repeat order')) + '</button>' +
+      (x.cancelled ? '<p class="hint">' + esc(t('Cancelled: the goods went back into stock.')) + '</p>' : canCancel(x) ? '<button class="btn btn--ghost btn--full" data-k="cancel">' + I.x + esc(t('Cancel order (goods back into stock)')) + '</button>' : '') +
       '<button class="btn btn--danger btn--full" data-k="del">' + I.trash + esc(t('Delete order')) + '</button>' +
       '</div></section>');
     el.addEventListener('click', e => {
@@ -1730,8 +1731,12 @@
         };
         if (lines.length) confirmSheet(t('Replace the cart?'), t('The cart already has {n}. They will be replaced by this order.', { n: cnt(lines.length, 'item') }), t('Replace'), load); else load();
       }
-      else if (k === 'del') confirmSheet(t('Delete order {no}?', { no: x.no }), t('It is only removed from this phone.'), t('Delete'), () => {
+      else if (k === 'cancel' && canCancel(x)) confirmSheet(t('Cancel order {no}?', { no: x.no }), t('The customer does not want it. The goods go back into stock for everyone, and the warehouse will not load it.'), t('Cancel order'), () => {
         try { stockUnsold(x); } catch (er) {}
+        putOrders(getOrders().map(z => z.id === id ? Object.assign({}, z, { cancelled: Date.now() }) : z)); const ov = stacks.orders[0]; if (ov) ov.dirty = true; pop(); toast(t('Order cancelled'));
+      });
+      // deleting only tidies this phone: the sale stays (an old order that was delivered must not put stock back)
+      else if (k === 'del') confirmSheet(t('Delete order {no}?', { no: x.no }), t('It is only removed from this phone.') + (STK && !x.cancelled ? ' ' + t('The stock does not change. To put the goods back, use Cancel order.') : ''), t('Delete'), () => {
         putOrders(getOrders().filter(z => z.id !== id)); const ov = stacks.orders[0]; if (ov) ov.dirty = true; pop(); toast(t('Order deleted'));
       });
     });
@@ -2653,10 +2658,15 @@
   }
   const has3D = () => !!(window.BAM_PLACES && window.FT_WH3D);
   // a place in words: "Rack D02 · Level 2 · Upper floor"; short: "D02-2" (the floors are named as on the map)
-  const FLOOR = { G: 'Ground floor', U: 'Upper floor', T: 'Top floor' };
+  const FLOOR = { G: 'Ground floor', U: 'Upstairs', T: 'Top floor' };   // as the map says them
+  // the rack's own name from the warehouse rack plan (BAM_PLACES.racks, e.g. "3B1"); never built from the shelf id
+  const rackOf = (floor, rack) => { const R = (window.BAM_PLACES || {}).racks || {}; return R[floor + '-' + rack] || R[rack] || null; };
+  const rackShort = (floor, rack) => { const x = rackOf(floor, rack); return x && x.short ? x.short : rack; };
+  const rackClosed = (floor, rack) => { const x = rackOf(floor, rack); return !!(x && x.closed); };
   function placeText(pl, short) {
     const sp = pl && pl.spot; if (!pl) return ''; if (!sp) return pl.id;
-    return short ? sp.rack + '-' + sp.level : t('Rack {r}', { r: sp.rack }) + ' · ' + t('Level {n}', { n: sp.level }) + ' · ' + t(FLOOR[sp.floor] || FLOOR.G);
+    const r = rackShort(sp.floor, sp.rack);
+    return short ? r + '-' + sp.level : t('Rack {r}', { r }) + ' · ' + t('Shelf {n}', { n: sp.level }) + ' · ' + t(FLOOR[sp.floor] || FLOOR.G);
   }
   // a small rack chip next to a size: tap it to see the place on the map (or hear it, without the map)
   const placeChip = key => { const pl = STK && ROLE !== 'salesman' && placeOf(key); if (!pl) return ''; const x = extrasOf(key).length; return '<span class="wk-pchip" role="button" data-map="' + esc(key) + '">' + I.pin + bd(placeText(pl, true)) + (x ? '<i>+' + x + '</i>' : '') + '</span>'; };
@@ -2767,6 +2777,12 @@
     x.lines.forEach((l, i) => { const k = lineStockKey(l); if (k && l.q > 0) ST.change(k, -l.q, 'sale', { sec: brandId, item: l.n, size: l.s || '', ref: x.no }, ST.dev() + ':' + x.id + '|' + i); });
     ST.order({ id: brandId + '-' + ST.dev() + '-' + x.id, no: x.no, sec: brandId, at: x.at, cust: (x.cust && x.cust.name) || '', lines: x.lines.map(l => ({ n: l.n, s: l.s || '', c: l.c || '', q: l.q, k: lineStockKey(l), img: (lineProduct(l) || {}).img || '' })) });
   }
+  // an order can be cancelled (goods back) while the warehouse has not started loading it
+  function canCancel(x) {
+    if (!STK || x.cancelled) return false;
+    const o = ST.orders().find(z => z.id === brandId + '-' + ST.dev() + '-' + x.id);
+    return !o || (o.st !== 'loaded' && o.st !== 'deleted' && !(o.loaded && Object.keys(o.loaded).some(i => o.loaded[i] != null)));
+  }
   function stockUnsold(x) {
     if (!STK) return;
     x.lines.forEach((l, i) => { const k = lineStockKey(l); if (k && l.q > 0) ST.change(k, l.q, 'unsale', { sec: brandId, item: l.n, size: l.s || '', ref: x.no }, ST.dev() + ':' + x.id + '|' + i + '|back'); });
@@ -2799,18 +2815,19 @@
   function tile(go, icon, label, sub, n, cls) {
     return '<button class="wk-tile ' + (cls || '') + '" ' + go + '><span class="wk-tile__i">' + icon + '</span><span class="wk-tile__t"><b>' + esc(label) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (n ? '<i class="wk-badge" data-whn="' + n + '" hidden></i>' : '') + '</button>';
   }
+  const racksHere = () => !!(window.BAM_PLACES && window.BAM_PLACES.spots && brandId === 'bam');
   function viewWh() {
     const el = h('<section class="wk">' +
       '<div class="wk-top"><div class="wk-hi"><small>' + esc(t('Hello')) + '</small><b>' + esc(ME.name) + '</b><span class="wk-role">' + esc(t(ROLE_NAME[ROLE])) + '</span></div><button class="ib ib--soft" data-go="settings" aria-label="' + esc(t('Settings')) + '">' + I.gear + '</button></div>' +
       '<div class="wk-net" data-net></div>' + secBar() + '<div class="wk-sum" data-sum></div>' +
       '<div class="wk-grid">' +
-        tile('data-whgo="count"', I.count, t('Count stock'), t('Tap a product, then Count'), '', 'wk-tile--count') +
+        (racksHere() ? tile('data-go="whrack"', I.count, t('Count stock'), t('Rack by rack, with photos'), '', 'wk-tile--count') : tile('data-whgo="count"', I.count, t('Count stock'), t('Tap a product, then Count'), '', 'wk-tile--count')) +
         tile('data-go="whin"', I.truck, t('Goods arrived'), t('From supplier LPOs'), 'in', 'wk-tile--in') +
         tile('data-go="whld"', I.load, t('Load orders'), t('Orders to put on the truck'), 'load', 'wk-tile--load') +
         tile('data-go="whlow"', I.warn, t('Low and out of stock'), t('What to order'), '', 'wk-tile--low') +
         tile('data-go="search"', I.search, t('Find an item'), t('Search or say it'), '', 'wk-tile--find') +
         (has3D() ? tile('data-3d', I.cube, t('Warehouse map'), t('See where things go in 3D'), '', 'wk-tile--3d') : '') +
-        (window.BAM_PLACES && brandId === 'bam' ? tile('data-go="whrack"', I.pin, t('Racks'), t('Count rack by rack'), '', 'wk-tile--rack') : '') +
+        (racksHere() ? tile('data-go="whlow/na"', I.pin, t('Not counted yet'), t('Every item still to count'), '', 'wk-tile--rack') : '') +
         tile('data-go="whlog"', I.clock, t('My last changes'), '', '', 'wk-tile--log') +
         (ROLE === 'owner' ? tile('data-go="whppl"', I.user, t('People and PINs'), t('Who can open the app'), '', 'wk-tile--ppl') + tile('data-go="whlink"', I.sync, t('Stock list link'), t('The office Google Sheet'), '', 'wk-tile--link') : '') +
       '</div>' +
@@ -2914,6 +2931,13 @@
   }
 
   /* ---- Load orders: salesmen's orders, ticked line by line as they go on the truck ---- */
+  // the lines of an order in walking order: ground floor first, rack by rack (1A, 1B … 6E), the lowest shelf first; no place last
+  function walkOrder(lines) {
+    const POS = { L: 0, M: 1, R: 2 };
+    return lines.map((x, i) => { const pl = x.k ? placeOf(x.k) : null; return { x, i, pl: pl && pl.spot ? pl : null }; })
+      .map(w => Object.assign(w, { g: w.pl ? w.pl.spot.floor + '-' + w.pl.spot.rack : '~' }))
+      .sort((a, b) => !a.pl - !b.pl || (a.pl && b.pl ? (a.pl.spot.floor === b.pl.spot.floor ? 0 : a.pl.spot.floor === 'G' ? -1 : 1) || String(a.pl.spot.rack).localeCompare(String(b.pl.spot.rack), 'en', { numeric: true }) || a.pl.spot.level - b.pl.spot.level || (POS[a.pl.spot.pos] || 0) - (POS[b.pl.spot.pos] || 0) : 0) || a.i - b.i);
+  }
   function viewWhLoad() {
     const el = h('<section class="wk">' + bar(t('Load orders')) + '<div class="view__pad"><div class="wk-net" data-net></div><div data-list></div></div></section>');
     const list = $('[data-list]', el);
@@ -2925,8 +2949,10 @@
         const ld = o.loaded || {}, n = (o.lines || []).length, done = (o.lines || []).filter((x, i) => ld[i] != null).length, isOpen = open === o.id;
         return '<div class="wk-ord' + (o.st === 'loaded' ? ' is-done' : '') + (isOpen ? ' is-open' : '') + '" data-ord="' + esc(o.id) + '">' +
           '<button class="wk-ord__h" data-tog><span class="wk-ord__ic">' + (o.st === 'loaded' ? I.check : I.load) + '</span><span><b>' + esc(o.cust || o.no) + '</b><small>' + bd(o.no) + ' · ' + esc(o.by || '') + (o.at ? ' · ' + esc(when2(o.at)) : '') + '</small></span><em>' + nfmt(done) + '/' + nfmt(n) + '</em></button>' +
-          (isOpen ? '<div class="wk-ord__l">' + (o.lines || []).map((x, i) => '<button class="wk-tick' + (ld[i] != null ? ' is-on' : '') + '" data-tick="' + i + '">' + (x.img ? photo(x.img, x.n) : '<span class="wk-in__ic">' + I.box + '</span>') +
-            '<span class="wk-tick__t"><b dir="auto">' + esc(tn(x.n)) + '</b>' + (x.s ? '<span class="wk-size">' + bd(ts(x.s)) + '</span>' : '') + (placeOf(x.k) ? '<small>' + I.pin + esc(placeText(placeOf(x.k))) + '</small>' : '') + '</span><span class="wk-tick__q">× ' + nfmt(x.q) + '</span><i class="wk-tick__box">' + I.check + '</i></button>').join('') +
+          (isOpen ? '<div class="wk-ord__l">' + walkOrder(o.lines || []).map((w, j, W) => { const x = w.x, i = w.i, xs = x.k ? extrasOf(x.k) : [];
+            return (j === 0 || w.g !== W[j - 1].g ? '<h3 class="wk-walk">' + (w.pl ? '<b>' + esc(rackShort(w.pl.spot.floor, w.pl.spot.rack)) + '</b><span>' + esc(t('Rack {r}', { r: rackShort(w.pl.spot.floor, w.pl.spot.rack) })) + ' · ' + esc(t(FLOOR[w.pl.spot.floor] || FLOOR.G)) + '</span>' : '<span>' + esc(t('No rack place')) + '</span>') + '</h3>' : '') +
+            '<button class="wk-tick' + (ld[i] != null ? ' is-on' : '') + '" data-tick="' + i + '">' + (x.img ? photo(x.img, x.n) : '<span class="wk-in__ic">' + I.box + '</span>') +
+            '<span class="wk-tick__t"><b dir="auto">' + esc(tn(x.n)) + '</b>' + (x.s ? '<span class="wk-size">' + bd(ts(x.s)) + '</span>' : '') + (w.pl ? '<small>' + I.pin + esc(t('Shelf {n}', { n: w.pl.spot.level })) + (xs.length ? ' · ' + esc(t('also at {p}', { p: xs.map(z => placeText(z, true)).join(', ') })) : '') + '</small>' : '') + '</span><span class="wk-tick__q">× ' + nfmt(x.q) + '</span><i class="wk-tick__box">' + I.check + '</i></button>'; }).join('') +
             (done < n ? (has3D() && o.sec === 'bam' ? '<button class="btn btn--ghost btn--full" data-pick3d>' + I.cube + esc(t('Pick with the warehouse map')) + '</button>' : '') + '<button class="btn btn--main btn--full" data-allld>' + I.check + esc(t('All loaded')) + '</button>' : '') + '</div>' : '') + '</div>';
       }).join('');
       wirePhotos(list);
@@ -2970,7 +2996,7 @@
   function rackIndex() {
     const PL = window.BAM_PLACES, by = {};
     if (!PL || !PL.items || brandId !== 'bam') return by;
-    const put = (key, m, sp, extra) => { const r = sp.floor + '-' + sp.rack; (by[r] = by[r] || { id: r, floor: sp.floor, rack: sp.rack, items: [] }).items.push({ key, m, sp, extra }); };
+    const put = (key, m, sp, extra) => { if (rackClosed(sp.floor, sp.rack)) return; const r = sp.floor + '-' + sp.rack; (by[r] = by[r] || { id: r, floor: sp.floor, rack: sp.rack, items: [] }).items.push({ key, m, sp, extra }); };
     keyIndex().forEach((m, key) => {
       const pl = placeOf(key); if (!pl || !pl.spot) return;
       put(key, m, pl.spot, false);
@@ -2981,7 +3007,7 @@
     return by;
   }
   function viewWhRack(id) {
-    const el = h('<section class="wk">' + bar(id ? t('Rack {r}', { r: id.split('-').slice(1).join('-') }) : t('Racks')) + (id ? '' : secBar()) + '<div class="view__pad" data-list></div></section>');
+    const el = h('<section class="wk">' + bar(id ? t('Rack {r}', { r: rackShort(id.split('-')[0], id.split('-').slice(1).join('-')) }) : t('Racks')) + (id ? '' : secBar()) + '<div class="view__pad" data-list></div></section>');
     const list = $('[data-list]', el);
     function draw() {
       const by = rackIndex(), keys = Object.keys(by);
@@ -2989,10 +3015,11 @@
       if (!id) {
         const FL = ['G', 'U', 'T'];
         list.innerHTML = '<p class="hint">' + esc(t('Count the warehouse rack by rack. Green means every item on it is counted.')) + '</p>' + FL.filter(f => keys.some(k => by[k].floor === f)).map(f =>
-          '<h3 class="slab">' + esc(t(FLOOR[f])) + '</h3><div class="wk-racks">' + keys.filter(k => by[k].floor === f).sort().map(k => {
+          '<h3 class="slab">' + esc(t(FLOOR[f])) + '</h3><div class="wk-racks">' + keys.filter(k => by[k].floor === f).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map(k => {
             const r = by[k], its = r.items.filter(x => !x.extra), n = its.length, c = its.filter(x => ST.info(x.key).counted).length, out = its.filter(x => { const q = ST.info(x.key).qty; return q != null && q <= 0; }).length;
-            return '<button class="wk-rack' + (n && c === n ? ' is-done' : '') + '" data-go="whrack/' + encodeURIComponent(k) + '"><b>' + esc(r.rack) + '</b><small>' + esc(n ? t('{a} of {b} counted', { a: nfmt(c), b: nfmt(n) }) : t('Extra places only')) + '</small><div class="wk-bar"><i style="width:' + Math.round(100 * c / (n || 1)) + '%"></i></div>' + (out ? '<em>' + esc(t('{n} out', { n: nfmt(out) })) + '</em>' : '') + '</button>';
+            return '<button class="wk-rack' + (n && c === n ? ' is-done' : '') + '" data-go="whrack/' + encodeURIComponent(k) + '"><span class="wk-rack__ph">' + r.items.filter((x, i, A) => !x.extra && x.m.o.img && A.findIndex(y => y.m.o === x.m.o) === i).slice(0, 3).map(x => photo(x.m.o.img, '')).join('') + '</span><b>' + esc(rackShort(r.floor, r.rack)) + '</b><small>' + esc(n ? t('{a} of {b} counted', { a: nfmt(c), b: nfmt(n) }) : t('Extra places only')) + '</small><div class="wk-bar"><i style="width:' + Math.round(100 * c / (n || 1)) + '%"></i></div>' + (out ? '<em>' + esc(t('{n} out', { n: nfmt(out) })) + '</em>' : '') + '</button>';
           }).join('') + '</div>').join('');
+        wirePhotos(list);
         return;
       }
       const r = by[id];
@@ -3001,7 +3028,7 @@
       list.innerHTML = '<div class="wk-rackh"><span>' + I.pin + esc(t(FLOOR[r.floor])) + ' · ' + esc(cnt(r.items.length, 'size')) + '</span>' +
         (has3D() ? '<button class="btn btn--ghost" data-rmap>' + I.cube + esc(t('Show on map')) + '</button>' : '') + '</div>' +
         (CAN_COUNT ? '<button class="btn btn--main btn--full wk-seq" data-seq>' + I.count + '<span>' + esc(left ? t('Count them one by one ({n} left)', { n: nfmt(left) }) : t('Count them again, one by one')) + '</span></button>' : '') +
-        r.items.map((x, i) => (i === 0 || x.sp.level !== r.items[i - 1].sp.level ? '<h3 class="slab">' + esc(t('Level {n}', { n: x.sp.level })) + '</h3>' : '') +
+        r.items.map((x, i) => (i === 0 || x.sp.level !== r.items[i - 1].sp.level ? '<h3 class="slab">' + esc(t('Shelf {n}', { n: x.sp.level })) + '</h3>' : '') +
           '<button class="wk-low" data-rk="' + i + '">' + photo(x.m.o.img, x.m.o.n) + '<span><b dir="auto">' + esc(pName(x.m.o)) + '</b>' + (x.m.size ? '<span class="wk-size">' + bd(ts(x.m.size)) + '</span>' : '') + (x.extra ? '<span class="wk-xtag">' + esc(t('Extra place')) + '</span>' : '') + '</span>' + stkTag(x.key) + '</button>').join('');
       wirePhotos(list);
     }
@@ -3012,7 +3039,7 @@
       while (k < r.items.length && (r.items[k].extra || (!all && ST.info(r.items[k].key).counted))) k++;
       if (k >= r.items.length) { toast(t('Rack done')); speak(t('Rack done')); draw(); return; }
       const x = r.items[k];
-      speak(pName(x.m.o) + (x.m.size ? ', ' + sizeSay(x.m.size) : '') + '. ' + t('Level {n}', { n: x.sp.level }));
+      speak(pName(x.m.o) + (x.m.size ? ', ' + sizeSay(x.m.size) : '') + '. ' + t('Shelf {n}', { n: x.sp.level }));
       countSheet(x.m.o, x.m.j, x.m.size, x.key, { done: () => { draw(); setTimeout(() => seq(k + 1, all), 450); } });
     }
     el.addEventListener('click', e => {
@@ -3107,7 +3134,8 @@
     const nob = k => String(k || '').replace(/^bam:/, ''), wb = k => 'bam:' + nob(k);
     // the places the warehouse changed on the map (shared through the sheet), in the page's own words: keys without "bam:"
     const placesMsg = () => { const p = ST.places(), ex = {}, mv = {}, ft = {}; Object.keys(p.extra).forEach(k => { ex[nob(k)] = p.extra[k]; }); Object.keys(p.moves).forEach(k => { mv[nob(k)] = p.moves[k]; }); Object.keys(p.fits || {}).forEach(k => { ft[nob(k)] = p.fits[k]; }); return { extra: ex, full: p.full, moves: mv, fits: ft }; };
-    const can = CAN_COUNT ? ['put', 'count', 'move', 'extra'] : [];
+    const canHear = !!((N && N.voiceStart) || window.SpeechRecognition || window.webkitSpeechRecognition);
+    const can = (CAN_COUNT ? ['put', 'count', 'move', 'extra'] : []).concat(canHear ? ['listen'] : []);
     // goods still to put away: open delivery lines of Bait Al Maqdis items, what is still to come
     const toPut = () => ST.incoming().filter(l => l.st !== 'arrived' && l.k && String(l.k).indexOf('bam:') === 0 && keyIndex().get(l.k)).map(l => ({ l, left: Math.max(0, (l.exp || 0) - (l.got || 0) - (l.pend || 0)) })).filter(x => x.left > 0);
     const pickLines = o => (o.lines || []).map((x, i) => ({ key: String(x.k || '').replace(/^bam:/, ''), qty: x.q, i, done: o.loaded && o.loaded[i] != null })).filter(x => x.key && !x.done && placeOf('bam:' + x.key));
@@ -3129,6 +3157,7 @@
       else if (m.t === 'done') toast(t('Order picked'));
       else if (m.t === 'orders') chooseOrder();
       else if (m.t === 'exit') close();
+      else if (m.t === 'listen') whListen(m.lang, text => { if ($('#wh3d')) post({ t: 'heard', text: text || '' }); });
       else if (m.t === 'lang' && ['en', 'ar', 'hi', 'ur'].indexOf(m.lang) > -1 && m.lang !== LANG) { close(); setLang(m.lang); }
       else if (m.t === 'open' && m.key) { const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return; close(); if (CAN_COUNT) countSheet(mm.o, mm.j, mm.size, k); else sayStock(pName(mm.o), mm.size, k); }
       else if (!CAN_COUNT) return;   // below: only the warehouse and the owner change stock or places
@@ -3149,7 +3178,7 @@
       }
     }
     const unsub = () => { if (!$('#wh3d')) return; post(Object.assign({ t: 'stock', stock: stock() }, placesMsg())); };
-    function close() { window.removeEventListener('message', onMsg); f.remove(); WH3D_BACK = null; WH3D_STOCK = null; }
+    function close() { window.removeEventListener('message', onMsg); f.remove(); WH3D_BACK = null; WH3D_STOCK = null; if (WHL) WHL.end(''); }
     window.addEventListener('message', onMsg);
     $('[data-x]', f).addEventListener('click', close);
     WH3D_BACK = () => { if (!$('#sheet').hidden) return false; post({ t: 'back' }); return true; };
@@ -3157,6 +3186,27 @@
   }
   let WH3D_STOCK = null;
   let WH3D_BACK = null;
+  // the map's microphone (Find): one short listen with the phone's own speech engine, the words go back to the map
+  let WHL = null;
+  function whListen(lang, done) {
+    if (WHL) WHL.end('');
+    const code = ({ hi: 'hi-IN', ur: 'ur-PK', ar: 'ar-AE', en: 'en-IN' })[lang] || ({ hi: 'hi-IN', ur: 'ur-PK', ar: 'ar-AE' })[LANG] || 'en-IN';
+    let web = null, tm = null, fin = false;
+    const L = WHL = {
+      end(text) { if (fin) return; fin = true; clearTimeout(tm); if (WHL === L) WHL = null; try { if (web) web.abort(); else if (!text && N && N.voiceCancel) N.voiceCancel(); } catch (e) {} done(text); },
+      ev(type, data) { if (type === 'final') L.end(((data || []).filter(Boolean)[0]) || ''); else if (type === 'error') L.end(''); }
+    };
+    tm = setTimeout(() => L.end(''), 15000);
+    if (N && N.voiceStart) { try { N.voiceStart(code, t('Search products or sizes')); } catch (e) { L.end(''); } return; }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { L.end(''); return; }
+    try {
+      web = new SR(); web.lang = code; web.interimResults = false; web.maxAlternatives = 1;
+      web.onresult = e => { const r = e.results[e.results.length - 1]; L.end(r && r[0] ? r[0].transcript : ''); };
+      web.onerror = () => L.end(''); web.onend = () => L.end('');
+      web.start();
+    } catch (e) { L.end(''); }
+  }
 
   if (STK) {
     ST.onChange(what => { if (what === 'stock' || what === 'net') paintStock(); if (what === 'me') { const s = ST.session(); if (!s) location.reload(); else if (s.role !== ROLE) location.reload(); } });
@@ -3852,7 +3902,7 @@
   const V = { lines: [], cust: null, utts: [], phase: 'idle', mode: '', live: '', level: 0, el: null, timer: null, web: null, editing: null };
   const hasNativeVoice = () => !!(N && N.voiceStart);
   const WebSR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  window.FT_VOICE_EV = (type, data) => { try { vEvent(type, data); } catch (e) { /* the sheet may be closed */ } };
+  window.FT_VOICE_EV = (type, data) => { if (WHL) { WHL.ev(type, data); return; } try { vEvent(type, data); } catch (e) { /* the sheet may be closed */ } };
   function vListen() {
     clearTimeout(V.timer);clearTimeout(V.next);clearTimeout(V.silence);
     V.heard=false;V.partialText='';
@@ -5262,6 +5312,9 @@
   } else {
     const hv = build('home'); stage.appendChild(hv.el); stacks.home.push(hv); show(hv, true);
     $('#tabInk').style.transform = 'translateX(0)';
+    let wantTab = ''; try { wantTab = sessionStorage.getItem('ft-tab') || ''; sessionStorage.removeItem('ft-tab'); } catch (e) {}
+    if (!wantTab && ROLE === 'warehouse') wantTab = 'wh';   // warehouse staff start on their big Stock buttons, not the catalogue
+    if (wantTab && wantTab !== 'home' && TABS.indexOf(wantTab) > -1) switchTab(wantTab);
     splash();
   }
 

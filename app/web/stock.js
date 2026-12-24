@@ -143,6 +143,11 @@
     }
     if (o.kind === 'receive' && inc[o.line]) inc[o.line].wait = true;
     if (o.kind === 'place') setPlace(o.pk, o.key, o.s, o.on !== false);
+    // an order made on this phone by the warehouse or the owner shows in Load orders at once (the sheet confirms it later)
+    if (o.kind === 'order' && o.order && o.order.id && me && me.role !== 'salesman') {
+      if (o.order.st === 'deleted') delete ords[o.order.id];
+      else ords[o.order.id] = { id: o.order.id, no: o.order.no, sec: o.order.sec, by: me.name, cust: o.order.cust || '', lines: o.order.lines || [], st: o.order.st || 'to load', at: o.order.at || o.t, loaded: (ords[o.order.id] || {}).loaded || {} };
+    }
     if (o.kind === 'load' && ords[o.order]) { var ld = ords[o.order].loaded || {}; if (o.done) ld[o.line] = me ? me.name : '1'; else delete ld[o.line]; ords[o.order].loaded = ld; }
     save(); changed('stock'); soon();
     return o;
