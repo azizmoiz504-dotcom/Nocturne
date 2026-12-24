@@ -11,6 +11,7 @@
  *   Incoming  supplier LPO lines on the way (from the WhatsApp bot) and what arrived
  *   Orders    salesmen's orders, for the warehouse to load
  *   People    who may open the app: name, role (owner / salesman / warehouse), PIN (kept as a hash)
+ *   Places    rack places the warehouse changed on the map: extra places for goods that did not fit, full shelves, moves
  *
  * How stock is worked out, so a sale made offline and sent later is never lost or counted twice:
  *   qty = last count + every change made after that count (by the time it was made on the phone).
@@ -28,6 +29,7 @@ var SHEETS = {
   Incoming: ['line_id', 'lpo', 'supplier', 'section', 'key', 'item_text', 'expected', 'received', 'status', 'created', 'updated', 'rev'],
   Orders: ['id', 'no', 'section', 'salesman', 'customer', 'lines', 'status', 'loaded', 'created', 'updated', 'rev'],
   People: ['name', 'role', 'pin_hash', 'active', 'added', 'last_seen'],
+  Places: ['kind', 'key', 'spot', 'on', 'by', 'updated', 'rev'],   // extra: an item also sits at spot; full: that shelf is full; move: the item's new home; fits: spot holds how many fitted at home
   Tokens: ['token', 'name', 'created', 'last_seen']
 };
 var COL = {};   // COL.Stock.key = 1 ... (1-based)
@@ -148,20 +150,27 @@ function people_(me, req) {
 
 /* ---------------- sync: the phone sends its changes and gets everything changed since `since` ---------------- */
 function sync_(me, req) {
+  // one lock for the changes AND the reading: a phone must never read the new revision number before the rows
+  // written under it are there, or it would skip them for good
+  return lock_(function () { return syncLocked_(me, req); });
+}
+function syncLocked_(me, req) {
   var ops = req.ops || [], results = [];
-  if (ops.length) lock_(function () {
+  if (ops.length) {
     var rev = nextRev_();
     ops.slice(0, 500).forEach(function (o) {
       try { results.push({ id: o.id, ok: applyOp_(me, o, rev) }); }
       catch (x) { results.push({ id: o.id, ok: false, error: String(x && x.message || x) }); }
     });
-  });
+    SpreadsheetApp.flush();
+  }
   var since = +req.since || 0;
   return {
     ok: true, results: results, rev: +PropertiesService.getScriptProperties().getProperty('REV') || 0,
     person: me,
     stock: changed_('Stock', since).map(function (r) { var C = COL.Stock; return { k: r[C.key - 1], q: num_(r[C.qty - 1]), c: r[C.counted_at - 1] !== '' }; }),
     incoming: changed_('Incoming', since).map(function (r) { var C = COL.Incoming; return { id: r[C.line_id - 1], lpo: r[C.lpo - 1], sup: r[C.supplier - 1], sec: r[C.section - 1], k: r[C.key - 1], text: r[C.item_text - 1], exp: num_(r[C.expected - 1]), got: num_(r[C.received - 1]), st: r[C.status - 1], at: time_(r[C.created - 1]) }; }),
+    places: changed_('Places', since).map(function (r) { var C = COL.Places; return { pk: r[C.kind - 1], k: r[C.key - 1], s: r[C.spot - 1], on: r[C.on - 1] !== 'no' }; }),
     orders: me.role === 'salesman' ? [] : changed_('Orders', req.osince != null ? +req.osince || 0 : since).map(function (r) { var C = COL.Orders; return { id: r[C.id - 1], no: r[C.no - 1], sec: r[C.section - 1], by: r[C.salesman - 1], cust: r[C.customer - 1], lines: parse_(r[C.lines - 1]), st: r[C.status - 1], loaded: parse_(r[C.loaded - 1]) || {}, at: time_(r[C.created - 1]) }; })
   };
 }
@@ -223,6 +232,17 @@ function applyOp_(me, o, rev) {
     if (x.st === 'deleted' && ex) vals[OC.status - 1] = 'deleted';
     if (ex) sh3.getRange(ex.row, 1, 1, vals.length).setValues([vals]); else sh3.appendRow(vals);
     log_(t, me.name, 'order', '', '', '', x.no || x.id, x.st || '', o.id);
+    return true;
+  }
+  if (o.kind === 'place') {   // {pk: extra | full | move | fits, key, s, on}; fits: s is the most that fitted at the item's home place
+    if (me.role === 'salesman') throw new Error('not allowed');
+    var pk = String(o.pk || ''), pkey = pk === 'full' ? '' : String(o.key || ''), spot = String(o.s || '');
+    if (['extra', 'full', 'move', 'fits'].indexOf(pk) < 0 || !spot || (pk !== 'full' && !pkey) || (pk === 'fits' && !(+spot >= 0))) throw new Error('bad place');
+    var P = COL.Places, psh = sheet_('Places'), prow = 0, pr = rows_('Places');
+    for (var q = 0; q < pr.length; q++) if (pr[q][P.kind - 1] === pk && String(pr[q][P.key - 1]) === pkey && (pk === 'move' || pk === 'fits' || String(pr[q][P.spot - 1]) === spot)) { prow = q + 2; break; }
+    var pv = [pk, pkey, spot, o.on === false ? 'no' : 'yes', me.name, new Date(), rev];
+    if (prow) psh.getRange(prow, 1, 1, pv.length).setValues([pv]); else psh.appendRow(pv);
+    log_(t, me.name, 'place', pkey, '', '', pk, spot + (o.on === false ? ' off' : ''), o.id);
     return true;
   }
   if (o.kind === 'load') {

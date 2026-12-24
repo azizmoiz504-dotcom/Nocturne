@@ -86,7 +86,7 @@ async function launch() {
   return attach();
 }
 // which home-screen icons the app shows right now (".MainActivity" = Fakhri Tools, ".BrandBam" = Bait Al Maqdis,
-// ".BrandMabrook" = Mabrook, ".BrandModern" = Modern Electric)
+// ".BrandMabrook", ".BrandModern": old icons, always off now)
 const icons = () => sh('shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER').split('\n').filter(l => l.includes(PKG)).map(l => l.trim().split('/').pop()).join(' ');
 const resumed = () => sh('shell dumpsys activity activities').split('\n').filter(l => /ResumedActivity/.test(l)).join(' ');
 const ls = (k, n) => pg.evaluate(([k, n]) => JSON.parse(localStorage.getItem(k) || '[]').length === n, [k, n]);
@@ -285,7 +285,7 @@ check(await pg.evaluate(() => document.documentElement.dataset.theme === 'dark' 
 await tap(L + '[data-settheme="light"]', 900);
 await key(4);
 await switchTo('mabrook');
-check(await pg.evaluate(() => FTNative.brand() === 'mabrook' && document.documentElement.dataset.brand === 'mabrook' && document.title === 'Oil Field Items Catalogue'), 'switched to Oil Field Items');
+check(await pg.evaluate(() => FTNative.brand() === 'bam' && document.documentElement.dataset.sec === 'mabrook' && document.documentElement.dataset.brand === 'bam' && document.title === 'Oil Field Items Catalogue' && !/Mabrook|Modern Electric/.test(document.body.innerText)), 'switched to Oil Field Items, all Bait Al Maqdis (no other company name)');
 await shot('26-oilfield-home');
 check(await ls('mb-list', 0) && await ls('mb-orders', 0), 'each section keeps its own cart and orders');
 await scroll(99999); await wait(900); await shot('27-oilfield-home-end');
@@ -293,7 +293,7 @@ await key(3); await wait(3000);
 const ic2 = icons(); log('icons after switching to Oil Field Items:', ic2);
 check(ic2.includes('BrandBam') && !ic2.includes('MainActivity') && !ic2.includes('BrandMabrook'), 'the home-screen icon stays Bait Al Maqdis');
 pg = await launch(); await wait(2500);
-check(await pg.evaluate(() => FTNative.brand() === 'mabrook' && !document.getElementById('pin')), 'the icon opens Oil Field Items again');
+check(await pg.evaluate(() => document.documentElement.dataset.sec === 'mabrook' && !document.getElementById('pin')), 'the icon opens Oil Field Items again');
 
 /* ---------- voice ordering (the reader; the microphone itself needs a person) ---------- */
 check(await pg.evaluate(() => typeof FTNative.voiceStart === 'function' && typeof FTNative.voiceStop === 'function' && typeof FTNative.voiceCancel === 'function'), 'the phone offers voice typing to the app');
@@ -362,14 +362,14 @@ check(await ls('mb-orders', 1) && await ls('bam-orders', 1), 'orders kept after 
 await key(4); await wait(800);
 for (const [id, alias, name, pre] of [['me', 'BrandBam', 'Electrical Items', 'm-'], ['mabrook', 'BrandBam', 'Oil Field Items', null]]) {
   await switchTo(id);
-  check(await pg.evaluate(id => FTNative.brand() === id && document.documentElement.dataset.brand === id && document.title === ({ me: 'Electrical Items', mabrook: 'Oil Field Items' })[id] + ' Catalogue', id), 'switched to ' + name);
+  check(await pg.evaluate(id => FTNative.brand() === 'bam' && document.documentElement.dataset.sec === id && document.documentElement.dataset.brand === 'bam' && !/Mabrook|Modern Electric/.test(document.body.innerText) && document.title === ({ me: 'Electrical Items', mabrook: 'Oil Field Items' })[id] + ' Catalogue', id), 'switched to ' + name);
   check(await pg.evaluate(pre => { const t = [...document.querySelectorAll('#stage .ctile')].map(x => x.getAttribute('data-go')); return pre ? t.length === window.ME_DATA.cats.length && t.every(g => g.indexOf('c/' + pre) === 0) : t.length === window.FT_CATS.length && !t.some(g => /^c\/(b|m)-/.test(g)); }, pre), name + ' home shows only its own categories');
   await shot('34-' + id + '-home');
   await key(3); await wait(3000);
   const ic = icons(); log('icons after picking ' + name + ':', ic);
   check(ic.includes(alias) && ['MainActivity', 'BrandBam', 'BrandMabrook', 'BrandModern'].filter(a => ic.includes(a)).length === 1, 'the home-screen icon stays Bait Al Maqdis (' + name + ')');
   pg = await launch(); await wait(2500);
-  check(await pg.evaluate(id => FTNative.brand() === id, id), 'the icon opens ' + name + ' again');
+  check(await pg.evaluate(id => document.documentElement.dataset.sec === id, id), 'the icon opens ' + name + ' again');
 }
 await d.shell('svc wifi enable'); await d.shell('svc data enable');
 
@@ -399,8 +399,8 @@ if (await pg.evaluate(() => !!FT.top().querySelector('.wk-tile--3d'))) {
   let ready = false; for (let i = 0; i < 40 && !ready; i++) { await wait(1000); ready = await pg.evaluate(() => { const f = document.querySelector('#wh3d iframe'); try { return !!(f && f.contentWindow.__ready); } catch (e) { return false; } }); }
   await wait(2500); await shot('44-warehouse-3d');
   check(ready, 'the 3D warehouse map opens inside the app');
-  await tap('#wh3d [data-x]', 900);
-  check(await pg.evaluate(() => !document.getElementById('wh3d')), 'the map closes');
+  await key(4); await wait(1200);   // Back on the map's home closes it
+  check(await pg.evaluate(() => !document.getElementById('wh3d')), 'Back closes the map');
 } else log('SKIP 3D map: not in this build');
 
 /* ---------- PDF viewers and WhatsApp get whole files (many refuse a piece of one: "Not a whole file") ---------- */

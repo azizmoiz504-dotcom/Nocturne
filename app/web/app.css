@@ -510,11 +510,11 @@ body.is-typing #toast{bottom:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* Modern Electric: long range names get three lines; on the back of a card each size takes the full width
    (size first, price and + under it). The Tally name is in the product sheet, the cart and the order. */
-html[data-brand=me] .ctile b{-webkit-line-clamp:3;min-height:3.24em;font-size:13px}
-html[data-brand=me] .flip .row{flex-direction:column;align-items:stretch;gap:6px;padding:8px 9px}
-html[data-brand=me] .flip .row__l b{font-size:12.5px}
-html[data-brand=me] .flip .row__l small{display:none}
-html[data-brand=me] .flip .row__r{flex-direction:row;align-items:center;justify-content:space-between}
+html[data-brand=me] .ctile b,html[data-sec=me] .ctile b{-webkit-line-clamp:3;min-height:3.24em;font-size:13px}
+html[data-brand=me] .flip .row,html[data-sec=me] .flip .row{flex-direction:column;align-items:stretch;gap:6px;padding:8px 9px}
+html[data-brand=me] .flip .row__l b,html[data-sec=me] .flip .row__l b{font-size:12.5px}
+html[data-brand=me] .flip .row__l small,html[data-sec=me] .flip .row__l small{display:none}
+html[data-brand=me] .flip .row__r,html[data-sec=me] .flip .row__r{flex-direction:row;align-items:center;justify-content:space-between}
 
 /* =========================================================
    Bait Al Maqdis (Nov 2026): warm paper, charcoal and orange; big top ranges; the PDF catalogues; choosing products to send
@@ -1256,7 +1256,7 @@ html[dir=rtl] .vp-in{right:auto;left:11px}
 .rqty:focus{border-color:var(--accent);outline:0}
 .flip.is-big .rqty,.rows--sheet .rqty{display:block}
 .rows--sheet .rqty{height:40px}
-html[data-brand=me] .flip.is-big .row{flex-direction:row;align-items:center}
+html[data-brand=me] .flip.is-big .row,html[data-sec=me] .flip.is-big .row{flex-direction:row;align-items:center}
 @media (max-width:355px){.flip.is-big .rqty{width:48px}.flip.is-big .radd{min-width:66px}.flip.is-big .row__p{margin-inline-end:6px}}
 .vp-n{display:inline-block;min-width:24px;height:24px;line-height:24px;margin-inline-start:8px;padding:0 6px;border-radius:12px;background:rgba(255,255,255,.28);font-style:normal;font-weight:800;font-size:13px;text-align:center}
 /* ================= 2.22: the voice driver ================= */
@@ -1323,7 +1323,7 @@ html[dir=rtl] .pfx__x{right:auto;left:10px}html[dir=rtl] .pfx__sh{left:auto;righ
 .rows--focus .st input{width:66px;font-size:20px}
 .pfx .specbtn{margin-top:10px;border:1px solid var(--line);border-radius:14px;height:46px}
 .pfx__done{margin-top:14px;height:50px}
-html[data-brand=me] .rows--focus .row{flex-direction:row;align-items:center}
+html[data-brand=me] .rows--focus .row,html[data-sec=me] .rows--focus .row{flex-direction:row;align-items:center}
 @media (max-width:370px){.rows--focus .rqty{width:62px}.rows--focus .radd{min-width:74px}.rows--focus .st button{width:42px}.rows--focus .st input{width:54px}}
 /* the order on the right side */
 .vd-tab{position:fixed;right:0;top:40%;z-index:57;display:flex;flex-direction:column;align-items:center;width:42px;padding:8px 2px 6px;border-radius:16px 0 0 16px;background:var(--accent);color:var(--accent-ink);box-shadow:-6px 8px 22px -10px rgba(0,0,0,.45)}
@@ -1652,3 +1652,33 @@ html[dir=rtl] .wh3d__x{right:auto;left:10px}
 .wk-cs .wk-save{margin-top:10px}
 .wk-cs__h > .ph{width:68px;height:68px}
 html.role-warehouse .vfab{display:none!important}
+/* 2.28: rack chips, racks, the Stock tab summary, stock in the cart */
+.wk-pchip{display:inline-flex;align-items:center;margin-top:5px;margin-inline-start:6px;padding:3px 9px 3px 6px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.3;background:var(--accent-bg);color:var(--accent);cursor:pointer;vertical-align:top}
+.wk-pchip .ico{width:13px;height:13px;margin-inline-end:3px;flex:none}
+.wk-low .wk-pchip{margin-inline-start:0;margin-top:4px;display:flex;width:-webkit-fit-content;width:fit-content}
+.wk-tile--rack .wk-tile__i{background:var(--accent-bg);color:var(--accent)}
+.wk-sum{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:8px;margin:12px 0 4px}
+.wk-sum__b{display:flex;flex-direction:column;align-items:center;padding:10px 4px 9px;border-radius:16px;background:var(--card);border:1px solid var(--line);min-width:0}
+.wk-sum__b b{font-size:22px;line-height:1.1;font-weight:800;color:var(--na)}
+.wk-sum__b small{font-size:11.5px;line-height:1.2;margin-top:3px;color:var(--text-2);text-align:center}
+.wk-sum__b[data-s=out] b{color:var(--out)} .wk-sum__b[data-s=low] b{color:var(--low)} .wk-sum__b[data-s=on] b{color:var(--ok)}
+.wk-racks{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8px}
+.wk-rack{display:flex;flex-direction:column;align-items:flex-start;padding:12px 12px 11px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:start;min-width:0}
+.wk-rack b{font-size:20px;font-weight:800;line-height:1.1}
+.wk-rack small{font-size:11.5px;color:var(--text-2);margin-top:3px}
+.wk-rack .wk-bar{width:100%;margin-top:8px;height:7px}
+.wk-rack em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--out);margin-top:6px}
+.wk-rack.is-done{border-color:var(--ok);background:rgba(31,157,85,.07)}
+.wk-rackh{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px;color:var(--text-2);font-weight:600;font-size:14px}
+.wk-rackh > span{display:inline-flex;align-items:center} .wk-rackh .ico{width:16px;height:16px;margin-inline-end:5px}
+.wk-rackh .btn .ico{margin-inline-end:6px}
+.wk-seq{margin-bottom:6px} .wk-seq .ico{margin-inline-end:8px}
+.line__t .stk{align-self:flex-start}
+.sum__n.warn{display:flex;align-items:flex-start;color:var(--out);font-weight:600}
+.sum__n.warn .ico{width:18px;height:18px;flex:none;margin-inline-end:6px;margin-top:1px}
+.wk-pchip i{font-style:normal;margin-inline-start:4px;padding:0 5px;border-radius:8px;background:var(--accent);color:#fff;font-size:11px}
+.wk-xpl{display:flex;align-items:center;justify-content:space-between;margin:-2px 0 10px;padding:10px 12px;border-radius:14px;border:1px dashed var(--accent);background:var(--accent-bg)}
+.wk-xpl > span{display:flex;align-items:center;min-width:0} .wk-xpl > span .ico{width:18px;height:18px;flex:none;margin-inline-end:8px;color:var(--accent)}
+.wk-xpl small{display:block;font-size:11.5px;color:var(--text-2)} .wk-xpl b{display:block;font-size:14px}
+.wk-xpl > span > small + b{margin-top:1px}
+.wk-xtag{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-size:11.5px;font-weight:700}

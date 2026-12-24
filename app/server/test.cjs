@@ -207,6 +207,25 @@ if (require.main === module) (async () => {
   a.offline = true; a.S.logout();
   ok((await a.S.login('222222')).ok && a.S.session().role === 'warehouse', 'logs in again with no internet');
 
+  // rack places changed on the map: an extra place, a full shelf, a move; every phone gets them
+  {
+    const w1 = makePhone(srv), w2 = makePhone(srv), sm = makePhone(srv);
+    for (const ph of [w1, w2, sm]) ph.S.setUrl('https://x');
+    await w1.S.login('222222'); await w2.S.login('222222'); await sm.S.login('333333');
+    w1.S.place('extra', 'bam:K-2', 'U-E01-2-M', true); w1.S.place('full', '', 'G-C01-1-L', true); w1.S.place('move', 'bam:K-9', 'G-A02-1-L', true);
+    ok(w1.S.places().extra['bam:K-2'][0] === 'U-E01-2-M', 'the phone shows its extra place straight away');
+    await w1.S.sync(); await w2.S.sync();
+    const p2 = w2.S.places();
+    ok(p2.extra['bam:K-2'] && p2.extra['bam:K-2'][0] === 'U-E01-2-M' && p2.full[0] === 'G-C01-1-L' && p2.moves['bam:K-9'] === 'G-A02-1-L', 'another phone gets the extra place, the full shelf and the move');
+    ok(srv.sheets.Places.rows.length === 4, 'the Places sheet has the three rows');
+    w2.S.place('extra', 'bam:K-2', 'U-E01-2-M', false); await w2.S.sync(); await w1.S.sync();
+    ok(!w1.S.places().extra['bam:K-2'] && srv.sheets.Places.rows.length === 4, 'emptying the extra place reaches the first phone (same row, not a new one)');
+    w1.S.place('fits', 'bam:K-2', '40', true); w1.S.place('fits', 'bam:K-2', '35', true); await w1.S.sync(); await w2.S.sync();
+    ok(w2.S.places().fits['bam:K-2'] === 35 && srv.sheets.Places.rows.length === 5, 'how many fitted at home reaches the other phone (one row per item)');
+    sm.S.place('full', '', 'G-B01-1-L', true); await sm.S.sync();
+    ok(srv.sheets.Places.rows.length === 5, 'a salesman cannot change places');
+  }
+
   // the log keeps every change
   ok(srv.sheets.Log.rows.length > 15, 'the Log sheet records the changes');
   console.log('server + phone stock tests: ' + n + ' passed');

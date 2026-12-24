@@ -18,7 +18,7 @@
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   };
-  var K = { cfg: 'st-cfg', me: 'st-me', snap: 'st-snap', q: 'st-queue', inc: 'st-incoming', ord: 'st-orders', mine: 'st-mine', seen: 'st-seen' };
+  var K = { cfg: 'st-cfg', me: 'st-me', snap: 'st-snap', q: 'st-queue', inc: 'st-incoming', ord: 'st-orders', mine: 'st-mine', seen: 'st-seen', pl: 'st-places' };
   var SECS = { bam: 'BAM_DATA', me: 'ME_DATA' };
 
   /* ---------------- stock keys ---------------- */
@@ -105,12 +105,13 @@
   var snap = LS.get(K.snap, { rev: 0, q: {}, c: {} });   // q: key -> qty on the sheet; c: key -> counted at least once
   var queue = LS.get(K.q, []);                          // changes not yet on the sheet
   var inc = LS.get(K.inc, {});                          // LPO lines: id -> line
+  var plc = LS.get(K.pl, { extra: {}, full: {}, moves: {}, fits: {} }); if (!plc.fits) plc.fits = {};   // rack places changed on the map: extra[key][spot], full[spot], moves[key] = spot
   var ords = LS.get(K.ord, {});                         // orders to load: id -> order
   var mine = LS.get(K.mine, []);                        // this phone's last changes, newest first (for "Recent")
   var subs = [];
   function changed(what) { subs.forEach(function (f) { try { f(what); } catch (e) {} }); }
   function onChange(f) { subs.push(f); }
-  function save() { LS.set(K.snap, snap); LS.set(K.q, queue); LS.set(K.inc, inc); LS.set(K.ord, ords); }
+  function save() { LS.set(K.snap, snap); LS.set(K.q, queue); LS.set(K.inc, inc); LS.set(K.ord, ords); LS.set(K.pl, plc); }
 
   // what the phone shows: the sheet's number, then every change still waiting on the phone
   function info(key) {
@@ -128,6 +129,9 @@
   function qty(key) { var i = info(key); return i.qty; }
 
   var seq = LS.get('st-seq', 0);
+  // this phone's own random name: ids made from an order number alone could meet another phone's
+  var dev = LS.get('st-dev', '');
+  if (!dev) { dev = (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)).slice(-10); LS.set('st-dev', dev); }
   function newId() { seq++; LS.set('st-seq', seq); return (me ? me.name.replace(/\W+/g, '').slice(0, 6) : 'x') + '-' + Date.now().toString(36) + '-' + seq.toString(36) + Math.random().toString(36).slice(2, 6); }
   function add(o) {
     o.id = o.id || newId(); o.t = o.t || Date.now(); o.tk = me && me.token || '';   // sent with the login of the person who made it
@@ -138,6 +142,7 @@
       mine = mine.slice(0, 60); LS.set(K.mine, mine);
     }
     if (o.kind === 'receive' && inc[o.line]) inc[o.line].wait = true;
+    if (o.kind === 'place') setPlace(o.pk, o.key, o.s, o.on !== false);
     if (o.kind === 'load' && ords[o.order]) { var ld = ords[o.order].loaded || {}; if (o.done) ld[o.line] = me ? me.name : '1'; else delete ld[o.line]; ords[o.order].loaded = ld; }
     save(); changed('stock'); soon();
     return o;
@@ -153,6 +158,20 @@
     return add({ kind: 'receive', line: lineId, key: l.k, got: Math.max(0, Math.round(+got || 0)), sec: about.sec, item: about.item || l.text, size: about.size || '' });
   }
   function order(x) { return add({ kind: 'order', order: x }); }
+  // the map changed a place: pk 'extra' (key also sits at s), 'full' (shelf s is full), 'move' (key's home is now s)
+  function place(pk, key, s, on) { return add({ kind: 'place', pk: pk, key: pk === 'full' ? '' : key, s: s, on: on !== false }); }
+  function setPlace(pk, key, s, on) {
+    if (pk === 'extra') { var e = plc.extra[key] || {}; if (on) e[s] = 1; else delete e[s]; if (Object.keys(e).length) plc.extra[key] = e; else delete plc.extra[key]; }
+    else if (pk === 'full') { if (on) plc.full[s] = 1; else delete plc.full[s]; }
+    else if (pk === 'move') { if (on) plc.moves[key] = s; else delete plc.moves[key]; }
+    else if (pk === 'fits') { if (on && +s >= 0) plc.fits[key] = +s; else delete plc.fits[key]; }
+  }
+  function places() {
+    var ex = {}; Object.keys(plc.extra).forEach(function (k) { ex[k] = Object.keys(plc.extra[k]); });
+    var mv = {}; Object.keys(plc.moves).forEach(function (k) { mv[k] = plc.moves[k]; });
+    var ft = {}; Object.keys(plc.fits).forEach(function (k) { ft[k] = plc.fits[k]; });
+    return { extra: ex, full: Object.keys(plc.full), moves: mv, fits: ft };
+  }
   function load(orderId, line, done) { return add({ kind: 'load', order: orderId, line: line, done: !!done }); }
 
   /* ---------------- sync ---------------- */
@@ -207,13 +226,14 @@
       queue = queue.filter(function (o) { return !done[o.id]; });
       (r.stock || []).forEach(function (s) { snap.q[s.k] = s.q; if (s.c) snap.c[s.k] = 1; });
       (r.incoming || []).forEach(function (l) { var old = inc[l.id]; inc[l.id] = l; if (old && old.k && !l.k) l.k = old.k; });
+      (r.places || []).forEach(function (x) { setPlace(x.pk, x.k, x.s, x.on); });
       (r.orders || []).forEach(function (o) { if (o.st === 'deleted') delete ords[o.id]; else ords[o.id] = o; });
       Object.keys(inc).forEach(function (id) { if (inc[id].st === 'arrived' && Date.now() - (inc[id].at || 0) > 30 * 864e5) delete inc[id]; });
       if (r.person && (r.person.role !== me.role)) { me.role = r.person.role; LS.set(K.me, me); changed('me'); }
       snap.rev = r.rev || snap.rev; if (seesOrders) snap.orev = r.rev || snap.orev;
       save(); lastOk = Date.now(); LS.set('st-lastok', lastOk); lastErr = '';
       changed('stock');
-      if (queue.length && send.length === 200) soon();
+      if (queue.some(function (o) { return send.indexOf(o) < 0; })) soon();   // changes made while this sync was on its way
       return true;
     }, function (e) { busy = false; lastErr = String(e.message || e); changed('net'); return false; });
   }
@@ -228,13 +248,14 @@
   }
   function people(req) { if (!me || !me.token) return Promise.reject(new Error('Connect to the stock list first')); req.op = 'people'; req.token = me.token; return post(req); }
   function status() { return { url: url(), lastOk: lastOk, waiting: queue.length, error: lastErr, online: !!(me && me.token) }; }
-  function incoming() { return Object.keys(inc).map(function (id) { return inc[id]; }); }
+  // pend: how many of a line this phone has received but not sent yet (so the same goods are never taken in twice)
+  function incoming() { return Object.keys(inc).map(function (id) { var l = inc[id], c = {}; for (var k in l) c[k] = l[k]; c.pend = waitingGot(id); return c; }); }
   function orders() { return Object.keys(ords).map(function (id) { return ords[id]; }); }
 
   W.FT_STOCK = {
-    rowKey: rowKey, fkKey: fkKey, session: session, login: login, logout: logout, url: url, setUrl: setUrl, test: test,
+    dev: function () { return dev; }, place: place, places: places, rowKey: rowKey, fkKey: fkKey, session: session, login: login, logout: logout, url: url, setUrl: setUrl, test: test,
     info: info, qty: qty, count: count, change: change, receive: receive, order: order, load: load,
     sync: sync, start: start, onChange: onChange, people: people, status: status, incoming: incoming, orders: orders,
-    recent: function () { return mine.slice(); }, sha: sha, _reset: function () { snap = { rev: 0, q: {}, c: {} }; queue = []; inc = {}; ords = {}; mine = []; save(); }
+    recent: function () { return mine.slice(); }, sha: sha, _reset: function () { snap = { rev: 0, q: {}, c: {} }; queue = []; inc = {}; ords = {}; mine = []; plc = { extra: {}, full: {}, moves: {}, fits: {} }; save(); }
   };
 })();
