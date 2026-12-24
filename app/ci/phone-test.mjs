@@ -99,6 +99,14 @@ await wait(2500); await shot('01-pin');
 const top = () => pg.evaluate(() => { const v = FT.top && FT.top(); return v ? v.scrollTop : -1; });
 const scroll = y => pg.evaluate(y => { const v = FT.top(); v.scrollTo(0, y); }, y);
 const tap = async (sel, ms = 900) => { await pg.locator(sel).first().click(); await wait(ms); };
+// a bottom tab, tapped again if a screen was still sliding away and the tap got lost
+const openTab = async (name, ms = 1200) => {
+  for (let i = 0; i < 3; i++) {
+    await wait(600); await tap('#tabs [data-tab="' + name + '"]', ms);
+    if (await pg.evaluate(n => document.querySelector('#tabs [data-tab="' + n + '"]').classList.contains('is-on'), name)) return;
+    log('tab ' + name + ' not open yet, tapping again');
+  }
+};
 const L = '#stage > .view:not(.is-under) ';   // the screen on top
 // picks the first option in every size / specs / material group still open (the app asks for a pick or Not sure)
 // Settings > pick another shop > OK: the app restarts as that shop
@@ -310,7 +318,7 @@ await tap(L + '[data-zoom]', 900); await shot('11-zoom');
 await key(4);
 check(await pg.evaluate(() => document.getElementById('zoom').hidden), 'Back closes the zoom');
 await key(4); await key(4);
-await tap('#tabs [data-tab="cart"]', 1200); await shot('28-oilfield-cart');
+await openTab('cart'); await shot('28-oilfield-cart');
 await tap(L + '[data-checkout]', 1200);
 await pg.locator(L + '[data-c="name"]').fill('Test Workshop');
 await pg.locator('body').blur(); await wait(400);
@@ -384,7 +392,7 @@ await tap('#sheet [data-save]', 1200); await shot('42-counted');
 check(await pg.evaluate(() => /27 in stock/.test(document.querySelector('.pfx .row .stk').textContent)), 'after counting 27 the size shows "27 in stock"');
 check(await pg.evaluate(() => typeof FTNative.speak === 'function' && typeof FTNative.httpPost === 'function'), 'the phone can read out loud and talk to the stock sheet');
 await key(4); await key(4);
-await tap('#tabs [data-tab="wh"]', 1200); await shot('43-stock-tab');
+await openTab('wh'); await shot('43-stock-tab');
 check(await pg.evaluate(() => FT.top().querySelectorAll('.wk-tile').length >= 6), 'the Stock tab shows its big buttons');
 if (await pg.evaluate(() => !!FT.top().querySelector('.wk-tile--3d'))) {
   await tap(L + '.wk-tile--3d', 1500);
