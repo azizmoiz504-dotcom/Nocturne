@@ -364,7 +364,9 @@
   const ME = ST ? ST.session() : null;
   if (APP && !ME) { pinScreen(); return; }
   const ROLE = ME ? ME.role : '';
-  const STK = !!ME;
+  // only Building Materials goods are stored in the Bait Al Maqdis warehouse; the other sections are sold, not counted
+  const STK = !!ME && brandId === 'bam';
+  if (APP && ROLE === 'warehouse' && brandId !== 'bam' && BRANDS.bam) { store.set('app-brand', 'bam'); location.reload(); return; }
   const CAN_COUNT = STK && (ROLE === 'warehouse' || ROLE === 'owner');
   if (ROLE) root.classList.add('role-' + ROLE);
   function pinScreen() {
@@ -858,7 +860,7 @@
   }));
   const pdfOf = c => PDFS.find(p => p.id && BR.cid + p.id === c.id);
   // balances: only in the app, never on the public web app. The warehouse has the catalogue and its Stock tab; the owner has everything
-  const TABS = ROLE === 'warehouse' ? ['home', 'wh'] : ['home'].concat(ROLE === 'owner' ? ['wh'] : [], ['orders'], PDFS.length ? ['pdfs'] : [], WEB ? [] : ['bal'], ['cart']);
+  const TABS = ROLE === 'warehouse' ? ['home', 'wh'] : ['home'].concat(ROLE === 'owner' && STK ? ['wh'] : [], ['orders'], PDFS.length ? ['pdfs'] : [], WEB ? [] : ['bal'], ['cart']);
   const TAB_ICON = {
     home: '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
     orders: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 3v2h6V3M9 10h6M9 14h6"/></svg>',
@@ -1065,7 +1067,7 @@
   // the top of Home: Settings, the language (or, in the main app, who is using the phone), then the three sections
   function homeTop() {
     return '<div class="home__top"><button class="ib ib--soft" data-go="settings" aria-label="' + esc(t('Settings')) + '">' + I.gear + '</button>' +
-      (STK ? '<button class="mechip" data-go="settings"><i>' + esc(initials(ME.name)) + '</i><span>' + esc(ME.name) + '<small>' + esc(t(ROLE_NAME[ROLE])) + '</small></span></button>' : langPill()) + '</div>' +
+      (ME ? '<button class="mechip" data-go="settings"><i>' + esc(initials(ME.name)) + '</i><span>' + esc(ME.name) + '<small>' + esc(t(ROLE_NAME[ROLE])) + '</small></span></button>' : langPill()) + '</div>' +
       secBar() + (ROLE === 'warehouse' ? '<p class="wk-hint">' + I.count + '<span>' + esc(t('Tap a product, then Count')) + '</span></p>' : '');
   }
   function viewHomeRows() {
@@ -1432,7 +1434,7 @@
   }
   function viewSettings() {
     const el = h('<section>' + bar(t('Settings')) + '<div class="view__pad">' +
-      (STK ? '<h3 class="slab">' + esc(t('You')) + '</h3><div class="mebox"><i>' + esc(initials(ME.name)) + '</i><span><b>' + esc(ME.name) + '</b><small>' + esc(t(ROLE_NAME[ROLE])) + '</small></span><button class="btn btn--ghost" data-logout>' + esc(t('Log out')) + '</button></div>' +
+      (ME ? '<h3 class="slab">' + esc(t('You')) + '</h3><div class="mebox"><i>' + esc(initials(ME.name)) + '</i><span><b>' + esc(ME.name) + '</b><small>' + esc(t(ROLE_NAME[ROLE])) + '</small></span><button class="btn btn--ghost" data-logout>' + esc(t('Log out')) + '</button></div>' +
         '<div class="wk-net" data-net></div>' : '') +
       (LOCK ? '' : '<h3 class="slab">' + esc(t(APP ? 'Section' : 'Branch')) + '</h3><div class="blist">' + (APP ? SECS : Object.keys(BRANDS)).map(id => branchCard(id, id === brandId)).join('') + '</div>') +
       '<h3 class="slab">' + esc(t('Language')) + '</h3><div class="segs' + (APP ? ' segs--4' : '') + '">' + (APP ? [['en', 'English'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['ur', 'اردو']] : [['en', 'English'], ['ar', 'العربية']]).map(l => '<button class="seg' + (LANG === l[0] ? ' is-on' : '') + '" data-setlang="' + l[0] + '">' + l[1] + '</button>').join('') + '</div>' +
@@ -2630,7 +2632,7 @@
   }
   function whCounts() {
     const inc = ST.incoming().filter(l => l.st !== 'arrived' && !l.wait).length;
-    const ld = ST.orders().filter(o => o.st !== 'loaded').length;
+    const ld = whOrders().filter(o => o.st !== 'loaded').length;
     return { in: inc, load: ld };
   }
 
@@ -2800,7 +2802,7 @@
 
   /* ================= STOCK tab (warehouse and owner) ================= */
   function secBar() {
-    if (!APP || SECS.length < 2) return '';
+    if (!APP || SECS.length < 2 || ROLE === 'warehouse') return '';
     return '<div class="secbar" role="tablist">' + SECS.map(id => '<button role="tab" class="secbar__b' + (id === brandId ? ' is-on' : '') + '" data-sec="' + id + '">' + SEC_ICON[id] + '<span>' + esc(t(BRANDS[id].sec)) + '</span></button>').join('') + '</div>';
   }
   const SEC_ICON = {
@@ -2818,6 +2820,7 @@
   function tile(go, icon, label, sub, n, cls) {
     return '<button class="wk-tile ' + (cls || '') + '" ' + go + '><span class="wk-tile__i">' + icon + '</span><span class="wk-tile__t"><b>' + esc(label) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (n ? '<i class="wk-badge" data-whn="' + n + '" hidden></i>' : '') + '</button>';
   }
+  const whOrders = () => ST.orders().filter(o => !o.sec || o.sec === 'bam');   // only Building Materials orders are loaded from this warehouse
   const racksHere = () => !!(window.BAM_PLACES && window.BAM_PLACES.spots && brandId === 'bam');
   function viewWh() {
     const el = h('<section class="wk">' +
@@ -2946,7 +2949,7 @@
     const list = $('[data-list]', el);
     let open = '';
     function draw() {
-      const all = ST.orders().filter(o => o.st !== 'deleted').sort((a, b) => (a.st === 'loaded') - (b.st === 'loaded') || (a.at || 0) - (b.at || 0));
+      const all = whOrders().filter(o => o.st !== 'deleted').sort((a, b) => (a.st === 'loaded') - (b.st === 'loaded') || (a.at || 0) - (b.at || 0));
       if (!all.length) { list.innerHTML = '<div class="empty">' + I.load + '<b>' + esc(t('No orders to load')) + '</b><p>' + esc(t('Orders the salesmen place show here.')) + '</p></div>'; return; }
       list.innerHTML = all.slice(0, 60).map(o => {
         const ld = o.loaded || {}, n = (o.lines || []).length, done = (o.lines || []).filter((x, i) => ld[i] != null).length, isOpen = open === o.id;
@@ -3144,7 +3147,7 @@
     const pickLines = o => (o.lines || []).map((x, i) => ({ key: String(x.k || '').replace(/^bam:/, ''), qty: x.q, i, done: o.loaded && o.loaded[i] != null })).filter(x => x.key && !x.done && placeOf('bam:' + x.key));
     function pick(o) { const ls = pickLines(o); if (!ls.length) { toast(t('This order has nothing with a rack place')); return false; } post({ t: 'pick', id: o.id, lines: ls.map(x => ({ key: x.key, qty: x.qty })) }); return true; }
     function chooseOrder() {
-      const list = ST.orders().filter(o => o.st !== 'loaded' && o.st !== 'deleted' && pickLines(o).length);
+      const list = whOrders().filter(o => o.st !== 'loaded' && o.st !== 'deleted' && pickLines(o).length);
       if (!list.length) { toast(t('No orders to load')); return; }
       const body = h('<div class="wk-pick"><h3>' + esc(t('Which order?')) + '</h3>' + list.map(o => '<button class="wk-low" data-po="' + esc(o.id) + '"><span class="wk-in__ic">' + I.load + '</span><span><b>' + esc(o.cust || o.no) + '</b><small>' + bd(o.no) + ' · ' + esc(cnt(pickLines(o).length, 'item')) + '</small></span></button>').join('') + '</div>');
       body.addEventListener('click', e => { const b = e.target.closest('[data-po]'); if (!b) return; const o = ST.orders().find(x => x.id === b.dataset.po); closeSheet(); if (o) pick(o); });
@@ -3211,7 +3214,7 @@
     } catch (e) { L.end(''); }
   }
 
-  if (STK) {
+  if (ME) {
     ST.onChange(what => { if (what === 'stock' || what === 'net') paintStock(); if (what === 'me') { const s = ST.session(); if (!s) location.reload(); else if (s.role !== ROLE) location.reload(); } });
     ST.start();
   }

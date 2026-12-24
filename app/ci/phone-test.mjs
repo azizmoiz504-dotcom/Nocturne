@@ -306,7 +306,7 @@ check(await pg.evaluate(() => { const r = FT_VOICE_TEST('दो इंच ब्
 check(await pg.evaluate(() => { const t = [...document.querySelectorAll('#stage .ctile')].map(x => x.getAttribute('data-go')); return t.length === window.FT_CATS.length && !t.some(g => /^c\/(b|m)-/.test(g)); }), 'Oil Field Items home shows only its own categories');
 await tap(L + '[data-go="c/ball-valves"]', 1500); await shot('08-oilfield-category');
 await tap(L + '.pcard', 1400); await shot('09-oilfield-product');
-check(await pg.evaluate(() => FT.top().querySelectorAll('.wk-fk .stk').length > 0), 'an Oil Field product shows the stock of every size');
+check(await pg.evaluate(() => !FT.top().querySelector('.wk-fk') && !FT.top().querySelector('.stk')), 'an Oil Field product shows no stock (only Building Materials are kept in the warehouse)');
 await scroll(420); await wait(700);
 await tap(L + '#addBtn', 900);
 check(await ls('mb-list', 0) && await pg.evaluate(() => document.querySelector('#stage > .view:not(.is-under) .pkg.is-miss') !== null), 'Add asks for the size first');
@@ -382,6 +382,7 @@ check(await pg.evaluate(() => !!document.getElementById('pin')), 'Log out goes b
 await enterPin(PIN.warehouse);
 check(await pg.evaluate(() => [...document.querySelectorAll('#tabs [data-tab]')].map(b => b.dataset.tab).join() === 'home,wh' && document.documentElement.classList.contains('role-warehouse')), 'the warehouse PIN: Home and Stock tabs only');
 check(await pg.evaluate(() => document.querySelector('#tabs [data-tab="wh"]').classList.contains('is-on')), 'the warehouse opens on the Stock tab');
+check(await pg.evaluate(() => !document.querySelector('.secbar') && document.documentElement.dataset.sec === 'bam'), 'the warehouse sees Building Materials only, no other sections');
 await shot('40-warehouse-stock');
 await openTab('home');
 await tap(L + '[data-go="c/b-kapusi"]', 1500);
