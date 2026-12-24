@@ -249,7 +249,8 @@ function applyOp_(me, o, rev) {
     if (me.role === 'salesman') throw new Error('not allowed');
     var g = find_('Orders', 'id', o.order); if (!g) throw new Error('no such order');
     var L = COL.Orders, loaded = parse_(g.values[L.loaded - 1]) || {};
-    if (o.done) loaded[o.line] = me.name; else delete loaded[o.line];
+    delete loaded['s' + o.line];   // s<line>: the picker found fewer ({got, miss}); the line stays open until it is loaded
+    if (o.done) loaded[o.line] = me.name; else { delete loaded[o.line]; if (o.got != null) loaded['s' + o.line] = { got: Math.max(0, +o.got || 0), miss: o.miss ? 1 : 0, by: me.name }; }
     var lines = parse_(g.values[L.lines - 1]) || [];
     var all = lines.length && lines.every(function (l, i) { return loaded[i] != null; });
     sheet_('Orders').getRange(g.row, L.status, 1, 2).setValues([[all ? 'loaded' : 'to load', JSON.stringify(loaded)]]);

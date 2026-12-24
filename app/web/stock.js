@@ -148,7 +148,7 @@
       if (o.order.st === 'deleted') delete ords[o.order.id];
       else ords[o.order.id] = { id: o.order.id, no: o.order.no, sec: o.order.sec, by: me.name, cust: o.order.cust || '', lines: o.order.lines || [], st: o.order.st || 'to load', at: o.order.at || o.t, loaded: (ords[o.order.id] || {}).loaded || {} };
     }
-    if (o.kind === 'load' && ords[o.order]) { var ld = ords[o.order].loaded || {}; if (o.done) ld[o.line] = me ? me.name : '1'; else delete ld[o.line]; ords[o.order].loaded = ld; }
+    if (o.kind === 'load' && ords[o.order]) { var ld = ords[o.order].loaded || {}, who = me ? me.name : '1'; delete ld['s' + o.line]; if (o.done) ld[o.line] = who; else { delete ld[o.line]; if (o.got != null) ld['s' + o.line] = { got: o.got, miss: o.miss ? 1 : 0, by: who }; } ords[o.order].loaded = ld; }
     save(); changed('stock'); soon();
     return o;
   }
@@ -177,7 +177,8 @@
     var ft = {}; Object.keys(plc.fits).forEach(function (k) { ft[k] = plc.fits[k]; });
     return { extra: ex, full: Object.keys(plc.full), moves: mv, fits: ft };
   }
-  function load(orderId, line, done) { return add({ kind: 'load', order: orderId, line: line, done: !!done }); }
+  // short: {got, miss} when the picker found fewer (or nothing: miss) and the line stays open; every phone sees it
+  function load(orderId, line, done, short) { var o = { kind: 'load', order: orderId, line: line, done: !!done }; if (!done && short) { o.got = Math.max(0, +short.got || 0); o.miss = !!short.miss; } return add(o); }
 
   /* ---------------- sync ---------------- */
   var busy = false, timer = null, lastOk = LS.get('st-lastok', 0), lastErr = '';

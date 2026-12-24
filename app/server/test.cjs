@@ -171,7 +171,10 @@ if (require.main === module) (async () => {
   b.S.order({ id: 'o1', no: 'BAM-20261224-001', sec: 'bam', cust: 'Test customer', lines: [{ n: 'Bar', s: '', q: 5 }, { n: 'Bar', s: '5"', q: 2 }] });
   await b.S.sync(); await a.S.sync();
   ok(a.S.orders().length === 1 && b.S.orders().length === 0, 'the warehouse sees the order to load; salesmen are not sent everyone\'s orders');
+  a.S.load('o1', 0, false, { got: 1 }); await a.S.sync(); await a.S.sync();
+  ok(a.S.orders()[0].st !== 'loaded' && a.S.orders()[0].loaded.s0 && a.S.orders()[0].loaded.s0.got === 1 && /"s0":\{"got":1/.test(String(srv.sheets.Orders.rows[1][7])), 'a short pick is kept on the sheet and the line stays open');
   a.S.load('o1', 0, true); a.S.load('o1', 1, true); await a.S.sync(); await a.S.sync();
+  ok(!a.S.orders()[0].loaded.s0, 'loading the line clears its short mark');
   ok(a.S.orders()[0].st === 'loaded', 'both lines ticked: loaded');
 
   // people: only the owner adds them
