@@ -8,3 +8,6 @@ me/
 
 # customer balances (who owes how much): private, never in this public repository
 acct/
+
+# the app's PINs (hashed) and the office stock sheet's link: private, never in this public repository
+auth/

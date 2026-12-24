@@ -29,6 +29,7 @@ sed -e 's#<meta name="theme-color" content="[^"]*">#<meta name="theme-color" con
     -e '/<script src="bam\//d' \
     -e '/<script src="me\//d' \
     -e '/<script src="acct\//d' \
+    -e '/<script src="auth\//d' -e '/<script src="warehouse\//d' -e '/<script src="stock.js"/d' -e '/<script src="lang-stock.js"/d' \
     web/index.html > "$W/index.html"
 for k in manifest.webmanifest 'is-web' '../js/data.js' '../js/choices.js' '../js/config.js' 'sw.js' 'brand: "fakhri"'; do grep -q -- "$k" "$W/index.html" || { echo "index.html is missing $k" >&2; exit 1; }; done
 if grep -q -e 'bam/' -e '"me/' -e 'acct/' "$W/index.html"; then echo "index.html still loads Bait Al Maqdis or Modern Electric files" >&2; exit 1; fi

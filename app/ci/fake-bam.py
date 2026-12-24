@@ -94,5 +94,19 @@ def fake_me():
     print('stand-in Modern Electric catalogue:', sum(len(s['items']) for c in cats for s in c['secs']), 'products in', ME_OUT)
 
 
+def fake_pins():
+    # test PINs for the phone test only (the real ones are private: fakhri/app/auth/PINS.txt in the project files)
+    import hashlib
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(here, '..', 'auth')
+    os.makedirs(out, exist_ok=True)
+    people = [{'h': hashlib.sha256(('bam-app|' + pin).encode()).hexdigest(), 'name': name, 'role': role}
+              for role, name, pin in [('owner', 'Test Owner', '111111'), ('warehouse', 'Test Warehouse', '222222'), ('salesman', 'Test Salesman', '333333')]]
+    with open(os.path.join(out, 'people.js'), 'w') as f:
+        f.write('/* test PINs for the phone test (app/ci/fake-bam.py) */\nwindow.FT_AUTH = ' + json.dumps({'people': people, 'url': ''}) + ';\n')
+    print('test PINs in', out)
+
+
 if __name__ == '__main__':
     main()
+    fake_pins()

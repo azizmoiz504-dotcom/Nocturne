@@ -17,6 +17,8 @@ import android.graphics.Color;
 import android.graphics.Matrix;
 import android.media.ExifInterface;
 import android.provider.MediaStore;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import org.json.JSONObject;
 import android.graphics.drawable.ColorDrawable;
 import android.net.ConnectivityManager;
@@ -246,6 +248,7 @@ public class CatalogueActivity extends Activity {
         if (frame != null) frame.setBackgroundColor(bg());
         try {
             int i = brandIndex();
+            if (fixed == null) i = 1;   // the main app is Bait Al Maqdis (its sections are inside)
             Bitmap icon = BitmapFactory.decodeResource(getResources(), new int[] { R.mipmap.ic_launcher, R.mipmap.ic_bam, R.mipmap.ic_mabrook, R.mipmap.ic_me }[i]);
             setTaskDescription(new ActivityManager.TaskDescription(getString(new int[] { R.string.name_fakhri, R.string.name_bam, R.string.name_mabrook, R.string.name_me }[i]), icon, isDark() ? bg() : Color.WHITE));
         } catch (Exception e) { /* the recent-apps card keeps the default look */ }
@@ -266,7 +269,7 @@ public class CatalogueActivity extends Activity {
     void switchIcon() {
         if (brand.isEmpty() || fixed != null) return;
         PackageManager pm = getPackageManager();
-        int me = brandIndex();
+        int me = 1;   // 2.27: one app, Bait Al Maqdis, with its sections inside: always the Bait Al Maqdis icon and name
         try {
             // turn the new one on before the others off, so there is never a moment with no icon
             ComponentName on = new ComponentName(this, getPackageName() + ALIASES[me]);
@@ -333,6 +336,11 @@ public class CatalogueActivity extends Activity {
         if (l.endsWith(".woff2")) return "font/woff2";
         if (l.endsWith(".jpg") || l.endsWith(".jpeg")) return "image/jpeg";
         if (l.endsWith(".pdf")) return "application/pdf";
+        if (l.endsWith(".glb")) return "model/gltf-binary";
+        if (l.endsWith(".gltf")) return "model/gltf+json";
+        if (l.endsWith(".bin")) return "application/octet-stream";
+        if (l.endsWith(".mp3")) return "audio/mpeg";
+        if (l.endsWith(".wasm")) return "application/wasm";
         return "application/octet-stream";
     }
 
@@ -728,7 +736,59 @@ public class CatalogueActivity extends Activity {
     protected void onPause() { super.onPause(); beepMute(false); if (voiceBusy) { voiceCancel(); voiceEv("error", "5"); } }
 
     @Override
-    protected void onDestroy() { beepMute(false); voiceKill(); super.onDestroy(); }
+    protected void onDestroy() { beepMute(false); voiceKill(); if (tts != null) { try { tts.shutdown(); } catch (Exception e) {} tts = null; } super.onDestroy(); }
+
+    /* ---------------- the phone reads a line out (warehouse staff who may not read well) ---------------- */
+    TextToSpeech tts; volatile boolean ttsReady = false; String ttsText, ttsLang;
+    void say(String text, String lang) {
+        if (tts == null) {
+            ttsText = text; ttsLang = lang;
+            tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() { public void onInit(int st) {
+                ttsReady = st == TextToSpeech.SUCCESS;
+                if (ttsReady && ttsText != null) { String x = ttsText; ttsText = null; say(x, ttsLang); }
+            } });
+            return;
+        }
+        if (!ttsReady) { ttsText = text; ttsLang = lang; return; }
+        Locale loc = "ar".equals(lang) ? new Locale("ar") : "hi".equals(lang) ? new Locale("hi", "IN") : "ur".equals(lang) ? new Locale("ur", "PK") : new Locale("en", "IN");
+        try {
+            if (tts.isLanguageAvailable(loc) < 0) loc = "ur".equals(lang) && tts.isLanguageAvailable(new Locale("hi", "IN")) >= 0 ? new Locale("hi", "IN") : Locale.ENGLISH;
+            tts.setLanguage(loc);
+            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "ft");
+        } catch (Exception e) { /* no voice on this phone */ }
+    }
+
+    /* ---------------- the office stock sheet (a Google Apps Script web app): a POST, with its redirect followed by hand ---------------- */
+    void httpPost(final String id, final String url, final String body) {
+        new Thread(new Runnable() { public void run() {
+            int code = 0; String out = "";
+            HttpURLConnection c = null;
+            try {
+                if (!url.startsWith("https://")) throw new IOException("https only");
+                c = (HttpURLConnection) new URL(url).openConnection();
+                c.setInstanceFollowRedirects(false); c.setConnectTimeout(20000); c.setReadTimeout(40000);
+                c.setRequestMethod("POST"); c.setDoOutput(true);
+                c.setRequestProperty("Content-Type", "text/plain;charset=utf-8");
+                byte[] b = body.getBytes("UTF-8");
+                c.setFixedLengthStreamingMode(b.length);
+                java.io.OutputStream os = c.getOutputStream(); os.write(b); os.close();
+                code = c.getResponseCode();
+                int hops = 0;
+                while ((code == 301 || code == 302 || code == 303 || code == 307 || code == 308) && hops++ < 5) {
+                    String loc = c.getHeaderField("Location"); c.disconnect();
+                    if (loc == null || !loc.startsWith("https://")) throw new IOException("bad redirect");
+                    c = (HttpURLConnection) new URL(loc).openConnection();
+                    c.setInstanceFollowRedirects(false); c.setConnectTimeout(20000); c.setReadTimeout(40000);
+                    code = c.getResponseCode();
+                }
+                InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+                out = in == null ? "" : new String(readAll(in), "UTF-8");
+            } catch (Exception e) { code = 0; out = String.valueOf(e.getMessage()); }
+            finally { if (c != null) try { c.disconnect(); } catch (Exception e) {} }
+            final String js = "window.FT_HTTP_DONE && FT_HTTP_DONE(" + JSONObject.quote(id) + "," + code + "," + JSONObject.quote(out) + ")";
+            ui.post(new Runnable() { public void run() { if (web != null) web.evaluateJavascript(js, null); } });
+        } }).start();
+    }
 
     /* ---------------- what the pages can ask the phone to do ---------------- */
 
@@ -880,6 +940,20 @@ public class CatalogueActivity extends Activity {
 
         @JavascriptInterface
         public String brand() { return brand; }
+
+        /** read a line out loud: lang en, ar, hi or ur */
+        @JavascriptInterface
+        public void speak(final String text, final String lang) {
+            if (text == null || text.length() > 600) return;
+            ui.post(new Runnable() { public void run() { say(text, lang); } });
+        }
+
+        /** the shared stock: POST to the office sheet's web app; the answer comes back in FT_HTTP_DONE(id, status, body) */
+        @JavascriptInterface
+        public void httpPost(final String id, final String url, final String body) {
+            if (id == null || url == null || body == null || body.length() > 2000000) return;
+            CatalogueActivity.this.httpPost(id, url, body);
+        }
 
         /** "light" or "dark": the phone's top and bottom bars follow the page */
         @JavascriptInterface

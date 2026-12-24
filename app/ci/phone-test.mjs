@@ -1,4 +1,5 @@
-// Taps through the sales catalogue app (four shops: Fakhri Tools, Bait Al Maqdis, Mabrook, Modern Electric) on a real Android phone (emulator)
+// Taps through the sales catalogue app (2.27: Bait Al Maqdis with its sections Electrical Items and Oil Field Items, a PIN,
+// the shared stock and the warehouse screens) on a real Android phone (emulator)
 // and saves a screenshot of each step.
 // Talks to the phone with adb and to the app's pages over the WebView's debugging connection.
 import { execSync } from 'child_process';
@@ -94,25 +95,36 @@ log('boot', sh('shell getprop sys.boot_completed').trim());
 log('icons after install:', icons());
 let pg = await launch();
 await shot('00-opening');
-await wait(2500); await shot('01-pick-branch');
+await wait(2500); await shot('01-pin');
 const top = () => pg.evaluate(() => { const v = FT.top && FT.top(); return v ? v.scrollTop : -1; });
 const scroll = y => pg.evaluate(y => { const v = FT.top(); v.scrollTo(0, y); }, y);
 const tap = async (sel, ms = 900) => { await pg.locator(sel).first().click(); await wait(ms); };
 const L = '#stage > .view:not(.is-under) ';   // the screen on top
 // picks the first option in every size / specs / material group still open (the app asks for a pick or Not sure)
 // Settings > pick another shop > OK: the app restarts as that shop
+// a section (the bar at the top of Home): the app reopens as that section
 const switchTo = async id => {
   await tap('#tabs [data-tab="home"]', 700); await tap('#tabs [data-tab="home"]', 700);
-  await tap(L + '[data-go="settings"]', 1200); await tap(L + '.bcard--' + id, 900); await tap('#sheet [data-ok]', 3500);
+  await tap(L + '.secbar [data-sec="' + id + '"]', 3500);
   pg = await attach(); await wait(1500);
 };
+// the PIN pad: six numbers open the app (test PINs from app/ci/fake-bam.py)
+const enterPin = async pin => {
+  for (const c of pin) { await pg.evaluate(c => { const b = document.querySelector('#pin [data-k="' + c + '"]'); if (b) b.click(); }, c); await wait(200); }
+  await wait(3000); pg = await attach(); await wait(1500);
+};
+const PIN = { owner: '111111', warehouse: '222222', salesman: '333333' };
 const pickRest = scope => pg.evaluate(async scope => { for (let i = 0; i < 6; i++) { const r = [...document.querySelectorAll(scope + ' .pkg[data-g] .sizes')].find(r => !r.querySelector('.sz.is-on')); if (!r) return; r.querySelector('.sz:not(.is-off)').click(); await new Promise(r => setTimeout(r, 250)); } }, scope);
 
-/* ---------- first start: pick Bait Al Maqdis ---------- */
-check(await pg.evaluate(() => [...document.querySelectorAll('#first .bcard')].map(c => c.dataset.brand).join() === 'fakhri,bam,mabrook,me'), 'first start asks which of the 4 shops');
-await tap('#first .bcard--bam', 3500);
-pg = await attach(); await wait(1500);
-check(await pg.evaluate(() => FTNative.brand() === 'bam' && document.documentElement.dataset.brand === 'bam' && document.documentElement.dataset.theme === 'light'), 'Bait Al Maqdis picked: the app turns orange, light look');
+/* ---------- first start: the PIN, then Bait Al Maqdis (no Fakhri Tools, no shop picker) ---------- */
+check(await pg.evaluate(() => !!document.getElementById('pin') && !document.getElementById('first') && document.querySelectorAll('#pin [data-k]').length === 12), 'the app opens locked, on the PIN pad');
+await enterPin('000000');
+check(await pg.evaluate(() => !!document.getElementById('pin') && /Wrong PIN/.test(document.querySelector('#pin [data-msg]').textContent)), 'a wrong PIN is refused');
+await enterPin(PIN.salesman);
+check(await pg.evaluate(() => !document.getElementById('pin') && FTNative.brand() === 'bam' && document.documentElement.dataset.brand === 'bam' && document.documentElement.dataset.theme === 'light'), 'the salesman PIN opens Bait Al Maqdis: orange, light look');
+check(await pg.evaluate(() => [...document.querySelectorAll('.secbar [data-sec]')].map(b => b.dataset.sec + ':' + b.textContent).join() === 'bam:Bait Al Maqdis,me:Electrical Items,mabrook:Oil Field Items'), 'Home has the three sections: Bait Al Maqdis, Electrical Items, Oil Field Items');
+check(await pg.evaluate(() => [...document.querySelectorAll('#tabs [data-tab]')].map(b => b.dataset.tab).join() === 'home,orders,pdfs,bal,cart'), 'a salesman has no Stock tab');
+check(await pg.evaluate(() => !/Fakhri/.test(document.body.textContent)), 'no Fakhri Tools anywhere');
 await shot('02-bam-home');
 check(await pg.evaluate(() => { const t = [...document.querySelectorAll('#stage [data-cat]')].map(x => x.getAttribute('data-go')); return t.length === window.BAM_DATA.cats.length && t.every(g => /^c\/b-/.test(g)); }), 'home shows only the Bait Al Maqdis categories');
 await scroll(99999); await wait(900); await shot('03-bam-home-end');
@@ -123,9 +135,9 @@ check(imgsOk > 4, 'category pictures load from inside the app (' + imgsOk + ')')
 // leave the app: the home-screen icon becomes Bait Al Maqdis
 await key(3); await wait(3000);
 const ic1 = icons(); log('icons after picking Bait Al Maqdis:', ic1);
-check(ic1.includes('BrandBam') && !ic1.includes('MainActivity'), 'home-screen icon and name switched to Bait Al Maqdis');
+check(ic1.includes('BrandBam') && !ic1.includes('MainActivity'), 'home-screen icon and name are Bait Al Maqdis');
 pg = await launch(); await wait(2500);
-check(await pg.evaluate(() => FTNative.brand() === 'bam' && !document.getElementById('first')), 'the Bait Al Maqdis icon opens the app');
+check(await pg.evaluate(() => FTNative.brand() === 'bam' && !document.getElementById('first') && !document.getElementById('pin')), 'the Bait Al Maqdis icon opens the app, still logged in');
 await shot('04-bam-reopened');
 
 /* ---------- a Bait Al Maqdis product: a tap opens it full screen with its prices (2.22) ---------- */
@@ -141,6 +153,7 @@ check(drawn[1] >= 250 && drawn[0] === drawn[1], 'every photo in a 250-product ca
 await scroll(0); await wait(800);
 await tap(L + '.flip [data-flip]', 1000); await shot('06-flip-prices');
 check(await pg.evaluate(() => !!document.querySelector('.pfx .pfx__ph img') && document.querySelectorAll('.pfx .row').length > 0), 'a tap on a card opens that product full screen with its photo and sizes');
+check(await pg.evaluate(() => [...document.querySelectorAll('.pfx .row')].every(r => { const s = r.querySelector('.stk'); return s && s.dataset.s === 'na'; })), 'every size shows its stock (not counted yet)');
 await tap('.pfx [data-radd]', 900); await shot('07-flip-added');
 check(await ls('bam-list', 1), 'a size went into the cart from the product view');
 const rowQ = () => pg.evaluate(() => { const r = document.querySelector('.pfx .row'); const i = r && r.querySelector('input'); return [i ? i.value : 'add', (JSON.parse(localStorage.getItem('bam-list') || '[]')[0] || {}).q]; });
@@ -251,18 +264,17 @@ await tap(L + '[data-go="settings"]', 1200); await shot('24-settings');
 await tap(L + '[data-settheme="dark"]', 1200); await shot('24b-dark-look');
 check(await pg.evaluate(() => document.documentElement.dataset.theme === 'dark' && JSON.parse(localStorage.getItem('app-theme')) === 'dark'), 'Settings turns on the dark look');
 await tap(L + '[data-settheme="light"]', 900);
-await tap(L + '.bcard--fakhri', 900); await shot('25-switch-confirm');
-await tap('#sheet [data-ok]', 3500);
-pg = await attach(); await wait(1500);
-check(await pg.evaluate(() => FTNative.brand() === 'fakhri' && document.documentElement.dataset.brand === 'fakhri'), 'switched to Fakhri Tools: white and red');
-await shot('26-fakhri-home');
-check(await ls('ft-list', 0) && await ls('ft-orders', 0), 'each branch keeps its own cart and orders');
-await scroll(99999); await wait(900); await shot('27-fakhri-home-end');
+await key(4);
+await switchTo('mabrook');
+check(await pg.evaluate(() => FTNative.brand() === 'mabrook' && document.documentElement.dataset.brand === 'mabrook' && document.title === 'Oil Field Items Catalogue'), 'switched to Oil Field Items');
+await shot('26-oilfield-home');
+check(await ls('mb-list', 0) && await ls('mb-orders', 0), 'each section keeps its own cart and orders');
+await scroll(99999); await wait(900); await shot('27-oilfield-home-end');
 await key(3); await wait(3000);
-const ic2 = icons(); log('icons after switching to Fakhri Tools:', ic2);
-check(ic2.includes('MainActivity') && !ic2.includes('BrandBam'), 'home-screen icon and name switched to Fakhri Tools');
+const ic2 = icons(); log('icons after switching to Oil Field Items:', ic2);
+check(ic2.includes('BrandBam') && !ic2.includes('MainActivity') && !ic2.includes('BrandMabrook'), 'the home-screen icon stays Bait Al Maqdis');
 pg = await launch(); await wait(2500);
-check(await pg.evaluate(() => FTNative.brand() === 'fakhri'), 'the Fakhri Tools icon opens the app');
+check(await pg.evaluate(() => FTNative.brand() === 'mabrook' && !document.getElementById('pin')), 'the icon opens Oil Field Items again');
 
 /* ---------- voice ordering (the reader; the microphone itself needs a person) ---------- */
 check(await pg.evaluate(() => typeof FTNative.voiceStart === 'function' && typeof FTNative.voiceStop === 'function' && typeof FTNative.voiceCancel === 'function'), 'the phone offers voice typing to the app');
@@ -271,33 +283,34 @@ check(await pg.evaluate(() => { const r = FT_VOICE_TEST('two inch brass ball val
   return r.lines.length === 2 && a.name === 'BRASS BALL VALVE' && a.size === '2"' && a.qty === 10 && b.name === 'G.I ELBOW 90°' && b.size === '1½"' && b.qty === 20; }), 'voice: "two inch brass ball valve 10 pieces and dedh inch GI elbow 90 bees piece" gives the 2 right lines');
 check(await pg.evaluate(() => { const r = FT_VOICE_TEST('दो इंच ब्रास बॉल वाल्व 15 पीस'), a = r.lines[0]; return r.lines.length === 1 && a.name === 'BRASS BALL VALVE' && a.size === '2"' && a.qty === 15; }), 'voice: the same in Hindi');
 
-/* ---------- a Fakhri Tools order ---------- */
-check(await pg.evaluate(() => { const t = [...document.querySelectorAll('#stage .ctile')].map(x => x.getAttribute('data-go')); return t.length === window.FT_CATS.length && !t.some(g => /^c\/(b|m)-/.test(g)); }), 'Fakhri Tools home shows only its own categories');
-await tap(L + '[data-go="c/ball-valves"]', 1500); await shot('08-fakhri-category');
-await tap(L + '.pcard', 1400); await shot('09-fakhri-product');
+/* ---------- an Oil Field Items order (the website's list, sizes picked on the product) ---------- */
+check(await pg.evaluate(() => { const t = [...document.querySelectorAll('#stage .ctile')].map(x => x.getAttribute('data-go')); return t.length === window.FT_CATS.length && !t.some(g => /^c\/(b|m)-/.test(g)); }), 'Oil Field Items home shows only its own categories');
+await tap(L + '[data-go="c/ball-valves"]', 1500); await shot('08-oilfield-category');
+await tap(L + '.pcard', 1400); await shot('09-oilfield-product');
+check(await pg.evaluate(() => FT.top().querySelectorAll('.wk-fk .stk').length > 0), 'an Oil Field product shows the stock of every size');
 await scroll(420); await wait(700);
 await tap(L + '#addBtn', 900);
-check(await ls('ft-list', 0) && await pg.evaluate(() => document.querySelector('#stage > .view:not(.is-under) .pkg.is-miss') !== null), 'Add asks for the size first');
+check(await ls('mb-list', 0) && await pg.evaluate(() => document.querySelector('#stage > .view:not(.is-under) .pkg.is-miss') !== null), 'Add asks for the size first');
 await tap(L + '.sz[data-row2="s"] >> nth=3', 300); await pickRest('#stage > .view:not(.is-under)');
-await tap(L + '#addBtn', 1200); await shot('10-fakhri-added');
-check(await ls('ft-list', 1), 'Fakhri Tools product went into the cart');
+await tap(L + '#addBtn', 1200); await shot('10-oilfield-added');
+check(await ls('mb-list', 1), 'an Oil Field product went into the cart');
 await scroll(0); await wait(500);
 await tap(L + '[data-zoom]', 900); await shot('11-zoom');
 await key(4);
 check(await pg.evaluate(() => document.getElementById('zoom').hidden), 'Back closes the zoom');
 await key(4); await key(4);
-await tap('#tabs [data-tab="cart"]', 1200); await shot('28-fakhri-cart');
+await tap('#tabs [data-tab="cart"]', 1200); await shot('28-oilfield-cart');
 await tap(L + '[data-checkout]', 1200);
 await pg.locator(L + '[data-c="name"]').fill('Test Workshop');
 await pg.locator('body').blur(); await wait(400);
 await tap(L + '[data-place]', 900);
-check(await ls('ft-orders', 0), 'Fakhri Tools asks for the phone number first');
+check(await ls('mb-orders', 0), 'Oil Field Items asks for the phone number first');
 await pg.locator(L + '[data-c="phone"]').fill('050 000 0000');
 await pg.locator('body').blur(); await wait(400);
 await tap(L + '[data-val="deliver"]', 500); await tap(L + '[data-val="Cash"]', 500);
-await scroll(600); await wait(600); await shot('29-fakhri-checkout');
-await tap(L + '[data-place]', 2500); await shot('30-fakhri-placed');
-check(await ls('ft-orders', 1) && await ls('ft-list', 0), 'Fakhri Tools order saved, without WhatsApp');
+await scroll(600); await wait(600); await shot('29-oilfield-checkout');
+await tap(L + '[data-place]', 2500); await shot('30-oilfield-placed');
+check(await ls('mb-orders', 1) && await ls('mb-list', 0), 'Oil Field Items order saved, without WhatsApp');
 
 // nothing sticks out sideways on any open screen
 const wide = await pg.evaluate(() => [...document.querySelectorAll('.view')].filter(v => v.style.visibility !== 'hidden' && v.scrollWidth > v.clientWidth + 1).map(v => v.className).length);
@@ -306,7 +319,7 @@ check(wide === 0, 'no screen scrolls sideways');
 // the live list check ran (the emulator is online)
 await wait(4000);
 const lc = await pg.evaluate(() => window.FTNative ? +FTNative.lastCheck() : 0);
-check(lc > 0, 'checked the website for a newer Fakhri Tools list');
+check(lc > 0, 'checked the website for a newer Oil Field Items list');
 
 // Back from the root of Home leaves the app
 await tap('#tabs [data-tab="home"]', 900); await tap('#tabs [data-tab="home"]', 900);
@@ -319,27 +332,57 @@ pg = await launch();
 await wait(4000); await shot('31-offline-home');
 const photosIn = async () => { let n = 0; for (let i = 0; i < 10 && n <= 3; i++) { await wait(1000); n = await pg.evaluate(() => [...document.querySelectorAll('#stage > .view:not(.is-under) .ph img')].filter(i => i.complete && i.naturalWidth > 0).length); } return n; };
 await tap(L + '[data-go="c/camlock-couplings"]', 2500);
-let offImgs = await photosIn(); await shot('32-offline-fakhri');
-check(offImgs > 3, 'Fakhri Tools photos show with no internet (' + offImgs + ')');
+let offImgs = await photosIn(); await shot('32-offline-oilfield');
+check(offImgs > 3, 'Oil Field Items photos show with no internet (' + offImgs + ')');
 await key(4); await wait(800);
 await switchTo('bam');
 await tap(L + '[data-go="c/b-hammers"]', 2500);
 offImgs = await photosIn(); await shot('33-offline-bam');
 check(offImgs > 2, 'Bait Al Maqdis photos show with no internet (' + offImgs + ')');
-check(await ls('ft-orders', 1) && await ls('bam-orders', 1), 'orders kept after closing the app');
+check(await ls('mb-orders', 1) && await ls('bam-orders', 1), 'orders kept after closing the app');
 await key(4); await wait(800);
-for (const [id, alias, name, pre] of [['me', 'BrandModern', 'Modern Electric', 'm-'], ['mabrook', 'BrandMabrook', 'Mabrook', null]]) {
+for (const [id, alias, name, pre] of [['me', 'BrandBam', 'Electrical Items', 'm-'], ['mabrook', 'BrandBam', 'Oil Field Items', null]]) {
   await switchTo(id);
-  check(await pg.evaluate(id => FTNative.brand() === id && document.documentElement.dataset.brand === id && document.title === ({ me: 'Modern Electric', mabrook: 'Mabrook' })[id] + ' Catalogue', id), 'switched to ' + name);
+  check(await pg.evaluate(id => FTNative.brand() === id && document.documentElement.dataset.brand === id && document.title === ({ me: 'Electrical Items', mabrook: 'Oil Field Items' })[id] + ' Catalogue', id), 'switched to ' + name);
   check(await pg.evaluate(pre => { const t = [...document.querySelectorAll('#stage .ctile')].map(x => x.getAttribute('data-go')); return pre ? t.length === window.ME_DATA.cats.length && t.every(g => g.indexOf('c/' + pre) === 0) : t.length === window.FT_CATS.length && !t.some(g => /^c\/(b|m)-/.test(g)); }, pre), name + ' home shows only its own categories');
   await shot('34-' + id + '-home');
   await key(3); await wait(3000);
   const ic = icons(); log('icons after picking ' + name + ':', ic);
-  check(ic.includes(alias) && ['MainActivity', 'BrandBam', 'BrandMabrook', 'BrandModern'].filter(a => ic.includes(a)).length === 1, 'home-screen icon and name switched to ' + name);
+  check(ic.includes(alias) && ['MainActivity', 'BrandBam', 'BrandMabrook', 'BrandModern'].filter(a => ic.includes(a)).length === 1, 'the home-screen icon stays Bait Al Maqdis (' + name + ')');
   pg = await launch(); await wait(2500);
-  check(await pg.evaluate(id => FTNative.brand() === id, id), 'the ' + name + ' icon opens the app');
+  check(await pg.evaluate(id => FTNative.brand() === id, id), 'the icon opens ' + name + ' again');
 }
 await d.shell('svc wifi enable'); await d.shell('svc data enable');
+
+/* ---------- the warehouse: log out, the warehouse PIN, count a size, the Stock tab, the 3D map ---------- */
+await switchTo('bam');
+await tap(L + '[data-go="settings"]', 1200);
+await tap(L + '[data-logout]', 900); await tap('#sheet [data-ok]', 3000);
+pg = await attach(); await wait(1500);
+check(await pg.evaluate(() => !!document.getElementById('pin')), 'Log out goes back to the PIN pad');
+await enterPin(PIN.warehouse);
+check(await pg.evaluate(() => [...document.querySelectorAll('#tabs [data-tab]')].map(b => b.dataset.tab).join() === 'home,wh' && document.documentElement.classList.contains('role-warehouse')), 'the warehouse PIN: Home and Stock tabs only');
+await shot('40-warehouse-home');
+await tap(L + '[data-go="c/b-kapusi"]', 1500);
+await tap(L + '.flip [data-flip]', 1000);
+check(await pg.evaluate(() => !!document.querySelector('.pfx .rcount') && !document.querySelector('.pfx [data-radd]')), 'the warehouse sees Count on every size, no Add');
+await tap('.pfx .rcount', 900);
+for (const c of '27') { await pg.evaluate(c => document.querySelector('#sheet [data-pad="' + c + '"]').click(), c); await wait(200); }
+await shot('41-count');
+await tap('#sheet [data-save]', 1200); await shot('42-counted');
+check(await pg.evaluate(() => /27 in stock/.test(document.querySelector('.pfx .row .stk').textContent)), 'after counting 27 the size shows "27 in stock"');
+check(await pg.evaluate(() => typeof FTNative.speak === 'function' && typeof FTNative.httpPost === 'function'), 'the phone can read out loud and talk to the stock sheet');
+await key(4); await key(4);
+await tap('#tabs [data-tab="wh"]', 1200); await shot('43-stock-tab');
+check(await pg.evaluate(() => FT.top().querySelectorAll('.wk-tile').length >= 6), 'the Stock tab shows its big buttons');
+if (await pg.evaluate(() => !!FT.top().querySelector('.wk-tile--3d'))) {
+  await tap(L + '.wk-tile--3d', 1500);
+  let ready = false; for (let i = 0; i < 40 && !ready; i++) { await wait(1000); ready = await pg.evaluate(() => { const f = document.querySelector('#wh3d iframe'); try { return !!(f && f.contentWindow.__ready); } catch (e) { return false; } }); }
+  await wait(2500); await shot('44-warehouse-3d');
+  check(ready, 'the 3D warehouse map opens inside the app');
+  await tap('#wh3d [data-x]', 900);
+  check(await pg.evaluate(() => !document.getElementById('wh3d')), 'the map closes');
+} else log('SKIP 3D map: not in this build');
 
 /* ---------- PDF viewers and WhatsApp get whole files (many refuse a piece of one: "Not a whole file") ---------- */
 // asks the app for the file the way such an app does; needs root on the phone, which test phones have

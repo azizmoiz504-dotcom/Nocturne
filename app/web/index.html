@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f3f4f6">
 <title>Sales Catalogue</title>
 <link rel="stylesheet" href="app.css">
-<script>/* the branch's colours and the light or dark look before anything is drawn */try{var b=(window.FT_WEB&&FT_WEB.brand)||window.FT_SHOP||(window.FTNative&&FTNative.brand&&FTNative.brand())||JSON.parse(localStorage.getItem('app-brand')||'""');document.documentElement.setAttribute('data-brand',/^(fakhri|bam|mabrook|me)$/.test(b)?b:'none');document.documentElement.setAttribute('data-theme',JSON.parse(localStorage.getItem('app-theme')||'""')==='dark'?'dark':'light');if(JSON.parse(localStorage.getItem('app-lang')||'""')==='ar'){document.documentElement.dir='rtl';document.documentElement.lang='ar'}}catch(e){}</script>
+<script>/* the branch's colours and the light or dark look before anything is drawn */try{var b=(window.FT_WEB&&FT_WEB.brand)||window.FT_SHOP||(window.FTNative&&FTNative.brand&&FTNative.brand())||JSON.parse(localStorage.getItem('app-brand')||'""');document.documentElement.setAttribute('data-brand',/^(fakhri|bam|mabrook|me)$/.test(b)?b:'none');document.documentElement.setAttribute('data-theme',JSON.parse(localStorage.getItem('app-theme')||'""')==='dark'?'dark':'light');var l=JSON.parse(localStorage.getItem('app-lang')||'""');if(l==='ar'||(l==='ur'&&!window.FT_WEB&&!window.FT_SHOP)){document.documentElement.dir='rtl';document.documentElement.lang=l}}catch(e){}</script>
 </head>
 <body class="is-booting">
 
@@ -39,6 +39,10 @@
 <script src="orderform.js"></script>
 <script src="scan.js"></script>
 <script src="voice.js"></script>
+<script src="lang-stock.js"></script>
+<script src="auth/people.js"></script>
+<script src="warehouse/places.js"></script>
+<script src="stock.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

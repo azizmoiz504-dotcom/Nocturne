@@ -1,0 +1,206 @@
+// Tests the stock sheet's code (Code.gs) and the phone's side (web/stock.js) together, with a pretend Google Sheet.
+//   node app/server/test.cjs
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto'), assert = require('assert');
+
+/* ---------------- a pretend Google Sheet ---------------- */
+function makeGoogle() {
+  const sheets = {};
+  class Cell { constructor(sh, r) { this.sh = sh; this.r = r; } getRow() { return this.r; } }
+  class Range {
+    constructor(sh, r, c, nr, nc) { this.sh = sh; this.r = r; this.c = c; this.nr = nr || 1; this.nc = nc || 1; }
+    getValues() { const out = []; for (let i = 0; i < this.nr; i++) { const row = this.sh.rows[this.r - 1 + i] || []; const o = []; for (let j = 0; j < this.nc; j++) { const v = row[this.c - 1 + j]; o.push(v === undefined || v === null ? '' : v); } out.push(o); } return out; }
+    setValues(v) { v.forEach((row, i) => row.forEach((x, j) => { const R = this.sh.rows[this.r - 1 + i] || (this.sh.rows[this.r - 1 + i] = []); R[this.c - 1 + j] = x; })); return this; }
+    setValue(x) { return this.setValues([[x]]); }
+    createTextFinder(text) {
+      const self = this; let entire = false, mc = false;
+      const hit = () => { const out = []; for (let i = 0; i < self.nr; i++) for (let j = 0; j < self.nc; j++) { const R = self.sh.rows[self.r - 1 + i] || []; let v = R[self.c - 1 + j]; v = v === undefined || v === null ? '' : (v instanceof Date ? v.toString() : String(v)); const a = mc ? v : v.toLowerCase(), b = mc ? text : String(text).toLowerCase(); if (entire ? a === b : a.indexOf(b) >= 0) out.push(new Cell(self.sh, self.r + i)); } return out; };
+      const f = { matchEntireCell(x) { entire = x; return f; }, matchCase(x) { mc = x; return f; }, findNext() { return hit()[0] || null; }, findAll() { return hit(); } };
+      return f;
+    }
+  }
+  class Sheet {
+    constructor(n) { this.name = n; this.rows = []; this.hidden = false; }
+    getLastRow() { return this.rows.length; }
+    appendRow(r) { this.rows.push(r.slice()); }
+    setFrozenRows() {}
+    getRange(r, c, nr, nc) { return new Range(this, r, c, nr, nc); }
+    hideSheet() { this.hidden = true; } isSheetHidden() { return this.hidden; }
+  }
+  const ss = { getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = new Sheet(n)) };
+  const props = {};
+  let locked = false;
+  const G = {
+    SpreadsheetApp: { getActiveSpreadsheet: () => ss, flush() {}, getUi: () => { throw new Error('no ui in tests'); } },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); } }) },
+    LockService: { getScriptLock: () => ({ waitLock() { if (locked) throw new Error('lock held'); locked = true; }, releaseLock() { locked = false; } }) },
+    Utilities: {
+      DigestAlgorithm: { SHA_256: 'sha256' }, Charset: { UTF_8: 'utf8' },
+      computeDigest: (alg, s) => Array.from(crypto.createHash('sha256').update(s, 'utf8').digest()).map(b => (b > 127 ? b - 256 : b)),
+      getUuid: () => crypto.randomUUID(), sleep() {}
+    },
+    ContentService: { MimeType: { JSON: 'json' }, createTextOutput: s => ({ s, setMimeType() { return this; } }) },
+    ScriptApp: { getService: () => ({ getUrl: () => 'https://script.google.com/macros/s/TEST/exec' }) },
+    console, JSON, Math, Date, String, Number, Object, Array, isFinite, Error
+  };
+  vm.createContext(G);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), G);
+  // what Set up does, without the sheet's pop-ups
+  G.makeSheets_(); props.SALT = 'salt-test'; props.BOT_KEY = 'botkey-test'; props.REV = '0';
+  const addPerson = (name, role, pin) => sheets.People.appendRow([name, role, G.hashPin_(pin), 'yes', new Date(), '']);
+  const call = obj => JSON.parse(G.doPost({ postData: { contents: JSON.stringify(obj) } }).s);
+  return { G, sheets, props, addPerson, call };
+}
+
+/* ---------------- a phone running web/stock.js against the pretend sheet ---------------- */
+function makePhone(server, opts) {
+  opts = opts || {};
+  const store = {};
+  const W = {
+    localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
+    crypto: crypto.webcrypto, TextEncoder, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0,
+    addEventListener() {}, FT_AUTH: opts.auth || null,
+    BAM_DATA: { cats: [{ id: 'kapusi', secs: [{ n: 'S', items: [{ n: 'Bar', r: [['K-1', '5"', 3], ['K-1', '10"', 6], ['K-2', '', 1]] }] }] }] },
+    fetch: (u, o) => {
+      if (phone.offline) return Promise.reject(new Error('offline'));
+      const res = JSON.stringify(server.call(JSON.parse(o.body)));
+      return Promise.resolve({ text: () => Promise.resolve(res) });
+    },
+    Promise, JSON, Math, Date, String, Object, Array, Uint8Array, Error
+  };
+  W.window = W; W.document = { hidden: false, addEventListener() {} };
+  vm.createContext(W);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'web', 'stock.js'), 'utf8'), W);
+  const phone = { S: W.FT_STOCK, W, offline: false };
+  return phone;
+}
+
+module.exports = { makeGoogle };
+if (require.main === module) (async () => {
+  let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
+  const srv = makeGoogle();
+  srv.addPerson('Owner', 'owner', '111111');
+  srv.addPerson('Ravi', 'warehouse', '222222');
+  srv.addPerson('Salim', 'salesman', '333333');
+
+  // keys
+  const a = makePhone(srv);
+  ok(a.S.rowKey('bam', 'kapusi', 'Bar', '5"', 'K-1') === 'bam:kapusi|Bar|5"', 'a part number two sizes share is not the key');
+  ok(a.S.rowKey('bam', 'kapusi', 'Bar', '', 'K-2') === 'bam:K-2', 'a unique part number is the key');
+
+  // login: wrong PIN, right PIN
+  a.S.setUrl('https://x');
+  ok(!(await a.S.login('999999')).ok, 'wrong PIN refused');
+  const w = await a.S.login('222222'); ok(w.ok && w.person.role === 'warehouse' && w.person.online, 'warehouse logs in online');
+
+  // a count, then sales from two salesmen
+  const key = 'bam:K-2', about = { sec: 'bam', item: 'Bar', size: '' };
+  a.S.count(key, 40, about);
+  ok(a.S.qty(key) === 40, 'the phone shows its own count straight away');
+  ok(await a.S.sync(), 'sync works');
+  ok(srv.sheets.Stock.rows.length === 2 && srv.sheets.Stock.rows[1][4] === 40, 'the sheet has 40');
+
+  const b = makePhone(srv); b.S.setUrl('https://x'); ok((await b.S.login('333333')).ok, 'salesman logs in');
+  const c = makePhone(srv); c.S.setUrl('https://x'); ok((await c.S.login('111111')).ok, 'owner logs in');
+  await b.S.sync(); ok(b.S.qty(key) === 40, 'salesman sees 40');
+  b.S.change(key, -5, 'sale', Object.assign({ ref: 'BAM-1' }, about), 'BAM-1|0');
+  ok(b.S.qty(key) === 35, 'salesman sees 35 at once, before internet');
+  await b.S.sync(); await a.S.sync();
+  ok(a.S.qty(key) === 35, 'warehouse sees 35 after the sale');
+
+  // the same sale sent twice is taken off once
+  b.S.change(key, -5, 'sale', Object.assign({ ref: 'BAM-1' }, about), 'BAM-1|0');
+  await b.S.sync(); await a.S.sync();
+  ok(a.S.qty(key) === 35, 'a sale sent twice is counted once');
+
+  // a sale made with no internet, sent later; meanwhile another salesman sells too
+  b.offline = true;
+  b.S.change(key, -3, 'sale', about, 'BAM-2|0');
+  ok(!(await b.S.sync()), 'no internet: the sale waits on the phone');
+  ok(b.S.qty(key) === 32 && b.S.status().waiting === 1, 'the phone shows 32 and 1 waiting');
+  c.S.change(key, -2, 'sale', about, 'BAM-3|0'); await c.S.sync();
+  b.offline = false; await b.S.sync(); await a.S.sync();
+  ok(a.S.qty(key) === 30, 'both sales are taken off: 40 - 5 - 3 - 2 = 30');
+
+  // a salesman can't count
+  b.S.count(key, 999, about); await b.S.sync(); await a.S.sync();
+  ok(a.S.qty(key) === 30, 'a salesman cannot set the count');
+
+  // a recount, with a sale made (on the phone) before the recount but sent after it: the sale is inside the count
+  b.offline = true; b.S.change(key, -4, 'sale', about, 'BAM-4|0');
+  await new Promise(r => setTimeout(r, 5));
+  a.S.count(key, 50, about); await a.S.sync();
+  b.offline = false; await b.S.sync(); await a.S.sync();
+  ok(a.S.qty(key) === 50, 'a sale made before a recount does not lower the new count');
+  // a sale after the recount does
+  await new Promise(r => setTimeout(r, 5));
+  b.S.change(key, -1, 'sale', about, 'BAM-5|0'); await b.S.sync(); await a.S.sync();
+  ok(a.S.qty(key) === 49, 'a sale after the recount lowers it');
+
+  // a deleted order puts the stock back
+  b.S.change(key, 1, 'unsale', about, 'BAM-5|0|undo'); await b.S.sync(); await a.S.sync();
+  ok(a.S.qty(key) === 50, 'a deleted order gives the stock back');
+
+  // the WhatsApp bot: a supplier LPO is on the way; stock goes up only when the warehouse says what came
+  ok(!srv.call({ op: 'lpo', key: 'wrong', lpo: { no: 'L1', lines: [{ text: 'x', qty: 1 }] } }).ok, 'the bot needs the right key');
+  const r1 = srv.call({ op: 'lpo', key: 'botkey-test', lpo: { no: 'LPO-77', supplier: 'Supplier A', section: 'bam', lines: [{ text: 'Bar', qty: 100, key: key }, { text: 'Unknown thing 2 inch', qty: 10 }] } });
+  ok(r1.ok && r1.lines === 2, 'the LPO is taken');
+  ok(srv.call({ op: 'lpo', key: 'botkey-test', lpo: { no: 'LPO-77', lines: [{ text: 'Bar', qty: 100 }] } }).already, 'the same LPO twice is kept once');
+  await a.S.sync();
+  ok(a.S.qty(key) === 50, 'an LPO on the way does not change the stock');
+  ok(a.S.info(key).coming === 100, 'it shows 100 on the way');
+  const lines = a.S.incoming(); ok(lines.length === 2, 'the warehouse sees both lines');
+  // 60 came now (part delivery), 40 later
+  a.S.receive('LPO-77#1', 60, '', about); ok(a.S.qty(key) === 110 && a.S.info(key).coming === 40, 'the phone shows 110 and 40 still coming');
+  await a.S.sync(); await b.S.sync();
+  ok(b.S.qty(key) === 110, 'the salesman sees 110 after goods arrived');
+  ok(a.S.incoming().find(l => l.id === 'LPO-77#1').st === 'part', 'the line is a part delivery');
+  a.S.receive('LPO-77#1', 40, '', about); await a.S.sync();
+  ok(a.S.qty(key) === 150 && a.S.incoming().find(l => l.id === 'LPO-77#1').st === 'arrived', 'all arrived: 150');
+  // the line the bot did not know: the warehouse picks the item, then confirms
+  a.S.receive('LPO-77#2', 10, 'bam:kapusi|Bar|5"', { sec: 'bam', item: 'Bar', size: '5"' }); await a.S.sync();
+  ok(a.S.info('bam:kapusi|Bar|5"').qty === null, 'goods arrived for an item never counted: still shown as not counted');
+  ok(srv.sheets.Stock.rows.find(r => r[0] === 'bam:kapusi|Bar|5"')[4] === 10, 'but the sheet holds the 10 that came');
+  // a salesman can't confirm deliveries
+  const before = srv.sheets.Stock.rows.find(r => r[0] === key)[4];
+  srv.call({ op: 'lpo', key: 'botkey-test', lpo: { no: 'LPO-78', section: 'bam', lines: [{ text: 'Bar', qty: 5, key: key }] } });
+  await b.S.sync(); b.S.receive('LPO-78#1', 5, '', about); await b.S.sync();
+  ok(srv.sheets.Stock.rows.find(r => r[0] === key)[4] === before, 'a salesman cannot confirm goods arrived');
+
+  // orders to load
+  b.S.order({ id: 'o1', no: 'BAM-20261224-001', sec: 'bam', cust: 'Test customer', lines: [{ n: 'Bar', s: '', q: 5 }, { n: 'Bar', s: '5"', q: 2 }] });
+  await b.S.sync(); await a.S.sync();
+  ok(a.S.orders().length === 1 && b.S.orders().length === 0, 'the warehouse sees the order to load; salesmen are not sent everyone\'s orders');
+  a.S.load('o1', 0, true); a.S.load('o1', 1, true); await a.S.sync(); await a.S.sync();
+  ok(a.S.orders()[0].st === 'loaded', 'both lines ticked: loaded');
+
+  // people: only the owner adds them
+  ok(!(await a.S.people({})).ok, 'only the owner sees the people list');
+  const p1 = await c.S.people({ add: { name: 'New man', role: 'salesman', pin: '444444' } });
+  ok(p1.ok && p1.people.length === 4, 'the owner adds a salesman');
+  ok(!(await c.S.people({ add: { name: 'Other', role: 'salesman', pin: '444444' } })).ok, 'two people cannot share a PIN');
+  const d = makePhone(srv); d.S.setUrl('https://x'); ok((await d.S.login('444444')).ok, 'the new salesman logs in');
+  await c.S.people({ off: 'New man' });
+  d.S.change(key, -1, 'sale', about, 'X-1'); ok(!(await d.S.sync()), 'a removed person is shut out');
+  await d.S.sync(); ok(d.S.session() === null, 'and their phone goes back to the PIN screen');
+  // a salesman's sale waiting on the phone, then the owner logs in on that phone: the sale still goes, as the salesman's
+  const q0 = srv.sheets.Stock.rows.find(r => r[0] === key)[4];
+  b.offline = true; b.S.change(key, -2, 'sale', about, 'BAM-9|0'); b.S.logout();
+  b.offline = false; ok((await b.S.login('111111')).ok, 'the owner logs in on the salesman\'s phone');
+  await b.S.sync();
+  ok(srv.sheets.Stock.rows.find(r => r[0] === key)[4] === q0 - 2 && b.S.status().waiting === 0, 'the waiting sale is sent with the salesman\'s login');
+  ok(srv.sheets.Log.rows.some(r => r[9] === 'BAM-9|0' && r[2] === 'Salim'), 'and the Log says Salim sold it');
+
+  // the PINs packed in the app: no sheet yet, or no internet
+  const h = crypto.createHash('sha256').update('bam-app|555555').digest('hex');
+  const e = makePhone(srv, { auth: { people: [{ h, name: 'Warehouse', role: 'warehouse' }] } });
+  ok((await e.S.login('555555')).ok && e.S.session().role === 'warehouse' && !e.S.session().online, 'a packed PIN works with no sheet');
+  ok(!(await e.S.login('123456')).ok, 'a wrong PIN is refused with no sheet');
+  // a phone that logged in online once can log in again with no internet
+  a.offline = true; a.S.logout();
+  ok((await a.S.login('222222')).ok && a.S.session().role === 'warehouse', 'logs in again with no internet');
+
+  // the log keeps every change
+  ok(srv.sheets.Log.rows.length > 15, 'the Log sheet records the changes');
+  console.log('server + phone stock tests: ' + n + ' passed');
+})().catch(e => { console.error('FAILED:', e.message); console.error(e.stack); process.exit(1); });

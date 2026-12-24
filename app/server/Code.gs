@@ -1,0 +1,308 @@
+/**
+ * Bait Al Maqdis sales app: the shared stock list (Google Sheet + Apps Script web app).
+ *
+ * Paste this whole file into Extensions > Apps Script of a new Google Sheet, then
+ * Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
+ * Then reload the sheet and use the menu "Stock app" > "Set up" once.
+ *
+ * Sheets (made by Set up; people may read them, and fix a stock number by recounting in the app):
+ *   Stock     one row per item size: what is on the racks now
+ *   Log       every change: counts, sales, deliveries, corrections (never edited)
+ *   Incoming  supplier LPO lines on the way (from the WhatsApp bot) and what arrived
+ *   Orders    salesmen's orders, for the warehouse to load
+ *   People    who may open the app: name, role (owner / salesman / warehouse), PIN (kept as a hash)
+ *
+ * How stock is worked out, so a sale made offline and sent later is never lost or counted twice:
+ *   qty = last count + every change made after that count (by the time it was made on the phone).
+ * Every change carries its own id; the same change sent twice is applied once.
+ */
+
+var VERSION = 1;
+var ROLES = ['owner', 'salesman', 'warehouse'];
+var SHEETS = {
+  Stock: ['key', 'section', 'item', 'size', 'qty', 'counted_qty', 'counted_at', 'changes_since_count', 'counted_by', 'updated', 'rev'],
+  Log: ['time', 'received', 'person', 'kind', 'key', 'change', 'value', 'ref', 'note', 'op_id'],
+  Incoming: ['line_id', 'lpo', 'supplier', 'section', 'key', 'item_text', 'expected', 'received', 'status', 'created', 'updated', 'rev'],
+  Orders: ['id', 'no', 'section', 'salesman', 'customer', 'lines', 'status', 'loaded', 'created', 'updated', 'rev'],
+  People: ['name', 'role', 'pin_hash', 'active', 'added', 'last_seen'],
+  Tokens: ['token', 'name', 'created', 'last_seen']
+};
+var COL = {};   // COL.Stock.key = 1 ... (1-based)
+Object.keys(SHEETS).forEach(function (s) { COL[s] = {}; SHEETS[s].forEach(function (h, i) { COL[s][h] = i + 1; }); });
+
+/* ---------------- the sheet's own menu ---------------- */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Stock app')
+    .addItem('Set up', 'setUp')
+    .addItem('Show the bot key', 'showBotKey')
+    .addItem('New bot key', 'newBotKey')
+    .addToUi();
+}
+
+function setUp() {
+  var ui = SpreadsheetApp.getUi();
+  makeSheets_();
+  var p = PropertiesService.getScriptProperties();
+  if (!p.getProperty('SALT')) p.setProperty('SALT', Utilities.getUuid());
+  if (!p.getProperty('BOT_KEY')) p.setProperty('BOT_KEY', newKey_());
+  if (!p.getProperty('REV')) p.setProperty('REV', '0');
+  var owners = rows_('People').filter(function (r) { return r[COL.People.role - 1] === 'owner' && r[COL.People.active - 1] !== 'no'; });
+  if (!owners.length) {
+    var name = ui.prompt('Your name (the owner)', ui.ButtonSet.OK).getResponseText().trim() || 'Owner';
+    var pin = ui.prompt('Choose your PIN for the app (4 to 8 numbers)', ui.ButtonSet.OK).getResponseText().trim();
+    if (!/^\d{4,8}$/.test(pin)) { ui.alert('The PIN must be 4 to 8 numbers. Run Set up again.'); return; }
+    sheet_('People').appendRow([name, 'owner', hashPin_(pin), 'yes', new Date(), '']);
+  }
+  ui.alert('Ready. Open the app, tap Connect, and paste this web app link: ' + (ScriptApp.getService().getUrl() || '(Deploy > New deployment > Web app first)'));
+}
+function showBotKey() { SpreadsheetApp.getUi().alert('Bot key (give it only to your WhatsApp bot):\n\n' + PropertiesService.getScriptProperties().getProperty('BOT_KEY')); }
+function newBotKey() { PropertiesService.getScriptProperties().setProperty('BOT_KEY', newKey_()); showBotKey(); }
+
+function makeSheets_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  Object.keys(SHEETS).forEach(function (name) {
+    var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    if (sh.getLastRow() === 0) { sh.appendRow(SHEETS[name]); sh.setFrozenRows(1); }
+  });
+  var t = ss.getSheetByName('Tokens'); if (t && !t.isSheetHidden()) t.hideSheet();
+}
+
+/* ---------------- the web app ---------------- */
+function doGet() { return out_({ ok: true, app: 'bam-stock', version: VERSION }); }
+
+function doPost(e) {
+  var req;
+  try { req = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: 'bad request' }); }
+  try { return out_(handle_(req)); }
+  catch (x) { return out_({ ok: false, error: String(x && x.message || x) }); }
+}
+
+function handle_(req) {
+  var op = req.op;
+  if (op === 'hello') return { ok: true, app: 'bam-stock', version: VERSION };
+  if (op === 'login') return login_(req);
+  if (op === 'lpo') return lpoFromBot_(req);
+  var me = who_(req.token);
+  if (!me) return { ok: false, error: 'login' };
+  if (op === 'sync') return sync_(me, req);
+  if (op === 'people') return people_(me, req);
+  return { ok: false, error: 'unknown op' };
+}
+
+/* ---------------- people and PINs ---------------- */
+function hashPin_(pin) {
+  var salt = PropertiesService.getScriptProperties().getProperty('SALT') || '';
+  return hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + '|' + pin, Utilities.Charset.UTF_8));
+}
+function login_(req) {
+  var pin = String(req.pin || '');
+  if (!/^\d{4,8}$/.test(pin)) return { ok: false, error: 'pin' };
+  var h = hashPin_(pin), list = rows_('People'), C = COL.People;
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i];
+    if (r[C.pin_hash - 1] === h && r[C.active - 1] !== 'no') {
+      var tok = newKey_();
+      lock_(function () { sheet_('Tokens').appendRow([tok, r[C.name - 1], new Date(), new Date()]); });
+      return { ok: true, token: tok, person: { name: r[C.name - 1], role: r[C.role - 1] } };
+    }
+  }
+  Utilities.sleep(800);   // slows down guessing
+  return { ok: false, error: 'pin' };
+}
+function who_(token) {
+  if (!token) return null;
+  var t = find_('Tokens', 'token', token); if (!t) return null;
+  var name = t.values[COL.Tokens.name - 1];
+  var p = find_('People', 'name', name);
+  if (!p || p.values[COL.People.active - 1] === 'no') return null;
+  return { name: name, role: p.values[COL.People.role - 1] };
+}
+function people_(me, req) {
+  if (me.role !== 'owner') return { ok: false, error: 'owner only' };
+  var C = COL.People;
+  return lock_(function () {
+    if (req.add) {
+      var a = req.add, name = String(a.name || '').trim(), role = String(a.role || ''), pin = String(a.pin || '');
+      if (!name || ROLES.indexOf(role) < 0 || !/^\d{4,8}$/.test(pin)) return { ok: false, error: 'name, role and a 4 to 8 number PIN' };
+      var h = hashPin_(pin);
+      if (rows_('People').some(function (r) { return r[C.pin_hash - 1] === h && r[C.active - 1] !== 'no' && r[C.name - 1] !== name; })) return { ok: false, error: 'pin taken' };
+      var ex = find_('People', 'name', name);
+      if (ex) sheet_('People').getRange(ex.row, 1, 1, 4).setValues([[name, role, h, 'yes']]);
+      else sheet_('People').appendRow([name, role, h, 'yes', new Date(), '']);
+    }
+    if (req.off) {
+      var f = find_('People', 'name', String(req.off));
+      if (f && f.values[C.name - 1] !== me.name) sheet_('People').getRange(f.row, C.active).setValue('no');
+    }
+    return { ok: true, people: rows_('People').map(function (r) { return { name: r[C.name - 1], role: r[C.role - 1], active: r[C.active - 1] !== 'no' }; }) };
+  });
+}
+
+/* ---------------- sync: the phone sends its changes and gets everything changed since `since` ---------------- */
+function sync_(me, req) {
+  var ops = req.ops || [], results = [];
+  if (ops.length) lock_(function () {
+    var rev = nextRev_();
+    ops.slice(0, 500).forEach(function (o) {
+      try { results.push({ id: o.id, ok: applyOp_(me, o, rev) }); }
+      catch (x) { results.push({ id: o.id, ok: false, error: String(x && x.message || x) }); }
+    });
+  });
+  var since = +req.since || 0;
+  return {
+    ok: true, results: results, rev: +PropertiesService.getScriptProperties().getProperty('REV') || 0,
+    person: me,
+    stock: changed_('Stock', since).map(function (r) { var C = COL.Stock; return { k: r[C.key - 1], q: num_(r[C.qty - 1]), c: r[C.counted_at - 1] !== '' }; }),
+    incoming: changed_('Incoming', since).map(function (r) { var C = COL.Incoming; return { id: r[C.line_id - 1], lpo: r[C.lpo - 1], sup: r[C.supplier - 1], sec: r[C.section - 1], k: r[C.key - 1], text: r[C.item_text - 1], exp: num_(r[C.expected - 1]), got: num_(r[C.received - 1]), st: r[C.status - 1], at: time_(r[C.created - 1]) }; }),
+    orders: me.role === 'salesman' ? [] : changed_('Orders', req.osince != null ? +req.osince || 0 : since).map(function (r) { var C = COL.Orders; return { id: r[C.id - 1], no: r[C.no - 1], sec: r[C.section - 1], by: r[C.salesman - 1], cust: r[C.customer - 1], lines: parse_(r[C.lines - 1]), st: r[C.status - 1], loaded: parse_(r[C.loaded - 1]) || {}, at: time_(r[C.created - 1]) }; })
+  };
+}
+
+// one change from a phone. Kinds:
+//   count   {key, sec, item, size, value, t}        a person counted this size: there are `value` now
+//   change  {key, sec, item, size, d, why, ref, t}   sale (-), sale undone (+), correction (+/-)
+//   receive {line, got, t}                          the warehouse confirms what arrived of an LPO line (adds to stock)
+//   match   {line, key, sec, item, size}            the warehouse says which item an LPO line is
+//   order   {order}                                 a salesman's order (new or changed), for the warehouse to load
+//   load    {order, line, done}                     a line ticked as loaded on the truck
+function applyOp_(me, o, rev) {
+  if (!o || !o.id) return false;
+  if (find_('Log', 'op_id', o.id)) return true;   // already applied
+  var t = o.t ? new Date(o.t) : new Date();
+  if (o.kind === 'count') {
+    if (me.role === 'salesman') throw new Error('not allowed');
+    var v = Math.max(0, Math.round(+o.value || 0));
+    var s = stockRow_(o, rev), C = COL.Stock, sh = sheet_('Stock');
+    var at = s.values[C.counted_at - 1];
+    log_(t, me.name, 'count', o.key, '', v, o.ref || '', o.note || '', o.id);
+    if (at === '' || t >= new Date(at)) {
+      var after = changesAfter_(o.key, t);
+      sh.getRange(s.row, C.qty, 1, 5).setValues([[v + after, v, t, after, me.name]]);
+    }
+    sh.getRange(s.row, C.updated, 1, 2).setValues([[new Date(), rev]]);
+    return true;
+  }
+  if (o.kind === 'change') {
+    var d = Math.round(+o.d || 0); if (!d) return true;
+    if (me.role === 'salesman' && ['sale', 'unsale'].indexOf(o.why) < 0) throw new Error('not allowed');
+    addChange_(o, d, t, me.name, o.why || 'change', o.ref || '', o.note || '', rev);
+    return true;
+  }
+  if (o.kind === 'receive' || o.kind === 'match') {
+    if (me.role === 'salesman') throw new Error('not allowed');
+    var f = find_('Incoming', 'line_id', o.line); if (!f) throw new Error('no such LPO line');
+    var I = COL.Incoming, sh2 = sheet_('Incoming'), row = f.values;
+    if (o.kind === 'match') {
+      sh2.getRange(f.row, I.section, 1, 1).setValue(o.sec || '');
+      sh2.getRange(f.row, I.key, 1, 1).setValue(o.key || '');
+      sh2.getRange(f.row, I.updated, 1, 2).setValues([[new Date(), rev]]);
+      log_(t, me.name, 'match', o.key, '', '', row[I.lpo - 1], o.item || '', o.id);
+      return true;
+    }
+    var key = row[I.key - 1] || o.key; if (!key) throw new Error('choose the item first');
+    var got = Math.max(0, Math.round(+o.got || 0)), before = num_(row[I.received - 1]), exp = num_(row[I.expected - 1]);
+    var total = before + got;
+    sh2.getRange(f.row, I.received, 1, 2).setValues([[total, total >= exp ? 'arrived' : (total > 0 ? 'part' : 'open')]]);
+    sh2.getRange(f.row, I.updated, 1, 2).setValues([[new Date(), rev]]);
+    if (got) addChange_({ key: key, sec: row[I.section - 1] || o.sec, item: o.item || row[I.item_text - 1], size: o.size || '' }, got, t, me.name, 'arrived', row[I.lpo - 1], row[I.supplier - 1], rev, o.id);
+    else log_(t, me.name, 'arrived', key, 0, '', row[I.lpo - 1], 'nothing came', o.id);
+    return true;
+  }
+  if (o.kind === 'order') {
+    var x = o.order || {}; if (!x.id) return false;
+    var OC = COL.Orders, ex = find_('Orders', 'id', x.id), sh3 = sheet_('Orders');
+    var vals = [x.id, x.no || '', x.sec || '', me.name, x.cust || '', JSON.stringify(x.lines || []), x.st || 'to load', ex ? ex.values[OC.loaded - 1] : '{}', ex ? ex.values[OC.created - 1] : new Date(x.at || Date.now()), new Date(), rev];
+    if (x.st === 'deleted' && ex) vals[OC.status - 1] = 'deleted';
+    if (ex) sh3.getRange(ex.row, 1, 1, vals.length).setValues([vals]); else sh3.appendRow(vals);
+    log_(t, me.name, 'order', '', '', '', x.no || x.id, x.st || '', o.id);
+    return true;
+  }
+  if (o.kind === 'load') {
+    if (me.role === 'salesman') throw new Error('not allowed');
+    var g = find_('Orders', 'id', o.order); if (!g) throw new Error('no such order');
+    var L = COL.Orders, loaded = parse_(g.values[L.loaded - 1]) || {};
+    if (o.done) loaded[o.line] = me.name; else delete loaded[o.line];
+    var lines = parse_(g.values[L.lines - 1]) || [];
+    var all = lines.length && lines.every(function (l, i) { return loaded[i] != null; });
+    sheet_('Orders').getRange(g.row, L.status, 1, 2).setValues([[all ? 'loaded' : 'to load', JSON.stringify(loaded)]]);
+    sheet_('Orders').getRange(g.row, L.updated, 1, 2).setValues([[new Date(), rev]]);
+    log_(t, me.name, 'load', '', '', o.done ? 1 : 0, g.values[L.no - 1], String(o.line), o.id);
+    return true;
+  }
+  return false;
+}
+
+function addChange_(o, d, t, person, why, ref, note, rev, opId) {
+  var s = stockRow_(o, rev), C = COL.Stock, sh = sheet_('Stock'), v = s.values;
+  log_(t, person, why, o.key, d, '', ref, note, opId || o.id);
+  var at = v[C.counted_at - 1];
+  if (at === '' || t > new Date(at)) {
+    sh.getRange(s.row, C.qty, 1, 1).setValue(num_(v[C.qty - 1]) + d);
+    sh.getRange(s.row, C.changes_since_count, 1, 1).setValue(num_(v[C.changes_since_count - 1]) + d);
+  }
+  sh.getRange(s.row, C.updated, 1, 2).setValues([[new Date(), rev]]);
+}
+// the sum of changes to `key` made after `t` (for a count that arrives after changes made later than it)
+function changesAfter_(key, t) {
+  var sh = sheet_('Log'), C = COL.Log, n = 0;
+  var hits = sh.getRange(2, C.key, Math.max(1, sh.getLastRow() - 1), 1).createTextFinder(key).matchEntireCell(true).findAll();
+  hits.forEach(function (cell) {
+    var r = sh.getRange(cell.getRow(), 1, 1, SHEETS.Log.length).getValues()[0];
+    if (r[C.kind - 1] !== 'count' && r[C.change - 1] !== '' && new Date(r[C.time - 1]) > t) n += num_(r[C.change - 1]);
+  });
+  return n;
+}
+function stockRow_(o, rev) {
+  var f = find_('Stock', 'key', o.key);
+  if (f) return f;
+  if (!o.key) throw new Error('no item');
+  sheet_('Stock').appendRow([o.key, o.sec || '', o.item || '', o.size || '', 0, '', '', 0, '', new Date(), rev]);
+  return find_('Stock', 'key', o.key);
+}
+function log_(t, person, kind, key, change, value, ref, note, opId) {
+  sheet_('Log').appendRow([t, new Date(), person, kind, key || '', change === '' ? '' : change, value === '' ? '' : value, ref || '', note || '', opId || '']);
+}
+
+/* ---------------- the WhatsApp bot: a supplier LPO, goods on the way ---------------- */
+// {op:"lpo", key:"<bot key>", lpo:{no, supplier, section, lines:[{text, qty, key?}]}}
+// Nothing is added to stock here: the warehouse confirms what actually arrived in the app.
+function lpoFromBot_(req) {
+  var p = PropertiesService.getScriptProperties();
+  if (!req.key || req.key !== p.getProperty('BOT_KEY')) { Utilities.sleep(800); return { ok: false, error: 'key' }; }
+  var l = req.lpo || {}, lines = (l.lines || []).filter(function (x) { return x && (+x.qty > 0) && (x.text || x.key); });
+  if (!l.no || !lines.length) return { ok: false, error: 'an LPO needs no and lines with text and qty' };
+  return lock_(function () {
+    var C = COL.Incoming;
+    if (rows_('Incoming').some(function (r) { return String(r[C.lpo - 1]) === String(l.no); })) return { ok: true, already: true };
+    var rev = nextRev_(), now = new Date();
+    lines.slice(0, 300).forEach(function (x, i) {
+      sheet_('Incoming').appendRow([l.no + '#' + (i + 1), l.no, l.supplier || '', l.section || x.section || '', x.key || '', String(x.text || ''), Math.round(+x.qty), 0, 'open', now, now, rev]);
+    });
+    log_(now, 'WhatsApp bot', 'lpo', '', '', lines.length, l.no, l.supplier || '', 'lpo-' + l.no);
+    return { ok: true, lines: lines.length };
+  });
+}
+
+/* ---------------- helpers ---------------- */
+function sheet_(name) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  if (!sh) { makeSheets_(); sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name); }
+  return sh;
+}
+function rows_(name) { var sh = sheet_(name), n = sh.getLastRow() - 1; return n > 0 ? sh.getRange(2, 1, n, SHEETS[name].length).getValues() : []; }
+function find_(name, col, value) {
+  if (value === '' || value == null) return null;
+  var sh = sheet_(name), n = sh.getLastRow() - 1; if (n < 1) return null;
+  var c = sh.getRange(2, COL[name][col], n, 1).createTextFinder(String(value)).matchEntireCell(true).matchCase(true).findNext();
+  if (!c) return null;
+  return { row: c.getRow(), values: sh.getRange(c.getRow(), 1, 1, SHEETS[name].length).getValues()[0] };
+}
+function changed_(name, since) { var rc = COL[name].rev - 1; return rows_(name).filter(function (r) { return (+r[rc] || 0) > since; }); }
+function nextRev_() { var p = PropertiesService.getScriptProperties(), r = (+p.getProperty('REV') || 0) + 1; p.setProperty('REV', String(r)); return r; }
+function lock_(fn) { var l = LockService.getScriptLock(); l.waitLock(25000); try { return fn(); } finally { SpreadsheetApp.flush(); l.releaseLock(); } }
+function num_(v) { var n = +v; return isFinite(n) ? n : 0; }
+function time_(v) { return v instanceof Date ? v.getTime() : (v ? new Date(v).getTime() : 0); }
+function parse_(s) { try { return s ? JSON.parse(s) : null; } catch (x) { return null; } }
+function hex_(bytes) { return bytes.map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join(''); }
+function newKey_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); }
+function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

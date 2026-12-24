@@ -22,13 +22,14 @@ WWW_ONLY=; [ "${1:-}" = --www ] && WWW_ONLY=1
 [ -n "$WWW_ONLY" ] || { KS=${1:?keystore}; PASS=${2:?password}; }
 [ -n "$SHOP" ] || [ -f bam/data.js ] || { echo "app/bam/ is missing: run app/tools/import-bam.sh <BaitAlMaqdis.apk> first" >&2; exit 1; }
 [ -n "$SHOP" ] || [ -f me/data.js ] || { echo "app/me/ is missing: copy it from the project files (fakhri/app/me-catalogue)" >&2; exit 1; }
+[ -n "$SHOP" ] || [ -f auth/people.js ] || { echo "app/auth/people.js is missing (the app's PINs): python3 -I app/tools/make_pins.py <PINS.txt> (project files: fakhri/app/auth/)" >&2; exit 1; }
 VERSION_CODE=$(sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' version.txt); VERSION_NAME=$(sed -n 's/.*versionName=\([^ ]*\).*/\1/p' version.txt)
 
 rm -rf "$STAGE/apk" "$STAGE/classes" "$STAGE/gen" "$STAGE/res.zip"; mkdir -p "$STAGE/apk/assets/www" "$STAGE/classes" "$STAGE/gen" "$OUT/photos"
 W=$STAGE/apk/assets/www
 
 # 1. the app's pages, the product list and the shop details
-cp web/index.html web/app.css web/app.js web/orderform.js web/scan.js web/voice.js web/jspdf.umd.min.js "$W/"
+cp web/index.html web/app.css web/app.js web/orderform.js web/scan.js web/voice.js web/jspdf.umd.min.js web/stock.js web/lang-stock.js "$W/"
 cp "$SITE/js/data.js" "$W/data.js"
 cp "$SITE/js/config.js" "$W/config.js"
 cp "$SITE/js/choices.js" "$W/choices.js"
@@ -55,6 +56,18 @@ else
   grep -q 'FT_SHOP = "'"$SHOP"'"' "$W/index.html" && ! grep -q -e 'bam/' -e '"me/' "$W/index.html" || { echo "could not make the $SHOP page" >&2; exit 1; }
   rm -f "$W"/shops/me-*
   if [ -d bam/fonts ]; then mkdir -p "$W/bam"; cp -r bam/fonts "$W/bam/fonts"; fi   # the Poppins font the other shops' pages use (app.css), no list
+fi
+
+# who may open the app: the PINs packed in it (app/auth/people.js, private; tools/make_pins.py) and the office stock sheet's
+# link once there is one. The Mabrook-only app has no PIN. The 3D warehouse plan (rack places, the map) when its files are there.
+mkdir -p "$W/auth" "$W/warehouse"
+if [ -z "$SHOP" ] && [ -f auth/people.js ]; then cp auth/people.js "$W/auth/people.js"; else echo 'window.FT_AUTH = null;' > "$W/auth/people.js"; fi
+PACK=${WH_PACK:-/mnt/project-files/fakhri/app/warehouse-3d/app-pack}
+if [ -z "$SHOP" ] && [ -f "$PACK/places.js" ]; then
+  cp "$PACK/places.js" "$W/warehouse/places.js"
+  if [ -f "$PACK/wh/index.html" ]; then cp -r "$PACK/wh" "$W/wh"; echo 'window.FT_WH3D = true;' >> "$W/warehouse/places.js"; fi
+else
+  echo 'window.BAM_PLACES = null;' > "$W/warehouse/places.js"
 fi
 
 # customer balances from the office's Tally list (app/acct/balances.js, private, tools/acct_import.py): a one-shop app
