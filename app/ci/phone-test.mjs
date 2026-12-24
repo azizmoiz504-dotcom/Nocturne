@@ -130,7 +130,7 @@ await enterPin('000000');
 check(await pg.evaluate(() => !!document.getElementById('pin') && /Wrong PIN/.test(document.querySelector('#pin [data-msg]').textContent)), 'a wrong PIN is refused');
 await enterPin(PIN.salesman);
 check(await pg.evaluate(() => !document.getElementById('pin') && FTNative.brand() === 'bam' && document.documentElement.dataset.brand === 'bam' && document.documentElement.dataset.theme === 'light'), 'the salesman PIN opens Bait Al Maqdis: orange, light look');
-check(await pg.evaluate(() => [...document.querySelectorAll('.secbar [data-sec]')].map(b => b.dataset.sec + ':' + b.textContent).join() === 'bam:Bait Al Maqdis,me:Electrical Items,mabrook:Oil Field Items'), 'Home has the three sections: Bait Al Maqdis, Electrical Items, Oil Field Items');
+check(await pg.evaluate(() => [...document.querySelectorAll('.secbar [data-sec]')].map(b => b.dataset.sec + ':' + b.textContent).join() === 'bam:Building Materials,me:Electrical Items,mabrook:Oil Field Items'), 'Home has the three sections: Building Materials, Electrical Items, Oil Field Items');
 check(await pg.evaluate(() => [...document.querySelectorAll('#tabs [data-tab]')].map(b => b.dataset.tab).join() === 'home,orders,pdfs,bal,cart'), 'a salesman has no Stock tab');
 check(await pg.evaluate(() => !/Fakhri/.test(document.body.textContent)), 'no Fakhri Tools anywhere');
 await shot('02-bam-home');
