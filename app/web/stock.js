@@ -123,7 +123,7 @@
     });
     var on = 0;
     Object.keys(inc).forEach(function (id) { var l = inc[id]; if (l.k === key && l.st !== 'arrived') on += Math.max(0, (l.exp || 0) - (l.got || 0) - waitingGot(id)); });
-    return { qty: counted ? q : null, counted: counted, waiting: wait, coming: on };
+    return { qty: counted ? Math.max(0, q) : null, over: counted && q < 0 ? -q : 0, counted: counted, waiting: wait, coming: on };   // sold more than was counted: shown as out of stock, never a minus
   }
   function waitingGot(lineId) { var n = 0; queue.forEach(function (o) { if (o.kind === 'receive' && o.line === lineId) n += o.got; }); return n; }
   function qty(key) { var i = info(key); return i.qty; }

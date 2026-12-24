@@ -974,6 +974,7 @@
   function resetTab(tb) { const st = stacks[tb]; while (st.length > 1) { const v = st.pop(); v.el.remove(); } }
   function switchTab(tb, route) {
     if (busy || !stacks[tb]) return;
+    { const tt = $('#toast'); if (tt && tb !== tab) { tt.classList.remove('is-on'); clearTimeout(toastT); } }   // a message from the last screen does not stay over the next one
     $$('#tabs [data-tab]').forEach(b => b.classList.toggle('is-on', b.dataset.tab === tb));
     $('#tabInk').style.transform = 'translateX(' + (TABS.indexOf(tb) * 100 * (rtl() ? -1 : 1)) + '%)';
     if (tb === tab && !route) {
@@ -1111,7 +1112,7 @@
     let cur = '';
     const pdf = CB ? pdfOf(c) : null;
     const el = h('<section class="' + (CB ? 'catv' : '') + '">' + bar(cName(c), '<button class="ib" data-go="search" aria-label="' + esc(t('Search')) + '">' + I.search + '</button>' +
-        (CB ? (VDH.focus ? modeBtn() : '') + '<button class="ib ib--sel" data-selmode aria-label="' + esc(t('Select')) + '">' + I.select + '</button>' : '')) +
+        (CB ? (VDH.focus ? modeBtn() : '') + (ROLE === 'warehouse' ? '' : '<button class="ib ib--sel" data-selmode aria-label="' + esc(t('Select')) + '">' + I.select + '</button>') : '')) +
       (CB ? '<div class="chead">' + photo(c.tile, c.name) + '<div class="chead__t"><b>' + esc(cnt(c.items.length, 'product')) + '</b><span data-modehint>' + esc(t(cardMode() === 'order' ? 'Tap a card to open it big' : 'Tap a card to see the prices')) + '</span></div>' +
         (pdf ? '<button class="chead__pdf" data-pdfsheet="' + esc(pdf.id) + '">' + I.pdf + '<span>' + esc(t('Catalogue')) + '</span></button>' : '') + '</div>' : '') +
       (groups.length > 1 ? '<div class="chips">' + [''].concat(groups).map(g => '<button class="chip' + (g === cur ? ' is-on' : '') + '" data-g="' + esc(g) + '">' + esc(g ? gName(g) : t('All')) + ' <b>' + (g ? c.items.filter(o => gOf(o) === g).length : c.items.length) + '</b></button>').join('') + '</div>' : '') +
@@ -1433,7 +1434,7 @@
     const el = h('<section>' + bar(t('Settings')) + '<div class="view__pad">' +
       (STK ? '<h3 class="slab">' + esc(t('You')) + '</h3><div class="mebox"><i>' + esc(initials(ME.name)) + '</i><span><b>' + esc(ME.name) + '</b><small>' + esc(t(ROLE_NAME[ROLE])) + '</small></span><button class="btn btn--ghost" data-logout>' + esc(t('Log out')) + '</button></div>' +
         '<div class="wk-net" data-net></div>' : '') +
-      (LOCK ? '' : '<h3 class="slab">' + esc(t(APP ? 'Section' : 'Branch')) + '</h3><div class="blist">' + Object.keys(BRANDS).map(id => branchCard(id, id === brandId)).join('') + '</div>') +
+      (LOCK ? '' : '<h3 class="slab">' + esc(t(APP ? 'Section' : 'Branch')) + '</h3><div class="blist">' + (APP ? SECS : Object.keys(BRANDS)).map(id => branchCard(id, id === brandId)).join('') + '</div>') +
       '<h3 class="slab">' + esc(t('Language')) + '</h3><div class="segs' + (APP ? ' segs--4' : '') + '">' + (APP ? [['en', 'English'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['ur', 'اردو']] : [['en', 'English'], ['ar', 'العربية']]).map(l => '<button class="seg' + (LANG === l[0] ? ' is-on' : '') + '" data-setlang="' + l[0] + '">' + l[1] + '</button>').join('') + '</div>' +
       (APP ? '<p class="hint">' + esc(t('Hindi and Urdu are used on the PIN, stock and warehouse screens and for reading out; the rest is in English.')) + '</p>' : '') +
       '<h3 class="slab">' + esc(t('Look')) + '</h3><div class="segs">' + ['light', 'dark'].map(th => '<button class="seg seg--th' + (theme === th ? ' is-on' : '') + '" data-settheme="' + th + '">' + (th === 'light' ? I.sun : I.moon) + esc(t(th === 'light' ? 'Light' : 'Dark')) + '</button>').join('') + '</div>' +
@@ -2274,12 +2275,14 @@
     vFab();
   }
   function setSelecting(on) {
+    if (on && ROLE === 'warehouse') return;   // choosing products to send a customer is for salesmen
     selecting = on;
     if (on) $$('.flip.is-flipped').forEach(c => flipTo(c, false));
     if (!on) SEL.clear();
     paintSel();
   }
   function toggleSel(o) {
+    if (ROLE === 'warehouse') return;
     if (SEL.has(o.id)) SEL.delete(o.id); else SEL.add(o.id);
     selecting = true;
     paintSel();
@@ -2724,7 +2727,7 @@
       ask.textContent = t(mode === 'count' ? 'How many are there? Count them all.' : mode === 'add' ? 'How many more did you find?' : 'How many to take off (broken or missing)?');
       const cur = ST.info(key).qty;
       save.disabled = val == null || (mode !== 'count' && !val);
-      savet.textContent = val == null ? t('Type the number') : mode === 'count' ? t('Save: {n} on the racks', { n: nfmt(val) }) : mode === 'add' ? t('Add {n}', { n: nfmt(val) }) + (cur != null ? ' → ' + nfmt(cur + val) : '') : t('Take off {n}', { n: nfmt(val) }) + (cur != null ? ' → ' + nfmt(Math.max(0, cur - val)) : '');
+      savet.textContent = val == null ? t('Type the number') : mode === 'count' ? t('Save: {n} on the racks', { n: nfmt(val) }) + (cur != null && cur !== val ? ' (' + t('was {n}', { n: nfmt(cur) }) + ')' : '') : mode === 'add' ? t('Add {n}', { n: nfmt(val) }) + (cur != null ? ' → ' + nfmt(cur + val) : '') : t('Take off {n}', { n: nfmt(val) }) + (cur != null ? ' → ' + nfmt(Math.max(0, cur - val)) : '');
     }
     const pad = wirePad($('[data-padbox]', body), null, v => { val = v; paint(); });
     body.addEventListener('click', e => {
@@ -2736,7 +2739,7 @@
       if (e.target.closest('[data-save]') && val != null) {
         const a = aboutOf(o, size);
         if (mode === 'count') ST.count(key, val, a);
-        else ST.change(key, mode === 'add' ? val : -val, mode === 'add' ? 'found' : 'damaged', a);
+        else { const cur = ST.info(key).qty, d = mode === 'add' ? val : -(cur != null ? Math.min(val, cur) : val); if (d) ST.change(key, d, mode === 'add' ? 'found' : 'damaged', a); }   // never below 0
         const q = ST.info(key).qty;
         buzz(); closeSheet(); paintStock();
         toast(t('Saved: {n} on the racks', { n: nfmt(q) }));
