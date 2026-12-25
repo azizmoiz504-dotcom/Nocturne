@@ -100,10 +100,10 @@ def fake_pins():
     here = os.path.dirname(os.path.abspath(__file__))
     out = os.path.join(here, '..', 'auth')
     os.makedirs(out, exist_ok=True)
-    people = [{'h': hashlib.sha256(('bam-app|' + pin).encode()).hexdigest(), 'name': name, 'role': role}
-              for role, name, pin in [('owner', 'Test Owner', '111111'), ('warehouse', 'Test Warehouse', '222222'), ('salesman', 'Test Salesman', '333333')]]
-    with open(os.path.join(out, 'people.js'), 'w') as f:
-        f.write('/* test PINs for the phone test (app/ci/fake-bam.py) */\nwindow.FT_AUTH = ' + json.dumps({'people': people, 'url': ''}) + ';\n')
+    import subprocess
+    people = [{'pin': pin, 'name': name, 'role': role}
+              for role, name, pin in [('owner', 'Test Owner', '111111'), ('warehouse', 'Test Warehouse', '222222'), ('salesman', 'Test Salesman', '333333'), ('review', 'Test Review', '444444')]]
+    subprocess.run(['node', os.path.join(here, '..', 'tools', 'seal.cjs'), 'people', os.path.join(out, 'people.js'), os.path.join(out, 'key.hex')], input=json.dumps({'people': people, 'url': ''}).encode(), check=True)
     print('test PINs in', out)
 
 

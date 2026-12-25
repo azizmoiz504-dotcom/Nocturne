@@ -27,6 +27,7 @@ WWW_ONLY=; [ "${1:-}" = --www ] && WWW_ONLY=1
 [ -n "$WWW_ONLY" ] || { KS=${1:?keystore}; PASS=${2:?password}; }
 [ -n "$SHOP" ] || [ -f bam/data.js ] || { echo "app/bam/ is missing: run app/tools/import-bam.sh <BaitAlMaqdis.apk> first" >&2; exit 1; }
 [ -n "$SHOP" ] || [ -f me/data.js ] || { echo "app/me/ is missing: copy it from the project files (fakhri/app/me-catalogue)" >&2; exit 1; }
+[ -n "$SHOP" ] || [ -f auth/key.hex ] || { echo "app/auth/key.hex is missing (the key that locks balances, customers and prices): run app/tools/make_pins.py again" >&2; exit 1; }
 [ -n "$SHOP" ] || [ -f auth/people.js ] || { echo "app/auth/people.js is missing (the app's PINs): python3 -I app/tools/make_pins.py <PINS.txt> (project files: fakhri/app/auth/)" >&2; exit 1; }
 VF=version.txt; [ "$SHOP" = count ] && VF=count-version.txt
 VERSION_CODE=$(sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' $VF); VERSION_NAME=$(sed -n 's/.*versionName=\([^ ]*\).*/\1/p' $VF)
@@ -108,6 +109,16 @@ if [ -f acct/balances.js ]; then
   python3 -I tools/acct_pick.py acct/balances.js "${SHOP:-}" > "$W/acct/balances.js" || { echo "could not read app/acct/balances.js" >&2; exit 1; }
 else
   echo 'window.ACCT = {};' > "$W/acct/balances.js"
+fi
+# balances, the customer list and the prices never sit readable in the app file: locked with the key that only
+# an owner's or a salesman's PIN opens (tools/seal.cjs; web/stock.js opens them)
+if [ -z "$SHOP" ]; then
+  node tools/seal.cjs data "$W" auth/key.hex || { echo "could not lock the private data" >&2; exit 1; }
+  grep -q '"r":\[\["[^"]*","[^"]*",[0-9]' "$W/bam/data.js" && { echo "prices left readable in the app" >&2; exit 1; }
+  grep -q 'window.ACCT = {};' "$W/acct/balances.js" && grep -q 'window.BAM_CLIENTS = null;' "$W/bam/clients.js" || { echo "balances or customers left readable in the app" >&2; exit 1; }
+  grep -q '"k":' "$W/auth/people.js" && { echo "a key left readable in people.js" >&2; exit 1; }
+else
+  echo 'window.FT_SEALED = null;' > "$W/auth/sealed.js"
 fi
 
 # 2. every photo the list uses, made lighter for phones (cached between builds)

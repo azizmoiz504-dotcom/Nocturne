@@ -34,11 +34,17 @@ for n, line in enumerate(open(src, encoding='utf-8'), 1):
     if parts[2] in seen:
         sys.exit('line %d: two people have the same PIN' % n)
     seen.add(parts[2])
-    people.append({'h': hashlib.sha256(('bam-app|' + parts[2]).encode()).hexdigest(), 'name': parts[1], 'role': parts[0]})
+    people.append({'h': hashlib.sha256(('bam-app|' + parts[2]).encode()).hexdigest(), 'name': parts[1], 'role': parts[0], 'pin': parts[2]})
 if not any(p['role'] == 'owner' for p in people):
     sys.exit('there must be an owner PIN')
-open(out, 'w', encoding='utf-8').write('/* made by app/tools/make_pins.py: PIN hashes only */\nwindow.FT_AUTH = ' + json.dumps({'people': people, 'url': url}, ensure_ascii=False) + ';\n')
+# the app: one box per person opened only by their PIN (no PIN hash in the file), and the data key that locks the
+# balances, customers and prices at build time (auth/key.hex next to people.js: private, never in the repository)
+import subprocess, os
+here0 = os.path.dirname(os.path.abspath(__file__))
+keyf = os.path.join(os.path.dirname(os.path.abspath(out)), 'key.hex')
+subprocess.run(['node', os.path.join(here0, 'seal.cjs'), 'people', out, keyf], input=json.dumps({'people': [{'name': p['name'], 'role': p['role'], 'pin': p['pin']} for p in people], 'url': url}).encode(), check=True)
 print('%d people%s -> %s' % (len(people), ', with the sheet link' if url else '', out))
+people = [{'h': p['h'], 'name': p['name'], 'role': p['role']} for p in people]
 if len(sys.argv) > 3:
     here = __import__('os').path.dirname(__import__('os').path.abspath(__file__))
     code = open(here + '/../server/Code.gs', encoding='utf-8').read()
