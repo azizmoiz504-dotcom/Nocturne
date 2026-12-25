@@ -79,6 +79,17 @@
     'Send': ['أرسل', 'भेजें', 'بھیجیں'],
     'The file has all your counts. Send it to the office on WhatsApp.': ['الملف فيه كل ما عددته. أرسله إلى المكتب على واتساب.', 'फ़ाइल में आपकी सारी गिनती है। इसे व्हाट्सऐप पर ऑफ़िस भेजें।', 'فائل میں آپ کی ساری گنتی ہے۔ اسے واٹس ایپ پر دفتر بھیجیں۔'],
     'Last sent': ['آخر إرسال', 'आख़िरी बार भेजा', 'آخری بار بھیجا'],
+    'Choose several blocks': ['اختر عدة خانات', 'कई खाने चुनें', 'کئی خانے چنیں'],
+    'Tap every block this product is on': ['اضغط على كل خانة فيها هذا المنتج', 'हर वह खाना दबाएं जिसमें यह सामान है', 'ہر وہ خانہ دبائیں جس میں یہ سامان ہے'],
+    'Next: {n} blocks': ['التالي: {n} خانات', 'आगे: {n} खाने', 'آگے: {n} خانے'],
+    'Cancel': ['إلغاء', 'रद्द करें', 'منسوخ کریں'],
+    '{n} blocks': ['{n} خانات', '{n} खाने', '{n} خانے'],
+    'How many on all {n} blocks together?': ['كم العدد في كل الخانات الـ{n} معاً؟', 'सभी {n} खानों में कुल कितने?', 'تمام {n} خانوں میں کل کتنے؟'],
+    'One number for all of them': ['رقم واحد لها كلها', 'सबके लिए एक ही संख्या', 'سب کے لیے ایک ہی نمبر'],
+    'Remove the top shelf': ['احذف الرف العلوي', 'सबसे ऊपर का शेल्फ हटाएं', 'سب سے اوپر کا شیلف ہٹائیں'],
+    'Remove shelf {n}?': ['حذف الرف {n}؟', 'शेल्फ {n} हटाएं?', 'شیلف {n} ہٹائیں؟'],
+    'It is empty. Nothing counted is lost.': ['إنه فارغ. لا يضيع أي عد.', 'यह खाली है। कोई गिनती नहीं जाएगी।', 'یہ خالی ہے۔ کوئی گنتی ضائع نہیں ہوگی۔'],
+    'Yes, remove it': ['نعم، احذفه', 'हाँ, हटाएं', 'ہاں، ہٹائیں'],
     'Stock count': ['جرد المخزون', 'स्टॉक गिनती', 'اسٹاک گنتی'],
     'Not saved: {n}. Count again.': ['لم يُحفظ: {n}. عُدّ مرة أخرى.', 'सेव नहीं हुआ: {n}। फिर से गिनें।', 'محفوظ نہیں ہوا: {n}۔ دوبارہ گنیں۔'],
     'Never': ['أبداً', 'कभी नहीं', 'کبھی نہیں'],
@@ -172,9 +183,11 @@
   // saved by rack id ("G-3B"), the same key the 3D page uses
   const MAXLV = (PL && +PL.maxShelves) || 6, STARTLV = (PL && +PL.shelves) || 4;
   Object.keys(S.levels).forEach(k => { if (!/^[GU]-/.test(k)) { const r = RACKS.filter(x => x.short === k)[0]; if (r && !S.levels[r.id]) S.levels[r.id] = S.levels[k]; delete S.levels[k]; } });
+  // the highest shelf of this rack that holds a count (it can never be removed)
+  const usedLv = rid => S.recs.reduce((m, x) => blocksOf(x).reduce((mm, b) => rackIdOf(b) === rid ? Math.max(mm, spotParts(b).shelf) : mm, m), 0);
   function levelsOf(rid) {
-    const used = S.recs.filter(x => x.s.indexOf(rid + '-') === 0).reduce((m, x) => Math.max(m, x.shelf || 0), 0);
-    return Math.min(MAXLV, Math.max(+S.levels[rid] || STARTLV, used, 1));
+    const set = S.levels[rid] != null ? +S.levels[rid] : STARTLV;
+    return Math.min(MAXLV, Math.max(set || STARTLV, usedLv(rid), 1));
   }
   function posOf(rid) {
     const ps = {}; (RACKSPOTS[rid] || []).forEach(id => { ps[SPOTS[id].pos || 'L'] = 1; });
@@ -192,14 +205,28 @@
   /* ---------------- counts ---------------- */
   const recsOf = key => S.recs.filter(r => r.key === key);
   const totalOf = key => recsOf(key).reduce((n, r) => n + r.qty, 0);
-  const at = (key, s) => S.recs.filter(r => r.key === key && r.s === s)[0];
-  function lock(row, s, qty, from) {
-    if (at(row.key, s)) return null;   // one count per product per shelf, ever
-    qty = +qty; if (!(qty >= 1 && qty <= 99999 && Math.floor(qty) === qty) || !/^[GU]-.+-\d+-[LMR]$/.test(String(s))) return null;
+  // the blocks a count covers: ss (one rack; s is the first of them), or just s for a count saved before 1.4
+  const blocksOf = r => (r.ss && r.ss.length ? r.ss : [r.s]);
+  const covers = (r, s) => blocksOf(r).indexOf(s) > -1;
+  const at = (key, s) => S.recs.filter(r => r.key === key && covers(r, s))[0];
+  const onSpot = s => S.recs.filter(r => covers(r, s));
+  const rackIdOf = s => String(s).split('-').slice(0, 2).join('-');
+  function blocksLabel(ss) {
+    if (!ss || ss.length < 2) return spotLabel(ss ? ss[0] : '');
+    const r = rackOf(rackIdOf(ss[0]));
+    return t('Rack {r}', { r: r ? r.short : rackIdOf(ss[0]).slice(2) }) + ' · ' + t('{n} blocks', { n: ss.length }) + ': ' +
+      ss.map(x => { const q = spotParts(x); return t('Shelf {n}', { n: q.shelf }) + ' ' + t(POSW[q.pos]); }).join(', ');
+  }
+  function lock(row, s, qty, from, ss) {
+    ss = (ss && ss.length ? ss : [s]).map(String).filter((x, i, a) => a.indexOf(x) === i);
+    s = ss[0];
+    if (ss.some(x => !/^[GU]-.+-\d+-[LMR]$/.test(x) || rackIdOf(x) !== rackIdOf(s))) return null;   // real blocks, all in one rack
+    if (ss.some(x => at(row.key, x))) return null;   // one count per product per block, ever
+    qty = +qty; if (!(qty >= 1 && qty <= 99999 && Math.floor(qty) === qty)) return null;
     S.seq += 1;
     const sp = spotParts(s), now = Date.now();
     const r = { id: S.dev + '-' + S.seq, key: row.key, code: row.code, cat: row.p.cat, name: row.p.name, size: row.size, unit: unitOf(row),
-      s, rack: sp.rack, shelf: sp.shelf, pos: sp.pos, place: (SPOTS[s] && SPOTS[s].label) || s, qty, at: now, by: S.name, device: S.dev, from: from || 'list' };
+      s, ss, rack: sp.rack, shelf: sp.shelf, pos: sp.pos, place: ss.length > 1 ? blocksLabel(ss) : (SPOTS[s] && SPOTS[s].label) || s, qty, at: now, by: S.name, device: S.dev, from: from || 'list' };
     S.recs.push(r); S.last = s; save();
     if (S.recs.length - (S.bakN || 0) >= 25) backup();
     return r;
@@ -208,12 +235,12 @@
   /* ---------------- the file ---------------- */
   const iso = ms => new Date(ms).toISOString();
   function fileData() {
-    const recs = S.recs.map(r => ({ id: r.id, key: r.key, code: r.code, cat: r.cat, name: r.name, size: r.size, unit: r.unit, s: r.s, rack: r.rack, shelf: r.shelf, pos: r.pos, place: r.place, qty: r.qty, counted_at: iso(r.at), counted_by: r.by, device: r.device, via: r.from }));
+    const recs = S.recs.map(r => ({ id: r.id, key: r.key, code: r.code, cat: r.cat, name: r.name, size: r.size, unit: r.unit, s: r.s, ss: blocksOf(r), rack: r.rack, shelf: r.shelf, pos: r.pos, place: r.place, qty: r.qty, counted_at: iso(r.at), counted_by: r.by, device: r.device, via: r.from }));
     const items = {}, order = [];
     S.recs.forEach(r => {
       let it = items[r.key];
       if (!it) { it = items[r.key] = { key: r.key, code: r.code, cat: r.cat, name: r.name, size: r.size, unit: r.unit, qty: 0, final: true, counted_at: '', counted_by: r.by, places: [] }; order.push(r.key); }
-      it.qty += r.qty; it.places.push({ rack: r.rack, shelf: r.shelf, pos: r.pos, s: r.s, qty: r.qty });
+      it.qty += r.qty; it.places.push({ rack: r.rack, shelf: r.shelf, pos: r.pos, s: r.s, ss: blocksOf(r), qty: r.qty });
       if (!it.counted_at || iso(r.at) > it.counted_at) { it.counted_at = iso(r.at); it.counted_by = r.by; }
     });
     const qty = S.recs.reduce((n, r) => n + r.qty, 0);
@@ -321,7 +348,7 @@
   }
 
   function prodCard(p) {
-    const n = p.rows.filter(r => view.s ? at(r.key, view.s) : recsOf(r.key).length).length;
+    const n = p.rows.filter(r => view.s ? (view.ss || [view.s]).some(b => at(r.key, b)) : recsOf(r.key).length).length;
     return '<button class="pc" data-prod="' + PRODS.indexOf(p) + '">' + thumb(p.img) + '<span class="pc__t"><b>' + esc(p.name) + '</b><small>' + esc(p.rows.length > 1 ? p.rows.length + ' × ' + p.rows.slice(0, 3).map(sizeText).join(', ') + (p.rows.length > 3 ? '…' : '') : sizeText(p.rows[0])) + '</small></span>' +
       (n ? '<span class="done">' + IC.lock + ' ' + n + '/' + p.rows.length + '</span>' : '') + '</button>';
   }
@@ -330,18 +357,20 @@
     const words = q.split(/\s+/);
     return PRODS.filter(p => { const hay = (p.name + ' ' + p.catName + ' ' + p.sec + ' ' + p.rows.map(r => r.code + ' ' + r.size).join(' ')).toLowerCase(); return words.every(w => hay.indexOf(w) > -1); }).slice(0, 60);
   }
+  const FIRSTC = ['sgs', 'kapusi'];
+  const CATORDER = D.cats.map((c, i) => i).sort((a, b) => { const ra = FIRSTC.indexOf(D.cats[a].id), rb = FIRSTC.indexOf(D.cats[b].id); return (ra < 0 ? 99 + a : ra) - (rb < 0 ? 99 + b : rb); });
   function vFind() {
     const q = view.q || '';
     const res = q ? search(q) : null;
-    const here = view.s ? S.recs.filter(r => r.s === view.s) : [];
+    const ssv = view.ss || (view.s ? [view.s] : []), here = S.recs.filter(r => ssv.some(x => covers(r, x)));
     return bar(view.s ? t('What is on this shelf?') : t('Find a product')) +
-      (view.s ? '<p class="where where--big">' + esc(spotLabel(view.s)) + '</p>' + (here.length ? '<div class="already"><b class="already__h">' + esc(t('On this shelf')) + '</b>' + here.map(r => '<span>' + IC.lock + ' ' + esc(r.name + (r.size ? ' · ' + r.size : '')) + ': <b>' + nf(r.qty) + '</b></span>').join('') + '</div>' : '') : '') +
+      (view.s ? '<p class="where where--big">' + esc(blocksLabel(ssv)) + '</p>' + (here.length ? '<div class="already"><b class="already__h">' + esc(t('On this shelf')) + '</b>' + here.map(r => '<span>' + IC.lock + ' ' + esc(r.name + (r.size ? ' · ' + r.size : '')) + ': <b>' + nf(r.qty) + '</b></span>').join('') + '</div>' : '') : '') +
       '<div class="sbox">' + IC.search + '<input class="field" type="search" data-q autocomplete="off" placeholder="' + esc(t('Name, code or size')) + '" value="' + esc(q) + '"></div>' +
       '<div class="find-out">' + findOut(res) + '</div>';
   }
   function findOut(res) {
     if (res) return res.length ? '<div class="plist">' + res.map(prodCard).join('') + '</div>' : '<p class="empty">' + esc(t('Nothing found')) + '</p>';
-    return '<h3 class="sub">' + esc(t('Groups')) + '</h3><div class="cats">' + D.cats.map((c, i) => '<button class="cat" data-cat="' + i + '">' + thumb(c.cover, 'th--cat') + '<b>' + esc(c.name) + '</b></button>').join('') + '</div>';
+    return '<h3 class="sub">' + esc(t('Groups')) + '</h3><div class="cats">' + CATORDER.map(i => D.cats[i]).map(c => '<button class="cat" data-cat="' + D.cats.indexOf(c) + '">' + thumb(c.cover, 'th--cat') + '<b>' + esc(c.name) + '</b></button>').join('') + '</div>';
   }
   function vCat() {
     const c = D.cats[view.cat];
@@ -351,7 +380,7 @@
     const p = PRODS[view.p];
     return bar(p.name, t('Which size?')) + '<div class="phead">' + thumb(p.img, 'th--big') + '<div><small>' + esc(t('Building Materials') + ' · ' + p.catName) + '</small><b>' + esc(p.name) + '</b></div></div>' +
       '<h3 class="sub">' + esc(t('Which size?')) + '</h3><div class="rows">' + p.rows.map(r => {
-        const rs = view.s ? recsOf(r.key).filter(x => x.s === view.s) : recsOf(r.key), tot = rs.reduce((n, x) => n + x.qty, 0);
+        const rs = view.s ? recsOf(r.key).filter(x => (view.ss || [view.s]).some(b => covers(x, b))) : recsOf(r.key), tot = rs.reduce((n, x) => n + x.qty, 0);
         return '<button class="row" data-row="' + esc(r.key) + '"><span class="row__s">' + esc(sizeText(r)) + '</span>' + (r.code && r.size ? '<small class="row__c">' + esc(r.code) + '</small>' : '') +
           '<span class="row__n' + (rs.length ? ' is-done' : '') + '">' + (rs.length ? IC.lock + ' ' + esc(t('Counted {n}', { n: nf(tot) })) + (rs.length > 1 ? ' · ' + esc(t('{n} shelves', { n: rs.length })) : '') : esc(t('Not counted'))) + '</span></button>';
       }).join('') + '</div>';
@@ -365,27 +394,33 @@
     const lastOk = row && S.last && /^([GU])-(.+)-(\d+)-([LMR])$/.test(S.last) && !at(row.key, S.last);
     const here = row ? recsOf(row.key) : [];
     return bar(row ? t('Where is it?') : t('Which rack?')) + (row ? itemHead(row) : '') +
-      (here.length ? '<div class="already">' + here.map(r => '<span>' + IC.lock + ' ' + esc(spotLabel(r.s)) + ': <b>' + nf(r.qty) + '</b></span>').join('') + '</div>' : '') +
+      (here.length ? '<div class="already">' + here.map(r => '<span>' + IC.lock + ' ' + esc(blocksLabel(blocksOf(r))) + ': <b>' + nf(r.qty) + '</b></span>').join('') + '</div>' : '') +
       (lastOk ? '<button class="btn btn--last" data-spot="' + esc(S.last) + '"><small>' + esc(t('Same shelf as before')) + '</small><b>' + esc(spotLabel(S.last)) + '</b></button>' : '') +
       (floors.length > 1 ? '<div class="seg">' + floors.map(f => '<button class="seg__b' + (f === fl ? ' is-on' : '') + '" data-fl="' + f + '">' + esc(t(f === 'G' ? 'Ground floor' : 'Upstairs')) + '</button>').join('') + '</div>' : '') +
       (RACKS.length ? '<div class="racks">' + RACKS.filter(r => r.floor === fl).map(r => '<button class="rk' + (mine[r.id] ? ' is-mine' : '') + '" data-rack="' + esc(r.id) + '"><b>' + esc(r.short) + '</b><small>' + (mine[r.id] && !row ? IC.lock + ' ' + mine[r.id] : esc(t('{n} shelves', { n: levelsOf(r.id) }))) + '</small></button>').join('') + '</div>' : '<p class="empty">' + esc(t('No rack plan in this app')) + '</p>');
   }
   function vShelf() {
     const row = view.key ? BYKEY[view.key] : null, r = rackOf(view.rack), lv = levelsOf(view.rack), ps = posOf(view.rack);
+    const multi = !!view.multi, sel = view.sel || [];
     let rows = '';
     for (let l = lv; l >= 1; l--) {
       rows += '<div class="lv"><span class="lv__n">' + esc(t('Shelf {n}', { n: l })) + '</span><div class="lv__cells">' + ps.map(p => {
-        const s = spotId(view.rack, l, p), had = row ? at(row.key, s) : null, others = S.recs.filter(x => x.s === s && (!row || x.key !== row.key)).length;
-        return '<button class="cell' + (had ? ' is-done' : '') + '" data-spot="' + esc(s) + '"><b>' + esc(t(POSW[p])) + '</b>' + (had ? '<small>' + IC.lock + ' ' + nf(had.qty) + '</small>' : others ? '<small class="cell__o">' + others + ' ' + esc(t('Products')) + '</small>' : '') + '</button>';
+        const s = spotId(view.rack, l, p), had = row ? at(row.key, s) : null, others = onSpot(s).filter(x => !row || x.key !== row.key).length, on = sel.indexOf(s) > -1;
+        return '<button class="cell' + (had ? ' is-done' : '') + (on ? ' is-sel' : '') + '" data-spot="' + esc(s) + '"' + (multi && had ? ' disabled' : '') + '>' + (on ? '<i class="cell__tick">' + (sel.indexOf(s) + 1) + '</i>' : '') + '<b>' + esc(t(POSW[p])) + '</b>' + (had ? '<small>' + IC.lock + ' ' + nf(had.qty) + '</small>' : others ? '<small class="cell__o">' + others + ' ' + esc(t('Products')) + '</small>' : '') + '</button>';
       }).join('') + '</div></div>';
     }
-    return bar(t('Rack {r}', { r: r.short }), t('Which shelf?')) + (row ? itemHead(row) : '') + '<h3 class="sub">' + esc(t('Which shelf?')) + '</h3><div class="rackv">' + rows + '<div class="rackv__floor"></div></div>' +
-      (lv < MAXLV ? '<button class="btn btn--ghost" data-act="addlv">' + IC.plus + ' ' + esc(t('Add a shelf')) + '</button>' : '');
+    const canRemove = lv > 1 && usedLv(view.rack) < lv;
+    return bar(t('Rack {r}', { r: r.short }), t('Which shelf?')) + (row ? itemHead(row) : '') + '<h3 class="sub">' + esc(multi ? t('Tap every block this product is on') : t('Which shelf?')) + '</h3><div class="rackv' + (multi ? ' is-multi' : '') + '">' + rows + '<div class="rackv__floor"></div></div>' +
+      (multi ? '<div class="two"><button class="btn btn--ghost" data-act="multioff">' + esc(t('Cancel')) + '</button><button class="btn btn--go" data-act="multinext"' + (sel.length ? '' : ' disabled') + '>' + esc(t('Next: {n} blocks', { n: sel.length })) + '</button></div>' :
+        '<button class="btn btn--ghost btn--multi" data-act="multi">' + IC.plus + ' ' + esc(t('Choose several blocks')) + '</button>' +
+        (lv < MAXLV ? '<button class="btn btn--ghost" data-act="addlv">' + IC.plus + ' ' + esc(t('Add a shelf')) + '</button>' : '') +
+        (canRemove ? '<button class="btn btn--ghost btn--rm" data-act="rmlv">' + esc(t('Remove the top shelf')) + '</button>' : ''));
   }
   function vQty() {
     const row = BYKEY[view.key];
-    return bar(t('How many are on this shelf?')) + itemHead(row) + '<p class="where">' + esc(spotLabel(view.s)) + '</p>' +
-      '<p class="qhint">' + esc(t('Count them all, then type the number')) + '</p>' +
+    const ss = view.ss || [view.s], many = ss.length > 1;
+    return bar(many ? t('How many on all {n} blocks together?', { n: ss.length }) : t('How many are on this shelf?')) + itemHead(row) + '<p class="where">' + esc(blocksLabel(ss)) + '</p>' +
+      '<p class="qhint">' + esc(many ? t('One number for all of them') : t('Count them all, then type the number')) + '</p>' +
       '<div class="qbox"><span data-qv>' + (view.n ? esc(nf(view.n)) : '<i>0</i>') + '</span><em>' + esc(t(unitOf(row) === 'pcs' ? 'pcs' : unitOf(row))) + '</em></div>' +
       '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'del'].map(k => '<button class="key' + (k === 'C' || k === 'del' ? ' key--fn' : '') + '" data-key="' + k + '">' + (k === 'del' ? IC.del : k) + '</button>').join('') + '</div>' +
       '<button class="btn btn--go" data-act="qnext"' + (view.n ? '' : ' disabled') + '>' + esc(t('Next')) + '</button>';
@@ -399,7 +434,7 @@
       '<div class="clist">' + (keys.length ? keys.map(k => {
         const rs = groups[k], r0 = rs[0], row = BYKEY[k];
         return '<div class="ci">' + thumb(row ? row.p.img : '') + '<div class="ci__b"><b>' + esc(r0.name) + '</b><small>' + esc([r0.size, r0.code].filter(Boolean).join(' · ')) + '</small>' +
-          rs.map(r => '<span class="ci__p">' + IC.lock + ' ' + esc(spotLabel(r.s)) + ' <b>' + nf(r.qty) + '</b><time>' + esc(new Date(r.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(r.by) + '</time></span>').join('') +
+          rs.map(r => '<span class="ci__p">' + IC.lock + ' ' + esc(blocksLabel(blocksOf(r))) + ' <b>' + nf(r.qty) + '</b><time>' + esc(new Date(r.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(r.by) + '</time></span>').join('') +
           '</div><div class="ci__t"><small>' + esc(t('Total')) + '</small><b>' + nf(rs.reduce((n, r) => n + r.qty, 0)) + '</b></div></div>';
       }).join('') : '<p class="empty">' + esc(t('Nothing counted yet')) + '</p>') + '</div>';
   }
@@ -413,7 +448,7 @@
   function confirmLock() {
     const row = BYKEY[view.key];
     openSheet('<h2 class="sure">' + esc(t('Are you sure?')) + '</h2>' + itemHead(row) +
-      '<div class="sure__box"><span>' + esc(spotLabel(view.s)) + '</span><b>' + nf(view.n) + ' <em>' + esc(t(unitOf(row))) + '</em></b></div>' +
+      '<div class="sure__box"><span>' + esc(blocksLabel(view.ss || [view.s])) + '</span><b>' + nf(view.n) + ' <em>' + esc(t(unitOf(row))) + '</em></b></div>' +
       '<p class="sure__warn">' + IC.lock + ' ' + esc(t('After this it cannot be changed.')) + '</p>' +
       '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="yes">' + esc(t('Yes, lock it')) + '</button></div>');
     speak(t('Are you sure?') + ' ' + view.n);
@@ -444,6 +479,22 @@
       return;
     }
     if (act === 'addlv2') { S.levels[view.rack] = Math.min(MAXLV, levelsOf(view.rack) + 1); save(); closeSheet(); render(); return; }
+    if (act === 'rmlv') {
+      const n = levelsOf(view.rack); if (n <= 1 || usedLv(view.rack) >= n) return;
+      openSheet('<h2 class="sure">' + esc(t('Remove shelf {n}?', { n })) + '</h2><p class="where">' + esc(t('It is empty. Nothing counted is lost.')) + '</p><div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="rmlv2">' + esc(t('Yes, remove it')) + '</button></div>');
+      return;
+    }
+    if (act === 'rmlv2') { const n = levelsOf(view.rack); if (n > 1 && usedLv(view.rack) < n) { S.levels[view.rack] = n - 1; save(); } closeSheet(); render(); return; }
+    if (act === 'multi') { view.multi = 1; view.sel = []; render(); speak(t('Tap every block this product is on')); return; }
+    if (act === 'multioff') { view.multi = 0; view.sel = []; render(); return; }
+    if (act === 'multinext') {
+      const sel = (view.sel || []).slice(); if (!sel.length) return;
+      // in walking order: shelf by shelf from the bottom, left to right
+      sel.sort((a, b) => { const x = spotParts(a), y = spotParts(b); return x.shelf - y.shelf || 'LMR'.indexOf(x.pos) - 'LMR'.indexOf(y.pos); });
+      view.multi = 0; view.sel = [];
+      if (!view.key) { go({ v: 'find', s: sel[0], ss: sel, rf: 1, q: '' }); speak(t('What is on this shelf?')); return; }
+      go({ v: 'qty', key: view.key, s: sel[0], ss: sel, n: 0 }); speak(t('How many on all {n} blocks together?', { n: sel.length })); return;
+    }
     if (act === 'no') { closeSheet(); return; }
     if (act === 'leave') { closeSheet(); view.n = 0; back(); return; }
     if (act === 'byrack') { go({ v: 'rack', rf: 1 }); speak(t('Which rack?')); return; }
@@ -461,8 +512,8 @@
       confirmLock(); return;
     }
     if (act === 'yes') {
-      const row = BYKEY[view.key], r = lock(row, view.s, view.n, 'list'); closeSheet();
-      if (!r) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(at(row.key, view.s).qty) }), 4000); return; }
+      const row = BYKEY[view.key], ss = view.ss || [view.s], r = lock(row, ss[0], view.n, 'list', ss); closeSheet();
+      if (!r) { const was = ss.map(x => at(row.key, x)).filter(Boolean)[0]; const msg = was ? t('Already counted here: {n}. It cannot be changed.', { n: nf(was.qty) }) : t('Not saved: {n}. Count again.', { n: nf(view.n) }); toast('✗ ' + msg, 5000); speak(msg); return; }
       toast('✓ ' + t('Saved and locked') + ': ' + nf(r.qty)); speak(t('Saved'));
       // back to the sizes of this product, so the next size is one tap away
       if (view.rf) { while (stack.length && !(view.v === 'find' && view.s)) view = stack.pop(); render(); return; }   // rack first: back on the same shelf for its next product
@@ -470,17 +521,23 @@
       if (view.v !== 'prod') { const pi = PRODS.indexOf(row.p); if (row.p.rows.length > 1) { stack.push(view); view = { v: 'prod', p: pi }; } }
       render(); return;
     }
-    const ct = e.target.closest('[data-cat]'); if (ct) { buzz(); go({ v: 'cat', cat: +ct.dataset.cat, s: view.s, rf: view.rf }); return; }
+    const ct = e.target.closest('[data-cat]'); if (ct) { buzz(); go({ v: 'cat', cat: +ct.dataset.cat, s: view.s, ss: view.ss, rf: view.rf }); return; }
     const pr = e.target.closest('[data-prod]'); if (pr) {
       buzz(); const p = PRODS[+pr.dataset.prod];
       if (p.rows.length === 1) { if (view.s) toQty(p.rows[0].key); else go({ v: 'rack', key: p.rows[0].key }); }
-      else { go({ v: 'prod', p: +pr.dataset.prod, s: view.s, rf: view.rf }); speak(t('Which size?')); }
+      else { go({ v: 'prod', p: +pr.dataset.prod, s: view.s, ss: view.ss, rf: view.rf }); speak(t('Which size?')); }
       return;
     }
     const rw = e.target.closest('[data-row]'); if (rw) { buzz(); if (view.s) toQty(rw.dataset.row); else { go({ v: 'rack', key: rw.dataset.row }); speak(t('Where is it?')); } return; }
     const fl = e.target.closest('[data-fl]'); if (fl) { buzz(); view.fl = fl.dataset.fl; render(); return; }
     const rk = e.target.closest('[data-rack]'); if (rk) { buzz(); go({ v: 'shelf', key: view.key, rack: rk.dataset.rack, rf: view.rf }); speak(t('Which shelf?')); return; }
     const sp = e.target.closest('[data-spot]'); if (sp) {
+      if (view.multi) {   // choosing several blocks: a tap adds or takes away one
+        if (sp.disabled) return;
+        buzz(); const sel = view.sel = view.sel || [], i = sel.indexOf(sp.dataset.spot);
+        if (i > -1) sel.splice(i, 1); else sel.push(sp.dataset.spot);
+        const y = window.scrollY; render(); window.scrollTo(0, y); return;
+      }
       if (!view.key) { buzz(); go({ v: 'find', s: sp.dataset.spot, rf: 1, q: '' }); speak(t('What is on this shelf?')); return; }   // rack first: now the products on it
       buzz(); const had = at(view.key, sp.dataset.spot);
       if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
@@ -507,9 +564,9 @@
 
   // rack first: the shelf is known, the product was just picked
   function toQty(key) {
-    const had = at(key, view.s);
+    const ss = view.ss || [view.s], had = ss.map(x => at(key, x)).filter(Boolean)[0];
     if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
-    go({ v: 'qty', key, s: view.s, n: 0, rf: 1 }); speak(t('How many are on this shelf?'));
+    go({ v: 'qty', key, s: ss[0], ss: ss.length > 1 ? ss : null, n: 0, rf: 1 }); speak(ss.length > 1 ? t('How many on all {n} blocks together?', { n: ss.length }) : t('How many are on this shelf?'));
   }
 
   /* ---------------- the 3D map (mode 'stock') ---------------- */
@@ -518,7 +575,7 @@
   const nob = k => String(k || '').replace(/^bam:/, ''), wb = k => 'bam:' + nob(k);
   function whState() {
     const places = {}, counts = [];
-    S.recs.forEach(r => { const k = nob(r.key); (places[k] = places[k] || []); if (places[k].indexOf(r.s) < 0) places[k].push(r.s); counts.push({ key: k, s: r.s, qty: r.qty }); });
+    S.recs.forEach(r => { const k = nob(r.key), ss = blocksOf(r); (places[k] = places[k] || []); ss.forEach(b => { if (places[k].indexOf(b) < 0) places[k].push(b); }); counts.push({ key: k, s: r.s, ss: ss, qty: r.qty }); });
     return { places, counts, levels: S.levels };
   }
   function openWh(what) {
@@ -533,10 +590,11 @@
       else if (m.t === 'counted') {
         const row = BYKEY[wb(m.key)], q = Math.round(+m.qty || 0);
         if (!row) return;
-        const r = m.s && q >= 1 ? lock(row, String(m.s), q, '3d') : null;
+        const ss = Array.isArray(m.ss) && m.ss.length ? m.ss.map(String) : (m.s ? [String(m.s)] : []);
+        const r = ss.length && q >= 1 ? lock(row, ss[0], q, '3d', ss) : null;
         if (r) toast('✓ ' + t('Saved and locked') + ': ' + row.p.name + ' ' + nf(q));
-        else {   // refused (already counted on this shelf, or not a number from 1 to 99999): say so, loud, so nobody thinks it was saved
-          const was = m.s ? at(row.key, String(m.s)) : null;
+        else {   // refused (already counted on one of these blocks, or not a number from 1 to 99999): say so, loud, so nobody thinks it was saved
+          const was = ss.map(x => at(row.key, x)).filter(Boolean)[0];
           const msg = was ? t('Already counted here: {n}. It cannot be changed.', { n: nf(was.qty) }) : t('Not saved: {n}. Count again.', { n: nf(Math.round(+m.qty || 0)) });
           toast('✗ ' + msg, 6000); speak(msg);
         }

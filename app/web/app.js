@@ -186,7 +186,7 @@
     '{n} sizes': '{n} مقاسات', '1 size': 'مقاس واحد', '{n} products': '{n} منتج', '1 product': 'منتج واحد',
     '{n} items': '{n} أصناف', '1 item': 'صنف واحد', '{n} pcs': '{n} قطعة', '{n} orders': '{n} طلبات', '1 order': 'طلب واحد',
     'from': 'من', 'Price on request': 'السعر عند الطلب', 'On request': 'عند الطلب', 'Add': 'إضافة', 'Spec sheet': 'جدول المواصفات',
-    'All': 'الكل', 'Tap a card to see the prices': 'اضغط على البطاقة لرؤية الأسعار', 'Mode': 'الوضع', 'Ordering': 'الطلب', 'Take order': 'أخذ طلب', 'Sales and warehouse': 'المبيعات والمستودع', 'Contact person (optional)': 'الشخص المسؤول (اختياري)', 'Who to ask for': 'من نسأل عنه', 'This order has nothing to pick': 'لا يوجد في هذا الطلب ما يُجمع', 'Counted. It is locked.': 'تم العد. إنه مقفل.', 'A count cannot be changed on the phone. If it is wrong, tell the owner: he fixes it in the dashboard.': 'لا يمكن تغيير العد على الهاتف. إذا كان خطأ، أخبر المالك: هو يصححه في لوحة التحكم.', 'Are you sure?': 'هل أنت متأكد؟', 'After this it cannot be changed.': 'بعد هذا لا يمكن تغييره.', 'No, go back': 'لا، ارجع', 'Yes, save {n}': 'نعم، احفظ {n}', 'For the owner to check': 'للمالك ليتحقق', 'Turn': 'تدوير', 'Turn it until the writing is the right way up': 'أدره حتى تصبح الكتابة في الاتجاه الصحيح', 'Address or site (optional)': 'العنوان أو الموقع (اختياري)', 'Area, building or site name': 'المنطقة أو المبنى أو اسم الموقع', 'Anything else': 'أي شيء آخر', 'Contact, phone and address are saved for this customer and filled in next time.': 'يُحفظ الهاتف والعنوان لهذا العميل ويُملأ تلقائياً في المرة القادمة.', 'Details filled in from the last order': 'تم ملء البيانات من آخر طلب', 'Show customer': 'عرض للعميل', 'Preview': 'معاينة', 'Ordering mode (tap for Preview)': 'وضع الطلب (اضغط للمعاينة)', 'Preview mode (tap for Ordering)': 'وضع المعاينة (اضغط للطلب)', 'Tap a card to open it big': 'اضغط على البطاقة لفتحها كبيرة', 'Ordering: a tapped card opens big': 'الطلب: البطاقة تفتح كبيرة', 'Preview: a tapped card turns over in place': 'معاينة: البطاقة تنقلب في مكانها', 'Prices': 'الأسعار', 'in cart': 'في السلة',
+    'All': 'الكل', 'Tap a card to see the prices': 'اضغط على البطاقة لرؤية الأسعار', 'Mode': 'الوضع', 'Ordering': 'الطلب', 'Take order': 'أخذ طلب', 'This month on this phone': 'هذا الشهر على هذا الهاتف', 'Order value': 'قيمة الطلبات', 'Payments collected': 'المدفوعات المحصلة', 'Sales and warehouse': 'المبيعات والمستودع', 'Contact person (optional)': 'الشخص المسؤول (اختياري)', 'Who to ask for': 'من نسأل عنه', 'This order has nothing to pick': 'لا يوجد في هذا الطلب ما يُجمع', 'Counted. It is locked.': 'تم العد. إنه مقفل.', 'A count cannot be changed on the phone. If it is wrong, tell the owner: he fixes it in the dashboard.': 'لا يمكن تغيير العد على الهاتف. إذا كان خطأ، أخبر المالك: هو يصححه في لوحة التحكم.', 'Are you sure?': 'هل أنت متأكد؟', 'After this it cannot be changed.': 'بعد هذا لا يمكن تغييره.', 'No, go back': 'لا، ارجع', 'Yes, save {n}': 'نعم، احفظ {n}', 'For the owner to check': 'للمالك ليتحقق', 'Turn': 'تدوير', 'Turn it until the writing is the right way up': 'أدره حتى تصبح الكتابة في الاتجاه الصحيح', 'Address or site (optional)': 'العنوان أو الموقع (اختياري)', 'Area, building or site name': 'المنطقة أو المبنى أو اسم الموقع', 'Anything else': 'أي شيء آخر', 'Contact, phone and address are saved for this customer and filled in next time.': 'يُحفظ الهاتف والعنوان لهذا العميل ويُملأ تلقائياً في المرة القادمة.', 'Details filled in from the last order': 'تم ملء البيانات من آخر طلب', 'Show customer': 'عرض للعميل', 'Preview': 'معاينة', 'Ordering mode (tap for Preview)': 'وضع الطلب (اضغط للمعاينة)', 'Preview mode (tap for Ordering)': 'وضع المعاينة (اضغط للطلب)', 'Tap a card to open it big': 'اضغط على البطاقة لفتحها كبيرة', 'Ordering: a tapped card opens big': 'الطلب: البطاقة تفتح كبيرة', 'Preview: a tapped card turns over in place': 'معاينة: البطاقة تنقلب في مكانها', 'Prices': 'الأسعار', 'in cart': 'في السلة',
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
@@ -1476,9 +1476,21 @@
     return '<div class="kv">' + kv.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') + '</div>' +
       (FCATS.length ? '<button class="btn btn--ghost btn--full" style="margin-top:12px" id="syncBtn">' + I.sync + esc(t('Check for new products')) + '</button>' : '');
   }
+  // the person's own month on this phone: orders, their value, payments collected
+  function myMonth() {
+    if (!ME || ROLE === 'warehouse') return '';
+    const d = new Date(), from = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+    const os = getOrders().filter(o => o.at >= from && o.st !== 'deleted');
+    const val = os.reduce((a, o) => a + (+o.total || 0), 0);
+    const ps = PAYS.filter(p => p.at >= from && (!p.by || p.by === ME.name));
+    const paid = ps.reduce((a, p) => a + (+p.amount || 0), 0);
+    const cell = (n, l) => '<div><b>' + bd(n) + '</b><small>' + esc(l) + '</small></div>';
+    return '<div class="mymonth"><p>' + esc(t('This month on this phone')) + '</p><div class="mymonth__g">' +
+      cell(nfmt(os.length), t('Orders')) + cell('AED ' + nfmt(Math.round(val)), t('Order value')) + cell('AED ' + nfmt(Math.round(paid)), t('Payments collected')) + '</div></div>';
+  }
   function viewSettings() {
     const el = h('<section>' + bar(t('Settings')) + '<div class="view__pad">' +
-      (ME ? '<h3 class="slab">' + esc(t('You')) + '</h3><div class="mebox"><i>' + esc(initials(ME.name)) + '</i><span><b>' + esc(ME.name) + '</b><small>' + esc(t(ROLE_NAME[ROLE])) + '</small></span><button class="btn btn--ghost" data-logout>' + esc(t('Log out')) + '</button></div>' +
+      (ME ? '<h3 class="slab">' + esc(t('You')) + '</h3><div class="mebox"><i>' + esc(initials(ME.name)) + '</i><span><b>' + esc(ME.name) + '</b><small>' + esc(t(ROLE_NAME[ROLE])) + '</small></span><button class="btn btn--ghost" data-logout>' + esc(t('Log out')) + '</button></div>' + myMonth() +
         '<div class="wk-net" data-net></div>' : '') +
       (LOCK ? '' : '<h3 class="slab">' + esc(t(APP ? 'Section' : 'Branch')) + '</h3><div class="blist">' + (APP ? SECS : Object.keys(BRANDS)).map(id => branchCard(id, id === brandId)).join('') + '</div>') +
       '<h3 class="slab">' + esc(t('Language')) + '</h3><div class="segs' + (APP ? ' segs--4' : '') + '">' + (APP ? [['en', 'English'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['ur', 'اردو']] : [['en', 'English'], ['ar', 'العربية']]).map(l => '<button class="seg' + (LANG === l[0] ? ' is-on' : '') + '" data-setlang="' + l[0] + '">' + l[1] + '</button>').join('') + '</div>' +
@@ -3377,7 +3389,7 @@
       else if (m.t === 'counted' && m.key && m.qty != null && isFinite(+m.qty) && +m.qty >= 0) {
         // final: a product is counted once; after that the owner fixes it in the dashboard
         const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return;
-        if (m.s) addPlace(k, String(m.s));
+        (Array.isArray(m.ss) && m.ss.length ? m.ss : m.s ? [m.s] : []).forEach(x => addPlace(k, String(x)));   // every block of the group
         if (ST.info(k).counted) { toast(t('Counted. It is locked.')); unsub(); return; }
         ST.count(k, Math.round(+m.qty), aboutOf(mm.o, mm.size)); checked(k); paintStock(); unsub(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
       }

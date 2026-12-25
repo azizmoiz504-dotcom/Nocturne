@@ -187,3 +187,11 @@ body.is-who{background:radial-gradient(120% 70% at 50% 0%,#1d2f4b 0%,#0f1b2d 58%
 .who__brand small{margin-top:12px;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .who__card{display:flex;flex-direction:column;align-items:stretch;padding:24px 22px 22px;border-radius:28px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);margin-bottom:28px}
 .who__app{margin:0 0 18px}
+/* 1.4: several blocks for one product, one total */
+.cell{position:relative}
+.cell.is-sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.cell__tick{position:absolute;top:6px;right:8px;min-width:22px;height:22px;border-radius:11px;background:#f5821f;color:#fff;font-style:normal;font-size:13px;font-weight:800;line-height:22px;text-align:center}
+.rackv.is-multi .cell:not(.is-sel):not([disabled]){border-style:dashed}
+.cell[disabled]{opacity:.55}
+.btn--multi{border-color:var(--navy);color:var(--navy);font-weight:700}
+.btn--rm{color:#c0392b;border-color:rgba(192,57,43,.4)}
