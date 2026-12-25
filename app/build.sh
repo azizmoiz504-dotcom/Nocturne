@@ -83,6 +83,12 @@ if [ -z "$SHOP" ]; then
     echo 'window.BAM_PDFS = null;' > "$W/bam/pdfs.js"
   fi
   cp -r me "$W/me"
+  # packet, box and carton sizes per product, checked by the owner in the office dashboard ({key: {packet: 10}});
+  # dozen (12) needs none. Without the file the salesman can still order in pieces or dozens.
+  PACKS=${BAM_PACKS:-/mnt/project-files/fakhri/app/bam-packs/packs.json}
+  node -e 'const fs = require("fs"), f = process.argv[1], U = ["pair", "packet", "box", "carton", "bag", "bundle"]; let m = {};
+    if (fs.existsSync(f)) { const j = JSON.parse(fs.readFileSync(f, "utf8")); Object.keys(j).forEach(k => { const o = {}; U.forEach(u => { const n = j[k][u]; if (Number.isInteger(n) && n > 1 && n <= 9999) o[u] = n; }); if (Object.keys(o).length && /^bam:/.test(k)) m[k] = o; }); }
+    fs.writeFileSync(process.argv[2], "window.BAM_PACKS = " + JSON.stringify(m) + ";\n"); console.log("packet sizes: " + Object.keys(m).length + " products");' "$PACKS" "$W/bam/packs.js" || { echo "could not read the packet sizes file $PACKS" >&2; exit 1; }
 else
   # one shop: fixed in the page, and the other shops' lists left out
   sed -i -e '/<script src="bam\//d' -e '/<script src="me\//d' -e "0,/<script>/s//<script>window.FT_SHOP = \"$SHOP\";<\/script>\n<script>/" "$W/index.html"

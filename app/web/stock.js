@@ -161,7 +161,12 @@
   function changed(what) { subs.forEach(function (f) { try { f(what); } catch (e) {} }); }
   function onChange(f) { subs.push(f); }
   var wants = LS.get('st-wants', []);   // lost sales the sheet sent (owner), newest last, the last 60 days
-  function save() { LS.set(K.snap, snap); LS.set(K.q, queue); LS.set(K.inc, inc); LS.set(K.ord, ords); LS.set(K.pl, plc); LS.set('st-wants', wants); }
+  // a write the phone refuses (storage full) must not be lost quietly: the app shows a warning
+  function save() {
+    var ok = [LS.set(K.snap, snap), LS.set(K.q, queue), LS.set(K.inc, inc), LS.set(K.ord, ords), LS.set(K.pl, plc), LS.set('st-wants', wants)].every(Boolean);
+    if (!ok) { try { window.dispatchEvent(new Event('st-savefail')); } catch (e) {} }
+    return ok;
+  }
 
   // what the phone shows: the sheet's number, then every change still waiting on the phone
   function info(key) {

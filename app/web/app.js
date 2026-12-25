@@ -106,7 +106,7 @@
       address: 'Exhibition Showroom No.06, Jurf Industrial Zone 1, Emirate-Ajman', city: 'Jurf, Ajman',
       phone: '+971 6 529 4533', email: 'baitalmaqdisuae@gmail.com', wa: '', waShow: '', order: { pre: 'BAM-', date: 'ymd', pad: 3 },
       first: ['sgs', 'kapusi'], pdfs: 'BAM_PDFS', tag: 'TOOLS & MORE', head: '#ffffff', sec: 'Bait Al Maqdis',
-      prices: true, keys: { list: 'bam-list', orders: 'bam-orders', cust: 'bam-cust', saved: 'bam-saved', searches: 'bam-searches', seq: 'bam-seq' }
+      prices: true, vat: 5, keys: { list: 'bam-list', orders: 'bam-orders', cust: 'bam-cust', saved: 'bam-saved', searches: 'bam-searches', seq: 'bam-seq' }
     },
     mabrook: {
       id: 'mabrook', kind: 'fk', name: 'Mabrook', full: 'Mabrook Hardware Trading LLC', where: 'Ajman',
@@ -190,6 +190,7 @@
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
+    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
     'Proceed to checkout': 'إتمام الطلب', 'Empty cart': 'إفراغ السلة', 'Empty the cart?': 'إفراغ السلة؟', 'Remove': 'إزالة', 'Change': 'تعديل',
     'All {n} will be removed.': 'ستتم إزالة كل {n}.',
     'Checkout': 'إتمام الطلب', 'Back to cart': 'العودة إلى السلة', 'Saved customers': 'العملاء المحفوظون', 'Saved on this phone': 'محفوظ على هذا الهاتف',
@@ -558,6 +559,26 @@
     ls.forEach(l => { q += l.q; if (lb(l)) b++; const p = snap ? (lb(l) ? l.p : null) : linePrice(l); if (p == null) ask++; else { priced++; sum += p * l.q; } });
     return { items, q, sum: round2(sum), ask, priced, b };
   }
+  // prices in the app are WITHOUT VAT; the order adds it once, on the whole priced amount
+  const vatP = () => (BR && BR.vat) || 0;
+  // in whole fils, the same way the office dashboard works it out: round(subtotal_fils * 5 / 100)
+  const vatOf = sum => Math.round(Math.round(sum * 100) * vatP() / 100) / 100;
+  const gross = sum => (Math.round(sum * 100) + Math.round(vatOf(sum) * 100)) / 100;
+  // units: the quantity is always kept in pieces (stock, prices, the office); a line may be ordered in dozens or packets
+  const PKW = { dozen: 'Dozen', pair: 'Pair', packet: 'Packet', box: 'Box', carton: 'Carton', bag: 'Bag', bundle: 'Bundle' };
+  function packsOf(l) {
+    if (!lb(l)) return [];
+    const k = ST && ST.rowKey ? ST.rowKey(brandId, rawCat(l.k), l.n, l.s || '', l.c || '') : '';
+    const m = (window.BAM_PACKS || {})[k] || {}, out = [['dozen', 12]];
+    Object.keys(PKW).forEach(u => { const n = +m[u]; if (u !== 'dozen' && n > 1 && n <= 9999 && n === Math.floor(n)) out.push([u, n]); });
+    return out;
+  }
+  // a line's unit counts only while its pieces are a whole number of that unit
+  const pkOk = l => !!(l && l.pk && l.pk.per > 1 && l.q % l.pk.per === 0 && PKW[l.pk.u]);
+  const perOf = l => pkOk(l) ? l.pk.per : 1;
+  const pkN = l => l.q / l.pk.per;
+  const pkEn = l => pkOk(l) ? nfmt(pkN(l)) + ' ' + PKW[l.pk.u] + (pkN(l) === 1 ? '' : 's') + ' of ' + l.pk.per : '';
+  const pkTxt = l => pkOk(l) ? nfmt(pkN(l)) + ' ' + t(PKW[l.pk.u]) + ' (' + pcs(l.q) + ')' : '';
   // Bait Al Maqdis: how many of one size are in the cart
   const rowLine = (o, j) => { const r = o.r[j]; return lines.find(l => lb(l) && l.k === o.c.id && l.n === o.n && (l.x || 0) === o.x && (l.c || null) === r[0] && (l.s || null) === r[1]); };
   const qtyOf = (o, j) => { const l = rowLine(o, j); return l ? l.q : 0; };
@@ -643,23 +664,23 @@
     if (c.person) out.push('Contact: ' + c.person);
     const items = x.lines.map((l, i) => {
       const o = lineProduct(l), num = (x.lines.length > 1 ? (i + 1) + '. ' : '');
-      if (lb(l)) return num + l.n + '\n   ' + [l.c && BR.codeLabel ? BR.codeLabel + ': ' + l.c : l.c, l.s].filter(Boolean).concat(['Qty ' + nfmt(l.q) + (l.p != null ? ' x ' + money(l.p) + ' = ' + money(round2(l.p * l.q)) : ' - price on request')]).join(' · ');
+      if (lb(l)) return num + l.n + '\n   ' + [l.c && BR.codeLabel ? BR.codeLabel + ': ' + l.c : l.c, l.s].filter(Boolean).concat(['Qty ' + nfmt(l.q) + (pkOk(l) ? ' pcs (' + pkEn(l) + ')' : '') + (l.p != null ? ' x ' + money(l.p) + ' = ' + money(round2(l.p * l.q)) : ' - price on request')]).join(' · ');
       const d = describe(l, o);
       return [num + l.n, 'Group: ' + groupOfLine(l, o), d.size && 'Size: ' + d.size, d.spec && 'Specs & ratings: ' + d.spec, d.mat && 'Material: ' + d.mat, 'Quantity: ' + nfmt(l.q)].filter(Boolean).join('\n');
     });
     let tail = '';
     const tt = totals(x.lines, true);
-    if (tt.priced) tail = '\n\nTotal: ' + money(tt.sum) + (tt.ask ? '\n' + tt.ask + (tt.ask === 1 ? ' item' : ' items') + ' on request, quoted separately.' : '');
+    if (tt.priced) tail = '\n\n' + (vatP() ? 'Subtotal (without VAT): ' + money(tt.sum) + '\nVAT ' + vatP() + '%: ' + money(vatOf(tt.sum)) + '\nTotal with VAT: ' + money(gross(tt.sum)) : 'Total: ' + money(tt.sum)) + (tt.ask ? '\n' + tt.ask + (tt.ask === 1 ? ' item' : ' items') + ' on request, quoted separately.' : '');
     else tail = '\n\nPlease confirm price and stock.';
     return out.join('\n') + '\n\nItems (' + x.lines.length + '):\n\n' + items.join('\n\n') + tail + (c.note ? '\n\nNote: ' + c.note : '');
   }
   function pdfData(x) {
     const c = x.cust || {};
     return {
-      no: x.no, at: x.at, cust: c, priced: x.lines.some(l => lb(l) && l.p != null), brand: BR.id, accent: BR.pdfAccent, dark: BR.pdfDark,
+      no: x.no, at: x.at, cust: c, priced: x.lines.some(l => lb(l) && l.p != null), vat: vatP(), brand: BR.id, accent: BR.pdfAccent, dark: BR.pdfDark,
       rows: x.lines.map(l => {
         const o = lineProduct(l);
-        if (lb(l)) return { src: 'bam', n: l.n, group: o ? o.c.name : ((catBy(l.k) || {}).name || ''), img: lineImg(l, o), code: l.c || '', size: l.s || '', q: l.q, p: l.p };
+        if (lb(l)) return { src: 'bam', n: l.n, group: o ? o.c.name : ((catBy(l.k) || {}).name || ''), img: lineImg(l, o), code: l.c || '', size: l.s || '', q: l.q, p: l.p, pk: pkOk(l) ? { u: PKW[l.pk.u], n: pkN(l), per: l.pk.per } : null };
         const d = describe(l, o);
         return { src: 'fk', n: l.n, group: groupOfLine(l, o), img: lineImg(l, o), size: d.size, spec: d.spec, mat: d.mat, q: l.q, p: null };
       }),
@@ -674,8 +695,8 @@
     ['name', 'person', 'phone', 'site', 'pay', 'delivery', 'note'].forEach(k => { if (c[k]) cu[k] = String(c[k]); });
     const key = l => lb(l) && ST && ST.rowKey ? ST.rowKey(brandId, rawCat(l.k), l.n, l.s || '', l.c || '') : '';
     return { t: 'order', no: x.no, id: x.id, at: new Date(x.at).toISOString(), sec: BR.id, by: ME ? ME.name : '', cust: cu,
-      lines: x.lines.map(l => { const z = { k: key(l), c: l.c || '', n: l.n, s: l.s || '', q: +l.q || 0 }; if (lb(l) && l.p != null) z.p = +l.p; return z; }),
-      total: x.total != null ? x.total : null };
+      lines: x.lines.map(l => { const z = { k: key(l), c: l.c || '', n: l.n, s: l.s || '', q: +l.q || 0 }; if (lb(l) && l.p != null) z.p = +l.p; if (pkOk(l)) z.pk = { u: l.pk.u, n: pkN(l), per: l.pk.per }; return z; }),
+      total: x.total != null ? x.total : null, vat: x.total != null && vatP() ? vatOf(x.total) : null, gross: x.total != null && vatP() ? gross(x.total) : null, vatp: vatP() };
   }
   function payMachine(p) {
     if (brandId !== 'bam') return null;
@@ -1521,6 +1542,15 @@
     return { el, onShow() { const cb = $('#catBox', el); if (cb && !$('.spin', cb)) cb.innerHTML = catalogueBox(); } };
   }
 
+  // the cart line's unit buttons: Pieces, Dozen, and any packet size the office has set for this product
+  function unitRow(l, i) {
+    const ps = packsOf(l); if (!ps.length) return '';
+    const on = pkOk(l) ? l.pk.u : '';
+    return '<div class="line__u" data-lu="' + i + '"><span>' + esc(t('Order in')) + '</span><button data-u=""' + (on ? '' : ' class="is-on"') + '>' + esc(t('pcs')) + '</button>' +
+      ps.map(z => '<button data-u="' + z[0] + '"' + (on === z[0] ? ' class="is-on"' : '') + '>' + esc(t(PKW[z[0]])) + (z[0] === 'dozen' ? '' : ' <i>' + z[1] + '</i>') + '</button>').join('') +
+      (on ? '<b>= ' + esc(pcs(l.q)) + '</b>' : '') + '</div>';
+  }
+
   /* ================= CART ================= */
   function viewCart() {
     const el = h('<section></section>');
@@ -1534,7 +1564,7 @@
             '<div class="line__t"' + (o ? ' ' + openAttr(o) : '') + '><b>' + esc(lineName(l)) + '</b><span class="line__s">' + lineSub(l, o, true) + '</span>' +
               (mixed ? '<span class="line__p">' + (p != null ? money(p) + (l.q > 1 ? ' <i>× ' + nfmt(l.q) + ' = ' + money(round2(p * l.q)) + '</i>' : '') : '<em>' + esc(t('Price on request')) + '</em>') + '</span>' : '') +
               (o ? '' : '<span class="line__s warn">' + esc(t('No longer in the catalogue')) + '</span>') + cartStk(l) + '</div>' +
-            '<div class="line__bot">' + stepper(l.q, ' data-lq="' + i + '"', true) + '<span class="line__links">' + (!lb(l) && o && hasChoices(o) ? '<button data-chg="' + i + '">' + esc(t('Change')) + '</button>' : '') + '<button data-del="' + i + '">' + esc(t('Remove')) + '</button></span></div></div>';
+            '<div class="line__bot">' + stepper(l.q / perOf(l), ' data-lq="' + i + '"', true) + '<span class="line__links">' + (!lb(l) && o && hasChoices(o) ? '<button data-chg="' + i + '">' + esc(t('Change')) + '</button>' : '') + '<button data-del="' + i + '">' + esc(t('Remove')) + '</button></span></div>' + unitRow(l, i) + '</div>';
         }).join('') + '</div>' +
         '<div class="card sum">' + sumRows(tt) + cartShort() +
           '<button class="btn btn--main btn--full" data-checkout>' + esc(t('Proceed to checkout')) + '</button>' +
@@ -1547,7 +1577,15 @@
     el.addEventListener('click', e => {
       const tg = e.target;
       const st = tg.closest('[data-lq] [data-st]');
-      if (st) { const l = lines[+st.closest('[data-lq]').dataset.lq]; if (!l) return draw(); l.q = Math.max(1, Math.min(99999, l.q + +st.dataset.st)); buzz(); saveLines(); afterChange(l); draw(); return; }
+      if (st) { const l = lines[+st.closest('[data-lq]').dataset.lq]; if (!l) return draw(); const per = perOf(l); l.q = Math.max(per, Math.min(Math.floor(99999 / per) * per, l.q + +st.dataset.st * per)); buzz(); saveLines(); afterChange(l); draw(); return; }
+      const un = tg.closest('[data-lu] [data-u]');
+      if (un) {
+        const l = lines[+un.closest('[data-lu]').dataset.lu]; if (!l) return draw();
+        const u = un.dataset.u, pk = packsOf(l).find(z => z[0] === u);
+        if (!u || !pk) delete l.pk;
+        else { const per = pk[1]; l.pk = { u, per }; l.q = Math.min(Math.floor(99999 / per) * per, Math.max(per, Math.round(l.q / per) * per)); }
+        buzz(); saveLines(); afterChange(l); draw(); return;
+      }
       const d = tg.closest('[data-del]');
       if (d) {
         const row = d.closest('.line'), gone = lines[+d.dataset.del];
@@ -1569,7 +1607,7 @@
     el.addEventListener('change', e => {
       const box = e.target.closest('[data-lq]'); if (!box) return;
       const l = lines[+box.dataset.lq], d = qtyIn(e.target.value); if (!l) return draw();
-      l.q = Math.max(1, Math.min(99999, d != null ? d : l.q)); saveLines(); afterChange(l); draw();
+      const per = perOf(l); l.q = d != null ? Math.max(per, Math.min(Math.floor(99999 / per) * per, d * per)) : l.q; saveLines(); afterChange(l); draw();
     });
     draw();
     v.refresh = draw;
@@ -1589,12 +1627,14 @@
     const n = lines.filter(l => { const k = lineStockKey(l), q = k ? ST.info(k).qty : null; return q != null && l.q > q; }).length;
     return n ? '<p class="sum__n warn">' + I.warn + esc(t('{n} more than in stock: tell the customer, or check with the warehouse', { n: cnt(n, 'item') })) + '</p>' : '';
   }
+  let failAt = 0;
+  window.addEventListener('st-savefail', () => { if (Date.now() - failAt < 60000) return; failAt = Date.now(); toast(t('The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.'), '', null, 9000); });
   function afterChange(l) { const o = lineProduct(l); if (o) paintItemQuiet(o); }
   function sumRows(tt, snap) {
     const r = (k, val, cls) => '<div class="sum__r' + (cls ? ' ' + cls : '') + '"><span>' + esc(k) + '</span><b>' + val + '</b></div>';
     if (!tt.priced) return r(t('Items'), esc(nfmt(tt.items))) + r(t('Pieces'), esc(nfmt(tt.q))) + '<p class="sum__n">' + esc(t(tt.b ? 'Prices on request. The shop quotes them separately.' : BR.wa ? 'Prices are not shown. The shop confirms prices on WhatsApp.' : 'Prices are not shown. The shop confirms them.')) + '</p>';
     return r(t('Items'), esc(nfmt(tt.items))) + (tt.ask ? r(t('Priced subtotal'), money(tt.sum)) + r(t('Awaiting price'), esc(cnt(tt.ask, 'item'))) : '') +
-      r(t('Total'), money(tt.sum), 'sum__r--total') + (tt.ask ? '<p class="sum__n">' + esc(t('{n} on request, quoted separately', { n: cnt(tt.ask, 'item') })) + '</p>' : '');
+      (vatP() ? r(t('Subtotal (without VAT)'), money(tt.sum)) + r(t('VAT {p}%', { p: vatP() }), money(vatOf(tt.sum))) + r(t('Total with VAT'), money(gross(tt.sum)), 'sum__r--total') : r(t('Total'), money(tt.sum), 'sum__r--total')) + (tt.ask ? '<p class="sum__n">' + esc(t('{n} on request, quoted separately', { n: cnt(tt.ask, 'item') })) + '</p>' : '');
   }
   function changeLine(i, redraw) {
     const l = lines[i], o = lineProduct(l); if (!o) return;
@@ -1716,7 +1756,7 @@
     const el = h('<section class="placed"><div class="view__pad">' +
       '<div class="done"><div class="done__tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>' +
       '<h1>' + esc(t('Order placed')) + '</h1><p>' + esc(t('Order number')) + '</p><p class="done__no">' + esc(x.no) + '</p>' +
-      '<p class="done__sub">' + esc(x.cust.name || '') + ' · ' + esc(cnt(tt.items, 'item')) + (tt.priced ? ' · ' + money(tt.sum) : ' · ' + esc(pcs(tt.q))) + '</p></div>' +
+      '<p class="done__sub">' + esc(x.cust.name || '') + ' · ' + esc(cnt(tt.items, 'item')) + (tt.priced ? ' · ' + money(gross(tt.sum)) : ' · ' + esc(pcs(tt.q))) + '</p></div>' +
       '<button class="btn btn--main btn--full btn--big" data-k="pdf">' + I.pdf + esc(t('Order form (PDF)')) + '</button>' +
       '<button class="btn btn--wa btn--full" data-k="wa">' + I.wa + esc(t(BR.wa ? 'Send to the shop on WhatsApp' : 'Send on WhatsApp')) + '</button>' +
       '<button class="btn btn--ghost btn--full" data-k="orders">' + esc(t('View my orders')) + '</button>' +
@@ -1742,7 +1782,7 @@
       const head = day !== last ? '<p class="oday">' + esc(day) + '</p>' : ''; last = day;
       const tt = totals(x.lines, true);
       return head + '<button class="order tile" data-order="' + x.id + '"><div class="order__top"><b>' + esc(x.cust.name || '—') + '</b><span class="pill">' + esc(x.no) + '</span></div>' +
-        '<span class="order__s">' + esc(cnt(tt.items, 'item')) + ' · ' + (tt.priced ? money(tt.sum) : esc(pcs(tt.q))) + ' · ' + new Date(x.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</span>' +
+        '<span class="order__s">' + esc(cnt(tt.items, 'item')) + ' · ' + (tt.priced ? money(gross(tt.sum)) : esc(pcs(tt.q))) + ' · ' + new Date(x.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</span>' +
         '<div class="order__thumbs">' + x.lines.slice(0, 5).map(l => photo(lineImg(l, lineProduct(l)), l.n)).join('') + (x.lines.length > 5 ? '<i>+' + (x.lines.length - 5) + '</i>' : '') + '</div></button>';
     }).join('');
   }
@@ -1786,10 +1826,11 @@
       [t('Delivery'), !c.delivery ? '' : c.delivery === 'deliver' ? t('Deliver') : t('Collect from shop')], [t('Payment'), c.pay ? t(c.pay) : ''], ['Needed by', c.by], ['Contact', c.person], [t('Note'), c.note]].filter(r => r[1]);
     const el = h('<section>' + pageHead(x.no, '', t('All orders')) + '<div class="view__pad">' +
       '<div class="card kv2">' + kv.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') +
-        '<div class="sum__r sum__r--total"><span>' + esc(t('Total')) + '</span><b>' + (tt.priced ? money(tt.sum) : esc(cnt(tt.items, 'item') + ' · ' + pcs(tt.q))) + '</b></div>' +
+        (tt.priced && vatP() ? '<div class="sum__r"><span>' + esc(t('Subtotal (without VAT)')) + '</span><b>' + money(tt.sum) + '</b></div><div class="sum__r"><span>' + esc(t('VAT {p}%', { p: vatP() })) + '</span><b>' + money(vatOf(tt.sum)) + '</b></div>' : '') +
+        '<div class="sum__r sum__r--total"><span>' + esc(t(tt.priced && vatP() ? 'Total with VAT' : 'Total')) + '</span><b>' + (tt.priced ? money(gross(tt.sum)) : esc(cnt(tt.items, 'item') + ' · ' + pcs(tt.q))) + '</b></div>' +
         (tt.priced && tt.ask ? '<p class="sum__n">' + esc(t('{n} on request, quoted separately', { n: cnt(tt.ask, 'item') })) + '</p>' : '') + '</div>' +
       '<div class="lines lines--ro">' + x.lines.map((l, li) => { const o = lineProduct(l);
-        return '<div class="line">' + photo(lineImg(l, o), l.n) + '<div class="line__t"' + (o ? ' ' + openAttr(o) : '') + '><b>' + esc(lineName(l)) + '</b><span class="line__s">' + (lb(l) ? bd([l.c, ts(l.s), 'qty ' + nfmt(l.q)].filter(Boolean).join(' · ')) : lineSub(l, o, true)) + '</span>' + lineState(x, li, l) +
+        return '<div class="line">' + photo(lineImg(l, o), l.n) + '<div class="line__t"' + (o ? ' ' + openAttr(o) : '') + '><b>' + esc(lineName(l)) + '</b><span class="line__s">' + (lb(l) ? bd([l.c, ts(l.s), 'qty ' + (pkOk(l) ? pkTxt(l) : nfmt(l.q))].filter(Boolean).join(' · ')) : lineSub(l, o, true)) + '</span>' + lineState(x, li, l) +
           (lb(l) ? '<span class="line__p">' + (l.p != null ? money(round2(l.p * l.q)) : '<em>' + esc(t('On request')) + '</em>') + '</span>' : '<span class="line__q">× ' + nfmt(l.q) + '</span>') + '</div></div>'; }).join('') + '</div>' +
       '<button class="btn btn--main btn--full btn--big" data-k="pdf">' + I.pdf + esc(t('Order form (PDF)')) + '</button>' +
       '<button class="btn btn--wa btn--full" data-k="wa">' + I.wa + esc(t(BR.wa ? 'Send to the shop on WhatsApp' : 'Send on WhatsApp')) + '</button>' +

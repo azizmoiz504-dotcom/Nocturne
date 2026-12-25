@@ -195,6 +195,7 @@
       font('bold', 9.5, /to confirm/.test(r.size) ? C.amber : C.ink); lines(sl, col.sz, y + 26);
       font('bold', 12, C.ink); text(String(r.q), col.q, y + 26, { align: 'right' });
       font('normal', 7, C.mute); text('pcs', col.q, y + 36, { align: 'right' });
+      if (r.pk) { font('bold', 7.2, accT); text(r.pk.n + ' ' + r.pk.u + (r.pk.n === 1 ? '' : 's'), col.q, y + 46, { align: 'right' }); font('normal', 6.6, C.mute); text('of ' + r.pk.per + ' pcs', col.q, y + 54, { align: 'right' }); }
       if (priced) {
         if (r.p != null) {
           const amt = r.p * r.q; sum += amt;
@@ -209,17 +210,22 @@
     /* ---------- totals, note, signatures ---------- */
     const pcs = x.rows.reduce((s, r) => s + (+r.q || 0), 0);
     const count = x.rows.length + (x.rows.length === 1 ? ' item' : ' items') + '  ·  ' + pcs + ' pcs';
-    if (y + (priced ? 70 : 40) > H - FOOT) newPage();
+    const vp = +x.vat || 0, ex = vp ? 36 : 0;   // prices are without VAT: VAT is added once, on the whole priced amount
+    if (y + (priced ? 70 + ex : 40) > H - FOOT) newPage();
     y += 10;
     if (priced) {
-      const tw = 240, tx = W - M - tw;
-      fill(C.light); doc.roundedRect(tx, y, tw, ask ? 72 : 52, 5, 5, 'F');
+      const tw = 240, tx = W - M - tw, f = Math.round(sum * 100), vf = Math.round(f * vp / 100), s2 = f / 100, vat = vf / 100, tot = (f + vf) / 100;   // whole fils, as the office dashboard
+      fill(C.light); doc.roundedRect(tx, y, tw, (ask ? 72 : 52) + ex, 5, 5, 'F');
       font('normal', 8.5, C.mute); text(count, tx + 12, y + 17);
-      fill(dark); doc.roundedRect(tx, y + 24, tw, 28, 5, 5, 'F');
-      font('bold', 7.8, C.white); doc.setCharSpace(1); text('TOTAL (AED)', tx + 12, y + 42); doc.setCharSpace(0);
-      font('bold', 13, C.white); text(num(sum), W - M - 12, y + 43, { align: 'right' });
-      if (ask) { font('bold', 7.8, C.amber); text(ask + (ask === 1 ? ' item' : ' items') + ' marked On request, quoted separately', W - M - 12, y + 64, { align: 'right' }); }
-      y += (ask ? 72 : 52) + 16;
+      if (vp) {
+        font('normal', 8.8, C.mute); text('Subtotal (without VAT)', tx + 12, y + 35); font('bold', 9.5, C.ink); text(num(s2), W - M - 12, y + 35, { align: 'right' });
+        font('normal', 8.8, C.mute); text('VAT ' + vp + '%', tx + 12, y + 52); font('bold', 9.5, C.ink); text(num(vat), W - M - 12, y + 52, { align: 'right' });
+      }
+      fill(dark); doc.roundedRect(tx, y + 24 + ex, tw, 28, 5, 5, 'F');
+      font('bold', 7.8, C.white); doc.setCharSpace(1); text(vp ? 'TOTAL WITH VAT (AED)' : 'TOTAL (AED)', tx + 12, y + 42 + ex); doc.setCharSpace(0);
+      font('bold', 13, C.white); text(num(tot), W - M - 12, y + 43 + ex, { align: 'right' });
+      if (ask) { font('bold', 7.8, C.amber); text(ask + (ask === 1 ? ' item' : ' items') + ' marked On request, quoted separately', W - M - 12, y + 64 + ex, { align: 'right' }); }
+      y += (ask ? 72 : 52) + ex + 16;
     } else {
       fill(C.light); doc.roundedRect(W - M - 210, y, 210, 30, 5, 5, 'F');
       font('bold', 7.8, C.mute); doc.setCharSpace(1); text('TOTAL', W - M - 198, y + 19); doc.setCharSpace(0);

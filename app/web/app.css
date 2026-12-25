@@ -1751,3 +1751,12 @@ html.role-warehouse .vfab{display:none!important}
 .mymonth__g>div+div{margin-inline-start:10px}
 .mymonth__g b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mymonth__g small{display:block;font-size:11.5px;color:var(--muted)}
+/* cart: order a line in pieces, dozens or packets */
+.line__u{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;margin-top:8px}
+.line__u>*{margin:0 6px 6px 0}
+.line__u span{font-size:13px;color:var(--muted)}
+.line__u button{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line-2);background:var(--card);font-size:14px;font-weight:600;color:var(--text)}
+.line__u button i{font-style:normal;font-weight:500;color:var(--muted)}
+.line__u button.is-on{background:var(--text);border-color:var(--text);color:var(--bg)}
+.line__u button.is-on i{color:inherit;opacity:.75}
+.line__u b{font-size:14px}
