@@ -7,7 +7,7 @@
   const D = window.BAM_DATA || { cats: [] };
   const PL = window.BAM_PLACES || null;
   const N = window.FTNative || null;
-  const HAS3D = !!(window.FT_WH3D && PL && PL.v >= 2);   // v2 = the 3D pack with empty racks and the count mode
+  const HAS3D = !!(window.FT_WH3D && PL && PL.shelves);   // the v7 3D pack: empty racks and the count mode
   const APPV = '1.0';
   const $ = (q, el) => (el || document).querySelector(q);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -166,11 +166,13 @@
   }
   const POSW = { L: 'Left', M: 'Middle', R: 'Right' };
   const rackOf = id => RACKS.filter(r => r.id === id)[0];
-  // how many shelves a rack has: what the plan shows, or more when the storekeeper added some (up to 6)
+  // how many shelves a rack has: 4 at the start (the plan's "shelves"), more when the storekeeper adds some, up to 6;
+  // saved by rack id ("G-3B"), the same key the 3D page uses
+  const MAXLV = (PL && +PL.maxShelves) || 6, STARTLV = (PL && +PL.shelves) || 4;
+  Object.keys(S.levels).forEach(k => { if (!/^[GU]-/.test(k)) { const r = RACKS.filter(x => x.short === k)[0]; if (r && !S.levels[r.id]) S.levels[r.id] = S.levels[k]; delete S.levels[k]; } });
   function levelsOf(rid) {
-    const plan = (RACKSPOTS[rid] || []).reduce((m, id) => Math.max(m, SPOTS[id].level || 0), 0);
-    const r = rackOf(rid), mine = r ? +S.levels[r.short] || 0 : 0;
-    return Math.max(plan, mine, 1);
+    const used = S.recs.filter(x => x.s.indexOf(rid + '-') === 0).reduce((m, x) => Math.max(m, x.shelf || 0), 0);
+    return Math.min(MAXLV, Math.max(+S.levels[rid] || STARTLV, used, 1));
   }
   function posOf(rid) {
     const ps = {}; (RACKSPOTS[rid] || []).forEach(id => { ps[SPOTS[id].pos || 'L'] = 1; });
@@ -376,7 +378,7 @@
       }).join('') + '</div></div>';
     }
     return bar(t('Rack {r}', { r: r.short }), t('Which shelf?')) + (row ? itemHead(row) : '') + '<h3 class="sub">' + esc(t('Which shelf?')) + '</h3><div class="rackv">' + rows + '<div class="rackv__floor"></div></div>' +
-      (lv < 6 ? '<button class="btn btn--ghost" data-act="addlv">' + IC.plus + ' ' + esc(t('Add a shelf')) + '</button>' : '');
+      (lv < MAXLV ? '<button class="btn btn--ghost" data-act="addlv">' + IC.plus + ' ' + esc(t('Add a shelf')) + '</button>' : '');
   }
   function vQty() {
     const row = BYKEY[view.key];
@@ -439,7 +441,7 @@
       openSheet('<h2 class="sure">' + esc(t('Add this shelf?')) + '</h2><p class="where">' + esc(t('This rack has {n} shelves', { n })) + '</p><div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="addlv2">' + esc(t('Yes, add it')) + '</button></div>');
       return;
     }
-    if (act === 'addlv2') { const r = rackOf(view.rack); S.levels[r.short] = levelsOf(view.rack) + 1; save(); closeSheet(); render(); return; }
+    if (act === 'addlv2') { S.levels[view.rack] = Math.min(MAXLV, levelsOf(view.rack) + 1); save(); closeSheet(); render(); return; }
     if (act === 'no') { closeSheet(); return; }
     if (act === 'leave') { closeSheet(); view.n = 0; back(); return; }
     if (act === 'byrack') { go({ v: 'rack', rf: 1 }); speak(t('Which rack?')); return; }
@@ -533,7 +535,7 @@
         if (r) toast('✓ ' + t('Saved and locked') + ': ' + row.p.name + ' ' + nf(q));
         post(Object.assign({ t: 'stock' }, whState()));   // the page's copy follows the tablet's, which is the truth
       }
-      else if (m.t === 'levels') { const r = RACKS.filter(x => x.short === m.r || x.id === m.r)[0]; const n = Math.max(1, Math.min(6, +m.n || 0)); if (r && n) { S.levels[r.short] = n; save(); } }
+      else if (m.t === 'levels') { const r = RACKS.filter(x => x.id === m.r || x.short === m.r)[0]; const n = Math.max(1, Math.min(MAXLV, +m.n || 0)); if (r && n) { S.levels[r.id] = n; save(); post(Object.assign({ t: 'stock' }, whState())); } }
       else if (m.t === 'lang' && ['en', 'ar', 'hi', 'ur'].indexOf(m.lang) > -1) { setLang(m.lang === 'en' ? '' : m.lang); }
       else if (m.t === 'exit') closeWh();
     }
