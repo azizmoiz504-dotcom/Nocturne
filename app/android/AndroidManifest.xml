@@ -6,6 +6,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- voice ordering: asked the first time the mic is tapped; without it the phone's own "Speak now" window is used -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- location while the app is open, in work hours, after the person agreed (never in the background) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- a short buzz when the warehouse map arrives at the shelf (no prompt: a normal permission) -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <queries>

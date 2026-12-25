@@ -1760,3 +1760,9 @@ html.role-warehouse .vfab{display:none!important}
 .line__u button.is-on{background:var(--text);border-color:var(--text);color:var(--bg)}
 .line__u button.is-on i{color:inherit;opacity:.75}
 .line__u b{font-size:14px}
+/* cloud sign-in: the mobile number above the PIN dots */
+.pin__card .pin__phone{display:block;width:100%;height:50px;margin:0 0 18px;padding:0 14px;border-radius:14px;border:1px solid #d7dce4;background:#f7f8fa;color:#16202e;font:600 18px/1 inherit;text-align:center;letter-spacing:.05em}
+.pin__card .pin__phone:focus{outline:none;border-color:var(--accent);background:#fff}
+/* location: the app's own question before Android's */
+.locask h3{font-size:20px;margin-bottom:10px}
+.locask .sub{margin-bottom:12px;line-height:1.45}

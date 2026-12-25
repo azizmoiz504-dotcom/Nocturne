@@ -190,7 +190,7 @@
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
-    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'Change to {u}?': 'التغيير إلى {u}؟', '{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?': '{q} ليست عدداً كاملاً من {u} (كل {u} = {per} قطعة). هل تجعلها {n} {u} ({m})؟', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
+    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'Your mobile number': 'رقم جوالك', 'Type your mobile number first': 'اكتب رقم جوالك أولاً', 'No internet. Connect, then try again.': 'لا يوجد إنترنت. اتصل ثم حاول مرة أخرى.', 'Too many tries. Wait a little, then try again.': 'محاولات كثيرة. انتظر قليلاً ثم حاول.', 'The owner locked this app.': 'قام المالك بقفل التطبيق.', 'Wrong number or PIN. Try again.': 'الرقم أو الرمز غير صحيح. حاول مرة أخرى.', 'This app is not for your role.': 'هذا التطبيق ليس لعملك.', 'You were signed out. Type your PIN again.': 'تم تسجيل خروجك. اكتب رمزك مرة أخرى.', 'Connect to the internet, then type your PIN.': 'اتصل بالإنترنت ثم اكتب رمزك.', 'Share your location at work?': 'مشاركة موقعك أثناء العمل؟', 'Not now': 'ليس الآن', 'Agree': 'موافق', 'Location at work': 'الموقع أثناء العمل', 'On': 'تشغيل', 'Off': 'إيقاف', 'While this app is open in work hours ({a} to {b}), it saves where you are every {n} minutes, and once with each order, payment and return.': 'عندما يكون التطبيق مفتوحاً في ساعات العمل ({a} إلى {b})، يحفظ موقعك كل {n} دقائق، ومرة مع كل طلب ودفعة ومرتجع.', 'Only the owner sees it, on the office map, to plan visits and check deliveries. Nothing is saved when the app is closed. You can change this any time in Settings.': 'لا يراه إلا المالك على خريطة المكتب لتنظيم الزيارات ومتابعة التوصيل. لا يُحفظ شيء والتطبيق مغلق. يمكنك تغيير ذلك في الإعدادات متى شئت.', 'Change to {u}?': 'التغيير إلى {u}؟', '{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?': '{q} ليست عدداً كاملاً من {u} (كل {u} = {per} قطعة). هل تجعلها {n} {u} ({m})؟', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
     'Proceed to checkout': 'إتمام الطلب', 'Empty cart': 'إفراغ السلة', 'Empty the cart?': 'إفراغ السلة؟', 'Remove': 'إزالة', 'Change': 'تعديل',
     'All {n} will be removed.': 'ستتم إزالة كل {n}.',
     'Checkout': 'إتمام الطلب', 'Back to cart': 'العودة إلى السلة', 'Saved customers': 'العملاء المحفوظون', 'Saved on this phone': 'محفوظ على هذا الهاتف',
@@ -362,8 +362,12 @@
      warehouse: the catalogue with Count on every size, and the Stock tab (count, goods arrived, load orders)
      owner: everything, plus the people and the stock list link */
   const ST = APP ? window.FT_STOCK : null;
+  // the cloud server (web/cloud.js), once the app has its address: phone + PIN, and the private data only from the server
+  const CLOUD = APP && window.FT_CLOUD && window.FT_CLOUD.on() ? window.FT_CLOUD : null;
+  if (CLOUD && ST && ST.session() && (!CLOUD.signedIn() || CLOUD.offlineLocked())) ST.logout();
   const ME = ST ? ST.session() : null;
   if (APP && !ME) { pinScreen(); return; }
+  if (CLOUD) { window.addEventListener('cl-lock', () => { ST.logout(); location.reload(); }); CLOUD.start(); }
   const REVIEW = !!ME && ME.role === 'review';   // Google Play's checker: a salesman's screens, no prices, no customers, no balances, nothing sent
   const ROLE = REVIEW ? 'salesman' : ME ? ME.role : '';
   if (REVIEW) {
@@ -376,10 +380,12 @@
   const CAN_COUNT = STK && (ROLE === 'warehouse' || ROLE === 'owner');
   if (ROLE) root.classList.add('role-' + ROLE);
   function pinScreen() {
+    const CLP = window.FT_CLOUD && window.FT_CLOUD.on() ? window.FT_CLOUD : null;
     const LANGS = [['en', 'English'], ['ar', 'عربي'], ['hi', 'हिन्दी'], ['ur', 'اردو']];
     const el = h('<div id="pin" class="pin"><div class="pin__in">' +
       '<div class="pin__logo"><img src="bam/logo.png" alt="Bait Al Maqdis" onerror="this.style.display=\'none\'"><small>' + esc(t('Sales and warehouse')) + '</small></div>' +
       '<div class="pin__card"><h1>' + esc(t('Enter your PIN')) + '</h1><p class="pin__msg" data-msg>' + esc(t('Ask the owner for your PIN')) + '</p>' +
+      (CLP ? '<input class="pin__phone" data-phone type="tel" inputmode="tel" autocomplete="tel" placeholder="' + esc(t('Your mobile number')) + '" value="' + esc(CLP.phone() || '') + '">' : '') +
       '<div class="pin__dots" data-dots></div>' +
       '<div class="pin__pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button data-k="' + n + '">' + n + '</button>').join('') +
         '<button data-k="del" class="pin__del" aria-label="' + esc(t('Delete')) + '">⌫</button><button data-k="0">0</button><button data-k="ok" class="pin__ok" aria-label="' + esc(t('Open')) + '">' + I.check + '</button></div>' + '</div>' +
@@ -390,12 +396,16 @@
     document.body.classList.remove('is-booting');
     let pin = '', busy = false, wrong = store.get('st-wrong', { n: 0, at: 0 });
     const dots = $('[data-dots]', el), msg = $('[data-msg]', el);
+    const lk = CLP && CLP.lock();
+    if (lk) msg.textContent = lk.why === 'locked' ? t('The owner locked this app.') + (lk.msg ? ' ' + lk.msg : '') : t('You were signed out. Type your PIN again.');
+    else if (CLP && CLP.offlineLocked()) msg.textContent = t('Connect to the internet, then type your PIN.');
     const paint = () => { dots.innerHTML = Array.from({ length: Math.max(6, pin.length) }, (x, i) => '<i' + (i < pin.length ? ' class="is-on"' : '') + '></i>').join(''); };
     function tryPin() {
       if (busy || pin.length < 4) return;
       const wait = wrong.n >= 5 ? 30000 - (Date.now() - wrong.at) : 0;
       if (wait > 0) { msg.textContent = t('Too many tries. Wait {n} seconds.', { n: Math.ceil(wait / 1000) }); return; }
       busy = true; el.classList.add('is-busy'); msg.textContent = t('Checking…');
+      if (CLP) { cloudPin(); return; }
       ST.login(pin).then(r => {
         busy = false; el.classList.remove('is-busy');
         if (r.ok) { store.set('st-wrong', { n: 0, at: 0 }); buzz(); el.classList.add('is-ok'); msg.textContent = t('Welcome, {n}', { n: r.person.name }); setTimeout(() => location.reload(), 350); return; }
@@ -404,6 +414,18 @@
         msg.textContent = t('Wrong PIN. Try again.');
       }, () => { busy = false; el.classList.remove('is-busy'); msg.textContent = t('Something went wrong. Try again.'); });
     }
+    function cloudPin() {
+      const ph = $('[data-phone]', el), phone = ph ? ph.value : '';
+      const fail = m => { busy = false; el.classList.remove('is-busy'); pin = ''; paint(); buzz(); el.classList.remove('is-shake'); void el.offsetWidth; el.classList.add('is-shake'); msg.textContent = m; };
+      if (String(phone).replace(/\D/g, '').length < 9) { busy = false; el.classList.remove('is-busy'); msg.textContent = t('Type your mobile number first'); if (ph) ph.focus(); return; }
+      CLP.login(phone, pin).then(r => {
+        if (!r.ok) return fail(r.error === 'offline' ? t('No internet. Connect, then try again.') : r.error === 'wait' ? t('Too many tries. Wait a little, then try again.') : r.error === 'locked' ? t('The owner locked this app.') : t('Wrong number or PIN. Try again.'));
+        const role = { owner: 'owner', admin: 'owner', salesman: 'salesman', storekeeper: 'warehouse', review: 'review' }[r.person.role];
+        if (!role) return fail(t('This app is not for your role.'));
+        store.set('st-me', { name: r.person.name, role, token: '', p: '', at: Date.now(), srv: 0, cloud: 1 });
+        busy = false; el.classList.remove('is-busy'); buzz(); el.classList.add('is-ok'); msg.textContent = t('Welcome, {n}', { n: r.person.name }); setTimeout(() => location.reload(), 350);
+      }, () => fail(t('Something went wrong. Try again.')));
+    }
     el.addEventListener('click', e => {
       const l = e.target.closest('[data-pl]'); if (l) { store.set('app-lang', l.dataset.pl); location.reload(); return; }
       const k = e.target.closest('[data-k]'); if (!k || busy) return;
@@ -411,7 +433,7 @@
       const x = k.dataset.k;
       if (x === 'del') pin = pin.slice(0, -1); else if (x === 'ok') { tryPin(); return; } else if (pin.length < 8) pin += x;
       paint();
-      if (pin.length === 6) setTimeout(tryPin, 120);
+      if (pin.length === 6 && !CLP) setTimeout(tryPin, 120);
     });
     paint();
     window.FT = { back: () => false };
@@ -1521,6 +1543,7 @@
       (LOCK ? '' : '<h3 class="slab">' + esc(t(APP ? 'Section' : 'Branch')) + '</h3><div class="blist">' + (APP ? SECS : Object.keys(BRANDS)).map(id => branchCard(id, id === brandId)).join('') + '</div>') +
       '<h3 class="slab">' + esc(t('Language')) + '</h3><div class="segs' + (APP ? ' segs--4' : '') + '">' + (APP ? [['en', 'English'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['ur', 'اردو']] : [['en', 'English'], ['ar', 'العربية']]).map(l => '<button class="seg' + (LANG === l[0] ? ' is-on' : '') + '" data-setlang="' + l[0] + '">' + l[1] + '</button>').join('') + '</div>' +
       (APP ? '<p class="hint">' + esc(t('Hindi and Urdu are used on the PIN, stock and warehouse screens and for reading out; the rest is in English.')) + '</p>' : '') +
+      (CLOUD && ROLE === 'salesman' ? '<h3 class="slab">' + esc(t('Location at work')) + '</h3><div class="segs"><button class="seg' + (CLOUD.loc() === 'yes' ? ' is-on' : '') + '" data-setloc="yes">' + esc(t('On')) + '</button><button class="seg' + (CLOUD.loc() !== 'yes' ? ' is-on' : '') + '" data-setloc="no">' + esc(t('Off')) + '</button></div>' : '') +
       '<h3 class="slab">' + esc(t('Look')) + '</h3><div class="segs">' + ['light', 'dark'].map(th => '<button class="seg seg--th' + (theme === th ? ' is-on' : '') + '" data-settheme="' + th + '">' + (th === 'light' ? I.sun : I.moon) + esc(t(th === 'light' ? 'Light' : 'Dark')) + '</button>').join('') + '</div>' +
       '<h3 class="slab">' + esc(t('Products')) + '</h3><div id="catBox">' + catalogueBox() + '</div>' +
       '<p class="foot">' + esc(BR.full) + '<br>' + esc(BR.address) + [[BR.phone, BR.mobile, BR.email].filter(Boolean).join(' · ')].filter(Boolean).map(x => '<br>' + esc(x)).join('') + (N && N.version ? '<br>' + esc(t('App version')) + ' ' + esc(N.version()) : '') + '</p>' +
@@ -1535,7 +1558,9 @@
         return;
       }
       const l = e.target.closest('[data-setlang]'); if (l && l.dataset.setlang !== LANG) setLang(l.dataset.setlang);
-      if (e.target.closest('[data-logout]')) confirmSheet(t('Log out?'), t('The next person types their own PIN. Orders and stock changes stay on the phone.'), t('Log out'), () => { ST.logout(); location.reload(); });
+      const sl = e.target.closest('[data-setloc]');
+      if (sl && CLOUD) { if (sl.dataset.setloc === 'yes' && CLOUD.loc() !== 'yes') locSheet(() => $$('[data-setloc]', el).forEach(z => z.classList.toggle('is-on', z.dataset.setloc === CLOUD.loc()))); else { CLOUD.setLoc(sl.dataset.setloc); $$('[data-setloc]', el).forEach(z => z.classList.toggle('is-on', z.dataset.setloc === CLOUD.loc())); } return; }
+      if (e.target.closest('[data-logout]')) confirmSheet(t('Log out?'), t('The next person types their own PIN. Orders and stock changes stay on the phone.'), t('Log out'), () => { ST.logout(); if (CLOUD) CLOUD.logout().then(() => location.reload()); else location.reload(); });
       const th = e.target.closest('[data-settheme]');
       if (th && th.dataset.settheme !== theme) { setTheme(th.dataset.settheme); $$('[data-settheme]', el).forEach(b => b.classList.toggle('is-on', b.dataset.settheme === theme)); buzz(); }
     });
@@ -1634,6 +1659,18 @@
   }
   let failAt = 0;
   window.addEventListener('st-savefail', () => { if (Date.now() - failAt < 60000) return; failAt = Date.now(); toast(t('The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.'), '', null, 9000); });
+  function locSheet(after) {
+    if (!CLOUD) return;
+    const s = CLOUD.settings();
+    const b = h('<div class="locask"><h3>' + esc(t('Share your location at work?')) + '</h3>' +
+      '<p class="sub">' + esc(t('While this app is open in work hours ({a} to {b}), it saves where you are every {n} minutes, and once with each order, payment and return.', { a: s.from, b: s.to, n: s.every })) + '</p>' +
+      '<p class="sub">' + esc(t('Only the owner sees it, on the office map, to plan visits and check deliveries. Nothing is saved when the app is closed. You can change this any time in Settings.')) + '</p>' +
+      '<div class="prow2"><button class="btn btn--ghost" data-locno>' + esc(t('Not now')) + '</button><button class="btn btn--main" data-locyes>' + esc(t('Agree')) + '</button></div></div>');
+    $('[data-locyes]', b).onclick = () => { CLOUD.setLoc('yes'); closeSheet(); after && after(); };
+    $('[data-locno]', b).onclick = () => { CLOUD.setLoc('no'); closeSheet(); after && after(); };
+    openSheet(b);
+  }
+  if (CLOUD && ROLE === 'salesman' && !CLOUD.loc()) setTimeout(() => locSheet(), 1200);
   function afterChange(l) { const o = lineProduct(l); if (o) paintItemQuiet(o); }
   function sumRows(tt, snap) {
     const r = (k, val, cls) => '<div class="sum__r' + (cls ? ' ' + cls : '') + '"><span>' + esc(k) + '</span><b>' + val + '</b></div>';
@@ -1736,6 +1773,7 @@
       if (totals(x.lines, true).priced) x.total = totals(x.lines, true).sum;
       const all = getOrders(); all.unshift(x);
       if (!putOrders(all)) { toast(t('The order could not be saved: the phone is full. Delete some old orders, then try again.'), '', null, 9000); return; }
+      if (CLOUD && brandId === 'bam') CLOUD.order(x, l => lb(l) && ST ? ST.rowKey(brandId, rawCat(l.k), l.n, l.s || '', l.c || '') : '');
       try { custRemember(c); } catch (er) {}
       try { stockSold(x); putOrders(all); } catch (er) {}   // stockSold notes on each line what it took off
       const was = lines; lines = []; saveLines(); was.forEach(afterChange);
@@ -2102,6 +2140,7 @@
       PAYS.push(p);
       if (!store.set(PK, PAYS)) { PAYS.pop(); eb.textContent = t('The phone is full. Delete old payments, then try again.'); eb.hidden = false; return; }
       store.set('pay-by', p.by);
+      if (CLOUD && brandId === 'bam') CLOUD.payment(p);
       buzz(); refreshBal();
       payDone(b, p);
     }

@@ -11,6 +11,7 @@ The pins file is private (fakhri/app/auth/PINS.txt in the project files, never i
     warehouse, Warehouse, 234567
     salesman, Salesman, 345678
     url, https://script.google.com/macros/s/.../exec        (once the office Google Sheet is set up)
+    cloud, https://bam-api.<name>.workers.dev               (the BAM cloud server: sign-in with mobile + PIN there)
 Lines starting with # are notes. A packed PIN opens the app on any phone, with or without the sheet;
 people the owner adds in the app (Stock > People and PINs) live in the sheet instead.
 """
@@ -18,12 +19,17 @@ import hashlib, json, re, sys
 
 src = sys.argv[1]
 out = sys.argv[2] if len(sys.argv) > 2 else 'app/auth/people.js'
-people, url, seen = [], '', set()
+people, url, cloud, seen = [], '', '', set()
 for n, line in enumerate(open(src, encoding='utf-8'), 1):
     line = line.strip()
     if not line or line.startswith('#'):
         continue
     parts = [p.strip() for p in line.split(',', 2)]
+    if parts[0] == 'cloud':
+        cloud = line.split(',', 1)[1].strip().rstrip('/')
+        if not re.match(r'^https://[a-z0-9.-]+(/[\w-]*)?$', cloud):
+            sys.exit('the cloud address must be https://... with no spaces')
+        continue
     if parts[0] == 'url':
         url = line.split(',', 1)[1].strip()
         if not re.match(r'^https://script\.google\.com/macros/s/[\w-]+/exec$', url):
@@ -42,7 +48,7 @@ if not any(p['role'] == 'owner' for p in people):
 import subprocess, os
 here0 = os.path.dirname(os.path.abspath(__file__))
 keyf = os.path.join(os.path.dirname(os.path.abspath(out)), 'key.hex')
-subprocess.run(['node', os.path.join(here0, 'seal.cjs'), 'people', out, keyf], input=json.dumps({'people': [{'name': p['name'], 'role': p['role'], 'pin': p['pin']} for p in people], 'url': url}).encode(), check=True)
+subprocess.run(['node', os.path.join(here0, 'seal.cjs'), 'people', out, keyf], input=json.dumps({'people': [{'name': p['name'], 'role': p['role'], 'pin': p['pin']} for p in people], 'url': url, 'cloud': cloud}).encode(), check=True)
 print('%d people%s -> %s' % (len(people), ', with the sheet link' if url else '', out))
 people = [{'h': p['h'], 'name': p['name'], 'role': p['role']} for p in people]
 if len(sys.argv) > 3:

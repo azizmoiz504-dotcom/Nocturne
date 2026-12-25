@@ -115,7 +115,17 @@ public class CatalogueActivity extends Activity {
         s.setTextZoom(100);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         web.addJavascriptInterface(new Bridge(), "FTNative");
-        web.setWebChromeClient(new WebChromeClient());
+        s.setGeolocationEnabled(true);
+        // location for the page: only after the person agreed on the app's own screen (web/cloud.js), then Android's own question
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, android.webkit.GeolocationPermissions.Callback cb) {
+                if (android.os.Build.VERSION.SDK_INT < 23 || checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                        || checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) { cb.invoke(origin, true, false); return; }
+                geoOrigin = origin; geoCb = cb;
+                requestPermissions(new String[] { android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION }, PERM_LOC);
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
@@ -600,7 +610,8 @@ public class CatalogueActivity extends Activity {
        own "Speak now" window (RecognizerIntent) is used instead; it needs no permission.
        Everything reaches the page through window.FT_VOICE_EV(type, data):
          start 'live' | 'dialog', perm, ready, speech, level dB, hush, partial [texts], final [texts], error code */
-    static final int REQ_VOICE = 43, PERM_MIC = 44;
+    static final int REQ_VOICE = 43, PERM_MIC = 44, PERM_LOC = 45;
+    String geoOrigin; android.webkit.GeolocationPermissions.Callback geoCb;
     android.speech.SpeechRecognizer rec = null;
     String voiceLang = "en-IN", voicePrompt = "";
     boolean voiceBusy = false, waitingForMic = false;
@@ -648,6 +659,11 @@ public class CatalogueActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         super.onRequestPermissionsResult(req, perms, res);
+        if (req == PERM_LOC) {
+            boolean ok = false; if (res != null) for (int r : res) if (r == PackageManager.PERMISSION_GRANTED) ok = true;
+            if (geoCb != null) geoCb.invoke(geoOrigin, ok, false);
+            geoCb = null; geoOrigin = null; return;
+        }
         if (req != PERM_MIC || !waitingForMic) return;
         waitingForMic = false;
         if (res != null && res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) voiceListen(); else voiceDialog();
@@ -786,6 +802,34 @@ public class CatalogueActivity extends Activity {
             } catch (Exception e) { code = 0; out = String.valueOf(e.getMessage()); }
             finally { if (c != null) try { c.disconnect(); } catch (Exception e) {} }
             final String js = "window.FT_HTTP_DONE && FT_HTTP_DONE(" + JSONObject.quote(id) + "," + code + "," + JSONObject.quote(out) + ")";
+            ui.post(new Runnable() { public void run() { if (web != null) web.evaluateJavascript(js, null); } });
+        } }).start();
+    }
+
+    /* ---------------- the BAM cloud server: JSON calls with the sign-in token; the answer comes back in FT_CLOUD_DONE(id, status, body) ---------------- */
+    void cloudCall(final String id, final String method, final String url, final String token, final String body) {
+        new Thread(new Runnable() { public void run() {
+            int code = 0; String out = "";
+            HttpURLConnection c = null;
+            try {
+                if (!url.startsWith("https://")) throw new IOException("https only");
+                if (!("GET".equals(method) || "POST".equals(method) || "PUT".equals(method))) throw new IOException("method");
+                c = (HttpURLConnection) new URL(url).openConnection();
+                c.setInstanceFollowRedirects(false); c.setConnectTimeout(20000); c.setReadTimeout(40000);
+                c.setRequestMethod(method);
+                c.setRequestProperty("Accept", "application/json");
+                if (token != null && token.length() > 0) c.setRequestProperty("Authorization", "Bearer " + token);
+                if (body != null && !"GET".equals(method)) {
+                    c.setDoOutput(true); c.setRequestProperty("Content-Type", "application/json");
+                    byte[] b = body.getBytes("UTF-8"); c.setFixedLengthStreamingMode(b.length);
+                    java.io.OutputStream os = c.getOutputStream(); os.write(b); os.close();
+                }
+                code = c.getResponseCode();
+                InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+                out = in == null ? "" : new String(readAll(in), "UTF-8");
+            } catch (Exception e) { code = 0; out = ""; }
+            finally { if (c != null) try { c.disconnect(); } catch (Exception e) {} }
+            final String js = "window.FT_CLOUD_DONE && FT_CLOUD_DONE(" + JSONObject.quote(id) + "," + code + "," + JSONObject.quote(out) + ")";
             ui.post(new Runnable() { public void run() { if (web != null) web.evaluateJavascript(js, null); } });
         } }).start();
     }
@@ -953,6 +997,13 @@ public class CatalogueActivity extends Activity {
         public void httpPost(final String id, final String url, final String body) {
             if (id == null || url == null || body == null || body.length() > 2000000) return;
             CatalogueActivity.this.httpPost(id, url, body);
+        }
+
+        /** the BAM cloud server (https only); the answer comes back in FT_CLOUD_DONE(id, status, body) */
+        @JavascriptInterface
+        public void cloudCall(final String id, final String method, final String url, final String token, final String body) {
+            if (id == null || method == null || url == null || (body != null && body.length() > 2000000)) return;
+            CatalogueActivity.this.cloudCall(id, method, url, token, body);
         }
 
         /** "light" or "dark": the phone's top and bottom bars follow the page */

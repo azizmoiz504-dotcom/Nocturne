@@ -72,7 +72,7 @@ if [ "$SHOP" = count ]; then
   [ -z "$WWW_ONLY" ] || { echo "$W"; exit 0; }
 else
 # 1. the app's pages, the product list and the shop details
-cp web/index.html web/app.css web/app.js web/orderform.js web/scan.js web/voice.js web/jspdf.umd.min.js web/stock.js web/lang-stock.js "$W/"
+cp web/index.html web/app.css web/app.js web/orderform.js web/scan.js web/voice.js web/jspdf.umd.min.js web/stock.js web/cloud.js web/lang-stock.js "$W/"
 cp "$SITE/js/data.js" "$W/data.js"
 cp "$SITE/js/config.js" "$W/config.js"
 cp "$SITE/js/choices.js" "$W/choices.js"
@@ -124,7 +124,13 @@ fi
 # balances, the customer list and the prices never sit readable in the app file: locked with the key that only
 # an owner's or a salesman's PIN opens (tools/seal.cjs; web/stock.js opens them)
 if [ -z "$SHOP" ]; then
-  node tools/seal.cjs data "$W" auth/key.hex || { echo "could not lock the private data" >&2; exit 1; }
+  if grep -q '"cloud":"https://' "$W/auth/people.js"; then
+    # the app signs in on the cloud server: balances, customers and prices are not in the app at all
+    node tools/seal.cjs data "$W" - || { echo "could not take the private data out" >&2; exit 1; }
+    grep -q 'FT_SEALED = null' "$W/auth/sealed.js" || { echo "private data left in the cloud app" >&2; exit 1; }
+  else
+    node tools/seal.cjs data "$W" auth/key.hex || { echo "could not lock the private data" >&2; exit 1; }
+  fi
   grep -q '"r":\[\["[^"]*","[^"]*",[0-9]' "$W/bam/data.js" && { echo "prices left readable in the app" >&2; exit 1; }
   grep -q 'window.ACCT = {};' "$W/acct/balances.js" && grep -q 'window.BAM_CLIENTS = null;' "$W/bam/clients.js" || { echo "balances or customers left readable in the app" >&2; exit 1; }
   grep -q '"k":' "$W/auth/people.js" && { echo "a key left readable in people.js" >&2; exit 1; }
@@ -186,6 +192,8 @@ shop, pkg, out = sys.argv[1:]
 alias = {'mabrook': '.BrandMabrook', 'count': '.BrandBam'}[shop]
 meta = {'count': 'bam'}.get(shop, shop)   # the count app looks like Bait Al Maqdis inside
 m = open('android/AndroidManifest.xml', encoding='utf-8').read()
+m = re.sub(r'\n    <!-- location while the app is open[^\n]*\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />', '', m)   # one-shop apps never use location
+assert 'LOCATION' not in m
 m = m.replace('package="com.fakhritools.catalogue"', 'package="%s"' % pkg)
 m = re.sub(r'android:(name|targetActivity)="\.', r'android:\1="com.fakhritools.catalogue.', m)
 m = m.replace('android:authorities="com.fakhritools.catalogue.photos"', 'android:authorities="%s.photos"' % pkg)
