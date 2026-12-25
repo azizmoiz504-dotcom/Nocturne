@@ -1,0 +1,480 @@
+/* BAM Stock Count: the storekeeper's tablet app (Bait Al Maqdis warehouse, Building Materials only).
+   The storekeeper picks a product and its size, picks the rack and the shelf, and types how many are on that shelf.
+   After "Are you sure?" the count is locked: it can never be changed on the tablet. One product on two shelves is two
+   counts; its total is their sum. Everything is kept on the tablet (localStorage) and goes out as one file (Send). */
+(function () {
+  'use strict';
+  const D = window.BAM_DATA || { cats: [] };
+  const PL = window.BAM_PLACES || null;
+  const N = window.FTNative || null;
+  const HAS3D = !!(window.FT_WH3D && PL && PL.v >= 2);   // v2 = the 3D pack with empty racks and the count mode
+  const APPV = '1.0';
+  const $ = (q, el) => (el || document).querySelector(q);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const nf = n => Number(n || 0).toLocaleString('en-US');
+
+  /* ---------------- saved state ---------------- */
+  const KEY = 'bam-count-v1';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+  const S = load() || {};
+  S.recs = S.recs || []; S.seq = S.seq || 0; S.levels = S.levels || {}; S.lang = S.lang || ''; S.sent = S.sent || 0; S.sentN = S.sentN || 0;
+  if (!S.dev) S.dev = (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)).slice(-8);
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) { toast(t('The tablet is full. Send the file now.'), 6000); }
+  }
+
+  /* ---------------- words ---------------- */
+  // English is the key; Arabic, Hindi and Urdu for staff who read those better
+  const W = {
+    'Who is counting?': ['من يقوم بالعد؟', 'कौन गिनती कर रहा है?', 'کون گنتی کر رہا ہے؟'],
+    'Your name': ['اسمك', 'आपका नाम', 'آپ کا نام'],
+    'Start': ['ابدأ', 'शुरू करें', 'شروع کریں'],
+    'Hello': ['مرحبا', 'नमस्ते', 'السلام علیکم'],
+    'Storekeeper': ['أمين المخزن', 'स्टोरकीपर', 'اسٹور کیپر'],
+    'Count stock': ['عد المخزون', 'स्टॉक गिनें', 'اسٹاک گنیں'],
+    'Pick a product, then its shelf': ['اختر المنتج ثم الرف', 'सामान चुनें, फिर उसकी शेल्फ', 'سامان چنیں، پھر اس کا شیلف'],
+    'Count in 3D': ['العد في الخريطة ثلاثية الأبعاد', '3D में गिनें', '3D میں گنیں'],
+    'Tap a rack, then a shelf': ['اضغط على الرف ثم الطابق', 'रैक दबाएँ, फिर शेल्फ', 'ریک دبائیں، پھر شیلف'],
+    'What I counted': ['ما قمت بعده', 'मैंने क्या गिना', 'میں نے کیا گنا'],
+    'Send the file': ['أرسل الملف', 'फ़ाइल भेजें', 'فائل بھیجیں'],
+    'On WhatsApp, to the office': ['على واتساب إلى المكتب', 'व्हाट्सऐप पर, ऑफ़िस को', 'واٹس ایپ پر، دفتر کو'],
+    'Products': ['المنتجات', 'सामान', 'سامان'],
+    'Shelves': ['الرفوف', 'शेल्फ', 'شیلف'],
+    'Pieces': ['القطع', 'पीस', 'پیس'],
+    '{n} new counts not sent yet': ['{n} عدّ جديد لم يُرسل بعد', '{n} नई गिनती अभी नहीं भेजी', '{n} نئی گنتی ابھی نہیں بھیجی'],
+    'Everything is sent': ['تم إرسال كل شيء', 'सब भेज दिया गया', 'سب بھیج دیا گیا'],
+    'Find a product': ['ابحث عن منتج', 'सामान ढूँढें', 'سامان تلاش کریں'],
+    'Name, code or size': ['الاسم أو الرمز أو المقاس', 'नाम, कोड या साइज़', 'نام، کوڈ یا سائز'],
+    'Groups': ['المجموعات', 'समूह', 'گروپ'],
+    'Nothing found': ['لا يوجد شيء', 'कुछ नहीं मिला', 'کچھ نہیں ملا'],
+    'Which size?': ['أي مقاس؟', 'कौन सा साइज़?', 'کون سا سائز؟'],
+    'Not counted': ['لم يُعد', 'नहीं गिना', 'نہیں گنا'],
+    'Counted {n}': ['تم العد {n}', 'गिना {n}', 'گنا {n}'],
+    '{n} shelves': ['{n} رفوف', '{n} शेल्फ', '{n} شیلف'],
+    'Where is it?': ['أين هو؟', 'यह कहाँ है?', 'یہ کہاں ہے؟'],
+    'Same shelf as before': ['نفس الرف السابق', 'पहले वाली शेल्फ', 'پہلے والا شیلف'],
+    'Ground floor': ['الطابق الأرضي', 'ग्राउंड फ़्लोर', 'گراؤنڈ فلور'],
+    'Upstairs': ['الطابق العلوي', 'ऊपर', 'اوپر'],
+    'Which shelf?': ['أي رف؟', 'कौन सी शेल्फ?', 'کون سا شیلف؟'],
+    'Shelf {n}': ['الرف {n}', 'शेल्फ {n}', 'شیلف {n}'],
+    'Left': ['يسار', 'बाएँ', 'بائیں'],
+    'Middle': ['وسط', 'बीच', 'درمیان'],
+    'Right': ['يمين', 'दाएँ', 'دائیں'],
+    'Add a shelf': ['أضف رفاً', 'शेल्फ जोड़ें', 'شیلف شامل کریں'],
+    'This rack has {n} shelves': ['هذا الحامل فيه {n} رفوف', 'इस रैक में {n} शेल्फ हैं', 'اس ریک میں {n} شیلف ہیں'],
+    'Already counted here: {n}. It cannot be changed.': ['تم العد هنا: {n}. لا يمكن تغييره.', 'यहाँ पहले ही गिना: {n}। बदल नहीं सकते।', 'یہاں پہلے ہی گنا: {n}۔ بدل نہیں سکتے۔'],
+    'How many are on this shelf?': ['كم العدد على هذا الرف؟', 'इस शेल्फ पर कितने हैं?', 'اس شیلف پر کتنے ہیں؟'],
+    'Count them all, then type the number': ['عدّها كلها ثم اكتب الرقم', 'सब गिनें, फिर नंबर लिखें', 'سب گنیں، پھر نمبر لکھیں'],
+    'Next': ['التالي', 'आगे', 'آگے'],
+    'Are you sure?': ['هل أنت متأكد؟', 'क्या आप पक्का हैं?', 'کیا آپ کو یقین ہے؟'],
+    'After this it cannot be changed.': ['بعد هذا لا يمكن تغييره.', 'इसके बाद बदल नहीं सकते।', 'اس کے بعد بدل نہیں سکتے۔'],
+    'Yes, lock it': ['نعم، اقفله', 'हाँ, लॉक करें', 'ہاں، لاک کریں'],
+    'No, go back': ['لا، ارجع', 'नहीं, वापस', 'نہیں، واپس'],
+    'Saved and locked': ['تم الحفظ والقفل', 'सेव और लॉक हो गया', 'محفوظ اور لاک ہو گیا'],
+    'Locked': ['مقفل', 'लॉक', 'لاک'],
+    'Total': ['المجموع', 'कुल', 'کل'],
+    'Nothing counted yet': ['لم يتم عد شيء بعد', 'अभी कुछ नहीं गिना', 'ابھی کچھ نہیں گنا'],
+    'Search what you counted': ['ابحث فيما عددته', 'जो गिना उसमें खोजें', 'جو گنا اس میں تلاش کریں'],
+    'Send': ['أرسل', 'भेजें', 'بھیجیں'],
+    'The file has all your counts. Send it to the office on WhatsApp.': ['الملف فيه كل ما عددته. أرسله إلى المكتب على واتساب.', 'फ़ाइल में आपकी सारी गिनती है। इसे व्हाट्सऐप पर ऑफ़िस भेजें।', 'فائل میں آپ کی ساری گنتی ہے۔ اسے واٹس ایپ پر دفتر بھیجیں۔'],
+    'Last sent': ['آخر إرسال', 'आख़िरी बार भेजा', 'آخری بار بھیجا'],
+    'Never': ['أبداً', 'कभी नहीं', 'کبھی نہیں'],
+    'Change': ['تغيير', 'बदलें', 'بدلیں'],
+    'Language': ['اللغة', 'भाषा', 'زبان'],
+    'Back': ['رجوع', 'पीछे', 'پیچھے'],
+    'Type a number': ['اكتب رقماً', 'नंबर लिखें', 'نمبر لکھیں'],
+    'No rack plan in this app': ['لا توجد خريطة رفوف في هذا التطبيق', 'इस ऐप में रैक प्लान नहीं है', 'اس ایپ میں ریک پلان نہیں ہے'],
+    'Send the file every evening, so nothing is lost.': ['أرسل الملف كل مساء حتى لا يضيع شيء.', 'हर शाम फ़ाइल भेजें, ताकि कुछ न खोए।', 'ہر شام فائل بھیجیں، تاکہ کچھ ضائع نہ ہو۔'],
+    'The tablet is full. Send the file now.': ['الجهاز ممتلئ. أرسل الملف الآن.', 'टैबलेट भर गया। अभी फ़ाइल भेजें।', 'ٹیبلٹ بھر گیا۔ ابھی فائل بھیجیں۔'],
+    'Rack {r}': ['الحامل {r}', 'रैक {r}', 'ریک {r}'],
+    'pcs': ['قطعة', 'पीस', 'پیس'],
+    'Add this shelf?': ['إضافة هذا الرف؟', 'यह शेल्फ जोड़ें?', 'یہ شیلف شامل کریں؟'],
+    'Yes, add it': ['نعم، أضفه', 'हाँ, जोड़ें', 'ہاں، شامل کریں'],
+    'Counted on this shelf': ['تم العد على هذا الرف', 'इस शेल्फ पर गिना', 'اس شیلف پر گنا'],
+    'Same as before': ['كالسابق', 'पहले जैसा', 'پہلے جیسا'],
+    'Saved': ['تم الحفظ', 'सेव हो गया', 'محفوظ ہو گیا'],
+    '{n} products counted on this tablet': ['{n} منتج تم عده على هذا الجهاز', 'इस टैबलेट पर {n} सामान गिने गए', 'اس ٹیبلٹ پر {n} سامان گنے گئے'],
+    'Building Materials': ['مواد البناء', 'बिल्डिंग मटीरियल', 'بلڈنگ میٹریل']
+  };
+  const LANGS = [['en', 'English'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['ur', 'اردو']];
+  const li = () => ({ ar: 0, hi: 1, ur: 2 })[S.lang];
+  function t(k, v) {
+    const i = li(); let s = i == null ? k : ((W[k] && W[k][i]) || k);
+    if (v) Object.keys(v).forEach(x => { s = s.split('{' + x + '}').join(String(v[x])); });
+    return s;
+  }
+  function setLang(l) {
+    S.lang = l; save();
+    document.documentElement.lang = l || 'en';
+    document.documentElement.dir = (l === 'ar' || l === 'ur') ? 'rtl' : 'ltr';
+  }
+  const ttsLang = () => ({ ar: 'ar', hi: 'hi', ur: 'ur' })[S.lang] || 'en';
+  function speak(text) {
+    try {
+      if (N && N.speak) { N.speak(String(text), ttsLang()); return; }
+      if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(String(text)); u.lang = ttsLang(); speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    } catch (e) { /* no voice on this tablet */ }
+  }
+  function buzz() { try { if (N && N.vibrate) N.vibrate(); else if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* none */ } }
+
+  /* ---------------- the product list (Building Materials) ---------------- */
+  // one row per size; the key is the main app's: "bam:<code>" when the code is used once, else "bam:<cat>|<name>|<size>"
+  const codeN = {};
+  D.cats.forEach(c => c.secs.forEach(s => s.items.forEach(it => (it.r || []).forEach(r => { if (r[0]) codeN[r[0]] = (codeN[r[0]] || 0) + 1; }))));
+  const ROWS = [], PRODS = [], BYKEY = {};
+  D.cats.forEach(c => c.secs.forEach(s => s.items.forEach(it => {
+    const p = { cat: c.id, catName: c.name, sec: s.n, name: it.n, img: it.img || '', rows: [] };
+    (it.r && it.r.length ? it.r : [[null, null]]).forEach(r => {
+      const code = r[0] || '', size = r[1] || '';
+      const key = code && codeN[code] === 1 ? 'bam:' + code : 'bam:' + c.id + '|' + it.n + '|' + size;
+      if (BYKEY[key]) return;
+      const row = { key, code, size, p };
+      p.rows.push(row); ROWS.push(row); BYKEY[key] = row;
+    });
+    if (p.rows.length) PRODS.push(p);
+  })));
+  const unitOf = row => { const s = (row.size + ' ' + row.p.name).toUpperCase(); return /\bROLLS?\b/.test(s) ? 'roll' : /\bBOX(ES)?\b/.test(s) ? 'box' : /\bKGS?\b/.test(row.size.toUpperCase()) ? 'kg' : 'pcs'; };
+  const img = src => src ? 'bam/' + src : '';
+
+  /* ---------------- racks and shelves ---------------- */
+  // from the 3D plan: racks (with closed ones left out) and every shelf place, shelf 1 the lowest
+  const RACKS = [], SPOTS = {}, RACKSPOTS = {};
+  if (PL) {
+    Object.keys(PL.racks || {}).forEach(id => { const r = PL.racks[id]; if (!r.closed) RACKS.push({ id, short: r.short || id, name: r.name || id, floor: r.floor || 'G' }); });
+    Object.keys(PL.spots || {}).forEach(id => {
+      const s = PL.spots[id]; SPOTS[id] = s;
+      const rid = (s.floor || 'G') + '-' + s.rack;
+      (RACKSPOTS[rid] = RACKSPOTS[rid] || []).push(id);
+    });
+    const num = s => { const m = /^(\d+)([A-Z]*)(\d*)$/.exec(s); return m ? [+m[1], m[2], +(m[3] || 0)] : [999, s, 0]; };
+    RACKS.sort((a, b) => { const x = num(a.short), y = num(b.short); return x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0) || x[2] - y[2]; });
+  }
+  const POSW = { L: 'Left', M: 'Middle', R: 'Right' };
+  const rackOf = id => RACKS.filter(r => r.id === id)[0];
+  // how many shelves a rack has: what the plan shows, or more when the storekeeper added some (up to 6)
+  function levelsOf(rid) {
+    const plan = (RACKSPOTS[rid] || []).reduce((m, id) => Math.max(m, SPOTS[id].level || 0), 0);
+    const r = rackOf(rid), mine = r ? +S.levels[r.short] || 0 : 0;
+    return Math.max(plan, mine, 1);
+  }
+  function posOf(rid) {
+    const ps = {}; (RACKSPOTS[rid] || []).forEach(id => { ps[SPOTS[id].pos || 'L'] = 1; });
+    const out = ['L', 'M', 'R'].filter(p => ps[p]); return out.length ? out : ['L'];
+  }
+  const spotId = (rid, lvl, pos) => rid + '-' + lvl + '-' + pos;
+  function spotLabel(s) {
+    const sp = SPOTS[s]; if (sp && sp.label && !li()) return sp.label;
+    const m = /^([GU])-(.+)-(\d+)-([LMR])$/.exec(s); if (!m) return s;
+    const r = rackOf(m[1] + '-' + m[2]);
+    return t('Rack {r}', { r: r ? r.short : m[2] }) + ' · ' + t('Shelf {n}', { n: m[3] }) + ' · ' + t(POSW[m[4]]);
+  }
+  const spotParts = s => { const m = /^([GU])-(.+)-(\d+)-([LMR])$/.exec(s) || []; return { floor: m[1] || '', rack: m[2] || '', shelf: +m[3] || 0, pos: m[4] || '' }; };
+
+  /* ---------------- counts ---------------- */
+  const recsOf = key => S.recs.filter(r => r.key === key);
+  const totalOf = key => recsOf(key).reduce((n, r) => n + r.qty, 0);
+  const at = (key, s) => S.recs.filter(r => r.key === key && r.s === s)[0];
+  function lock(row, s, qty, from) {
+    if (at(row.key, s)) return null;   // one count per product per shelf, ever
+    S.seq += 1;
+    const sp = spotParts(s), now = Date.now();
+    const r = { id: S.dev + '-' + S.seq, key: row.key, code: row.code, cat: row.p.cat, name: row.p.name, size: row.size, unit: unitOf(row),
+      s, rack: sp.rack, shelf: sp.shelf, pos: sp.pos, place: (SPOTS[s] && SPOTS[s].label) || s, qty, at: now, by: S.name, device: S.dev, from: from || 'list' };
+    S.recs.push(r); S.last = s; save();
+    return r;
+  }
+
+  /* ---------------- the file ---------------- */
+  const iso = ms => new Date(ms).toISOString();
+  function fileData() {
+    const recs = S.recs.map(r => ({ id: r.id, key: r.key, code: r.code, cat: r.cat, name: r.name, size: r.size, unit: r.unit, s: r.s, rack: r.rack, shelf: r.shelf, pos: r.pos, place: r.place, qty: r.qty, counted_at: iso(r.at), counted_by: r.by, device: r.device, via: r.from }));
+    const items = {}, order = [];
+    S.recs.forEach(r => {
+      let it = items[r.key];
+      if (!it) { it = items[r.key] = { key: r.key, code: r.code, cat: r.cat, name: r.name, size: r.size, unit: r.unit, qty: 0, final: true, counted_at: '', counted_by: r.by, places: [] }; order.push(r.key); }
+      it.qty += r.qty; it.places.push({ rack: r.rack, shelf: r.shelf, pos: r.pos, s: r.s, qty: r.qty });
+      if (!it.counted_at || iso(r.at) > it.counted_at) { it.counted_at = iso(r.at); it.counted_by = r.by; }
+    });
+    const qty = S.recs.reduce((n, r) => n + r.qty, 0);
+    return { kind: 'bam-stock-count', v: 1, app: APPV, device: S.dev, by: S.name, exported_at: iso(Date.now()), levels: S.levels,
+      records: recs, items: order.map(k => items[k]), check: { records: recs.length, items: order.length, qty } };
+  }
+  function b64(str) { const u = unescape(encodeURIComponent(str)); return btoa(u); }
+  function sendFile() {
+    const data = fileData(), d = new Date(), p2 = n => String(n).padStart(2, '0');
+    const who = String(S.name || 'storekeeper').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'storekeeper';
+    const name = 'bam-stock-' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '-' + who + '.json';
+    const text = JSON.stringify(data, null, 1);
+    const caption = 'BAM stock count · ' + (S.name || '') + ' · ' + data.check.items + ' products · ' + data.check.records + ' shelves · ' + nf(data.check.qty) + ' pcs';
+    if (N && N.shareFile) N.shareFile(b64(text), name, 'application/json', caption, 'wa');
+    else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
+    S.sent = Date.now(); S.sentN = S.recs.length; save();
+    window.FT_LAST_FILE = data;   // for the tests
+    render();
+  }
+
+  /* ---------------- screens ---------------- */
+  let view = { v: S.name ? 'home' : 'who' }, stack = [];
+  function go(v) { stack.push(view); view = v; render(); window.scrollTo(0, 0); }
+  function back() {
+    if (!$('#sheet').hidden) { closeSheet(); return true; }
+    if (wh) { closeWh(); return true; }
+    if (!stack.length) return false;
+    view = stack.pop(); render(); return true;
+  }
+  function home() { stack = []; view = { v: 'home' }; render(); window.scrollTo(0, 0); }
+
+  const IC = {
+    back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+    say: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>',
+    box: '<svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
+    cube: '<svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>',
+    list: '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>',
+    send: '<svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z"/><path d="M10 13l4-4"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+    search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>',
+    del: '<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6 6-6z"/><path d="M12 10l4 4M16 10l-4 4"/></svg>'
+  };
+  const bar = (title, say) => '<header class="bar"><button class="ib" data-act="back" aria-label="' + esc(t('Back')) + '">' + IC.back + '</button><h1>' + esc(title) + '</h1>' +
+    '<button class="ib ib--say" data-say="' + esc(say || title) + '" aria-label="🔊">' + IC.say + '</button></header>';
+  const thumb = (src, cls) => '<span class="th ' + (cls || '') + '">' + (src ? '<img src="' + esc(img(src)) + '" alt="" loading="lazy">' : IC.box) + '</span>';
+  const sizeText = row => row.size || row.code || '—';
+
+  function render() {
+    const a = $('#app');
+    const f = ({ who: vWho, home: vHome, find: vFind, cat: vCat, prod: vProd, rack: vRack, shelf: vShelf, qty: vQty, list: vList })[view.v] || vHome;
+    a.innerHTML = f();
+    a.className = 'v-' + view.v;
+    const inp = $('[data-focus]', a); if (inp) { inp.focus(); if (inp.value) inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
+
+  function vWho() {
+    return '<main class="who"><img class="logo" src="bam/logo-navy.png" alt="Bait Al Maqdis"><h2 class="who__app">' + esc(t('Count stock')) + '</h2>' +
+      '<div class="langs">' + LANGS.map(l => '<button class="chip' + ((S.lang || 'en') === l[0] ? ' is-on' : '') + '" data-lang="' + l[0] + '">' + esc(l[1]) + '</button>').join('') + '</div>' +
+      '<label class="who__q" for="nm">' + esc(t('Who is counting?')) + '</label>' +
+      '<input id="nm" class="field" data-name autocomplete="off" maxlength="30" placeholder="' + esc(t('Your name')) + '" value="' + esc(S.name || '') + '">' +
+      '<button class="btn btn--go" data-act="start">' + esc(t('Start')) + '</button></main>';
+  }
+
+  function vHome() {
+    const keys = {}; let pcs = 0; S.recs.forEach(r => { keys[r.key] = 1; pcs += r.qty; });
+    const unsent = S.recs.length - Math.min(S.sentN, S.recs.length);
+    const lastSent = S.sent ? new Date(S.sent).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : t('Never');
+    return '<header class="top"><img class="logo" src="bam/logo-navy.png" alt="Bait Al Maqdis"><div class="top__who"><small>' + esc(t('Hello')) + '</small><b>' + esc(S.name) + '</b><span class="tag">' + esc(t('Storekeeper')) + '</span></div>' +
+      '<button class="ib" data-act="settings" aria-label="' + esc(t('Language')) + '">' + IC.globe + '</button></header>' +
+      '<div class="stats"><div><b>' + nf(Object.keys(keys).length) + '</b><small>' + esc(t('Products')) + '</small></div><div><b>' + nf(S.recs.length) + '</b><small>' + esc(t('Shelves')) + '</small></div><div><b>' + nf(pcs) + '</b><small>' + esc(t('Pieces')) + '</small></div></div>' +
+      '<div class="tiles">' +
+        '<button class="tile tile--count" data-act="find"><span class="tile__i">' + IC.box + '</span><span><b>' + esc(t('Count stock')) + '</b><small>' + esc(t('Pick a product, then its shelf')) + '</small></span></button>' +
+        (HAS3D ? '<button class="tile tile--3d" data-act="wh"><span class="tile__i">' + IC.cube + '</span><span><b>' + esc(t('Count in 3D')) + '</b><small>' + esc(t('Tap a rack, then a shelf')) + '</small></span></button>' : '') +
+        '<button class="tile" data-act="list"><span class="tile__i">' + IC.list + '</span><span><b>' + esc(t('What I counted')) + '</b><small>' + esc(t('{n} products counted on this tablet', { n: nf(Object.keys(keys).length) })) + '</small></span></button>' +
+        '<button class="tile tile--send" data-act="send"' + (S.recs.length ? '' : ' disabled') + '><span class="tile__i">' + IC.send + '</span><span><b>' + esc(t('Send the file')) + '</b><small>' + esc(t('On WhatsApp, to the office')) + '</small></span></button>' +
+      '</div>' +
+      '<p class="sent' + (unsent ? ' sent--warn' : '') + '">' + (unsent ? esc(t('{n} new counts not sent yet', { n: nf(unsent) })) + ' · ' + esc(t('Send the file every evening, so nothing is lost.')) : (S.recs.length ? esc(t('Everything is sent')) : '')) +
+      '<br><small>' + esc(t('Last sent')) + ': ' + esc(lastSent) + '</small></p>' +
+      (PL ? '' : '<p class="sent sent--warn">' + esc(t('No rack plan in this app')) + '</p>');
+  }
+
+  function prodCard(p) {
+    const n = p.rows.filter(r => recsOf(r.key).length).length;
+    return '<button class="pc" data-prod="' + PRODS.indexOf(p) + '">' + thumb(p.img) + '<span class="pc__t"><b>' + esc(p.name) + '</b><small>' + esc(p.rows.length > 1 ? p.rows.length + ' × ' + p.rows.slice(0, 3).map(sizeText).join(', ') + (p.rows.length > 3 ? '…' : '') : sizeText(p.rows[0])) + '</small></span>' +
+      (n ? '<span class="done">' + IC.lock + ' ' + n + '/' + p.rows.length + '</span>' : '') + '</button>';
+  }
+  function search(q) {
+    q = q.trim().toLowerCase(); if (!q) return [];
+    const words = q.split(/\s+/);
+    return PRODS.filter(p => { const hay = (p.name + ' ' + p.catName + ' ' + p.sec + ' ' + p.rows.map(r => r.code + ' ' + r.size).join(' ')).toLowerCase(); return words.every(w => hay.indexOf(w) > -1); }).slice(0, 60);
+  }
+  function vFind() {
+    const q = view.q || '';
+    const res = q ? search(q) : null;
+    return bar(t('Find a product')) + '<div class="sbox">' + IC.search + '<input class="field" type="search" data-q data-focus autocomplete="off" placeholder="' + esc(t('Name, code or size')) + '" value="' + esc(q) + '"></div>' +
+      '<div class="find-out">' + findOut(res) + '</div>';
+  }
+  function findOut(res) {
+    if (res) return res.length ? '<div class="plist">' + res.map(prodCard).join('') + '</div>' : '<p class="empty">' + esc(t('Nothing found')) + '</p>';
+    return '<h3 class="sub">' + esc(t('Groups')) + '</h3><div class="cats">' + D.cats.map((c, i) => '<button class="cat" data-cat="' + i + '">' + thumb(c.cover, 'th--cat') + '<b>' + esc(c.name) + '</b></button>').join('') + '</div>';
+  }
+  function vCat() {
+    const c = D.cats[view.cat];
+    return bar(c.name) + c.secs.map(s => { const ps = PRODS.filter(p => p.cat === c.id && p.sec === s.n); return ps.length ? '<h3 class="sub">' + esc(s.n) + '</h3><div class="plist">' + ps.map(prodCard).join('') + '</div>' : ''; }).join('');
+  }
+  function vProd() {
+    const p = PRODS[view.p];
+    return bar(p.name, t('Which size?')) + '<div class="phead">' + thumb(p.img, 'th--big') + '<div><small>' + esc(t('Building Materials') + ' · ' + p.catName) + '</small><b>' + esc(p.name) + '</b></div></div>' +
+      '<h3 class="sub">' + esc(t('Which size?')) + '</h3><div class="rows">' + p.rows.map(r => {
+        const rs = recsOf(r.key), tot = rs.reduce((n, x) => n + x.qty, 0);
+        return '<button class="row" data-row="' + esc(r.key) + '"><span class="row__s">' + esc(sizeText(r)) + '</span>' + (r.code && r.size ? '<small class="row__c">' + esc(r.code) + '</small>' : '') +
+          '<span class="row__n' + (rs.length ? ' is-done' : '') + '">' + (rs.length ? IC.lock + ' ' + esc(t('Counted {n}', { n: nf(tot) })) + (rs.length > 1 ? ' · ' + esc(t('{n} shelves', { n: rs.length })) : '') : esc(t('Not counted'))) + '</span></button>';
+      }).join('') + '</div>';
+  }
+  const itemHead = row => '<div class="ihead">' + thumb(row.p.img) + '<div><b>' + esc(row.p.name) + '</b><span class="pill">' + esc(sizeText(row)) + '</span></div></div>';
+  function vRack() {
+    const row = BYKEY[view.key], fl = view.fl || (S.last ? S.last.charAt(0) : 'G');
+    const floors = ['G', 'U'].filter(f => RACKS.some(r => r.floor === f));
+    const mine = {}; recsOf(row.key).forEach(r => { mine[r.s.split('-').slice(0, 2).join('-')] = 1; });
+    const lastOk = S.last && !at(row.key, S.last) && SPOTS[S.last] !== undefined || (S.last && /^([GU])-(.+)-(\d+)-([LMR])$/.test(S.last) && !at(row.key, S.last));
+    const here = recsOf(row.key);
+    return bar(t('Where is it?')) + itemHead(row) +
+      (here.length ? '<div class="already">' + here.map(r => '<span>' + IC.lock + ' ' + esc(spotLabel(r.s)) + ': <b>' + nf(r.qty) + '</b></span>').join('') + '</div>' : '') +
+      (lastOk ? '<button class="btn btn--last" data-spot="' + esc(S.last) + '"><small>' + esc(t('Same shelf as before')) + '</small><b>' + esc(spotLabel(S.last)) + '</b></button>' : '') +
+      (floors.length > 1 ? '<div class="seg">' + floors.map(f => '<button class="seg__b' + (f === fl ? ' is-on' : '') + '" data-fl="' + f + '">' + esc(t(f === 'G' ? 'Ground floor' : 'Upstairs')) + '</button>').join('') + '</div>' : '') +
+      (RACKS.length ? '<div class="racks">' + RACKS.filter(r => r.floor === fl).map(r => '<button class="rk' + (mine[r.id] ? ' is-mine' : '') + '" data-rack="' + esc(r.id) + '"><b>' + esc(r.short) + '</b><small>' + esc(t('{n} shelves', { n: levelsOf(r.id) })) + '</small></button>').join('') + '</div>' : '<p class="empty">' + esc(t('No rack plan in this app')) + '</p>');
+  }
+  function vShelf() {
+    const row = BYKEY[view.key], r = rackOf(view.rack), lv = levelsOf(view.rack), ps = posOf(view.rack);
+    let rows = '';
+    for (let l = lv; l >= 1; l--) {
+      rows += '<div class="lv"><span class="lv__n">' + esc(t('Shelf {n}', { n: l })) + '</span><div class="lv__cells">' + ps.map(p => {
+        const s = spotId(view.rack, l, p), had = at(row.key, s), others = S.recs.filter(x => x.s === s && x.key !== row.key).length;
+        return '<button class="cell' + (had ? ' is-done' : '') + '" data-spot="' + esc(s) + '"><b>' + esc(t(POSW[p])) + '</b>' + (had ? '<small>' + IC.lock + ' ' + nf(had.qty) + '</small>' : others ? '<small class="cell__o">' + others + ' ' + esc(t('Products')) + '</small>' : '') + '</button>';
+      }).join('') + '</div></div>';
+    }
+    return bar(t('Rack {r}', { r: r.short }), t('Which shelf?')) + itemHead(row) + '<h3 class="sub">' + esc(t('Which shelf?')) + '</h3><div class="rackv">' + rows + '<div class="rackv__floor"></div></div>' +
+      (lv < 6 ? '<button class="btn btn--ghost" data-act="addlv">' + IC.plus + ' ' + esc(t('Add a shelf')) + '</button>' : '');
+  }
+  function vQty() {
+    const row = BYKEY[view.key];
+    return bar(t('How many are on this shelf?')) + itemHead(row) + '<p class="where">' + esc(spotLabel(view.s)) + '</p>' +
+      '<p class="qhint">' + esc(t('Count them all, then type the number')) + '</p>' +
+      '<div class="qbox"><span data-qv>' + (view.n ? esc(nf(view.n)) : '<i>0</i>') + '</span><em>' + esc(t(unitOf(row) === 'pcs' ? 'pcs' : unitOf(row))) + '</em></div>' +
+      '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'del'].map(k => '<button class="key' + (k === 'C' || k === 'del' ? ' key--fn' : '') + '" data-key="' + k + '">' + (k === 'del' ? IC.del : k) + '</button>').join('') + '</div>' +
+      '<button class="btn btn--go" data-act="qnext"' + (view.n ? '' : ' disabled') + '>' + esc(t('Next')) + '</button>';
+  }
+  function vList() {
+    const q = (view.q || '').trim().toLowerCase();
+    const groups = {}, order = [];
+    S.recs.slice().reverse().forEach(r => { if (!groups[r.key]) { groups[r.key] = []; order.push(r.key); } groups[r.key].push(r); });
+    const keys = order.filter(k => { if (!q) return true; const r = groups[k][0]; return (r.name + ' ' + r.size + ' ' + r.code).toLowerCase().indexOf(q) > -1; });
+    return bar(t('What I counted')) + (S.recs.length ? '<div class="sbox">' + IC.search + '<input class="field" type="search" data-lq autocomplete="off" placeholder="' + esc(t('Search what you counted')) + '" value="' + esc(view.q || '') + '"></div>' : '') +
+      '<div class="clist">' + (keys.length ? keys.map(k => {
+        const rs = groups[k], r0 = rs[0], row = BYKEY[k];
+        return '<div class="ci">' + thumb(row ? row.p.img : '') + '<div class="ci__b"><b>' + esc(r0.name) + '</b><small>' + esc([r0.size, r0.code].filter(Boolean).join(' · ')) + '</small>' +
+          rs.map(r => '<span class="ci__p">' + IC.lock + ' ' + esc(spotLabel(r.s)) + ' <b>' + nf(r.qty) + '</b><time>' + esc(new Date(r.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(r.by) + '</time></span>').join('') +
+          '</div><div class="ci__t"><small>' + esc(t('Total')) + '</small><b>' + nf(rs.reduce((n, r) => n + r.qty, 0)) + '</b></div></div>';
+      }).join('') : '<p class="empty">' + esc(t('Nothing counted yet')) + '</p>') + '</div>';
+  }
+
+  /* ---------------- sheets and toasts ---------------- */
+  function openSheet(html) { const s = $('#sheet'); s.innerHTML = '<div class="sheet__in">' + html + '</div>'; s.hidden = false; requestAnimationFrame(() => s.classList.add('is-open')); }
+  function closeSheet() { const s = $('#sheet'); s.classList.remove('is-open'); s.hidden = true; s.innerHTML = ''; }
+  let tt = 0;
+  function toast(msg, ms) { const e = $('#toast'); e.textContent = msg; e.hidden = false; e.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => { e.classList.remove('is-on'); e.hidden = true; }, ms || 2600); }
+
+  function confirmLock() {
+    const row = BYKEY[view.key];
+    openSheet('<h2 class="sure">' + esc(t('Are you sure?')) + '</h2>' + itemHead(row) +
+      '<div class="sure__box"><span>' + esc(spotLabel(view.s)) + '</span><b>' + nf(view.n) + ' <em>' + esc(t(unitOf(row))) + '</em></b></div>' +
+      '<p class="sure__warn">' + IC.lock + ' ' + esc(t('After this it cannot be changed.')) + '</p>' +
+      '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="yes">' + esc(t('Yes, lock it')) + '</button></div>');
+    speak(t('Are you sure?') + ' ' + view.n);
+  }
+  function settings() {
+    openSheet('<h2 class="sure">' + esc(t('Language')) + '</h2><div class="langs">' + LANGS.map(l => '<button class="chip' + ((S.lang || 'en') === l[0] ? ' is-on' : '') + '" data-lang="' + l[0] + '">' + esc(l[1]) + '</button>').join('') + '</div>' +
+      '<h2 class="sure">' + esc(t('Who is counting?')) + '</h2><input class="field" data-name2 maxlength="30" value="' + esc(S.name || '') + '"><button class="btn btn--go" data-act="rename">' + esc(t('Change')) + '</button>');
+  }
+
+  /* ---------------- taps ---------------- */
+  document.addEventListener('click', e => {
+    const say = e.target.closest('[data-say]'); if (say) { speak(say.dataset.say); return; }
+    const lg = e.target.closest('[data-lang]'); if (lg) { buzz(); setLang(lg.dataset.lang === 'en' ? '' : lg.dataset.lang); if (!$('#sheet').hidden) settings(); render(); return; }
+    const b = e.target.closest('[data-act]'), act = b && b.dataset.act;
+    if (b && b.disabled) return;
+    if (act) buzz();
+    if (act === 'back') { back(); return; }
+    if (act === 'start') { const v = ($('[data-name]').value || '').trim(); if (!v) { $('[data-name]').focus(); return; } S.name = v; save(); home(); return; }
+    if (act === 'settings') { settings(); return; }
+    if (act === 'rename') { const v = ($('[data-name2]').value || '').trim(); if (v) { S.name = v; save(); } closeSheet(); render(); return; }
+    if (act === 'find') { go({ v: 'find', q: '' }); speak(t('Find a product')); return; }
+    if (act === 'list') { go({ v: 'list' }); return; }
+    if (act === 'send') { sendFile(); return; }
+    if (act === 'wh') { openWh(); return; }
+    if (act === 'addlv') {
+      const r = rackOf(view.rack), n = levelsOf(view.rack) + 1;
+      openSheet('<h2 class="sure">' + esc(t('Add this shelf?')) + '</h2><p class="where">' + esc(t('This rack has {n} shelves', { n })) + '</p><div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="addlv2">' + esc(t('Yes, add it')) + '</button></div>');
+      return;
+    }
+    if (act === 'addlv2') { const r = rackOf(view.rack); S.levels[r.short] = levelsOf(view.rack) + 1; save(); closeSheet(); render(); return; }
+    if (act === 'no') { closeSheet(); return; }
+    if (act === 'qnext') { if (view.n > 0) confirmLock(); return; }
+    if (act === 'yes') {
+      const row = BYKEY[view.key], r = lock(row, view.s, view.n, 'list'); closeSheet();
+      if (!r) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(at(row.key, view.s).qty) }), 4000); return; }
+      toast('✓ ' + t('Saved and locked') + ': ' + nf(r.qty)); speak(t('Saved'));
+      // back to the sizes of this product, so the next size is one tap away
+      while (stack.length && view.v !== 'prod' && view.v !== 'find' && view.v !== 'cat') view = stack.pop();
+      if (view.v !== 'prod') { const pi = PRODS.indexOf(row.p); if (row.p.rows.length > 1) { stack.push(view); view = { v: 'prod', p: pi }; } }
+      render(); return;
+    }
+    const ct = e.target.closest('[data-cat]'); if (ct) { buzz(); go({ v: 'cat', cat: +ct.dataset.cat }); return; }
+    const pr = e.target.closest('[data-prod]'); if (pr) { buzz(); const p = PRODS[+pr.dataset.prod]; if (p.rows.length === 1) go({ v: 'rack', key: p.rows[0].key }); else { go({ v: 'prod', p: +pr.dataset.prod }); speak(t('Which size?')); } return; }
+    const rw = e.target.closest('[data-row]'); if (rw) { buzz(); go({ v: 'rack', key: rw.dataset.row }); speak(t('Where is it?')); return; }
+    const fl = e.target.closest('[data-fl]'); if (fl) { buzz(); view.fl = fl.dataset.fl; render(); return; }
+    const rk = e.target.closest('[data-rack]'); if (rk) { buzz(); go({ v: 'shelf', key: view.key, rack: rk.dataset.rack }); speak(t('Which shelf?')); return; }
+    const sp = e.target.closest('[data-spot]'); if (sp) {
+      buzz(); const had = at(view.key, sp.dataset.spot);
+      if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
+      go({ v: 'qty', key: view.key, s: sp.dataset.spot, n: 0 }); speak(t('How many are on this shelf?')); return;
+    }
+    const k = e.target.closest('[data-key]'); if (k && view.v === 'qty') {
+      buzz(); const c = k.dataset.key; let n = view.n || 0;
+      if (c === 'C') n = 0; else if (c === 'del') n = Math.floor(n / 10); else if (n < 1e6) n = n * 10 + (+c);
+      view.n = n; const qv = $('[data-qv]'); qv.innerHTML = n ? esc(nf(n)) : '<i>0</i>'; $('[data-act="qnext"]').disabled = !n; return;
+    }
+  });
+  document.addEventListener('input', e => {
+    if (e.target.matches('[data-q]')) { view.q = e.target.value; $('.find-out').innerHTML = findOut(view.q.trim() ? search(view.q) : null); }
+    if (e.target.matches('[data-lq]')) { view.q = e.target.value; const pos = e.target.selectionStart; render(); const i = $('[data-lq]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('[data-name]')) { const b = $('[data-act="start"]'); if (b) b.click(); }
+    if (view.v === 'qty' && $('#sheet').hidden && !e.target.matches('input')) {
+      if (/^[0-9]$/.test(e.key)) { const b = $('[data-key="' + e.key + '"]'); if (b) b.click(); }
+      else if (e.key === 'Backspace') { const b = $('[data-key="del"]'); if (b) b.click(); }
+      else if (e.key === 'Enter') { const b = $('[data-act="qnext"]'); if (b && !b.disabled) b.click(); }
+    }
+  });
+
+  /* ---------------- the 3D map (mode 'stock') ---------------- */
+  // the page does the whole count (rack, shelf, product, size, number, "Are you sure?") and sends counted{key,s,qty}: final
+  let wh = null;
+  const nob = k => String(k || '').replace(/^bam:/, ''), wb = k => 'bam:' + nob(k);
+  function whState() {
+    const places = {}, counts = [];
+    S.recs.forEach(r => { const k = nob(r.key); (places[k] = places[k] || []); if (places[k].indexOf(r.s) < 0) places[k].push(r.s); counts.push({ key: k, s: r.s, qty: r.qty }); });
+    return { places, counts, levels: S.levels };
+  }
+  function openWh(what) {
+    if (wh || !HAS3D) return;
+    const f = document.createElement('div'); f.className = 'wh3d'; f.innerHTML = '<iframe src="wh/index.html" title="3D"></iframe>';
+    document.body.appendChild(f);
+    const fr = f.firstChild, post = m => { try { m.wh = 1; fr.contentWindow.postMessage(m, '*'); } catch (e) { /* closed */ } };
+    function onMsg(e) {
+      const m = e.data; if (!m || m.wh !== 1 || e.source !== fr.contentWindow) return;
+      if (m.t === 'ready') { post(Object.assign({ t: 'init', lang: S.lang || 'en', mode: 'stock', can: ['count'] }, whState())); if (what && what.key) post({ t: 'add', key: nob(what.key) }); }
+      else if (m.t === 'speak') speak(m.text);
+      else if (m.t === 'counted') {
+        const row = BYKEY[wb(m.key)], q = Math.round(+m.qty || 0);
+        if (!row || !m.s || q < 1) return;
+        const r = lock(row, String(m.s), q, '3d');
+        if (r) toast('✓ ' + t('Saved and locked') + ': ' + row.p.name + ' ' + nf(q));
+        post(Object.assign({ t: 'stock' }, whState()));   // the page's copy follows the tablet's, which is the truth
+      }
+      else if (m.t === 'levels') { const r = RACKS.filter(x => x.short === m.r || x.id === m.r)[0]; const n = Math.max(1, Math.min(6, +m.n || 0)); if (r && n) { S.levels[r.short] = n; save(); } }
+      else if (m.t === 'lang' && ['en', 'ar', 'hi', 'ur'].indexOf(m.lang) > -1) { setLang(m.lang === 'en' ? '' : m.lang); }
+      else if (m.t === 'exit') closeWh();
+    }
+    window.addEventListener('message', onMsg);
+    wh = { f, post, off: () => window.removeEventListener('message', onMsg) };
+  }
+  function closeWh() { if (!wh) return; wh.off(); wh.f.remove(); wh = null; render(); }
+
+  window.FT = { back, _S: S, _lock: lock, _rows: ROWS, _file: fileData };
+  setLang(S.lang);
+  render();
+})();

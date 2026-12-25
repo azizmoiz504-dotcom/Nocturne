@@ -90,7 +90,7 @@ public class PhotoProvider extends ContentProvider {
     @Override
     public String getType(Uri u) {
         String p = String.valueOf(u.getPath()).toLowerCase();
-        return p.endsWith(".pdf") ? "application/pdf" : p.endsWith(".png") ? "image/png" : p.endsWith(".webp") ? "image/webp" : "image/jpeg";
+        return p.endsWith(".pdf") ? "application/pdf" : p.endsWith(".json") ? "application/json" : p.endsWith(".csv") ? "text/csv" : p.endsWith(".png") ? "image/png" : p.endsWith(".webp") ? "image/webp" : "image/jpeg";
     }
 
     @Override

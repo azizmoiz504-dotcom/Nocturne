@@ -2,4 +2,5 @@
 <resources>
     <color name="icon_bg">#FFFFFF</color>
     <color name="icon_bg_mabrook">#840000</color>
+    <color name="icon_bg_count">#F5821F</color>
 </resources>
