@@ -3995,7 +3995,7 @@
     vCustomers().forEach(c => {
       let hit = 0, rare = 0, strong = 0;
       for (const fs of W) {
-        const fs2 = fs.concat(fs.filter(f => /^al.{3,}/.test(f)).map(f => f.slice(2)));   // Arabic "الميدان" -> "almidan" -> "midan"
+        const fs2 = fs.concat(fs.filter(f => /^al.{3,}/.test(f)).map(f => f.slice(2)));   // Arabic "الواحة" -> "alwaha" -> "waha"
         let ok = false;
         c.key.forEach((k, i) => { const bf = Math.max.apply(null, fs2.map(f => cfit(f, k, c.sk[i]))); if (bf >= 2) strong++; if (bf >= minFit) { ok = true; if (k.length >= 4 && !VOCAB.has(k)) rare++; } });
         if (ok) hit++; else if (strict) return;
