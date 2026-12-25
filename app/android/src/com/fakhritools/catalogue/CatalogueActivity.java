@@ -973,5 +973,39 @@ public class CatalogueActivity extends Activity {
         public void vibrate() {
             ui.post(new Runnable() { public void run() { web.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY); } });
         }
+
+        /** A safety copy of the stock count file in the tablet's Downloads ("Download/BAM Stock"), which stays when the app's
+         *  data is cleared or the app is removed. Android 10+: the shared Downloads; older: the app's own Downloads folder.
+         *  Returns where it went, or "" when it could not be saved. */
+        @JavascriptInterface
+        public String saveDownload(String b64, String name) {
+            String safe = String.valueOf(name).replaceAll("[^A-Za-z0-9._-]", "_");
+            byte[] data;
+            try { data = Base64.decode(b64, Base64.DEFAULT); } catch (Exception e) { return ""; }
+            java.io.OutputStream o = null;
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    android.content.ContentValues v = new android.content.ContentValues();
+                    v.put("_display_name", safe);
+                    v.put("mime_type", safe.endsWith(".json") ? "application/json" : "application/octet-stream");
+                    v.put("relative_path", "Download/BAM Stock");
+                    Uri u = getContentResolver().insert(Uri.parse("content://media/external/downloads"), v);
+                    if (u == null) return "";
+                    o = getContentResolver().openOutputStream(u);
+                    o.write(data); o.flush();
+                    return "Download/BAM Stock/" + safe;
+                }
+                File dir = new File(getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS), "BAM Stock");
+                dir.mkdirs();
+                File f = new File(dir, safe);
+                o = new FileOutputStream(f);
+                o.write(data); o.flush();
+                return f.getPath();
+            } catch (Exception e) {
+                return "";
+            } finally {
+                try { if (o != null) o.close(); } catch (Exception e) { /* closed */ }
+            }
+        }
     }
 }

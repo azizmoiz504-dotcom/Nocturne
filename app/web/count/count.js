@@ -95,7 +95,21 @@
     'Same as before': ['كالسابق', 'पहले जैसा', 'پہلے جیسا'],
     'Saved': ['تم الحفظ', 'सेव हो गया', 'محفوظ ہو گیا'],
     '{n} products counted on this tablet': ['{n} منتج تم عده على هذا الجهاز', 'इस टैबलेट पर {n} सामान गिने गए', 'اس ٹیبلٹ پر {n} سامان گنے گئے'],
-    'Building Materials': ['مواد البناء', 'बिल्डिंग मटीरियल', 'بلڈنگ میٹریل']
+    'Building Materials': ['مواد البناء', 'बिल्डिंग मटीरियल', 'بلڈنگ میٹریل'],
+    'Count a rack': ['عد رفاً', 'एक रैक गिनें', 'ایک ریک گنیں'],
+    'Stand at the rack, count shelf by shelf': ['قف عند الحامل وعد رفاً رفاً', 'रैक के पास खड़े होकर शेल्फ-दर-शेल्फ गिनें', 'ریک کے پاس کھڑے ہو کر شیلف بہ شیلف گنیں'],
+    'Which rack?': ['أي حامل؟', 'कौन सा रैक?', 'کون سا ریک؟'],
+    'What is on this shelf?': ['ماذا يوجد على هذا الرف؟', 'इस शेल्फ पर क्या है?', 'اس شیلف پر کیا ہے؟'],
+    'On this shelf': ['على هذا الرف', 'इस शेल्फ पर', 'اس شیلف پر'],
+    'That is a lot: {n}': ['هذا عدد كبير: {n}', 'यह बहुत ज़्यादा है: {n}', 'یہ بہت زیادہ ہے: {n}'],
+    'Count again to be sure. Is {n} right?': ['عدّ مرة أخرى للتأكد. هل {n} صحيح؟', 'पक्का करने के लिए फिर गिनें। क्या {n} सही है?', 'یقین کے لیے دوبارہ گنیں۔ کیا {n} صحیح ہے؟'],
+    'Yes, it is right': ['نعم، صحيح', 'हाँ, सही है', 'ہاں، صحیح ہے'],
+    'Leave without saving?': ['الخروج بدون حفظ؟', 'बिना सेव किए छोड़ें?', 'بغیر محفوظ کیے چھوڑیں؟'],
+    'The number you typed is not saved.': ['الرقم الذي كتبته لم يُحفظ.', 'आपका लिखा नंबर सेव नहीं हुआ।', 'آپ کا لکھا نمبر محفوظ نہیں ہوا۔'],
+    'Stay': ['ابقَ', 'रुकें', 'رکیں'],
+    'Leave': ['اخرج', 'छोड़ें', 'چھوڑیں'],
+    'Safety copy saved in Downloads': ['تم حفظ نسخة احتياطية في التنزيلات', 'सेफ़्टी कॉपी डाउनलोड में सेव हुई', 'حفاظتی کاپی ڈاؤن لوڈ میں محفوظ ہو گئی'],
+    'Safety copy': ['نسخة احتياطية', 'सेफ़्टी कॉपी', 'حفاظتی کاپی']
   };
   const LANGS = [['en', 'English'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['ur', 'اردو']];
   const li = () => ({ ar: 0, hi: 1, ur: 2 })[S.lang];
@@ -177,11 +191,13 @@
   const at = (key, s) => S.recs.filter(r => r.key === key && r.s === s)[0];
   function lock(row, s, qty, from) {
     if (at(row.key, s)) return null;   // one count per product per shelf, ever
+    qty = +qty; if (!(qty >= 1 && qty <= 99999 && Math.floor(qty) === qty) || !/^[GU]-.+-\d+-[LMR]$/.test(String(s))) return null;
     S.seq += 1;
     const sp = spotParts(s), now = Date.now();
     const r = { id: S.dev + '-' + S.seq, key: row.key, code: row.code, cat: row.p.cat, name: row.p.name, size: row.size, unit: unitOf(row),
       s, rack: sp.rack, shelf: sp.shelf, pos: sp.pos, place: (SPOTS[s] && SPOTS[s].label) || s, qty, at: now, by: S.name, device: S.dev, from: from || 'list' };
     S.recs.push(r); S.last = s; save();
+    if (S.recs.length - (S.bakN || 0) >= 25) backup();
     return r;
   }
 
@@ -200,11 +216,25 @@
     return { kind: 'bam-stock-count', v: 1, app: APPV, device: S.dev, by: S.name, exported_at: iso(Date.now()), levels: S.levels,
       records: recs, items: order.map(k => items[k]), check: { records: recs.length, items: order.length, qty } };
   }
+  // a safety copy in the tablet's Downloads every 25 counts and once a day: it stays if the app's data is cleared
+  function fname(kind) {
+    const d = new Date(), p2 = n => String(n).padStart(2, '0');
+    const who = String(S.name || 'storekeeper').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'storekeeper';
+    return kind + '-' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '-' + who + '.json';
+  }
+  function backup() {
+    if (!S.recs.length || !(N && N.saveDownload)) return false;
+    let where = '';
+    try { where = N.saveDownload(b64(JSON.stringify(fileData(), null, 1)), fname('bam-stock-backup')); } catch (e) { where = ''; }
+    if (!where) return false;
+    S.bak = Date.now(); S.bakN = S.recs.length; save();
+    toast(t('Safety copy saved in Downloads'));
+    return true;
+  }
+  function backupDaily() { if (S.recs.length > (S.bakN || 0) && (!S.bak || new Date(S.bak).toDateString() !== new Date().toDateString())) backup(); }
   function b64(str) { const u = unescape(encodeURIComponent(str)); return btoa(u); }
   function sendFile() {
-    const data = fileData(), d = new Date(), p2 = n => String(n).padStart(2, '0');
-    const who = String(S.name || 'storekeeper').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'storekeeper';
-    const name = 'bam-stock-' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '-' + who + '.json';
+    const data = fileData(), name = fname('bam-stock');
     const text = JSON.stringify(data, null, 1);
     const caption = 'BAM stock count · ' + (S.name || '') + ' · ' + data.check.items + ' products · ' + data.check.records + ' shelves · ' + nf(data.check.qty) + ' pcs';
     if (N && N.shareFile) N.shareFile(b64(text), name, 'application/json', caption, 'wa');
@@ -223,10 +253,14 @@
   function back() {
     if (!$('#sheet').hidden) { closeSheet(); return true; }
     if (wh) { closeWh(); return true; }
+    if (view.v === 'qty' && view.n > 0) {
+      openSheet('<h2 class="sure">' + esc(t('Leave without saving?')) + '</h2><p class="where">' + esc(t('The number you typed is not saved.')) + '</p><div class="two"><button class="btn btn--ghost" data-act="leave">' + esc(t('Leave')) + '</button><button class="btn btn--go" data-act="no">' + esc(t('Stay')) + '</button></div>');
+      return true;
+    }
     if (!stack.length) return false;
     view = stack.pop(); render(); return true;
   }
-  function home() { stack = []; view = { v: 'home' }; render(); window.scrollTo(0, 0); }
+  function home() { stack = []; view = { v: 'home' }; render(); window.scrollTo(0, 0); backupDaily(); }
 
   const IC = {
     back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -239,6 +273,7 @@
     search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
     globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>',
+    rack: '<svg viewBox="0 0 24 24"><path d="M4 3v18M20 3v18M4 8h16M4 13h16M4 18h16"/></svg>',
     del: '<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6 6-6z"/><path d="M12 10l4 4M16 10l-4 4"/></svg>'
   };
   const bar = (title, say) => '<header class="bar"><button class="ib" data-act="back" aria-label="' + esc(t('Back')) + '">' + IC.back + '</button><h1>' + esc(title) + '</h1>' +
@@ -270,18 +305,19 @@
       '<button class="ib" data-act="settings" aria-label="' + esc(t('Language')) + '">' + IC.globe + '</button></header>' +
       '<div class="stats"><div><b>' + nf(Object.keys(keys).length) + '</b><small>' + esc(t('Products')) + '</small></div><div><b>' + nf(S.recs.length) + '</b><small>' + esc(t('Shelves')) + '</small></div><div><b>' + nf(pcs) + '</b><small>' + esc(t('Pieces')) + '</small></div></div>' +
       '<div class="tiles">' +
-        '<button class="tile tile--count" data-act="find"><span class="tile__i">' + IC.box + '</span><span><b>' + esc(t('Count stock')) + '</b><small>' + esc(t('Pick a product, then its shelf')) + '</small></span></button>' +
+        '<button class="tile tile--count" data-act="byrack"><span class="tile__i">' + IC.rack + '</span><span><b>' + esc(t('Count a rack')) + '</b><small>' + esc(t('Stand at the rack, count shelf by shelf')) + '</small></span></button>' +
+        '<button class="tile tile--find" data-act="find"><span class="tile__i">' + IC.box + '</span><span><b>' + esc(t('Find a product')) + '</b><small>' + esc(t('Pick a product, then its shelf')) + '</small></span></button>' +
         (HAS3D ? '<button class="tile tile--3d" data-act="wh"><span class="tile__i">' + IC.cube + '</span><span><b>' + esc(t('Count in 3D')) + '</b><small>' + esc(t('Tap a rack, then a shelf')) + '</small></span></button>' : '') +
         '<button class="tile" data-act="list"><span class="tile__i">' + IC.list + '</span><span><b>' + esc(t('What I counted')) + '</b><small>' + esc(t('{n} products counted on this tablet', { n: nf(Object.keys(keys).length) })) + '</small></span></button>' +
         '<button class="tile tile--send" data-act="send"' + (S.recs.length ? '' : ' disabled') + '><span class="tile__i">' + IC.send + '</span><span><b>' + esc(t('Send the file')) + '</b><small>' + esc(t('On WhatsApp, to the office')) + '</small></span></button>' +
       '</div>' +
-      '<p class="sent' + (unsent ? ' sent--warn' : '') + '">' + (unsent ? esc(t('{n} new counts not sent yet', { n: nf(unsent) })) + ' · ' + esc(t('Send the file every evening, so nothing is lost.')) : (S.recs.length ? esc(t('Everything is sent')) : '')) +
-      '<br><small>' + esc(t('Last sent')) + ': ' + esc(lastSent) + '</small></p>' +
+      '<p class="sent' + (unsent >= 50 ? ' sent--bad' : unsent ? ' sent--warn' : '') + '">' + (unsent ? esc(t('{n} new counts not sent yet', { n: nf(unsent) })) + ' · ' + esc(t('Send the file every evening, so nothing is lost.')) : (S.recs.length ? esc(t('Everything is sent')) : '')) +
+      '<br><small>' + esc(t('Last sent')) + ': ' + esc(lastSent) + (S.bak ? ' · ' + esc(t('Safety copy')) + ': ' + esc(new Date(S.bak).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) : '') + '</small></p>' +
       (PL ? '' : '<p class="sent sent--warn">' + esc(t('No rack plan in this app')) + '</p>');
   }
 
   function prodCard(p) {
-    const n = p.rows.filter(r => recsOf(r.key).length).length;
+    const n = p.rows.filter(r => view.s ? at(r.key, view.s) : recsOf(r.key).length).length;
     return '<button class="pc" data-prod="' + PRODS.indexOf(p) + '">' + thumb(p.img) + '<span class="pc__t"><b>' + esc(p.name) + '</b><small>' + esc(p.rows.length > 1 ? p.rows.length + ' × ' + p.rows.slice(0, 3).map(sizeText).join(', ') + (p.rows.length > 3 ? '…' : '') : sizeText(p.rows[0])) + '</small></span>' +
       (n ? '<span class="done">' + IC.lock + ' ' + n + '/' + p.rows.length + '</span>' : '') + '</button>';
   }
@@ -293,7 +329,10 @@
   function vFind() {
     const q = view.q || '';
     const res = q ? search(q) : null;
-    return bar(t('Find a product')) + '<div class="sbox">' + IC.search + '<input class="field" type="search" data-q data-focus autocomplete="off" placeholder="' + esc(t('Name, code or size')) + '" value="' + esc(q) + '"></div>' +
+    const here = view.s ? S.recs.filter(r => r.s === view.s) : [];
+    return bar(view.s ? t('What is on this shelf?') : t('Find a product')) +
+      (view.s ? '<p class="where where--big">' + esc(spotLabel(view.s)) + '</p>' + (here.length ? '<div class="already"><b class="already__h">' + esc(t('On this shelf')) + '</b>' + here.map(r => '<span>' + IC.lock + ' ' + esc(r.name + (r.size ? ' · ' + r.size : '')) + ': <b>' + nf(r.qty) + '</b></span>').join('') + '</div>' : '') : '') +
+      '<div class="sbox">' + IC.search + '<input class="field" type="search" data-q autocomplete="off" placeholder="' + esc(t('Name, code or size')) + '" value="' + esc(q) + '"></div>' +
       '<div class="find-out">' + findOut(res) + '</div>';
   }
   function findOut(res) {
@@ -308,34 +347,35 @@
     const p = PRODS[view.p];
     return bar(p.name, t('Which size?')) + '<div class="phead">' + thumb(p.img, 'th--big') + '<div><small>' + esc(t('Building Materials') + ' · ' + p.catName) + '</small><b>' + esc(p.name) + '</b></div></div>' +
       '<h3 class="sub">' + esc(t('Which size?')) + '</h3><div class="rows">' + p.rows.map(r => {
-        const rs = recsOf(r.key), tot = rs.reduce((n, x) => n + x.qty, 0);
+        const rs = view.s ? recsOf(r.key).filter(x => x.s === view.s) : recsOf(r.key), tot = rs.reduce((n, x) => n + x.qty, 0);
         return '<button class="row" data-row="' + esc(r.key) + '"><span class="row__s">' + esc(sizeText(r)) + '</span>' + (r.code && r.size ? '<small class="row__c">' + esc(r.code) + '</small>' : '') +
           '<span class="row__n' + (rs.length ? ' is-done' : '') + '">' + (rs.length ? IC.lock + ' ' + esc(t('Counted {n}', { n: nf(tot) })) + (rs.length > 1 ? ' · ' + esc(t('{n} shelves', { n: rs.length })) : '') : esc(t('Not counted'))) + '</span></button>';
       }).join('') + '</div>';
   }
   const itemHead = row => '<div class="ihead">' + thumb(row.p.img) + '<div><b>' + esc(row.p.name) + '</b><span class="pill">' + esc(sizeText(row)) + '</span></div></div>';
   function vRack() {
-    const row = BYKEY[view.key], fl = view.fl || (S.last ? S.last.charAt(0) : 'G');
+    // product first (a key: where is this product?) or rack first (no key: which rack are you at?)
+    const row = view.key ? BYKEY[view.key] : null, fl = view.fl || (S.last ? S.last.charAt(0) : 'G');
     const floors = ['G', 'U'].filter(f => RACKS.some(r => r.floor === f));
-    const mine = {}; recsOf(row.key).forEach(r => { mine[r.s.split('-').slice(0, 2).join('-')] = 1; });
-    const lastOk = S.last && !at(row.key, S.last) && SPOTS[S.last] !== undefined || (S.last && /^([GU])-(.+)-(\d+)-([LMR])$/.test(S.last) && !at(row.key, S.last));
-    const here = recsOf(row.key);
-    return bar(t('Where is it?')) + itemHead(row) +
+    const mine = {}; (row ? recsOf(row.key) : S.recs).forEach(r => { const id = r.s.split('-').slice(0, 2).join('-'); mine[id] = (mine[id] || 0) + 1; });
+    const lastOk = row && S.last && /^([GU])-(.+)-(\d+)-([LMR])$/.test(S.last) && !at(row.key, S.last);
+    const here = row ? recsOf(row.key) : [];
+    return bar(row ? t('Where is it?') : t('Which rack?')) + (row ? itemHead(row) : '') +
       (here.length ? '<div class="already">' + here.map(r => '<span>' + IC.lock + ' ' + esc(spotLabel(r.s)) + ': <b>' + nf(r.qty) + '</b></span>').join('') + '</div>' : '') +
       (lastOk ? '<button class="btn btn--last" data-spot="' + esc(S.last) + '"><small>' + esc(t('Same shelf as before')) + '</small><b>' + esc(spotLabel(S.last)) + '</b></button>' : '') +
       (floors.length > 1 ? '<div class="seg">' + floors.map(f => '<button class="seg__b' + (f === fl ? ' is-on' : '') + '" data-fl="' + f + '">' + esc(t(f === 'G' ? 'Ground floor' : 'Upstairs')) + '</button>').join('') + '</div>' : '') +
-      (RACKS.length ? '<div class="racks">' + RACKS.filter(r => r.floor === fl).map(r => '<button class="rk' + (mine[r.id] ? ' is-mine' : '') + '" data-rack="' + esc(r.id) + '"><b>' + esc(r.short) + '</b><small>' + esc(t('{n} shelves', { n: levelsOf(r.id) })) + '</small></button>').join('') + '</div>' : '<p class="empty">' + esc(t('No rack plan in this app')) + '</p>');
+      (RACKS.length ? '<div class="racks">' + RACKS.filter(r => r.floor === fl).map(r => '<button class="rk' + (mine[r.id] ? ' is-mine' : '') + '" data-rack="' + esc(r.id) + '"><b>' + esc(r.short) + '</b><small>' + (mine[r.id] && !row ? IC.lock + ' ' + mine[r.id] : esc(t('{n} shelves', { n: levelsOf(r.id) }))) + '</small></button>').join('') + '</div>' : '<p class="empty">' + esc(t('No rack plan in this app')) + '</p>');
   }
   function vShelf() {
-    const row = BYKEY[view.key], r = rackOf(view.rack), lv = levelsOf(view.rack), ps = posOf(view.rack);
+    const row = view.key ? BYKEY[view.key] : null, r = rackOf(view.rack), lv = levelsOf(view.rack), ps = posOf(view.rack);
     let rows = '';
     for (let l = lv; l >= 1; l--) {
       rows += '<div class="lv"><span class="lv__n">' + esc(t('Shelf {n}', { n: l })) + '</span><div class="lv__cells">' + ps.map(p => {
-        const s = spotId(view.rack, l, p), had = at(row.key, s), others = S.recs.filter(x => x.s === s && x.key !== row.key).length;
+        const s = spotId(view.rack, l, p), had = row ? at(row.key, s) : null, others = S.recs.filter(x => x.s === s && (!row || x.key !== row.key)).length;
         return '<button class="cell' + (had ? ' is-done' : '') + '" data-spot="' + esc(s) + '"><b>' + esc(t(POSW[p])) + '</b>' + (had ? '<small>' + IC.lock + ' ' + nf(had.qty) + '</small>' : others ? '<small class="cell__o">' + others + ' ' + esc(t('Products')) + '</small>' : '') + '</button>';
       }).join('') + '</div></div>';
     }
-    return bar(t('Rack {r}', { r: r.short }), t('Which shelf?')) + itemHead(row) + '<h3 class="sub">' + esc(t('Which shelf?')) + '</h3><div class="rackv">' + rows + '<div class="rackv__floor"></div></div>' +
+    return bar(t('Rack {r}', { r: r.short }), t('Which shelf?')) + (row ? itemHead(row) : '') + '<h3 class="sub">' + esc(t('Which shelf?')) + '</h3><div class="rackv">' + rows + '<div class="rackv__floor"></div></div>' +
       (lv < 6 ? '<button class="btn btn--ghost" data-act="addlv">' + IC.plus + ' ' + esc(t('Add a shelf')) + '</button>' : '');
   }
   function vQty() {
@@ -401,30 +441,51 @@
     }
     if (act === 'addlv2') { const r = rackOf(view.rack); S.levels[r.short] = levelsOf(view.rack) + 1; save(); closeSheet(); render(); return; }
     if (act === 'no') { closeSheet(); return; }
-    if (act === 'qnext') { if (view.n > 0) confirmLock(); return; }
+    if (act === 'leave') { closeSheet(); view.n = 0; back(); return; }
+    if (act === 'byrack') { go({ v: 'rack', rf: 1 }); speak(t('Which rack?')); return; }
+    if (act === 'bigok') { closeSheet(); view.big = 1; confirmLock(); return; }
+    if (act === 'qnext') {
+      if (!(view.n > 0)) return;
+      // an unusual amount is asked twice: a slip of the finger can never be undone on the tablet
+      const others = recsOf(view.key).map(r => r.qty), mx = others.length ? Math.max.apply(null, others) : 0;
+      if (!view.big && (view.n > 500 || (mx && view.n > 10 * mx))) {
+        openSheet('<h2 class="sure sure--bad">' + esc(t('That is a lot: {n}', { n: nf(view.n) })) + '</h2>' + itemHead(BYKEY[view.key]) + '<p class="where">' + esc(t('Count again to be sure. Is {n} right?', { n: nf(view.n) })) + '</p>' +
+          '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="bigok">' + esc(t('Yes, it is right')) + '</button></div>');
+        speak(t('That is a lot: {n}', { n: view.n }) + '. ' + t('Count again to be sure. Is {n} right?', { n: view.n }));
+        return;
+      }
+      confirmLock(); return;
+    }
     if (act === 'yes') {
       const row = BYKEY[view.key], r = lock(row, view.s, view.n, 'list'); closeSheet();
       if (!r) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(at(row.key, view.s).qty) }), 4000); return; }
       toast('✓ ' + t('Saved and locked') + ': ' + nf(r.qty)); speak(t('Saved'));
       // back to the sizes of this product, so the next size is one tap away
+      if (view.rf) { while (stack.length && !(view.v === 'find' && view.s)) view = stack.pop(); render(); return; }   // rack first: back on the same shelf for its next product
       while (stack.length && view.v !== 'prod' && view.v !== 'find' && view.v !== 'cat') view = stack.pop();
       if (view.v !== 'prod') { const pi = PRODS.indexOf(row.p); if (row.p.rows.length > 1) { stack.push(view); view = { v: 'prod', p: pi }; } }
       render(); return;
     }
-    const ct = e.target.closest('[data-cat]'); if (ct) { buzz(); go({ v: 'cat', cat: +ct.dataset.cat }); return; }
-    const pr = e.target.closest('[data-prod]'); if (pr) { buzz(); const p = PRODS[+pr.dataset.prod]; if (p.rows.length === 1) go({ v: 'rack', key: p.rows[0].key }); else { go({ v: 'prod', p: +pr.dataset.prod }); speak(t('Which size?')); } return; }
-    const rw = e.target.closest('[data-row]'); if (rw) { buzz(); go({ v: 'rack', key: rw.dataset.row }); speak(t('Where is it?')); return; }
+    const ct = e.target.closest('[data-cat]'); if (ct) { buzz(); go({ v: 'cat', cat: +ct.dataset.cat, s: view.s, rf: view.rf }); return; }
+    const pr = e.target.closest('[data-prod]'); if (pr) {
+      buzz(); const p = PRODS[+pr.dataset.prod];
+      if (p.rows.length === 1) { if (view.s) toQty(p.rows[0].key); else go({ v: 'rack', key: p.rows[0].key }); }
+      else { go({ v: 'prod', p: +pr.dataset.prod, s: view.s, rf: view.rf }); speak(t('Which size?')); }
+      return;
+    }
+    const rw = e.target.closest('[data-row]'); if (rw) { buzz(); if (view.s) toQty(rw.dataset.row); else { go({ v: 'rack', key: rw.dataset.row }); speak(t('Where is it?')); } return; }
     const fl = e.target.closest('[data-fl]'); if (fl) { buzz(); view.fl = fl.dataset.fl; render(); return; }
-    const rk = e.target.closest('[data-rack]'); if (rk) { buzz(); go({ v: 'shelf', key: view.key, rack: rk.dataset.rack }); speak(t('Which shelf?')); return; }
+    const rk = e.target.closest('[data-rack]'); if (rk) { buzz(); go({ v: 'shelf', key: view.key, rack: rk.dataset.rack, rf: view.rf }); speak(t('Which shelf?')); return; }
     const sp = e.target.closest('[data-spot]'); if (sp) {
+      if (!view.key) { buzz(); go({ v: 'find', s: sp.dataset.spot, rf: 1, q: '' }); speak(t('What is on this shelf?')); return; }   // rack first: now the products on it
       buzz(); const had = at(view.key, sp.dataset.spot);
       if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
       go({ v: 'qty', key: view.key, s: sp.dataset.spot, n: 0 }); speak(t('How many are on this shelf?')); return;
     }
     const k = e.target.closest('[data-key]'); if (k && view.v === 'qty') {
       buzz(); const c = k.dataset.key; let n = view.n || 0;
-      if (c === 'C') n = 0; else if (c === 'del') n = Math.floor(n / 10); else if (n < 1e6) n = n * 10 + (+c);
-      view.n = n; const qv = $('[data-qv]'); qv.innerHTML = n ? esc(nf(n)) : '<i>0</i>'; $('[data-act="qnext"]').disabled = !n; return;
+      if (c === 'C') n = 0; else if (c === 'del') n = Math.floor(n / 10); else if (n < 10000) n = n * 10 + (+c);   // 5 digits at most
+      view.n = n; view.big = 0; const qv = $('[data-qv]'); qv.innerHTML = n ? esc(nf(n)) : '<i>0</i>'; $('[data-act="qnext"]').disabled = !n; return;
     }
   });
   document.addEventListener('input', e => {
@@ -439,6 +500,13 @@
       else if (e.key === 'Enter') { const b = $('[data-act="qnext"]'); if (b && !b.disabled) b.click(); }
     }
   });
+
+  // rack first: the shelf is known, the product was just picked
+  function toQty(key) {
+    const had = at(key, view.s);
+    if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
+    go({ v: 'qty', key, s: view.s, n: 0, rf: 1 }); speak(t('How many are on this shelf?'));
+  }
 
   /* ---------------- the 3D map (mode 'stock') ---------------- */
   // the page does the whole count (rack, shelf, product, size, number, "Are you sure?") and sends counted{key,s,qty}: final
@@ -477,4 +545,5 @@
   window.FT = { back, _S: S, _lock: lock, _rows: ROWS, _file: fileData };
   setLang(S.lang);
   render();
+  setTimeout(backupDaily, 1500);
 })();
