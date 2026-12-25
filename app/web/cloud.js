@@ -181,7 +181,7 @@
     var c = x.cust || {}, col = colourOf(c.name);
     var body = { order_no: x.no, at: new Date(x.at).toISOString(), customer: col ? { id: col.id } : { name: c.name || '', person: c.person || '', phone: c.phone || '', site: c.site || '' },
       lines: x.lines.map(function (l) { var z = { k: keyOf(l), q: +l.q || 0 }; if (l.p != null) z.p = fils(l.p); if (l.pk && l.pk.per > 1 && l.q % l.pk.per === 0) z.pk = { u: l.pk.u, n: l.q / l.pk.per, per: l.pk.per }; return z; }),
-      pay_mode: c.pay || '', delivery: c.delivery || '', note: c.note || '' };
+      pay_mode: ({ 'Cash': 'cash', 'Cheque': 'cheque', 'Bank transfer': 'transfer', 'Credit account': 'credit' })[c.pay] || '', delivery: c.delivery || '', note: c.note || '' };
     if (x.cloudCid) body.cid = x.cloudCid;   // an edited order: the same number with a new cid (the owner approves the new version)
     return withGps('order', body).then(function (b) { return queue('/v1/orders', b); });
   }

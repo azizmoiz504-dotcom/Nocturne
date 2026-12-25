@@ -190,7 +190,7 @@
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
-    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'Your mobile number': 'رقم جوالك', 'Type your mobile number first': 'اكتب رقم جوالك أولاً', 'No internet. Connect, then try again.': 'لا يوجد إنترنت. اتصل ثم حاول مرة أخرى.', 'Too many tries. Wait a little, then try again.': 'محاولات كثيرة. انتظر قليلاً ثم حاول.', 'The owner locked this app.': 'قام المالك بقفل التطبيق.', 'Wrong number or PIN. Try again.': 'الرقم أو الرمز غير صحيح. حاول مرة أخرى.', 'This app is not for your role.': 'هذا التطبيق ليس لعملك.', 'You were signed out. Type your PIN again.': 'تم تسجيل خروجك. اكتب رمزك مرة أخرى.', 'Connect to the internet, then type your PIN.': 'اتصل بالإنترنت ثم اكتب رمزك.', 'Share your location at work?': 'مشاركة موقعك أثناء العمل؟', 'Not now': 'ليس الآن', 'Agree': 'موافق', 'Location at work': 'الموقع أثناء العمل', 'On': 'تشغيل', 'Off': 'إيقاف', 'While this app is open in work hours ({a} to {b}), it saves where you are every {n} minutes, and once with each order, payment and return.': 'عندما يكون التطبيق مفتوحاً في ساعات العمل ({a} إلى {b})، يحفظ موقعك كل {n} دقائق، ومرة مع كل طلب ودفعة ومرتجع.', 'Only the owner sees it, on the office map, to plan visits and check deliveries. Nothing is saved when the app is closed. You can change this any time in Settings.': 'لا يراه إلا المالك على خريطة المكتب لتنظيم الزيارات ومتابعة التوصيل. لا يُحفظ شيء والتطبيق مغلق. يمكنك تغيير ذلك في الإعدادات متى شئت.', 'Change to {u}?': 'التغيير إلى {u}؟', '{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?': '{q} ليست عدداً كاملاً من {u} (كل {u} = {per} قطعة). هل تجعلها {n} {u} ({m})؟', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
+    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'The office did not take {n}: {m}': 'المكتب لم يقبل {n}: {m}', 'a record': 'سجلًا', 'Good to sell on credit': 'البيع بالآجل مقبول', 'Careful: old money unpaid or near the limit': 'انتبه: مبالغ قديمة غير مدفوعة أو قريب من الحد', 'Cash only, or the owner must approve': 'نقدًا فقط، أو بموافقة المالك', 'Red shop: cash only': 'محل أحمر: نقدًا فقط', '{n} is marked red by the office. Take cash, or the order waits for the owner to approve it.': 'المكتب وضع {n} باللون الأحمر. خذ نقدًا، أو ينتظر الطلب موافقة المالك.', 'Send to the owner': 'أرسل للمالك', 'Your mobile number': 'رقم جوالك', 'Type your mobile number first': 'اكتب رقم جوالك أولاً', 'No internet. Connect, then try again.': 'لا يوجد إنترنت. اتصل ثم حاول مرة أخرى.', 'Too many tries. Wait a little, then try again.': 'محاولات كثيرة. انتظر قليلاً ثم حاول.', 'The owner locked this app.': 'قام المالك بقفل التطبيق.', 'Wrong number or PIN. Try again.': 'الرقم أو الرمز غير صحيح. حاول مرة أخرى.', 'This app is not for your role.': 'هذا التطبيق ليس لعملك.', 'You were signed out. Type your PIN again.': 'تم تسجيل خروجك. اكتب رمزك مرة أخرى.', 'Connect to the internet, then type your PIN.': 'اتصل بالإنترنت ثم اكتب رمزك.', 'Share your location at work?': 'مشاركة موقعك أثناء العمل؟', 'Not now': 'ليس الآن', 'Agree': 'موافق', 'Location at work': 'الموقع أثناء العمل', 'On': 'تشغيل', 'Off': 'إيقاف', 'While this app is open in work hours ({a} to {b}), it saves where you are every {n} minutes, and once with each order, payment and return.': 'عندما يكون التطبيق مفتوحاً في ساعات العمل ({a} إلى {b})، يحفظ موقعك كل {n} دقائق، ومرة مع كل طلب ودفعة ومرتجع.', 'Only the owner sees it, on the office map, to plan visits and check deliveries. Nothing is saved when the app is closed. You can change this any time in Settings.': 'لا يراه إلا المالك على خريطة المكتب لتنظيم الزيارات ومتابعة التوصيل. لا يُحفظ شيء والتطبيق مغلق. يمكنك تغيير ذلك في الإعدادات متى شئت.', 'Change to {u}?': 'التغيير إلى {u}؟', '{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?': '{q} ليست عدداً كاملاً من {u} (كل {u} = {per} قطعة). هل تجعلها {n} {u} ({m})؟', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
     'Proceed to checkout': 'إتمام الطلب', 'Empty cart': 'إفراغ السلة', 'Empty the cart?': 'إفراغ السلة؟', 'Remove': 'إزالة', 'Change': 'تعديل',
     'All {n} will be removed.': 'ستتم إزالة كل {n}.',
     'Checkout': 'إتمام الطلب', 'Back to cart': 'العودة إلى السلة', 'Saved customers': 'العملاء المحفوظون', 'Saved on this phone': 'محفوظ على هذا الهاتف',
@@ -367,7 +367,12 @@
   if (CLOUD && ST && ST.session() && (!CLOUD.signedIn() || CLOUD.offlineLocked())) ST.logout();
   const ME = ST ? ST.session() : null;
   if (APP && !ME) { pinScreen(); return; }
-  if (CLOUD) { window.addEventListener('cl-lock', () => { ST.logout(); location.reload(); }); CLOUD.start(); }
+  if (CLOUD) {
+    window.addEventListener('cl-lock', () => { ST.logout(); location.reload(); });
+    // the server said no to something the phone sent (a product it doesn't know, a wrong amount): say so, it is not sent again
+    window.addEventListener('cl-refused', () => { const r = CLOUD.refused()[0]; if (r) toast(t('The office did not take {n}: {m}', { n: (r.body && (r.body.order_no || r.body.receipt_no)) || t('a record'), m: r.message || r.error || '' }), '', null, 12000); });
+    CLOUD.start();
+  }
   const REVIEW = !!ME && ME.role === 'review';   // Google Play's checker: a salesman's screens, no prices, no customers, no balances, nothing sent
   const ROLE = REVIEW ? 'salesman' : ME ? ME.role : '';
   if (REVIEW) {
@@ -1713,7 +1718,7 @@
         (bookOpen ? '<div class="book__b"><label class="sfield sfield--sm">' + I.search + '<input data-bq placeholder="' + esc(t('Find a customer')) + '" value="' + esc(bq) + '"></label>' +
           (CL.r.length ? '<div class="chips chips--wrap">' + ['-1'].concat(CL.r.map((_, i) => String(i))).map(i => '<button class="chip' + (+i === region ? ' is-on' : '') + '" data-region="' + i + '">' + esc(+i < 0 ? t('All') : CL.r[+i]) + ' <b>' + (+i < 0 ? CL.l.length : CL.l.filter(c => c[1] === +i).length) + '</b></button>').join('') + '</div>' : '') +
           '<div class="book__list">' + (mine.length ? '<p class="book__sub">' + esc(t('Saved on this phone')) + '</p>' + mine.map((c, i) => '<button data-pickmine="' + saved.indexOf(c) + '"><b>' + esc(c.name) + '</b>' + (c.phone ? '<span>' + esc(c.phone) + '</span>' : '') + '</button>').join('') : '') +
-            list.slice(0, 300).map(c => { const b = balOf(c[0]); return '<button data-pick="' + esc(c[0]) + '"><b>' + esc(c[0]) + '</b><span>' + esc([CL.r[c[1]] || '', b ? balShort(b) : ''].filter(Boolean).join(' · ')) + '</span></button>'; }).join('') + '</div></div>' : '') + '</div>';
+            list.slice(0, 300).map(c => { const b = balOf(c[0]), mk = CLOUD ? CLOUD.colourOf(c[0]) : null; return '<button data-pick="' + esc(c[0]) + '"><b>' + (mk && MARKW[mk.colour] ? '<i class="sdot sdot--' + mk.colour + '"></i>' : '') + esc(c[0]) + '</b><span>' + esc([CL.r[c[1]] || '', b ? balShort(b) : ''].filter(Boolean).join(' · ')) + '</span></button>'; }).join('') + '</div></div>' : '') + '</div>';
     }
     function draw() {
       const tt = totals(lines);
@@ -1721,9 +1726,9 @@
         (!lines.length ? '<div class="empty">' + I.cartBig.replace('<svg', '<svg width="60" height="60"') + '<b>' + esc(t('Your cart is empty')) + '</b><br><button class="btn btn--main" data-tab="home">' + esc(t('Browse products')) + '</button></div></div>' :
         '<div class="card sum">' + sumRows(tt) + '</div>' +
         (ROWS ? '<div id="book">' + book() + '</div>' +
-          field('name', t('Customer name'), t('Full name'), 'text', true) + balNote(cust.name) + lastNote(cust.name) + field('person', t('Contact person (optional)'), t('Who to ask for'), 'text') + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('site', t('Address or site (optional)'), t('Area, building or site name'), 'text') + field('note', t('Note (optional)'), t('Anything else'), 'area') +
+          field('name', t('Customer name'), t('Full name'), 'text', true) + shopMark(cust.name) + balNote(cust.name) + lastNote(cust.name) + field('person', t('Contact person (optional)'), t('Who to ask for'), 'text') + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('site', t('Address or site (optional)'), t('Area, building or site name'), 'text') + field('note', t('Note (optional)'), t('Anything else'), 'area') +
           '<p class="hint hint--save">' + esc(t('Contact, phone and address are saved for this customer and filled in next time.')) + '</p>'
-          : field('name', t('Customer (company or workshop)'), '', 'text', true) + balNote(cust.name) + lastNote(cust.name) + field('phone', t('Phone / WhatsApp'), '05X XXX XXXX', 'tel', true) + field('site', t('Location or site (optional)'), '', 'text') +
+          : field('name', t('Customer (company or workshop)'), '', 'text', true) + shopMark(cust.name) + balNote(cust.name) + lastNote(cust.name) + field('phone', t('Phone / WhatsApp'), '05X XXX XXXX', 'tel', true) + field('site', t('Location or site (optional)'), '', 'text') +
             '<p class="flab">' + esc(t('Delivery')) + '</p><div class="segs">' + seg('delivery', 'pickup', 'Collect from shop') + seg('delivery', 'deliver', 'Deliver') + '</div>' +
             (cust.delivery === 'deliver' && BR.deliveryNote ? '<p class="note">' + esc(t('Delivery anywhere in the UAE is for orders from AED 5,000. The shop confirms it with the price.')) + '</p>' : '') +
             '<p class="flab">' + esc(t('Payment (optional)')) + '</p><div class="segs segs--wrap">' + PAY.map(p => seg('pay', p, p)).join('') + '</div>' +
@@ -1738,7 +1743,7 @@
     });
     const redrawBook = () => { const b = $('#book', el); if (!b) return; const y = $('.book__list', b) ? $('.book__list', b).scrollTop : 0; b.innerHTML = book(); const l = $('.book__list', b); if (l) l.scrollTop = y; };
     el.addEventListener('input', e => {
-      const f = e.target.closest('[data-c]'); if (f) { cust[f.dataset.c] = f.value; f.classList.remove('is-bad'); saveCust(); if (f.dataset.c === 'name') { const ln = $('[data-last]', el); if (ln) ln.outerHTML = lastNote(cust.name); } return; }
+      const f = e.target.closest('[data-c]'); if (f) { cust[f.dataset.c] = f.value; f.classList.remove('is-bad'); saveCust(); if (f.dataset.c === 'name') { const ln = $('[data-last]', el); if (ln) ln.outerHTML = lastNote(cust.name); const mk = $('[data-mark]', el); if (mk) mk.outerHTML = shopMark(cust.name); } return; }
       if (e.target.matches('[data-bq]')) { bq = e.target.value; const b = $('#book', el); const list = h(book()); $('.book__list', b).replaceWith($('.book__list', list)); }
     });
     el.addEventListener('click', e => {
@@ -1764,8 +1769,13 @@
       const f0 = $('[data-c="' + keys[0] + '"]', el); if (f0) f0.scrollIntoView({ block: 'center', behavior: 'smooth' });
       buzz(); toast(keys[0] === 'name' ? t('Type the customer name') : t('Type a phone number the shop can call'));
     }
-    function place() {
+    function place(sure) {
       if (!lines.length) { draw(); return; }
+      const mk = CLOUD ? CLOUD.colourOf(cust.name) : null;
+      if (mk && mk.colour === 'red' && cust.pay !== 'Cash' && sure !== true) {
+        confirmSheet(t('Red shop: cash only'), t('{n} is marked red by the office. Take cash, or the order waits for the owner to approve it.', { n: cust.name }), t('Send to the owner'), () => place(true));
+        return;
+      }
       const miss = [['name', !String(cust.name || '').trim()], ['phone', !ROWS && !phoneDigits(cust.phone)]].filter(x => x[1]).map(x => x[0]);
       if (miss.length) return bad(miss);
       const c = {}; Object.keys(cust).forEach(k => { const val = String(cust[k] == null ? '' : cust[k]).trim(); if (val) c[k] = val; });
@@ -2232,6 +2242,13 @@
     const same = lines.map(l => { const p = x.lines.find(z => lineKey(z) === lineKey(l)); return p ? { l, p } : null; }).filter(Boolean);
     return '<div data-last class="lastn"><p>' + I.clock + '<span><b>' + esc(t('Last order {d}', { d: day })) + '</b> · ' + esc(cnt(x.lines.length, 'item')) + '</span><button class="btn btn--ghost" data-replast="' + x.id + '">' + esc(t('Repeat it')) + '</button></p>' +
       same.slice(0, 6).map(z => '<small dir="auto">' + esc(lineName(z.l)) + (z.l.s ? ' ' + bd(ts(z.l.s)) : '') + ': ' + esc(t('last time {q} pcs', { q: nfmt(z.p.q) })) + (z.p.p != null ? ' @ ' + money(z.p.p) : '') + (z.p.p != null && z.l.p != null && z.l.p < z.p.p ? ' · <b class="lastn__lo">' + esc(t('cheaper now')) + '</b>' : '') + '</small>').join('') + '</div>';
+  }
+  // the shop's colour from the office (cloud): green = fine, amber = careful, red = cash only or the owner approves. The dashboard sets the rules.
+  const MARKW = { green: 'Good to sell on credit', amber: 'Careful: old money unpaid or near the limit', red: 'Cash only, or the owner must approve' };
+  function shopMark(name) {
+    const m = CLOUD && name ? CLOUD.colourOf(name) : null;
+    if (!m || !MARKW[m.colour]) return '<span data-mark hidden></span>';
+    return '<p class="smark smark--' + m.colour + '" data-mark><i></i><span><b>' + esc(t(MARKW[m.colour])) + '</b>' + (m.why ? '<small>' + esc(m.why) + '</small>' : '') + '</span></p>';
   }
   function balNote(name) {
     const b = balOf(name);
