@@ -29,8 +29,8 @@ for n, line in enumerate(open(src, encoding='utf-8'), 1):
         if not re.match(r'^https://script\.google\.com/macros/s/[\w-]+/exec$', url):
             sys.exit('line %d: not a Google Sheet web app link' % n)
         continue
-    if len(parts) != 3 or parts[0] not in ('owner', 'salesman', 'warehouse') or not parts[1] or not re.match(r'^\d{6,8}$', parts[2]):
-        sys.exit('line %d: write role, name, PIN (role owner/salesman/warehouse, PIN 6 to 8 numbers)' % n)
+    if len(parts) != 3 or parts[0] not in ('owner', 'salesman', 'warehouse', 'review') or not parts[1] or not re.match(r'^\d{6,8}$', parts[2]):
+        sys.exit('line %d: write role, name, PIN (role owner/salesman/warehouse/review, PIN 6 to 8 numbers)' % n)
     if parts[2] in seen:
         sys.exit('line %d: two people have the same PIN' % n)
     seen.add(parts[2])
@@ -43,6 +43,6 @@ if len(sys.argv) > 3:
     here = __import__('os').path.dirname(__import__('os').path.abspath(__file__))
     code = open(here + '/../server/Code.gs', encoding='utf-8').read()
     assert code.count('var PACKED = [];') == 1
-    code = code.replace('var PACKED = [];', 'var PACKED = ' + json.dumps(people, ensure_ascii=False) + ';')
+    code = code.replace('var PACKED = [];', 'var PACKED = ' + json.dumps([p for p in people if p['role'] != 'review'], ensure_ascii=False) + ';')
     open(sys.argv[3], 'w', encoding='utf-8').write(code)
-    print('the sheet code with %d people -> %s' % (len(people), sys.argv[3]))
+    print('the sheet code with %d people -> %s' % (len([p for p in people if p['role'] != 'review']), sys.argv[3]))

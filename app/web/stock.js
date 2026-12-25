@@ -45,7 +45,7 @@
   }
   // the PINs packed in the app (app/auth/people.js, private): work before the office sheet is set up, and with no internet
   function bootPeople() { var a = W.FT_AUTH; return a && a.people ? a.people : []; }
-  var ROLE = { owner: 1, salesman: 1, warehouse: 1 };
+  var ROLE = { owner: 1, salesman: 1, warehouse: 1, review: 1 };   // review: Google Play's checker, a salesman's screens with sample data, never online
 
   var me = LS.get(K.me, null);   // {name, role, token, p, at}
   function session() { return me && ROLE[me.role] ? { name: me.name, role: me.role, online: !!me.token } : null; }
@@ -69,14 +69,14 @@
       });
     };
     if (!url()) return local();
-    return post({ op: 'login', pin: pin }).then(function (r) {
+    return local(false).then(function (r0) { if (r0.ok && me && me.role === 'review') return r0; return post({ op: 'login', pin: pin }).then(function (r) {
       if (r && r.ok) {
         me = { name: r.person.name, role: r.person.role, token: r.token, p: pin, at: Date.now(), srv: 1 };
         LS.set(K.me, me);
         return sha('bam-phone|' + pin).then(function (h) { var s = LS.get(K.seen, {}); s[h] = { name: me.name, role: me.role, token: me.token }; LS.set(K.seen, s); return { ok: true, person: session() }; });
       }
       return local(r && r.error === 'pin');   // not on the sheet's list (yet): only the PINs packed in the app; the sheet not answering: the PINs this phone knows
-    }, function () { return local(false); });
+    }, function () { return local(false); }); });
   }
   function logout() { me = null; LS.set(K.me, null); }
 
@@ -190,7 +190,7 @@
   var busy = false, timer = null, lastOk = LS.get('st-lastok', 0), lastErr = '';
   function soon() { clearTimeout(timer); timer = setTimeout(sync, 1200); }
   function sync() {
-    if (busy || !url() || !me) return Promise.resolve(false);
+    if (busy || !url() || !me || me.role === 'review') return Promise.resolve(false);
     if (!me.token) {
       if (!me.p) return Promise.resolve(false);
       busy = true;

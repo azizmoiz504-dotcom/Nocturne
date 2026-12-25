@@ -363,7 +363,12 @@
   const ST = APP ? window.FT_STOCK : null;
   const ME = ST ? ST.session() : null;
   if (APP && !ME) { pinScreen(); return; }
-  const ROLE = ME ? ME.role : '';
+  const REVIEW = !!ME && ME.role === 'review';   // Google Play's checker: a salesman's screens, no prices, no customers, no balances, nothing sent
+  const ROLE = REVIEW ? 'salesman' : ME ? ME.role : '';
+  if (REVIEW) {
+    if (window.BAM_DATA && window.BAM_DATA.cats) window.BAM_DATA.cats.forEach(c => (c.secs || []).forEach(sc => (sc.items || []).forEach(it => (it.r || []).forEach(r => { if (r.length > 2) r[2] = null; }))));
+    window.BAM_CLIENTS = { r: [], l: [] }; window.ACCT = null;
+  }
   // only Building Materials goods are stored in the Bait Al Maqdis warehouse; the other sections are sold, not counted
   const STK = !!ME && brandId === 'bam';
   if (APP && ROLE === 'warehouse' && brandId !== 'bam' && BRANDS.bam) { store.set('app-brand', 'bam'); location.reload(); return; }
@@ -901,7 +906,7 @@
   }));
   const pdfOf = c => PDFS.find(p => p.id && BR.cid + p.id === c.id);
   // balances: only in the app, never on the public web app. The warehouse has the catalogue and its Stock tab; the owner has everything
-  const TABS = ROLE === 'warehouse' ? ['home', 'wh'] : ['home'].concat(ROLE === 'owner' && STK ? ['wh'] : [], ['orders'], PDFS.length ? ['pdfs'] : [], WEB ? [] : ['bal'], ['cart']);
+  const TABS = ROLE === 'warehouse' ? ['home', 'wh'] : ['home'].concat(ROLE === 'owner' && STK ? ['wh'] : [], ['orders'], PDFS.length ? ['pdfs'] : [], WEB || REVIEW ? [] : ['bal'], ['cart']);
   const TAB_ICON = {
     home: '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
     orders: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 3v2h6V3M9 10h6M9 14h6"/></svg>',
