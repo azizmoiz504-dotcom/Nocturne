@@ -175,13 +175,13 @@ await key(4);
 await wait(400);
 check(await pg.evaluate(() => !document.querySelector('.pfx')), 'phone Back closes the product view first');
 // Preview mode (2.23): a tap turns the card over in its own place, not big; then back to Ordering
-check(await pg.evaluate(() => !!FT.top().querySelector('.ib--mode') && !document.documentElement.classList.contains('is-preview')), 'Ordering is the default mode');
-await tap(L + '[data-mode]', 700);
+check(await pg.evaluate(() => !!FT.top().querySelector('.mseg [data-setmode="order"].is-on') && !document.documentElement.classList.contains('is-preview')), 'Take order is the default mode');
+await tap(L + '[data-setmode="preview"]', 700);
 await tap(L + '.flip [data-flip]', 1000); await shot('07h-preview-flip');
 check(await pg.evaluate(() => { const c = FT.top().querySelector('.flip.is-flipped'); return !document.querySelector('.pfx') && !!c && !c.classList.contains('is-big') && localStorage.getItem('bam-mode') === 'preview'; }), 'Preview: a tap turns the card over in place, not full screen');
 await key(4); await wait(500);
 check(await pg.evaluate(() => !FT.top().querySelector('.flip.is-flipped')), 'phone Back turns the card back');
-await tap(L + '[data-mode]', 700);
+await tap(L + '[data-setmode="order"]', 700);
 
 /* ---------- Select: choose 2 products and send them as a PDF; one product as a picture ---------- */
 await tap(L + '[data-selmode]', 800);
