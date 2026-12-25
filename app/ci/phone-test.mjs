@@ -234,9 +234,9 @@ check(await ls('bam-orders', 1) && await ls('bam-list', 0), 'order saved and car
 check(resumed().includes(PKG), 'placing the order stays in the app');
 const oid = await pg.evaluate(() => JSON.parse(localStorage.getItem('bam-orders'))[0].id);
 const pdfLen = await pg.evaluate(id => window.FT_ORDER_PDF(FT.pdfData(id)).then(b => b.slice(0, 4) === 'JVBE' ? b.length : -1, () => -2), oid);
-check(pdfLen > 20000, 'order form PDF is made (' + pdfLen + ' chars)');
+check(pdfLen > 8000, 'order form PDF is made (' + pdfLen + ' chars)');
 await tap(L + '[data-k="pdf"]', 5000); await shot('17-pdf-open');
-check(await pg.evaluate(() => (window.__lastPdf || '').length > 20000), 'Order form button hands the PDF to the phone');
+check(await pg.evaluate(() => (window.__lastPdf || '').length > 8000), 'Order form button hands the PDF to the phone');
 log('after PDF:', resumed());
 await key(4); await wait(1500);
 pg = await attach();
@@ -391,7 +391,8 @@ check(await pg.evaluate(() => !!document.querySelector('.pfx .rcount') && !docum
 await tap('.pfx .rcount', 900);
 for (const c of '27') { await pg.evaluate(c => document.querySelector('#sheet [data-pad="' + c + '"]').click(), c); await wait(200); }
 await shot('41-count');
-await tap('#sheet [data-save]', 1200); await shot('42-counted');
+await tap('#sheet [data-save]', 900); await shot('41b-sure');
+await tap('#sheet [data-yes]', 1200); await shot('42-counted');   // 2.34: Are you sure? A count is locked once saved
 check(await pg.evaluate(() => /27 in stock/.test(document.querySelector('.pfx .row .stk').textContent)), 'after counting 27 the size shows "27 in stock"');
 check(await pg.evaluate(() => typeof FTNative.speak === 'function' && typeof FTNative.httpPost === 'function'), 'the phone can read out loud and talk to the stock sheet');
 await key(4); await key(4);

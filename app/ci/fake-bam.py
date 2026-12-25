@@ -65,6 +65,7 @@ def main():
         f.write('window.BAM_AR = {"dict": {}, "spec": {}};\n')
     picture(os.path.join(OUT, 'logo.png'), 'BAIT AL MAQDIS', 512, 277, 'none')
     picture(os.path.join(OUT, 'logo-pdf.jpg'), 'BAIT AL MAQDIS', 632, 397, '#141416')
+    picture(os.path.join(OUT, 'logo-navy.png'), 'BAIT AL MAQDIS', 512, 277, 'none')   # 2.34: the order and receipt PDFs use the navy logo
     print('stand-in Bait Al Maqdis catalogue:', sum(len(s['items']) for c in cats for s in c['secs']), 'products in', OUT)
     fake_me()
 
