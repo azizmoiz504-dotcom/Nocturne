@@ -2955,7 +2955,7 @@
       '<div class="wk-net" data-net></div>' + '<div class="wk-sum" data-sum></div>' +
       // the 4 jobs first, big, with a red number where work is waiting; the name is read out as the screen opens
       '<div class="wk-grid wk-grid--big">' +
-        (racksHere() ? tile('data-go="whrack"', I.count, t('Count stock'), t('Rack by rack, with photos'), 'ck', 'wk-tile--count wk-tile--big') : tile('data-whgo="count"', I.count, t('Count stock'), t('Tap a product, then Count'), 'ck', 'wk-tile--count wk-tile--big')) +
+        (racksHere() && Object.keys(rackIndex()).length ? tile('data-go="whrack"', I.count, t('Count stock'), t('Rack by rack, with photos'), 'ck', 'wk-tile--count wk-tile--big') : tile('data-whgo="count"', I.count, t('Count stock'), t('Tap a product, then Count'), 'ck', 'wk-tile--count wk-tile--big')) +
         tile('data-go="whin"', I.truck, t('Goods arrived'), t('From supplier LPOs'), 'in', 'wk-tile--in wk-tile--big') +
         tile('data-go="whld"', I.load, t('Load orders'), t('Orders to put on the truck'), 'load', 'wk-tile--load wk-tile--big') +
         tile('data-go="search"', I.search, t('Find an item'), t('Search or say it'), '', 'wk-tile--find wk-tile--big') +
