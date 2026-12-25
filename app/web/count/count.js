@@ -79,6 +79,7 @@
     'Send': ['أرسل', 'भेजें', 'بھیجیں'],
     'The file has all your counts. Send it to the office on WhatsApp.': ['الملف فيه كل ما عددته. أرسله إلى المكتب على واتساب.', 'फ़ाइल में आपकी सारी गिनती है। इसे व्हाट्सऐप पर ऑफ़िस भेजें।', 'فائل میں آپ کی ساری گنتی ہے۔ اسے واٹس ایپ پر دفتر بھیجیں۔'],
     'Last sent': ['آخر إرسال', 'आख़िरी बार भेजा', 'آخری بار بھیجا'],
+    'Change the blocks': ['غيّر الخانات', 'खाने बदलें', 'خانے بدلیں'],
     'Choose several blocks': ['اختر عدة خانات', 'कई खाने चुनें', 'کئی خانے چنیں'],
     'Tap every block this product is on': ['اضغط على كل خانة فيها هذا المنتج', 'हर वह खाना दबाएं जिसमें यह सामान है', 'ہر وہ خانہ دبائیں جس میں یہ سامان ہے'],
     'Next: {n} blocks': ['التالي: {n} خانات', 'आगे: {n} खाने', 'آگے: {n} خانے'],
@@ -364,7 +365,7 @@
     const res = q ? search(q) : null;
     const ssv = view.ss || (view.s ? [view.s] : []), here = S.recs.filter(r => ssv.some(x => covers(r, x)));
     return bar(view.s ? t('What is on this shelf?') : t('Find a product')) +
-      (view.s ? '<p class="where where--big">' + esc(blocksLabel(ssv)) + '</p>' + (here.length ? '<div class="already"><b class="already__h">' + esc(t('On this shelf')) + '</b>' + here.map(r => '<span>' + IC.lock + ' ' + esc(r.name + (r.size ? ' · ' + r.size : '')) + ': <b>' + nf(r.qty) + '</b></span>').join('') + '</div>' : '') : '') +
+      (view.s ? '<p class="where where--big">' + esc(blocksLabel(ssv)) + '</p>' + (ssv.length > 1 ? miniRack(ssv, 1) : '') + (here.length ? '<div class="already"><b class="already__h">' + esc(t('On this shelf')) + '</b>' + here.map(r => '<span>' + IC.lock + ' ' + esc(r.name + (r.size ? ' · ' + r.size : '')) + ': <b>' + nf(r.qty) + '</b></span>').join('') + '</div>' : '') : '') +
       '<div class="sbox">' + IC.search + '<input class="field" type="search" data-q autocomplete="off" placeholder="' + esc(t('Name, code or size')) + '" value="' + esc(q) + '"></div>' +
       '<div class="find-out">' + findOut(res) + '</div>';
   }
@@ -374,11 +375,11 @@
   }
   function vCat() {
     const c = D.cats[view.cat];
-    return bar(c.name) + c.secs.map(s => { const ps = PRODS.filter(p => p.cat === c.id && p.sec === s.n); return ps.length ? '<h3 class="sub">' + esc(s.n) + '</h3><div class="plist">' + ps.map(prodCard).join('') + '</div>' : ''; }).join('');
+    return bar(c.name) + ((view.ss || []).length > 1 ? '<p class="where">' + esc(blocksLabel(view.ss)) + '</p>' + miniRack(view.ss, 0) : '') + c.secs.map(s => { const ps = PRODS.filter(p => p.cat === c.id && p.sec === s.n); return ps.length ? '<h3 class="sub">' + esc(s.n) + '</h3><div class="plist">' + ps.map(prodCard).join('') + '</div>' : ''; }).join('');
   }
   function vProd() {
     const p = PRODS[view.p];
-    return bar(p.name, t('Which size?')) + '<div class="phead">' + thumb(p.img, 'th--big') + '<div><small>' + esc(t('Building Materials') + ' · ' + p.catName) + '</small><b>' + esc(p.name) + '</b></div></div>' +
+    return bar(p.name, t('Which size?')) + '<div class="phead">' + thumb(p.img, 'th--big') + '<div><small>' + esc(t('Building Materials') + ' · ' + p.catName) + '</small><b>' + esc(p.name) + '</b></div></div>' + ((view.ss || []).length > 1 ? miniRack(view.ss, 0) : '') +
       '<h3 class="sub">' + esc(t('Which size?')) + '</h3><div class="rows">' + p.rows.map(r => {
         const rs = view.s ? recsOf(r.key).filter(x => (view.ss || [view.s]).some(b => covers(x, b))) : recsOf(r.key), tot = rs.reduce((n, x) => n + x.qty, 0);
         return '<button class="row" data-row="' + esc(r.key) + '"><span class="row__s">' + esc(sizeText(r)) + '</span>' + (r.code && r.size ? '<small class="row__c">' + esc(r.code) + '</small>' : '') +
@@ -416,10 +417,19 @@
         (lv < MAXLV ? '<button class="btn btn--ghost" data-act="addlv">' + IC.plus + ' ' + esc(t('Add a shelf')) + '</button>' : '') +
         (canRemove ? '<button class="btn btn--ghost btn--rm" data-act="rmlv">' + esc(t('Remove the top shelf')) + '</button>' : ''));
   }
+  function miniRack(ss, tap) {
+    if (!ss || !ss.length) return '';
+    const rid = rackIdOf(ss[0]), r = rackOf(rid); if (!r) return '';
+    const lv = Math.max(levelsOf(rid), Math.max.apply(null, ss.map(x => spotParts(x).shelf))), ps = posOf(rid);
+    let rows = '';
+    for (let l = lv; l >= 1; l--) rows += '<div class="mr__lv"><span class="mr__n">' + l + '</span>' + ps.map(p => { const s = spotId(rid, l, p), i = ss.indexOf(s); return '<span class="mr__c' + (i > -1 ? ' is-sel' : '') + '">' + (i > -1 ? i + 1 : '') + '</span>'; }).join('') + '</div>';
+    return '<div class="mr"><div class="mr__rack"><b class="mr__t">' + esc(t('Rack {r}', { r: r.short })) + '</b>' + rows + '</div>' +
+      (tap ? '<button class="btn btn--ghost mr__ch" data-act="chblocks">' + esc(t('Change the blocks')) + '</button>' : '') + '</div>';
+  }
   function vQty() {
     const row = BYKEY[view.key];
     const ss = view.ss || [view.s], many = ss.length > 1;
-    return bar(many ? t('How many on all {n} blocks together?', { n: ss.length }) : t('How many are on this shelf?')) + itemHead(row) + '<p class="where">' + esc(blocksLabel(ss)) + '</p>' +
+    return bar(many ? t('How many on all {n} blocks together?', { n: ss.length }) : t('How many are on this shelf?')) + itemHead(row) + '<p class="where">' + esc(blocksLabel(ss)) + '</p>' + (many ? miniRack(ss, 1) : '') +
       '<p class="qhint">' + esc(many ? t('One number for all of them') : t('Count them all, then type the number')) + '</p>' +
       '<div class="qbox"><span data-qv>' + (view.n ? esc(nf(view.n)) : '<i>0</i>') + '</span><em>' + esc(t(unitOf(row) === 'pcs' ? 'pcs' : unitOf(row))) + '</em></div>' +
       '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'del'].map(k => '<button class="key' + (k === 'C' || k === 'del' ? ' key--fn' : '') + '" data-key="' + k + '">' + (k === 'del' ? IC.del : k) + '</button>').join('') + '</div>' +
@@ -448,7 +458,7 @@
   function confirmLock() {
     const row = BYKEY[view.key];
     openSheet('<h2 class="sure">' + esc(t('Are you sure?')) + '</h2>' + itemHead(row) +
-      '<div class="sure__box"><span>' + esc(blocksLabel(view.ss || [view.s])) + '</span><b>' + nf(view.n) + ' <em>' + esc(t(unitOf(row))) + '</em></b></div>' +
+      ((view.ss || []).length > 1 ? miniRack(view.ss, 0) : '') + '<div class="sure__box"><span>' + esc(blocksLabel(view.ss || [view.s])) + '</span><b>' + nf(view.n) + ' <em>' + esc(t(unitOf(row))) + '</em></b></div>' +
       '<p class="sure__warn">' + IC.lock + ' ' + esc(t('After this it cannot be changed.')) + '</p>' +
       '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="yes">' + esc(t('Yes, lock it')) + '</button></div>');
     speak(t('Are you sure?') + ' ' + view.n);
@@ -486,6 +496,11 @@
     }
     if (act === 'rmlv2') { const n = levelsOf(view.rack); if (n > 1 && usedLv(view.rack) < n) { S.levels[view.rack] = n - 1; save(); } closeSheet(); render(); return; }
     if (act === 'multi') { view.multi = 1; view.sel = []; render(); speak(t('Tap every block this product is on')); return; }
+    if (act === 'chblocks') {
+      const ss = (view.ss || []).slice(); if (!ss.length) return;
+      if (view.v === 'qty' && view.n > 0) view.n = 0;
+      go({ v: 'shelf', key: view.v === 'qty' ? view.key : null, rack: rackIdOf(ss[0]), rf: view.rf, multi: 1, sel: ss }); speak(t('Tap every block this product is on')); return;
+    }
     if (act === 'multioff') { view.multi = 0; view.sel = []; render(); return; }
     if (act === 'multinext') {
       const sel = (view.sel || []).slice(); if (!sel.length) return;

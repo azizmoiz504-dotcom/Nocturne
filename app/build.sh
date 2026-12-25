@@ -13,7 +13,9 @@ APP=$PWD; SITE=$(cd .. && pwd); OUT=$APP/build
 # next to the main app; only the Mabrook shop (the Fakhri Tools list), no Bait Al Maqdis or Modern Electric data.
 SHOP=${SHOP:-}
 case "$SHOP" in
-  '') STAGE=$OUT; APK=$OUT/fakhri-catalogue.apk ;;
+  # 2.36: the main app's package is com.baitalmaqdis.app (Google Play locks it at the first upload); the code stays in
+  # com.fakhritools.catalogue. It installs as a new app: phones with the old package keep theirs until it is removed
+  '') STAGE=$OUT; APK=$OUT/fakhri-catalogue.apk; PKG=com.baitalmaqdis.app ;;
   mabrook) STAGE=$OUT/mabrook; APK=$OUT/mabrook-catalogue.apk; PKG=com.mabrookhardware.catalogue ;;
   # SHOP=count: "BAM Stock Count", the storekeeper's tablet app (web/count/): Building Materials only, no prices, no PIN,
   # no sales; its own package, name, icon and version (count-version.txt), so it installs next to the main app
@@ -127,6 +129,31 @@ fi
 
 # 3. resources, code, package, sign
 MANIFEST=android/AndroidManifest.xml
+if [ -z "$SHOP" ]; then
+  # the main app: its own package and photo provider; the classes keep their full names; the home-screen entries
+  # (".BrandBam" and the old ones) are named in the new package, as CatalogueActivity.switchIcon() asks for them;
+  # a fresh install starts with the Bait Al Maqdis name and icon
+  MANIFEST=$STAGE/AndroidManifest.xml
+  python3 - "$PKG" "$MANIFEST" <<'PY'
+import re, sys
+pkg, out = sys.argv[1:]
+m = open('android/AndroidManifest.xml', encoding='utf-8').read()
+m = m.replace('package="com.fakhritools.catalogue"', 'package="%s"' % pkg)
+for c in ('CatalogueActivity', 'PhotoProvider'):
+    m = m.replace('android:name=".%s"' % c, 'android:name="com.fakhritools.catalogue.%s"' % c)
+m = m.replace('android:targetActivity=".CatalogueActivity"', 'android:targetActivity="com.fakhritools.catalogue.CatalogueActivity"')
+m = m.replace('android:authorities="com.fakhritools.catalogue.photos"', 'android:authorities="%s.photos"' % pkg)
+m = m.replace('android:label="@string/app_name"\n        android:icon="@mipmap/ic_launcher"', 'android:label="@string/name_bam"\n        android:icon="@mipmap/ic_bam"')
+blocks = re.findall(r'\n        <activity-alias.*?</activity-alias>', m, re.S)
+assert len(blocks) == 4
+for b in blocks:
+    on = 'android:name=".BrandBam"' in b
+    m = m.replace(b, re.sub(r'android:enabled="(true|false)"', 'android:enabled="%s"' % ('true' if on else 'false'), b))
+assert 'android:name=".' not in m.replace('android:name=".MainActivity"', '').replace('android:name=".BrandBam"', '').replace('android:name=".BrandMabrook"', '').replace('android:name=".BrandModern"', '')
+assert 'com.fakhritools.catalogue.photos' not in m and m.count('android:enabled="true"') == 1 and '@string/name_bam"\n        android:icon="@mipmap/ic_bam"\n        android:allowBackup' in m
+open(out, 'w', encoding='utf-8').write(m)
+PY
+fi
 if [ -n "$SHOP" ]; then
   # the one-shop app: its own package and photo provider, one launcher entry (its name and icon), and the shop named
   # for CatalogueActivity.fixedShop(); the code stays in com.fakhritools.catalogue, so every class name is written out

@@ -4,7 +4,7 @@
 // Talks to the phone with adb and to the app's pages over the WebView's debugging connection.
 import { execSync } from 'child_process';
 import fs from 'fs';
-const PKG = 'com.fakhritools.catalogue', out = 'out';
+const PKG = 'com.baitalmaqdis.app', out = 'out';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const fails = [];

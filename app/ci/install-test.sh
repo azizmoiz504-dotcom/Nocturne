@@ -5,7 +5,7 @@
 #   usage: app/ci/install-test.sh <old v1.5 apk> <new apk> <Mabrook apk>      (writes app/ci/out/)
 set -u
 ADB=$(command -v adb); adb() { timeout 90 "$ADB" "$@"; }   # a phone that stops answering must not hang the check
-OLD=$1 NEW=$2 MB=$3 PKG=com.fakhritools.catalogue MBPKG=com.mabrookhardware.catalogue OUT=app/ci/out
+OLD=$1 NEW=$2 MB=$3 PKG=com.baitalmaqdis.app OLDPKG=com.fakhritools.catalogue MBPKG=com.mabrookhardware.catalogue OUT=app/ci/out
 mkdir -p $OUT; : > $OUT/log.txt
 FAILS=0
 log() { echo "$(date +%T) $*" | tee -a $OUT/log.txt; }
@@ -34,15 +34,16 @@ adb shell settings put system screen_off_timeout 1800000
 log "Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r'))"
 adb logcat -c
 
-# 1. a phone with the old Fakhri Tools app on it
-adb uninstall $PKG > /dev/null 2>&1
+# 1. a phone with the old app (old package) on it: since 2.36 the app has its own package, so it installs next to it
+adb uninstall $PKG > /dev/null 2>&1; adb uninstall $OLDPKG > /dev/null 2>&1
 installs "" "$OLD"; check $? "the old app (v1.5) installs"
-opens 1-old-app; check $? "the old app opens ($(version))"
 
-# 2. the new app installed over it, as when the salesman taps the downloaded file
-installs -r "$NEW"; check $? "the new app installs over the old one"
-v=$(version); [ "$v" = "versionName=$(sed -n 's/.*versionName=\([^ ]*\).*/\1/p' app/version.txt)" ]; check $? "the phone now has the new version ($v)"
-opens 2-updated-app; check $? "the updated app opens from its icon"
+# 2. the new app on the same phone: a separate app, the old one untouched
+installs "" "$NEW"; check $? "the new app installs next to the old one"
+v=$(version); [ "$v" = "versionName=$(sed -n 's/.*versionName=\([^ ]*\).*/\1/p' app/version.txt)" ]; check $? "the phone has the new version ($v)"
+adb shell pm list packages | tr -d '\r' | grep -qx "package:$OLDPKG"; check $? "the old app is still there"
+opens 2-new-app; check $? "the new app opens from its icon"
+adb uninstall $OLDPKG > /dev/null 2>&1
 
 # 3. a phone that never had the app
 adb uninstall $PKG > /dev/null 2>&1
