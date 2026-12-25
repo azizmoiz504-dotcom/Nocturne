@@ -124,7 +124,7 @@
     /* ---------- customer and order details ---------- */
     const bw = (W - 2 * M - 12) / 2, pad = 12;
     const phone = String(cu.phone || '').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, c => c.charCodeAt(0) & 15);   // Arabic digits as 0-9
-    const custRows = [['Contact', cu.person], ['Phone', phone], ['Location', cu.site]].filter(r => r[1]);
+    const custRows = [['Contact', cu.person], ['Phone', phone], ['Address', cu.site]].filter(r => r[1]);
     const ordRows = [['Order no.', x.no], ['Date', dateStr], ['Delivery', !cu.delivery ? '' : cu.delivery === 'deliver' ? 'Deliver to the customer' : 'Collect from the ' + (shop.pickup || 'shop')], ['Needed by', cu.by ? new Date(cu.by + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : ''], ['Payment', cu.pay]].filter(r => r[1]);
     font('bold', 12.5); const nameLines = wrap(cu.name || '-', bw - 2 * pad);
     const lineH = 13.5;
@@ -257,6 +257,7 @@
       text(shop.name + '  ·  ' + shop.city, M, H - 27);
       text(x.no + '  ·  Page ' + p + ' of ' + n, W - M, H - 27, { align: 'right' });
     }
+    machineLine(doc, x.machine);
     return btoa(doc.output());
   };
 
@@ -575,12 +576,20 @@
       P.text('Page ' + p + ' of ' + n, W - M, H - 27, { align: 'right' });
     }
   }
+  // for the office's computer: one line, tiny and white (it does not show on paper), "BAMDATA1:" + base64 of UTF-8 JSON, on the last page
+  function machineLine(doc, m) {
+    if (!m) return;
+    const b = btoa(unescape(encodeURIComponent(JSON.stringify(m))));
+    doc.setPage(doc.getNumberOfPages()); doc.setFont('helvetica', 'normal'); doc.setFontSize(1); doc.setTextColor(255, 255, 255);
+    doc.text('BAMDATA1:' + b, 20, doc.internal.pageSize.getHeight() - 6);
+  }
   window.FT_RECEIPT_PDF = async function (r) {
     await loadLib();
     const J = window.jspdf && window.jspdf.jsPDF; if (!J) throw new Error('PDF maker missing');
     const doc = new J({ unit: 'pt', format: 'a4', compress: true }), P = pen(doc), lg = await logo(r.shop.logo);
     drawReceipt(doc, P, r, lg);
     pageFeet(doc, P, r.shop.name + '  ·  Payment receipt ' + r.no);
+    machineLine(doc, r.machine);
     return btoa(doc.output());
   };
   window.FT_COLLECT_PDF = async function (x) {

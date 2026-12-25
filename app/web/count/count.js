@@ -79,6 +79,8 @@
     'Send': ['أرسل', 'भेजें', 'بھیجیں'],
     'The file has all your counts. Send it to the office on WhatsApp.': ['الملف فيه كل ما عددته. أرسله إلى المكتب على واتساب.', 'फ़ाइल में आपकी सारी गिनती है। इसे व्हाट्सऐप पर ऑफ़िस भेजें।', 'فائل میں آپ کی ساری گنتی ہے۔ اسے واٹس ایپ پر دفتر بھیجیں۔'],
     'Last sent': ['آخر إرسال', 'आख़िरी बार भेजा', 'آخری بار بھیجا'],
+    'Stock count': ['جرد المخزون', 'स्टॉक गिनती', 'اسٹاک گنتی'],
+    'Not saved: {n}. Count again.': ['لم يُحفظ: {n}. عُدّ مرة أخرى.', 'सेव नहीं हुआ: {n}। फिर से गिनें।', 'محفوظ نہیں ہوا: {n}۔ دوبارہ گنیں۔'],
     'Never': ['أبداً', 'कभी नहीं', 'کبھی نہیں'],
     'Change': ['تغيير', 'बदलें', 'بدلیں'],
     'Language': ['اللغة', 'भाषा', 'زبان'],
@@ -287,16 +289,16 @@
     const a = $('#app');
     const f = ({ who: vWho, home: vHome, find: vFind, cat: vCat, prod: vProd, rack: vRack, shelf: vShelf, qty: vQty, list: vList })[view.v] || vHome;
     a.innerHTML = f();
-    a.className = 'v-' + view.v;
+    a.className = 'v-' + view.v; document.body.classList.toggle('is-who', view.v === 'who');
     const inp = $('[data-focus]', a); if (inp) { inp.focus(); if (inp.value) inp.setSelectionRange(inp.value.length, inp.value.length); }
   }
 
   function vWho() {
-    return '<main class="who"><img class="logo" src="bam/logo-navy.png" alt="Bait Al Maqdis"><h2 class="who__app">' + esc(t('Count stock')) + '</h2>' +
+    return '<main class="who"><div class="who__brand"><img class="who__logo" src="bam/logo.png" alt="Bait Al Maqdis"><small>' + esc(t('Stock count')) + '</small></div><div class="who__card"><h2 class="who__app">' + esc(t('Count stock')) + '</h2>' +
       '<div class="langs">' + LANGS.map(l => '<button class="chip' + ((S.lang || 'en') === l[0] ? ' is-on' : '') + '" data-lang="' + l[0] + '">' + esc(l[1]) + '</button>').join('') + '</div>' +
       '<label class="who__q" for="nm">' + esc(t('Who is counting?')) + '</label>' +
       '<input id="nm" class="field" data-name autocomplete="off" maxlength="30" placeholder="' + esc(t('Your name')) + '" value="' + esc(S.name || '') + '">' +
-      '<button class="btn btn--go" data-act="start">' + esc(t('Start')) + '</button></main>';
+      '<button class="btn btn--go" data-act="start">' + esc(t('Start')) + '</button></div></main>';
   }
 
   function vHome() {
@@ -314,7 +316,7 @@
         '<button class="tile tile--send" data-act="send"' + (S.recs.length ? '' : ' disabled') + '><span class="tile__i">' + IC.send + '</span><span><b>' + esc(t('Send the file')) + '</b><small>' + esc(t('On WhatsApp, to the office')) + '</small></span></button>' +
       '</div>' +
       '<p class="sent' + (unsent >= 50 ? ' sent--bad' : unsent ? ' sent--warn' : '') + '">' + (unsent ? esc(t('{n} new counts not sent yet', { n: nf(unsent) })) + ' · ' + esc(t('Send the file every evening, so nothing is lost.')) : (S.recs.length ? esc(t('Everything is sent')) : '')) +
-      '<br><small>' + esc(t('Last sent')) + ': ' + esc(lastSent) + (S.bak ? ' · ' + esc(t('Safety copy')) + ': ' + esc(new Date(S.bak).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) : '') + '</small></p>' +
+      '<br><small>' + esc(t('Last sent')) + ': <bdi dir="ltr">' + esc(lastSent) + '</bdi>' + (S.bak ? ' · ' + esc(t('Safety copy')) + ': <bdi dir="ltr">' + esc(new Date(S.bak).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</bdi>' : '') + '</small></p>' +
       (PL ? '' : '<p class="sent sent--warn">' + esc(t('No rack plan in this app')) + '</p>');
   }
 
@@ -530,9 +532,14 @@
       else if (m.t === 'speak') speak(m.text);
       else if (m.t === 'counted') {
         const row = BYKEY[wb(m.key)], q = Math.round(+m.qty || 0);
-        if (!row || !m.s || q < 1) return;
-        const r = lock(row, String(m.s), q, '3d');
+        if (!row) return;
+        const r = m.s && q >= 1 ? lock(row, String(m.s), q, '3d') : null;
         if (r) toast('✓ ' + t('Saved and locked') + ': ' + row.p.name + ' ' + nf(q));
+        else {   // refused (already counted on this shelf, or not a number from 1 to 99999): say so, loud, so nobody thinks it was saved
+          const was = m.s ? at(row.key, String(m.s)) : null;
+          const msg = was ? t('Already counted here: {n}. It cannot be changed.', { n: nf(was.qty) }) : t('Not saved: {n}. Count again.', { n: nf(Math.round(+m.qty || 0)) });
+          toast('✗ ' + msg, 6000); speak(msg);
+        }
         post(Object.assign({ t: 'stock' }, whState()));   // the page's copy follows the tablet's, which is the truth
       }
       else if (m.t === 'levels') { const r = RACKS.filter(x => x.id === m.r || x.short === m.r)[0]; const n = Math.max(1, Math.min(MAXLV, +m.n || 0)); if (r && n) { S.levels[r.id] = n; save(); post(Object.assign({ t: 'stock' }, whState())); } }

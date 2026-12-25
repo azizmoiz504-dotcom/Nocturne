@@ -40,7 +40,7 @@ W=$STAGE/apk/assets/www
 if [ "$SHOP" = count ]; then
   cp web/count/index.html web/count/count.js web/count/count.css "$W/"
   mkdir -p "$W/bam" "$W/warehouse"
-  cp -r bam/fonts "$W/bam/fonts"; cp bam/logo-navy.png "$W/bam/"
+  cp -r bam/fonts "$W/bam/fonts"; cp bam/logo-navy.png bam/logo.png "$W/bam/"
   # the product list without prices (the tablet never shows them), and only the photos it uses
   node -e '
     global.window = {}; require(process.argv[1]); const fs = require("fs"), out = process.argv[2], D = window.BAM_DATA, used = [];

@@ -1708,3 +1708,38 @@ html.role-warehouse .vfab{display:none!important}
 .wk-grid--big .wk-tile--find{grid-column:1 / -1;flex-direction:row;align-items:center}.wk-grid--big .wk-tile--find .wk-tile__i{margin:0 14px 0 0}html[dir=rtl] .wk-grid--big .wk-tile--find .wk-tile__i{margin:0 0 0 14px}
 .wk-grid--big .wk-tile--big .wk-tile__t b{font-size:19px}.wk-grid--big .wk-tile--big .wk-tile__i{transform:scale(1.15);transform-origin:left top}
 .wk-grid+.wk-grid{padding-top:12px}
+/* 2.34: Take order | Show customer, a clear two-way switch under the category head */
+.mseg{display:flex;margin:10px var(--pad) 2px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--soft)}
+.mseg__b{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--text-2);transition:background .2s,color .2s}
+.mseg__b+.mseg__b{margin-inline-start:4px}
+.mseg__b .ico{width:20px;height:20px;margin-inline-end:8px;flex:none}
+.mseg__b.is-on{background:var(--accent);color:var(--accent-ink)}
+.mseg__b:active{transform:scale(.97)}
+/* 2.34: a count is locked once saved */
+.wk-lock{display:flex;align-items:flex-start;margin:14px 0;padding:14px;border-radius:16px;background:rgba(31,157,85,.1);border:1px solid rgba(31,157,85,.3)}
+.wk-lock .ico{width:26px;height:26px;flex:none;color:var(--ok);margin-inline-end:12px}
+.wk-lock b{display:block;font-size:16px}
+.wk-lock span{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--text-2)}
+.wk-sure{text-align:center}
+.wk-sure__n{margin:6px 0 2px;font-size:54px;font-weight:800;line-height:1.1}
+.wk-sure__w{margin:10px 0 16px;padding:10px;border-radius:12px;background:rgba(211,47,37,.1);color:var(--text);font-weight:700}
+.hint--save{margin:-4px 0 12px;font-size:12.5px}
+/* 2.34: the starting screens, one look with the 3D map's opening: deep navy, the white Bait Al Maqdis logo, a white card */
+#splash{background:radial-gradient(120% 80% at 50% 0%,#1d2f4b 0%,#0f1b2d 60%,#0b1422 100%)}
+#splash .sp__logo,html:not([data-theme=dark])[data-brand=bam] #splash .sp__logo{content:url(bam/logo.png);width:min(230px,60vw)}
+#splash .sp__bar{width:140px;height:3px;background:rgba(255,255,255,.14)}
+#splash .sp__bar i{background:#fff}
+.pin{background:radial-gradient(120% 70% at 50% 0%,#1d2f4b 0%,#0f1b2d 58%,#0b1422 100%);color:#16202e;align-items:flex-start}
+.pin__in{max-width:380px;margin:auto 0}
+.pin__logo{display:flex;flex-direction:column;align-items:center;height:auto;margin:6px 0 22px}
+.pin__logo img{width:190px;max-width:52vw;max-height:none;height:auto;filter:none!important}
+.pin__logo small{margin-top:12px;font-size:11.5px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.pin__card{padding:22px 18px 18px;border-radius:26px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.pin__card h1{font-size:21px;font-weight:700;color:#16202e}
+.pin__card .pin__msg{color:#6b7686}
+.pin__card .pin__dots i{border-color:#c9d0da}
+.pin__card .pin__pad button{background:#f3f5f8;border-color:#e6e9ee;color:#16202e;box-shadow:none;height:62px;border-radius:16px}
+.pin__card .pin__pad .pin__del{color:#5a6474}
+.pin__card .pin__pad .pin__ok{background:#f5821f;border-color:#f5821f;color:#fff}
+.pin .pin__langs button{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.75)}
+.pin .pin__langs button.is-on{background:#fff;border-color:#fff;color:#0f1b2d}

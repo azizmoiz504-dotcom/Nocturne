@@ -102,10 +102,10 @@
     bam: {
       id: 'bam', kind: 'rows', dir: 'bam', data: 'BAM_DATA', ar: 'BAM_AR', cid: 'b-', clients: 'BAM_CLIENTS',
       name: 'Bait Al Maqdis', full: 'Bait Al Maqdis Building Materials Trading LLC', where: 'Jurf, Ajman',
-      logo: 'bam/logo.png', pdfLogo: 'bam/logo-pdf.jpg', pdfAccent: [245, 130, 31], pdfDark: [20, 20, 22],
+      logo: 'bam/logo.png', pdfLogo: 'bam/logo-navy.png', pdfAccent: [245, 130, 31], pdfDark: [20, 20, 22],
       address: 'Exhibition Showroom No.06, Jurf Industrial Zone 1, Emirate-Ajman', city: 'Jurf, Ajman',
       phone: '+971 6 529 4533', email: 'baitalmaqdisuae@gmail.com', wa: '', waShow: '', order: { pre: 'BAM-', date: 'ymd', pad: 3 },
-      first: ['sgs', 'kapusi'], pdfs: 'BAM_PDFS', tag: 'TOOLS & MORE', head: '#17181c', sec: 'Bait Al Maqdis',
+      first: ['sgs', 'kapusi'], pdfs: 'BAM_PDFS', tag: 'TOOLS & MORE', head: '#ffffff', sec: 'Bait Al Maqdis',
       prices: true, keys: { list: 'bam-list', orders: 'bam-orders', cust: 'bam-cust', saved: 'bam-saved', searches: 'bam-searches', seq: 'bam-seq' }
     },
     mabrook: {
@@ -186,7 +186,7 @@
     '{n} sizes': '{n} مقاسات', '1 size': 'مقاس واحد', '{n} products': '{n} منتج', '1 product': 'منتج واحد',
     '{n} items': '{n} أصناف', '1 item': 'صنف واحد', '{n} pcs': '{n} قطعة', '{n} orders': '{n} طلبات', '1 order': 'طلب واحد',
     'from': 'من', 'Price on request': 'السعر عند الطلب', 'On request': 'عند الطلب', 'Add': 'إضافة', 'Spec sheet': 'جدول المواصفات',
-    'All': 'الكل', 'Tap a card to see the prices': 'اضغط على البطاقة لرؤية الأسعار', 'Mode': 'الوضع', 'Ordering': 'الطلب', 'Preview': 'معاينة', 'Ordering mode (tap for Preview)': 'وضع الطلب (اضغط للمعاينة)', 'Preview mode (tap for Ordering)': 'وضع المعاينة (اضغط للطلب)', 'Tap a card to open it big': 'اضغط على البطاقة لفتحها كبيرة', 'Ordering: a tapped card opens big': 'الطلب: البطاقة تفتح كبيرة', 'Preview: a tapped card turns over in place': 'معاينة: البطاقة تنقلب في مكانها', 'Prices': 'الأسعار', 'in cart': 'في السلة',
+    'All': 'الكل', 'Tap a card to see the prices': 'اضغط على البطاقة لرؤية الأسعار', 'Mode': 'الوضع', 'Ordering': 'الطلب', 'Take order': 'أخذ طلب', 'Sales and warehouse': 'المبيعات والمستودع', 'Contact person (optional)': 'الشخص المسؤول (اختياري)', 'Who to ask for': 'من نسأل عنه', 'This order has nothing to pick': 'لا يوجد في هذا الطلب ما يُجمع', 'Counted. It is locked.': 'تم العد. إنه مقفل.', 'A count cannot be changed on the phone. If it is wrong, tell the owner: he fixes it in the dashboard.': 'لا يمكن تغيير العد على الهاتف. إذا كان خطأ، أخبر المالك: هو يصححه في لوحة التحكم.', 'Are you sure?': 'هل أنت متأكد؟', 'After this it cannot be changed.': 'بعد هذا لا يمكن تغييره.', 'No, go back': 'لا، ارجع', 'Yes, save {n}': 'نعم، احفظ {n}', 'For the owner to check': 'للمالك ليتحقق', 'Turn': 'تدوير', 'Turn it until the writing is the right way up': 'أدره حتى تصبح الكتابة في الاتجاه الصحيح', 'Address or site (optional)': 'العنوان أو الموقع (اختياري)', 'Area, building or site name': 'المنطقة أو المبنى أو اسم الموقع', 'Anything else': 'أي شيء آخر', 'Contact, phone and address are saved for this customer and filled in next time.': 'يُحفظ الهاتف والعنوان لهذا العميل ويُملأ تلقائياً في المرة القادمة.', 'Details filled in from the last order': 'تم ملء البيانات من آخر طلب', 'Show customer': 'عرض للعميل', 'Preview': 'معاينة', 'Ordering mode (tap for Preview)': 'وضع الطلب (اضغط للمعاينة)', 'Preview mode (tap for Ordering)': 'وضع المعاينة (اضغط للطلب)', 'Tap a card to open it big': 'اضغط على البطاقة لفتحها كبيرة', 'Ordering: a tapped card opens big': 'الطلب: البطاقة تفتح كبيرة', 'Preview: a tapped card turns over in place': 'معاينة: البطاقة تنقلب في مكانها', 'Prices': 'الأسعار', 'in cart': 'في السلة',
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
@@ -372,11 +372,11 @@
   function pinScreen() {
     const LANGS = [['en', 'English'], ['ar', 'عربي'], ['hi', 'हिन्दी'], ['ur', 'اردو']];
     const el = h('<div id="pin" class="pin"><div class="pin__in">' +
-      '<div class="pin__logo"><img src="bam/logo-navy.png" alt="Bait Al Maqdis" onerror="this.style.display=\'none\'"></div>' +
-      '<h1>' + esc(t('Enter your PIN')) + '</h1><p class="pin__msg" data-msg>' + esc(t('Ask the owner for your PIN')) + '</p>' +
+      '<div class="pin__logo"><img src="bam/logo.png" alt="Bait Al Maqdis" onerror="this.style.display=\'none\'"><small>' + esc(t('Sales and warehouse')) + '</small></div>' +
+      '<div class="pin__card"><h1>' + esc(t('Enter your PIN')) + '</h1><p class="pin__msg" data-msg>' + esc(t('Ask the owner for your PIN')) + '</p>' +
       '<div class="pin__dots" data-dots></div>' +
       '<div class="pin__pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button data-k="' + n + '">' + n + '</button>').join('') +
-        '<button data-k="del" class="pin__del" aria-label="' + esc(t('Delete')) + '">⌫</button><button data-k="0">0</button><button data-k="ok" class="pin__ok" aria-label="' + esc(t('Open')) + '">' + I.check + '</button></div>' +
+        '<button data-k="del" class="pin__del" aria-label="' + esc(t('Delete')) + '">⌫</button><button data-k="0">0</button><button data-k="ok" class="pin__ok" aria-label="' + esc(t('Open')) + '">' + I.check + '</button></div>' + '</div>' +
       '<div class="pin__langs">' + LANGS.map(l => '<button data-pl="' + l[0] + '"' + (l[0] === LANG ? ' class="is-on"' : '') + '>' + l[1] + '</button>').join('') + '</div>' +
       '</div></div>');
     document.body.appendChild(el);
@@ -517,6 +517,19 @@
      Fakhri Tools product:   { src: 'fk', k: category, n: product, m: material set, z: the product's size range, s: size, sp: [specs], mt: material, q } */
   let lines = store.get(K.list, []).filter(l => l && l.n && l.q > 0);
   let cust = store.get(K.cust, {});
+  // customers' phone and address, kept on this phone: every placed order adds or updates them (a blank never wipes what is known)
+  const CUSTF = ['person', 'phone', 'site'];
+  const custKey = n => String(n || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  function custFind(name) { const k = custKey(name); return k ? store.get(K.saved, []).find(c => custKey(c.name) === k) || null : null; }
+  function custRemember(c) {
+    const name = String(c.name || '').trim().replace(/\s+/g, ' '); if (!name) return;
+    const old = custFind(name) || {}; const z = { name: name };
+    CUSTF.forEach(f => { const v = String(c[f] || '').trim(); z[f] = v || old[f] || ''; });
+    const rest = store.get(K.saved, []).filter(x => custKey(x.name) !== custKey(name));
+    rest.unshift(z); store.set(K.saved, rest.slice(0, 500)); VCUST = null;
+  }
+  // fills the empty boxes from what is known about this customer; true when something was filled
+  function custFill(o) { const c = custFind(o.name); if (!c) return false; let did = false; CUSTF.forEach(f => { if (!String(o[f] || '').trim() && c[f]) { o[f] = c[f]; did = true; } }); return did; }
   const saveLines = () => { store.set(K.list, lines); updateBadge(); VDH.sync(); };
   const lineKey = l => lb(l) ? ['b', l.k, l.n, l.x || 0, l.c || '', l.s || ''].join('|') : ['f', l.k, l.n, l.m, l.z || '', l.s, (l.sp || []).join('¦'), l.mt || ''].join('|');
   // the product a line points at, or null when it left the catalogue
@@ -618,7 +631,7 @@
     const c = x.cust || {}, out = [BR.name + ' - Order ' + x.no, 'Date: ' + when2(x.at)];
     if (c.name) out.push('Customer: ' + c.name);
     if (c.phone) out.push('Phone: ' + c.phone);
-    if (c.site) out.push('Location: ' + c.site);
+    if (c.site) out.push('Address: ' + c.site);
     if (c.delivery) out.push('Delivery: ' + (c.delivery === 'deliver' ? 'Deliver to the customer' : 'Customer collects from the ' + (BR.pickup || 'shop')));
     if (c.pay) out.push('Payment: ' + c.pay);
     if (c.by) out.push('Needed by: ' + c.by);
@@ -645,8 +658,25 @@
         const d = describe(l, o);
         return { src: 'fk', n: l.n, group: groupOfLine(l, o), img: lineImg(l, o), size: d.size, spec: d.spec, mat: d.mat, q: l.q, p: null };
       }),
-      shop: { name: BR.full, short: BR.name, address: BR.address, city: BR.city, phone: BR.phone, mobile: BR.mobile || '', wa: BR.waShow, email: BR.email, logo: BR.pdfLogo, pickup: BR.pickup || 'shop', codeLabel: BR.codeLabel || '' }
+      shop: { name: BR.full, short: BR.name, address: BR.address, city: BR.city, phone: BR.phone, mobile: BR.mobile || '', wa: BR.waShow, email: BR.email, logo: BR.pdfLogo, pickup: BR.pickup || 'shop', codeLabel: BR.codeLabel || '' },
+      machine: orderMachine(x)
     };
+  }
+  // for the office's computer (the WhatsApp group helper): one hidden line "BAMDATA1:" + base64 of this JSON in the PDF
+  function orderMachine(x) {
+    if (brandId !== 'bam' || !BRANDS.bam) return null;
+    const c = x.cust || {}, cu = {};
+    ['name', 'person', 'phone', 'site', 'pay', 'delivery', 'note'].forEach(k => { if (c[k]) cu[k] = String(c[k]); });
+    const key = l => lb(l) && ST && ST.rowKey ? ST.rowKey(brandId, rawCat(l.k), l.n, l.s || '', l.c || '') : '';
+    return { t: 'order', no: x.no, id: x.id, at: new Date(x.at).toISOString(), sec: BR.id, by: ME ? ME.name : '', cust: cu,
+      lines: x.lines.map(l => { const z = { k: key(l), c: l.c || '', n: l.n, s: l.s || '', q: +l.q || 0 }; if (lb(l) && l.p != null) z.p = +l.p; return z; }),
+      total: x.total != null ? x.total : null };
+  }
+  function payMachine(p) {
+    if (brandId !== 'bam') return null;
+    const ch = p.cheque || {};
+    return { t: 'payment', no: p.no, at: new Date(p.at).toISOString(), cust: tidy(p.cust), amount: String(p.amount), method: p.method,
+      cheque: p.method === 'cheque' ? { no: ch.no || '', bank: ch.bank || '', date: ch.date || '' } : null, ref: p.ref || '', by: p.by || '', note: p.note || '' };
   }
   let pdfBusy = false;
   // how: 'view' (open it), 'wa' (WhatsApp: the shop's chat for Fakhri Tools, choose a chat for Bait Al Maqdis) or 'share'
@@ -843,7 +873,10 @@
   function setCardMode(m) { try { localStorage.setItem(MODE_KEY, m); } catch (e) {} }
   const bigView = () => !!VDH.focus && cardMode() === 'order';
   // the switch: one small button in a category's top bar, showing the mode it is in (eye = Preview, bag = Ordering)
-  const modeBtn = () => '<button class="ib ib--mode" data-mode aria-label="' + esc(t(cardMode() === 'order' ? 'Ordering mode (tap for Preview)' : 'Preview mode (tap for Ordering)')) + '">' + (cardMode() === 'order' ? I.bag : I.eye) + '</button>';
+  // the big two-way switch under a category's head, with words: Take order | Show customer
+  const modeSeg = () => '<div class="mseg" role="group" aria-label="' + esc(t('Mode')) + '">' +
+    '<button class="mseg__b' + (cardMode() === 'order' ? ' is-on' : '') + '" data-setmode="order" aria-pressed="' + (cardMode() === 'order') + '">' + I.bag + '<span>' + esc(t('Take order')) + '</span></button>' +
+    '<button class="mseg__b' + (cardMode() === 'preview' ? ' is-on' : '') + '" data-setmode="preview" aria-pressed="' + (cardMode() === 'preview') + '">' + I.eye + '<span>' + esc(t('Show customer')) + '</span></button></div>';
   function paintMode() { document.documentElement.classList.toggle('is-preview', cardMode() === 'preview'); }
   paintMode();
 
@@ -1068,7 +1101,7 @@
   }
   // the branch's logo at the top of Home: Bait Al Maqdis with its tag line, the others as they are
   function heroLogo() {
-    if (BAM) return '<img class="hero__logo hero__logo--bam" src="bam/logo.png" alt="Bait Al Maqdis">';
+    if (BAM || (APP && BRANDS.bam && BR.logo === BRANDS.bam.logo)) return '<img class="hero__logo hero__logo--bam" src="bam/logo.png" alt="Bait Al Maqdis">';
     if (brandId === 'fakhri') return '<img class="hero__logo hero__logo--fk" src="' + fkLogo() + '" alt="Fakhri Tools &amp; Workshop Materials Trading LLC">';
     return '<span class="hero__plate hero__plate--' + brandId + '"><img class="hero__logo hero__logo--' + brandId + '" src="' + esc(BR.logo) + '" alt="' + esc(BR.full) + '"></span>';
   }
@@ -1123,9 +1156,10 @@
     let cur = '';
     const pdf = CB ? pdfOf(c) : null;
     const el = h('<section class="' + (CB ? 'catv' : '') + '">' + bar(cName(c), '<button class="ib" data-go="search" aria-label="' + esc(t('Search')) + '">' + I.search + '</button>' +
-        (CB ? (VDH.focus ? modeBtn() : '') + (ROLE === 'warehouse' ? '' : '<button class="ib ib--sel" data-selmode aria-label="' + esc(t('Select')) + '">' + I.select + '</button>') : '')) +
+        (CB ? (ROLE === 'warehouse' ? '' : '<button class="ib ib--sel" data-selmode aria-label="' + esc(t('Select')) + '">' + I.select + '</button>') : '')) +
       (CB ? '<div class="chead">' + photo(c.tile, c.name) + '<div class="chead__t"><b>' + esc(cnt(c.items.length, 'product')) + '</b><span data-modehint>' + esc(t(cardMode() === 'order' ? 'Tap a card to open it big' : 'Tap a card to see the prices')) + '</span></div>' +
-        (pdf ? '<button class="chead__pdf" data-pdfsheet="' + esc(pdf.id) + '">' + I.pdf + '<span>' + esc(t('Catalogue')) + '</span></button>' : '') + '</div>' : '') +
+        (pdf ? '<button class="chead__pdf" data-pdfsheet="' + esc(pdf.id) + '">' + I.pdf + '<span>' + esc(t('Catalogue')) + '</span></button>' : '') + '</div>' +
+        (ROLE === 'warehouse' ? '' : modeSeg()) : '') +
       (groups.length > 1 ? '<div class="chips">' + [''].concat(groups).map(g => '<button class="chip' + (g === cur ? ' is-on' : '') + '" data-g="' + esc(g) + '">' + esc(g ? gName(g) : t('All')) + ' <b>' + (g ? c.items.filter(o => gOf(o) === g).length : c.items.length) + '</b></button>').join('') + '</div>' : '') +
       '<div class="view__pad">' + (CB ? '' : '<p class="hint">' + esc(cnt(c.items.length, 'product')) + '</p>') + '<div id="grid"></div></div></section>');
     const v = { el };
@@ -1147,10 +1181,11 @@
       const ch = e.target.closest('.chip[data-g]');
       if (ch) { cur = ch.dataset.g; $$('.chip', el).forEach(x => x.classList.toggle('is-on', x === ch)); fill(); el.scrollTo({ top: 0 }); ch.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); return; }
       if (e.target.closest('[data-share1]')) return;   // the share button on the back of a card (the tap handler below)
-      const mb = e.target.closest('[data-mode]');
+      const mb = e.target.closest('[data-setmode]');
       if (mb) {
-        const m = cardMode() === 'order' ? 'preview' : 'order'; buzz(); setCardMode(m); paintMode();
-        $$('[data-mode]').forEach(x => { x.outerHTML = modeBtn(); });
+        const m = mb.dataset.setmode; if (m === cardMode()) return;
+        buzz(); setCardMode(m); paintMode();
+        $$('.mseg').forEach(x => { x.outerHTML = modeSeg(); });
         $$('[data-modehint]').forEach(x => { x.textContent = t(m === 'order' ? 'Tap a card to open it big' : 'Tap a card to see the prices'); });
         $$('.flip.is-flipped').forEach(x => flipTo(x, false));
         toast(t(m === 'order' ? 'Ordering: a tapped card opens big' : 'Preview: a tapped card turns over in place'));
@@ -1587,7 +1622,8 @@
         (!lines.length ? '<div class="empty">' + I.cartBig.replace('<svg', '<svg width="60" height="60"') + '<b>' + esc(t('Your cart is empty')) + '</b><br><button class="btn btn--main" data-tab="home">' + esc(t('Browse products')) + '</button></div></div>' :
         '<div class="card sum">' + sumRows(tt) + '</div>' +
         (ROWS ? '<div id="book">' + book() + '</div>' +
-          field('name', t('Customer name'), t('Full name'), 'text', true) + balNote(cust.name) + lastNote(cust.name) + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('note', t('Note (optional)'), t('Delivery address, site name, anything else'), 'area')
+          field('name', t('Customer name'), t('Full name'), 'text', true) + balNote(cust.name) + lastNote(cust.name) + field('person', t('Contact person (optional)'), t('Who to ask for'), 'text') + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('site', t('Address or site (optional)'), t('Area, building or site name'), 'text') + field('note', t('Note (optional)'), t('Anything else'), 'area') +
+          '<p class="hint hint--save">' + esc(t('Contact, phone and address are saved for this customer and filled in next time.')) + '</p>'
           : field('name', t('Customer (company or workshop)'), '', 'text', true) + balNote(cust.name) + lastNote(cust.name) + field('phone', t('Phone / WhatsApp'), '05X XXX XXXX', 'tel', true) + field('site', t('Location or site (optional)'), '', 'text') +
             '<p class="flab">' + esc(t('Delivery')) + '</p><div class="segs">' + seg('delivery', 'pickup', 'Collect from shop') + seg('delivery', 'deliver', 'Deliver') + '</div>' +
             (cust.delivery === 'deliver' && BR.deliveryNote ? '<p class="note">' + esc(t('Delivery anywhere in the UAE is for orders from AED 5,000. The shop confirms it with the price.')) + '</p>' : '') +
@@ -1597,6 +1633,10 @@
         (ROWS ? '<button class="btn btn--ghost btn--full" data-savecust>' + esc(t('Save these details')) + '</button>' : '') +
         '</div>');
     }
+    el.addEventListener('change', e => {
+      if (!e.target.matches('[data-c="name"]')) return;
+      if (custFill(cust)) { saveCust(); const y = el.scrollTop; draw(); el.scrollTop = y; toast(t('Details filled in from the last order')); }
+    });
     const redrawBook = () => { const b = $('#book', el); if (!b) return; const y = $('.book__list', b) ? $('.book__list', b).scrollTop : 0; b.innerHTML = book(); const l = $('.book__list', b); if (l) l.scrollTop = y; };
     el.addEventListener('input', e => {
       const f = e.target.closest('[data-c]'); if (f) { cust[f.dataset.c] = f.value; f.classList.remove('is-bad'); saveCust(); if (f.dataset.c === 'name') { const ln = $('[data-last]', el); if (ln) ln.outerHTML = lastNote(cust.name); } return; }
@@ -1609,13 +1649,13 @@
       if (o) { const k = o.dataset.opt; cust[k] = cust[k] === o.dataset.val && k === 'pay' ? '' : o.dataset.val; saveCust(); buzz(); const y = el.scrollTop; draw(); el.scrollTop = y; return; }
       if (tg.closest('[data-book]')) { bookOpen = !bookOpen; redrawBook(); return; }
       const rg = tg.closest('[data-region]'); if (rg) { region = +rg.dataset.region; redrawBook(); return; }
-      const pk = tg.closest('[data-pick]'); if (pk) { cust.name = pk.dataset.pick; saveCust(); bookOpen = false; const y = el.scrollTop; draw(); el.scrollTop = y; buzz(); return; }
+      const pk = tg.closest('[data-pick]'); if (pk) { if (custKey(cust.name) !== custKey(pk.dataset.pick)) { cust.person = ''; cust.phone = ''; cust.site = ''; } cust.name = pk.dataset.pick; custFill(cust); saveCust(); bookOpen = false; const y = el.scrollTop; draw(); el.scrollTop = y; buzz(); return; }
       const pm = tg.closest('[data-pickmine]');
-      if (pm) { const c = store.get(K.saved, [])[+pm.dataset.pickmine]; if (c) { cust.name = c.name; cust.phone = c.phone || ''; saveCust(); } bookOpen = false; const y = el.scrollTop; draw(); el.scrollTop = y; buzz(); return; }
+      if (pm) { const c = store.get(K.saved, [])[+pm.dataset.pickmine]; if (c) { cust.name = c.name; cust.person = c.person || ''; cust.phone = c.phone || ''; cust.site = c.site || ''; saveCust(); } bookOpen = false; const y = el.scrollTop; draw(); el.scrollTop = y; buzz(); return; }
       if (tg.closest('[data-savecust]')) {
         if (!String(cust.name || '').trim()) { bad(['name']); return; }
         const saved = store.get(K.saved, []).filter(c => c.name.toLowerCase() !== cust.name.trim().toLowerCase());
-        saved.unshift({ name: cust.name.trim(), phone: (cust.phone || '').trim() }); store.set(K.saved, saved.slice(0, 200));
+        custRemember(cust);
         toast(t('Saved')); redrawBook(); return;
       }
       if (tg.closest('[data-place]')) place();
@@ -1634,6 +1674,7 @@
       if (totals(x.lines, true).priced) x.total = totals(x.lines, true).sum;
       const all = getOrders(); all.unshift(x);
       if (!putOrders(all)) { toast(t('The order could not be saved: the phone is full. Delete some old orders, then try again.'), '', null, 9000); return; }
+      try { custRemember(c); } catch (er) {}
       try { stockSold(x); putOrders(all); } catch (er) {}   // stockSold notes on each line what it took off
       const was = lines; lines = []; saveLines(); was.forEach(afterChange);
       cust = ROWS ? {} : { delivery: 'pickup' }; saveCust();
@@ -1857,10 +1898,10 @@
       i.click();
     });
   }
-  async function scanPhoto(camera) {
+  async function scanPhoto(camera, wide) {
     for (;;) {
       const raw = await getPhoto(camera); if (!raw) return null;
-      const r = await window.FT_SCAN(raw, getComputedStyle(root).getPropertyValue('--wa').trim() || '#1fa855');
+      const r = await window.FT_SCAN(raw, getComputedStyle(root).getPropertyValue('--wa').trim() || '#1fa855', { wide: !!wide });
       if (r === 'retake') { camera = true; continue; }
       return r;
     }
@@ -1869,7 +1910,7 @@
   async function recData(p) {
     const ph = p.photo ? await PDB.get(p.id) : null;
     return { no: p.no, at: p.at, shop: shopOf(), accent: BR.pdfAccent, dark: BR.pdfDark, cust: { name: tidy(p.cust), reg: p.reg }, method: p.method, amount: p.amount, full: p.full,
-      bills: p.bills, onAccount: p.onAccount, cheque: p.cheque || {}, ref: p.ref, by: p.by, note: p.note, photo: ph || (p.photoUrl ? { url: p.photoUrl, w: p.photoW, h: p.photoH } : null), before: p.before, after: p.after };
+      bills: p.bills, onAccount: p.onAccount, cheque: p.cheque || {}, ref: p.ref, by: p.by, note: p.note, photo: ph || (p.photoUrl ? { url: p.photoUrl, w: p.photoW, h: p.photoH } : null), before: p.before, after: p.after, machine: payMachine(p) };
   }
   function payLine(p) {
     return '*' + BR.full + '*\n' + t('Payment receipt') + ' ' + p.no + '\n\n' + t('Received from') + ': *' + tidy(p.cust) + '*\n' + t('Amount') + ': *' + amt(p.amount) + '*\n' + t('Paid by') + ': ' + t(METH[p.method]) +
@@ -2019,7 +2060,7 @@
       const k = e.target.closest('[data-p]'); if (!k) return;
       const w = k.dataset.p;
       if (w === 'back') balSheet(b, keys);
-      else if (w === 'cam' || w === 'gal') { const r = await scanPhoto(w === 'cam'); if (r && r.url) { S.photo = r; paint(); } }
+      else if (w === 'cam' || w === 'gal') { const r = await scanPhoto(w === 'cam', S.m === 'cheque'); if (r && r.url) { S.photo = r; paint(); } }
       else if (w === 'rmph') { S.photo = null; paint(); }
       else if (w === 'save') save();
     });
@@ -2429,7 +2470,7 @@
   }
   // the shop's band at the top: its logo, and how to reach it
   async function headBand(w, hh, small) {
-    const c = canvas(w, hh), p = pen(c), g = p.g, dark = darkHead(), logo = await loadImg(BR.logo);
+    const c = canvas(w, hh), p = pen(c), g = p.g, dark = darkHead(), logo = await loadImg(dark ? BR.logo : (BR.pdfLogo || BR.logo));   // a white band takes the dark logo
     g.fillStyle = BR.head || '#ffffff'; g.fillRect(0, 0, w, hh);
     g.fillStyle = ACC(); g.fillRect(0, hh - 8, w, 8);
     if (logo) { const lh = small ? 58 : 104, lw = Math.min(small ? 260 : 380, logo.naturalWidth * lh / logo.naturalHeight); contain(g, logo, p.x(SP, lw), (hh - 8 - lh) / 2, lw, lh); }
@@ -2687,8 +2728,8 @@
   function placeOf(key) {
     const PL = window.BAM_PLACES; if (!PL || !PL.items || !key || key.indexOf('bam:') !== 0) return null;
     const it = PL.items[key.slice(4)]; if (!it) return null;
-    const mv = STK && ST.places().moves[key], id = mv && PL.spots && PL.spots[mv] ? mv : it.s;   // moved on the map: the new home
-    const sp = PL.spots && PL.spots[id]; return { id, spot: sp || null };
+    const mv = STK && ST.places().moves[key], id = mv && PL.spots && PL.spots[mv] ? mv : it.s;   // chosen on the map (the racks start empty)
+    const sp = id && PL.spots && PL.spots[id]; if (!sp) return null; return { id, spot: sp };
   }
   // the extra places on the map (goods that did not fit in the home place), as places
   function extrasOf(key) {
@@ -2749,11 +2790,11 @@
     return { set(n) { v = n == null ? '' : String(n); paint(); }, get: () => (v === '' ? null : +v) };
   }
 
-  /* ---- count one size: there are N on the racks now (or add / take off a few) ---- */
+  /* ---- count one size, once: there are N on the racks now. After that it is locked (the owner fixes a wrong count in the dashboard) ---- */
   function countSheet(o, j, size, key, opts) {
     opts = opts || {};
-    const i0 = ST.info(key), name = pName(o), pl = placeOf(key);
-    let mode = opts.mode || 'count', val = null;
+    const i0 = ST.info(key), name = pName(o), pl = placeOf(key), locked = !!i0.counted;
+    let mode = 'count', val = null;
     const body = h('<div class="wk-cs">' +
       '<div class="wk-cs__h">' + photo(o.img, o.n) + '<div><small>' + esc(secName(BR)) + ' · ' + esc(tn(o.c.name)) + '</small><b dir="auto">' + esc(name) + '</b>' + (size ? '<span class="wk-size">' + bd(ts(size)) + '</span>' : '') +
         (j >= 0 && o.r[j][0] && o.r[j][1] ? '<small class="wk-code">' + bd(o.r[j][0]) + '</small>' : '') + '</div>' +
@@ -2761,13 +2802,11 @@
       '<div class="wk-now" data-s="' + stkState(i0).s + '"><span>' + esc(t('On the racks now')) + '</span><b>' + (i0.qty == null ? '?' : nfmt(i0.qty)) + '</b>' + (i0.qty == null ? '<em>' + esc(t('Never counted: count it once')) + '</em>' : '') + (i0.coming ? '<em>' + I.truck + ' ' + esc(t('{n} coming from a supplier', { n: nfmt(i0.coming) })) + '</em>' : '') + '</div>' +
       (pl ? '<button class="wk-place" data-3d>' + I.pin + '<span><small>' + esc(t('Rack place')) + '</small><b>' + esc(placeText(pl)) + '</b></span>' + (has3D() ? '<em>' + esc(t('Show in 3D')) + I.chev + '</em>' : '') + '</button>' : '') +
       extrasOf(key).map(x => '<div class="wk-xpl"><span>' + I.pin + '<small>' + esc(t('Extra place')) + '</small><b>' + esc(placeText(x)) + '</b></span>' + (CAN_COUNT ? '<button class="btn btn--ghost" data-xoff="' + esc(x.id) + '">' + esc(t('Empty now')) + '</button>' : '') + '</div>').join('') +
-      '<div class="wk-modes">' +
-        '<button data-m="count" class="is-on">' + I.check + '<span>' + esc(t('Count')) + '</span></button>' +
-        '<button data-m="add">' + I.plus + '<span>' + esc(t('Add')) + '</span></button>' +
-        '<button data-m="take">' + I.minus + '<span>' + esc(t('Take off')) + '</span></button></div>' +
+      (locked ? '<div class="wk-lock">' + I.check + '<div><b>' + esc(t('Counted. It is locked.')) + '</b><span>' + esc(t('A count cannot be changed on the phone. If it is wrong, tell the owner: he fixes it in the dashboard.')) + '</span></div></div>' +
+        (opts.skip ? '<button class="btn btn--main btn--full wk-save" data-skip>' + esc(t('Next')) + ' ›</button>' : '<button class="btn btn--main btn--full wk-save" data-close>' + esc(t('OK')) + '</button>') :
       '<p class="wk-ask" data-ask></p>' +
       '<div data-padbox>' + padHTML('') + '</div>' +
-      '<button class="btn btn--main btn--full wk-save" data-save disabled>' + I.check + '<span data-savet></span></button>' +
+      '<button class="btn btn--main btn--full wk-save" data-save disabled>' + I.check + '<span data-savet></span></button>') +
       '</div>');
     // walking a rack: Back, "3 of 18" and Skip sit at the very top, where they show without scrolling
     if (opts.step || opts.skip || opts.back) body.insertBefore(h('<div class="wk-walkb">' +
@@ -2776,30 +2815,42 @@
       (opts.skip ? '<button class="wk-walkb__b" data-skip>' + esc(t('Skip')) + ' ›</button>' : '<span class="wk-walkb__b wk-walkb__b--off"></span>') + '</div>'), body.firstChild);
     const ask = $('[data-ask]', body), save = $('[data-save]', body), savet = $('[data-savet]', body);
     function paint() {
+      if (locked) return;
       $$('[data-m]', body).forEach(b => b.classList.toggle('is-on', b.dataset.m === mode));
       ask.textContent = t(mode === 'count' ? 'How many are there? Count them all.' : mode === 'add' ? 'How many more did you find?' : 'How many to take off (broken or missing)?');
       const cur = ST.info(key).qty;
       save.disabled = val == null || (mode !== 'count' && !val);
       savet.textContent = val == null ? t('Type the number') : mode === 'count' ? t('Save: {n} on the racks', { n: nfmt(val) }) + (cur != null && cur !== val ? ' (' + t('was {n}', { n: nfmt(cur) }) + ')' : '') : mode === 'add' ? t('Add {n}', { n: nfmt(val) }) + (cur != null ? ' → ' + nfmt(cur + val) : '') : t('Take off {n}', { n: nfmt(val) }) + (cur != null ? ' → ' + nfmt(Math.max(0, cur - val)) : '');
     }
-    const pad = wirePad($('[data-padbox]', body), null, v => { val = v; paint(); });
+    const pad = locked ? null : wirePad($('[data-padbox]', body), null, v => { val = v; paint(); });
     body.addEventListener('click', e => {
-      const m = e.target.closest('[data-m]'); if (m) { mode = m.dataset.m; pad.set(null); buzz(); paint(); return; }
       if (e.target.closest('[data-say]')) { sayStock(name, size, key); return; }
       if (e.target.closest('[data-skip]') && opts.skip) { buzz(); closeSheet(); setTimeout(opts.skip, 300); return; }
       if (e.target.closest('[data-back1]') && opts.back) { buzz(); closeSheet(); setTimeout(opts.back, 300); return; }
       if (e.target.closest('[data-3d]') && has3D()) { closeSheet(); open3D({ key }); return; }
       const xo = e.target.closest('[data-xoff]');
       if (xo) { buzz(); ST.place('extra', key, xo.dataset.xoff, false); xo.closest('.wk-xpl').remove(); toast(t('Extra place is free again')); paintStock(); return; }
-      if (e.target.closest('[data-save]') && val != null) {
-        const a = aboutOf(o, size);
-        if (mode === 'count') { ST.count(key, val, a); checked(key); }
-        else { const cur = ST.info(key).qty, d = mode === 'add' ? val : -(cur != null ? Math.min(val, cur) : val); if (d) ST.change(key, d, mode === 'add' ? 'found' : 'damaged', a); }   // never below 0
-        const q = ST.info(key).qty;
-        buzz(); closeSheet(); paintStock();
-        toast(t('Saved: {n} on the racks', { n: nfmt(q) }));
-        speak(t('Saved') + '. ' + t('{n} pieces', { n: q }));
-        if (opts.done) opts.done(q);
+      if (e.target.closest('[data-save]') && val != null && !locked && !ST.info(key).counted) {
+        // one last check, read out, because it cannot be changed afterwards
+        const n = val, sure = h('<div class="wk-sure"><h3>' + esc(t('Are you sure?')) + '</h3><p class="wk-sure__n">' + esc(nfmt(n)) + '</p><p class="sub">' + esc(name) + (size ? ' · ' + esc(ts(size)) : '') + '</p>' +
+          '<p class="wk-sure__w">' + esc(t('After this it cannot be changed.')) + '</p>' +
+          '<div class="prow2"><button class="btn btn--ghost" data-no>' + esc(t('No, go back')) + '</button><button class="btn btn--main" data-yes>' + esc(t('Yes, save {n}', { n: nfmt(n) })) + '</button></div></div>');
+        speak(t('Are you sure?') + ' ' + n + '. ' + t('After this it cannot be changed.'));
+        buzz(); closeSheet();
+        setTimeout(() => {
+          sure.addEventListener('click', ev => {
+            if (ev.target.closest('[data-no]')) { closeSheet(); setTimeout(() => countSheet(o, j, size, key, opts), 300); return; }
+            if (!ev.target.closest('[data-yes]')) return;
+            if (ST.info(key).counted) { closeSheet(); toast(t('Counted. It is locked.')); return; }
+            ST.count(key, n, aboutOf(o, size)); checked(key);
+            const q = ST.info(key).qty;
+            buzz(); closeSheet(); paintStock();
+            toast(t('Saved: {n} on the racks', { n: nfmt(q) }));
+            speak(t('Saved') + '. ' + t('{n} pieces', { n: q }));
+            if (opts.done) opts.done(q);
+          });
+          openSheet(sure);
+        }, 300);
       }
     });
     paint();
@@ -2911,7 +2962,7 @@
       '</div><div class="wk-grid">' +
         tile('data-go="whlow"', I.warn, t('Low and out of stock'), t('What to order'), '', 'wk-tile--low') +
         (has3D() ? tile('data-3d', I.cube, t('Warehouse map'), t('See where things go in 3D'), '', 'wk-tile--3d') : '') +
-        (CAN_COUNT && Object.keys(ST.places().check).length ? tile('data-go="whlow/ck"', I.warn, t('Count again'), t('{n}: not found or sold out', { n: cnt(Object.keys(ST.places().check).length, 'item') }), '', 'wk-tile--low') : '') +
+        (CAN_COUNT && Object.keys(ST.places().check).length ? tile('data-go="whlow/ck"', I.warn, t('For the owner to check'), t('{n}: not found or sold out', { n: cnt(Object.keys(ST.places().check).length, 'item') }), '', 'wk-tile--low') : '') +
         (racksHere() ? tile('data-go="whlow/na"', I.pin, t('Not counted yet'), t('Every item still to count'), '', 'wk-tile--rack') : '') +
         tile('data-go="whlog"', I.clock, t('My last changes'), '', '', 'wk-tile--log') +
         (ROLE === 'owner' ? tile('data-go="whday"', I.clock, t('Today'), t('Sales, lost sales, what to order'), '', 'wk-tile--day') : '') +
@@ -3277,13 +3328,18 @@
     const stock = () => { const o = {}; keyIndex().forEach((m, k) => { if (k.indexOf('bam:') === 0) { const q = ST.info(k).qty; if (q != null) o[k.slice(4)] = q; } }); return o; };
     const nob = k => String(k || '').replace(/^bam:/, ''), wb = k => 'bam:' + nob(k);
     // the places the warehouse changed on the map (shared through the sheet), in the page's own words: keys without "bam:"
-    const placesMsg = () => { const p = ST.places(), ex = {}, mv = {}, ft = {}; Object.keys(p.extra).forEach(k => { ex[nob(k)] = p.extra[k]; }); Object.keys(p.moves).forEach(k => { mv[nob(k)] = p.moves[k]; }); Object.keys(p.fits || {}).forEach(k => { ft[nob(k)] = p.fits[k]; }); return { extra: ex, full: p.full, moves: mv, fits: ft }; };
+    // the map's whole picture, in its own words (keys without "bam:"): every shelf a product is on, and each rack's number of shelves
+    const placesMsg = () => { const p = ST.places(), pl = {};
+      const addP = (k, sp) => { if (!sp) return; const a = pl[nob(k)] = pl[nob(k)] || []; if (a.indexOf(sp) < 0) a.push(sp); };
+      Object.keys(p.moves).forEach(k => addP(k, p.moves[k])); Object.keys(p.extra).forEach(k => (p.extra[k] || []).forEach(sp => addP(k, sp)));
+      return { places: pl, counts: [], levels: store.get('wh-levels', {}) }; };
+    const addPlace = (k, sp) => { const SP = (window.BAM_PLACES || {}).spots || {}; if (!SP[sp]) return; const p = ST.places(); if (!p.moves[k]) ST.place('move', k, sp, true); else if (p.moves[k] !== sp && (p.extra[k] || []).indexOf(sp) < 0) ST.place('extra', k, sp, true); };
     const canHear = !!((N && N.voiceStart) || window.SpeechRecognition || window.webkitSpeechRecognition);
-    const can = (CAN_COUNT ? ['put', 'count', 'move', 'extra'] : []).concat(canHear ? ['listen'] : []);
+    const can = (CAN_COUNT ? ['put', 'count', 'move'] : []).concat(canHear ? ['listen'] : []);
     // goods still to put away: open delivery lines of Bait Al Maqdis items, what is still to come
     const toPut = () => ST.incoming().filter(l => l.st !== 'arrived' && l.k && String(l.k).indexOf('bam:') === 0 && keyIndex().get(l.k)).map(l => ({ l, left: Math.max(0, (l.exp || 0) - (l.got || 0) - (l.pend || 0)) })).filter(x => x.left > 0);
-    const pickLines = o => (o.lines || []).map((x, i) => ({ key: String(x.k || '').replace(/^bam:/, ''), qty: x.q, i, done: o.loaded && o.loaded[i] != null })).filter(x => x.key && !x.done && placeOf('bam:' + x.key));
-    function pick(o) { const ls = pickLines(o); if (!ls.length) { toast(t('This order has nothing with a rack place')); return false; } post({ t: 'pick', id: o.id, lines: ls.map(x => ({ key: x.key, qty: x.qty })) }); return true; }
+    const pickLines = o => (o.lines || []).map((x, i) => ({ key: String(x.k || '').replace(/^bam:/, ''), qty: x.q, i, done: o.loaded && o.loaded[i] != null })).filter(x => x.key && !x.done && keyIndex().get('bam:' + x.key));
+    function pick(o) { const ls = pickLines(o); if (!ls.length) { toast(t('This order has nothing to pick')); return false; } post({ t: 'pick', id: o.id, lines: ls.map(x => ({ key: x.key, qty: x.qty })) }); return true; }
     function chooseOrder() {
       const list = whOrders().filter(o => o.st !== 'loaded' && o.st !== 'deleted' && pickLines(o).length);
       if (!list.length) { toast(t('No orders to load')); return; }
@@ -3294,7 +3350,7 @@
     function onMsg(e) {
       const m = e.data; if (!m || m.wh !== 1 || e.source !== fr.contentWindow) return;
       if (m.t === 'ready') { const x = $('.wh3d__x', f); if (x) x.hidden = true;   // the map has its own back button (back on its home closes it)
-        post(Object.assign({ t: 'init', lang: LANG, stock: stock(), can }, placesMsg())); if (what.key) post({ t: 'show', key: what.key.replace(/^bam:/, '') }); if (what.order) pick(what.order); if (what.put && CAN_COUNT) toPut().forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }
+        post(Object.assign({ t: 'init', mode: 'main', lang: LANG, stock: stock(), can }, placesMsg())); if (what.key) post({ t: 'show', key: what.key.replace(/^bam:/, '') }); if (what.order) pick(what.order); if (what.put && CAN_COUNT) toPut().forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }
       else if (m.t === 'speak') speak(m.text);
       else if (m.t === 'picked') { const o = ST.orders().find(x => x.id === m.id); if (o) { const i = (o.lines || []).findIndex((x, j) => String(x.k || '').replace(/^bam:/, '') === m.key && !(o.loaded && o.loaded[j] != null)); if (i > -1) {
         const want = +o.lines[i].q || 0, got = m.qty == null ? want : Math.max(0, +m.qty || 0);
@@ -3311,17 +3367,24 @@
       else if (m.t === 'lang' && ['en', 'ar', 'hi', 'ur'].indexOf(m.lang) > -1 && m.lang !== LANG) { close(); setLang(m.lang); }
       else if (m.t === 'open' && m.key) { const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return; close(); if (CAN_COUNT) countSheet(mm.o, mm.j, mm.size, k); else sayStock(pName(mm.o), mm.size, k); }
       else if (!CAN_COUNT) return;   // below: only the warehouse and the owner change stock or places
-      else if (m.t === 'extra' && m.key && m.s) { ST.place('extra', wb(m.key), String(m.s), m.on !== false); paintStock(); }
-      else if (m.t === 'full' && m.s) { ST.place('full', '', String(m.s), m.on !== false); paintStock(); }
-      else if (m.t === 'fits' && m.key && m.qty != null && +m.qty >= 0) ST.place('fits', wb(m.key), String(Math.round(+m.qty)), true);
-      else if (m.t === 'moved' && m.key && m.s) { ST.place('move', wb(m.key), String(m.s), true); paintStock(); toast(t('New place saved')); }
-      else if (m.t === 'count' && m.key && m.qty != null && isFinite(+m.qty)) {
+      else if (m.t === 'levels' && /^[GU]-[\w]+$/.test(String(m.r || '')) && +m.n >= 1 && +m.n <= 6) { const lv = store.get('wh-levels', {}); lv[m.r] = Math.round(+m.n); store.set('wh-levels', lv); unsub(); }
+      else if (m.t === 'moved' && m.key && m.s) {
+        const k = wb(m.key), p = ST.places(), from = String(m.from || ''), to = String(m.s);
+        if (from && p.moves[k] === from) ST.place('move', k, to, true);
+        else { if (from) ST.place('extra', k, from, false); addPlace(k, to); }
+        paintStock(); unsub(); toast(t('New place saved'));
+      }
+      else if (m.t === 'counted' && m.key && m.qty != null && isFinite(+m.qty) && +m.qty >= 0) {
+        // final: a product is counted once; after that the owner fixes it in the dashboard
         const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return;
-        ST.count(k, Math.max(0, Math.round(+m.qty)), aboutOf(mm.o, mm.size)); checked(k); paintStock(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
+        if (m.s) addPlace(k, String(m.s));
+        if (ST.info(k).counted) { toast(t('Counted. It is locked.')); unsub(); return; }
+        ST.count(k, Math.round(+m.qty), aboutOf(mm.o, mm.size)); checked(k); paintStock(); unsub(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
       }
       else if (m.t === 'arrivals') { const ls = toPut(); if (!ls.length) { toast(t('Nothing on the way')); return; } ls.forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }
       else if (m.t === 'placed' && m.id) {
         // put away on the shelf: pieces still to come count as arrived (never more than that, so nothing is taken in twice)
+        if (m.key && m.s && keyIndex().get(wb(m.key))) { addPlace(wb(m.key), String(m.s)); unsub(); }   // the shelf the worker chose
         const x = toPut().filter(y => y.l.id === m.id)[0], n = Math.max(0, Math.round(+m.qty || 0)); if (!x || !n) return;
         const got = Math.min(n, x.left), mm = keyIndex().get(x.l.k);
         ST.receive(x.l.id, got, '', aboutOf(mm.o, mm.size)); paintStock(); toast(t('Added {n} to the stock', { n: nfmt(got) }));
@@ -4675,7 +4738,7 @@
       if (isB(l.o)) { const j = l.o.r.length === 1 ? 0 : l.row; setRowQty(l.o, j, qtyOf(l.o, j) + l.qty); }
       else addFk(l.o, { s: l.pick.s === '?' && !l.o.size ? '' : l.pick.s, sp: l.pick.sp, mt: l.pick.mt }, l.qty);
     });
-    if (V.cust && V.cust.pick) { if (cust.name !== V.cust.pick.name) {cust.phone = ''; cust.note='';cust.site='';} cust.name = V.cust.pick.name; if (V.cust.pick.phone) cust.phone = V.cust.pick.phone; store.set(K.cust, cust); }
+    if (V.cust && V.cust.pick) { if (cust.name !== V.cust.pick.name) {cust.phone = ''; cust.note='';cust.site='';} cust.name = V.cust.pick.name; if (V.cust.pick.phone) cust.phone = V.cust.pick.phone; custFill(cust); store.set(K.cust, cust); }
     const n = ok.length;
     V.lines = []; V.utts = []; V.cust = null; V.phase = 'idle';
     VCUST = null;
@@ -5084,7 +5147,7 @@
   }
   function vdSetCust(c) {
     if (cust.name !== c.name) { cust.phone = ''; cust.note = ''; cust.site = ''; }
-    cust.name = c.name; if (c.phone) cust.phone = c.phone; store.set(K.cust, cust); markDirty();
+    cust.name = c.name; if (c.phone) cust.phone = c.phone; custFill(cust); store.set(K.cust, cust); markDirty();
     V.cust = { pick: c, said: c.name, alts: [] }; V.nameText = ''; VD.custStep = false;
     vdRender(); setTimeout(vdNumber, 200); buzz();
     return t('Customer: {n}', { n: c.name });

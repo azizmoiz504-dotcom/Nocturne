@@ -157,6 +157,12 @@
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let m = 0; for (let k = Math.max(0, y - r); k <= Math.min(h - 1, y + r); k++) m = Math.max(m, b[k * w + x]); c[y * w + x] = m; }
     return c;
   }
+  function turned(c, q) {   // a canvas turned q quarter turns to the right
+    q = ((q % 4) + 4) % 4; if (!q) return c;
+    const o = q % 2 ? canvasOf(c.height, c.width) : canvasOf(c.width, c.height), g = o.getContext('2d');
+    g.translate(o.width / 2, o.height / 2); g.rotate(q * Math.PI / 2); g.drawImage(c, -c.width / 2, -c.height / 2);
+    return o;
+  }
   function rotated(img) {   // a quarter turn to the right
     const c = canvasOf(img.naturalHeight || img.height, img.naturalWidth || img.width), g = c.getContext('2d');
     g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(img, 0, 0);
@@ -169,6 +175,8 @@
 .scan__top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
 .scan__top b{font-size:16px;font-weight:600}
 .scan__x{height:40px;padding:0 12px;border-radius:12px;color:#fff;background:rgba(255,255,255,.1);font-size:14px;font-weight:600}
+.scan__turn{width:48px;padding:0;display:flex;align-items:center;justify-content:center}.scan__turn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scan__tip{margin:0 14px 8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:13.5px;text-align:center}
 .scan__hint{margin:0 16px 8px;text-align:center;font-size:13px;color:#b8bcc6}
 .scan__stage{position:relative;flex:1;min-height:0;margin:0 12px;touch-action:none}
 .scan__stage canvas{position:absolute;display:block}
@@ -196,7 +204,9 @@
   let styled = false, closer = null;
   window.FT_SCAN_BACK = () => { if (closer) { closer(); return true; } return false; };
 
-  window.FT_SCAN = function (dataUrl, accent) {
+  // opts.wide: the result always lies wide (a cheque); the Turn button then turns it upside down, so it stays wide
+  window.FT_SCAN = function (dataUrl, accent, opts) {
+    opts = opts || {};
     if (!styled) { const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); styled = true; }
     return new Promise(async resolve => {
       const el = document.createElement('div'); el.className = 'scan'; if (accent) el.style.setProperty('--sc', accent);
@@ -246,12 +256,13 @@
       }
       async function lookStep() {
         step = 'look';
-        el.innerHTML = '<div class="scan__top"><button class="scan__x" data-s="back">' + T('Back') + '</button><b>' + T('Check it is clear') + '</b><span style="width:60px"></span></div>' +
+        el.innerHTML = '<div class="scan__top"><button class="scan__x" data-s="back">' + T('Back') + '</button><b>' + T('Check it is clear') + '</b><button class="scan__x scan__turn" data-s="turn" aria-label="' + T('Turn') + '">' + ICON.rot + '</button></div>' +
+          (opts.wide ? '<p class="scan__tip">' + T('Turn it until the writing is the right way up') + '</p>' : '') +
           '<div class="scan__stage"><div class="scan__busy"></div></div>' +
           '<div class="scan__bar"><button class="scan__tool' + (mode === 'clear' ? ' is-on' : '') + '" data-m="clear">' + ICON.auto + T('Clear') + '</button><button class="scan__tool' + (mode === 'orig' ? ' is-on' : '') + '" data-m="orig">' + ICON.full + T('Original') + '</button>' +
           '<button class="scan__tool' + (mode === 'bw' ? ' is-on' : '') + '" data-m="bw">' + ICON.full.replace('<rect', '<rect fill="currentColor"') + T('Black & white') + '</button><button class="scan__tool scan__go" data-s="use">' + ICON.ok + T('Use it') + '</button></div>';
         await new Promise(r => setTimeout(r, 30));
-        if (!flat) flat = warp(img, quad);
+        if (!flat) { flat = warp(img, quad); if (opts.wide && flat.height > flat.width) flat = turned(flat, 1); }
         showLook();
       }
       let shown = null;
@@ -290,6 +301,7 @@
         else if (s === 'full') { quad = fullQuad(); flat = null; paintCrop(); }
         else if (s === 'rot') { img = await rotated(img); quad = auto(); flat = null; const cv = el.querySelector('.scan__stage canvas'); if (cv) cv.width = 1; paintCrop(); }
         else if (s === 'next') lookStep();
+        else if (s === 'turn' && flat) { flat = turned(flat, opts.wide ? 2 : 1); showLook(); }
         else if (s === 'use' && shown) finish({ url: shown.toDataURL('image/jpeg', mode === 'bw' ? 0.8 : 0.85), w: shown.width, h: shown.height });
       });
       window.addEventListener('resize', () => { if (step === 'crop') { const cv = el.querySelector('.scan__stage canvas'); if (cv) cv.width = 1; paintCrop(); } else if (flat) showLook(); });
@@ -297,5 +309,5 @@
     });
   };
   // for tests: the pieces on their own
-  window.FT_SCAN_PARTS = { findCorners, warp, filtered, loadImg };
+  window.FT_SCAN_PARTS = { findCorners, warp, filtered, loadImg, turned };
 })();

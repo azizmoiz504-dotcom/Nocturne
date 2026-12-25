@@ -179,3 +179,11 @@ html[dir=rtl] .ci__p svg{margin:0 0 0 5px}
 .wh3d{position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:#000}
 .wh3d iframe{width:100%;height:100%;border:0;display:block}
 @media (max-width:560px){.rk{width:calc(33.333% - 12px)}.cat{width:calc(50% - 12px)}.lv__n{width:64px;font-size:13px}}
+/* 1.3: the starting screen, one look with the main app and the 3D map: deep navy, the white logo, a white card */
+body.is-who{background:radial-gradient(120% 70% at 50% 0%,#1d2f4b 0%,#0f1b2d 58%,#0b1422 100%) fixed}
+.who{padding-top:0;min-height:100vh;justify-content:center}
+.who__brand{display:flex;flex-direction:column;align-items:center;margin:28px 0 24px}
+.who__logo{width:230px;max-width:56vw;height:auto}
+.who__brand small{margin-top:12px;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.who__card{display:flex;flex-direction:column;align-items:stretch;padding:24px 22px 22px;border-radius:28px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);margin-bottom:28px}
+.who__app{margin:0 0 18px}
