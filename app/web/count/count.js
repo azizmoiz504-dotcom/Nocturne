@@ -17,7 +17,7 @@
   const KEY = 'bam-count-v1';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
   const S = load() || {};
-  S.recs = S.recs || []; S.seq = S.seq || 0; S.levels = S.levels || {}; S.lang = S.lang || ''; S.sent = S.sent || 0; S.sentN = S.sentN || 0;
+  S.recs = S.recs || []; S.packs = S.packs || {}; S.seq = S.seq || 0; S.levels = S.levels || {}; S.lang = S.lang || ''; S.sent = S.sent || 0; S.sentN = S.sentN || 0;
   if (!S.dev) S.dev = (Date.now().toString(36) + Math.random().toString(36).slice(2, 8)).slice(-8);
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -103,6 +103,14 @@
     'The tablet is full. Send the file now.': ['الجهاز ممتلئ. أرسل الملف الآن.', 'टैबलेट भर गया। अभी फ़ाइल भेजें।', 'ٹیبلٹ بھر گیا۔ ابھی فائل بھیجیں۔'],
     'Rack {r}': ['الحامل {r}', 'रैक {r}', 'ریک {r}'],
     'pcs': ['قطعة', 'पीस', 'پیس'],
+    'Dozen': ['دزينة', 'दर्जन', 'درجن'], 'Pair': ['زوج', 'जोड़ी', 'جوڑی'], 'Packet': ['باكيت', 'पैकेट', 'پیکٹ'], 'Box': ['علبة', 'डिब्बा', 'ڈبہ'],
+    'Carton': ['كرتون', 'कार्टन', 'کارٹن'], 'Bag': ['كيس', 'बोरी', 'بوری'], 'Bundle': ['ربطة', 'बंडल', 'بنڈل'], 'Pieces': ['قطع', 'पीस', 'پیس'],
+    'kg': ['كغ', 'किलो', 'کلو'], 'roll': ['لفة', 'रोल', 'رول'], 'box': ['علبة', 'डिब्बा', 'ڈبہ'],
+    'How many {u} in one {p}?': ['كم {u} في {p} واحد؟', 'एक {p} में कितने {u}?', 'ایک {p} میں کتنے {u}؟'],
+    'Open one and count it. The app remembers it for this product.': ['افتح واحداً وعدّه. التطبيق يتذكره لهذا المنتج.', 'एक खोलकर गिनें। ऐप इस सामान के लिए याद रखेगा।', 'ایک کھول کر گنیں۔ ایپ اس سامان کے لیے یاد رکھے گی۔'],
+    '1 {p} = {n} {u}': ['1 {p} = {n} {u}', '1 {p} = {n} {u}', '1 {p} = {n} {u}'],
+    'Count in': ['العد بـ', 'किसमें गिनें', 'کس میں گنیں'],
+    'Save': ['حفظ', 'सेव करें', 'محفوظ کریں'],
     'Add this shelf?': ['إضافة هذا الرف؟', 'यह शेल्फ जोड़ें?', 'یہ شیلف شامل کریں؟'],
     'Yes, add it': ['نعم، أضفه', 'हाँ, जोड़ें', 'ہاں، شامل کریں'],
     'Counted on this shelf': ['تم العد على هذا الرف', 'इस शेल्फ पर गिना', 'اس شیلف پر گنا'],
@@ -164,6 +172,14 @@
   })));
   const unitOf = row => { const s = (row.size + ' ' + row.p.name).toUpperCase(); return /\bROLLS?\b/.test(s) ? 'roll' : /\bBOX(ES)?\b/.test(s) ? 'box' : /\bKGS?\b/.test(row.size.toUpperCase()) ? 'kg' : 'pcs'; };
   const img = src => src ? 'bam/' + src : '';
+  // packs: counted in packets, dozens... and kept in the product's own unit (qty = n x per). Dozen and pair are fixed;
+  // packet, box, carton, bag and bundle differ by product: the storekeeper counts one the first time (S.packs)
+  const FIXED = { dozen: 12, pair: 2 };
+  const PACKW = { dozen: 'Dozen', pair: 'Pair', packet: 'Packet', box: 'Box', carton: 'Carton', bag: 'Bag', bundle: 'Bundle' };
+  const packsFor = row => { const b = unitOf(row); return (b === 'pcs' ? ['dozen', 'pair', 'packet', 'box', 'carton', 'bag', 'bundle'] : ['packet', 'box', 'carton', 'bag', 'bundle']).filter(u => u !== b); };
+  const perOf = (key, u) => FIXED[u] || ((S.packs[key] || {})[u] || 0);
+  const baseWord = row => t(unitOf(row));
+  const packText = (pk, row) => pk ? nf(pk.n) + ' ' + t(PACKW[pk.u]) + ' (' + nf(pk.n * pk.per) + ' ' + baseWord(row) + ')' : '';
 
   /* ---------------- racks and shelves ---------------- */
   // from the 3D plan: racks (with closed ones left out) and every shelf place, shelf 1 the lowest
@@ -218,16 +234,18 @@
     return t('Rack {r}', { r: r ? r.short : rackIdOf(ss[0]).slice(2) }) + ' · ' + t('{n} blocks', { n: ss.length }) + ': ' +
       ss.map(x => { const q = spotParts(x); return t('Shelf {n}', { n: q.shelf }) + ' ' + t(POSW[q.pos]); }).join(', ');
   }
-  function lock(row, s, qty, from, ss) {
+  function lock(row, s, qty, from, ss, pack) {
     ss = (ss && ss.length ? ss : [s]).map(String).filter((x, i, a) => a.indexOf(x) === i);
     s = ss[0];
     if (ss.some(x => !/^[GU]-.+-\d+-[LMR]$/.test(x) || rackIdOf(x) !== rackIdOf(s))) return null;   // real blocks, all in one rack
     if (ss.some(x => at(row.key, x))) return null;   // one count per product per block, ever
     qty = +qty; if (!(qty >= 1 && qty <= 99999 && Math.floor(qty) === qty)) return null;
+    if (pack && !(PACKW[pack.u] && pack.n >= 1 && pack.per >= 1 && pack.n * pack.per === qty)) return null;   // a pack always adds up
     S.seq += 1;
     const sp = spotParts(s), now = Date.now();
     const r = { id: S.dev + '-' + S.seq, key: row.key, code: row.code, cat: row.p.cat, name: row.p.name, size: row.size, unit: unitOf(row),
       s, ss, rack: sp.rack, shelf: sp.shelf, pos: sp.pos, place: ss.length > 1 ? blocksLabel(ss) : (SPOTS[s] && SPOTS[s].label) || s, qty, at: now, by: S.name, device: S.dev, from: from || 'list' };
+    if (pack) r.pack = { u: pack.u, n: pack.n, per: pack.per };
     S.recs.push(r); S.last = s; save();
     if (S.recs.length - (S.bakN || 0) >= 25) backup();
     return r;
@@ -236,16 +254,16 @@
   /* ---------------- the file ---------------- */
   const iso = ms => new Date(ms).toISOString();
   function fileData() {
-    const recs = S.recs.map(r => ({ id: r.id, key: r.key, code: r.code, cat: r.cat, name: r.name, size: r.size, unit: r.unit, s: r.s, ss: blocksOf(r), rack: r.rack, shelf: r.shelf, pos: r.pos, place: r.place, qty: r.qty, counted_at: iso(r.at), counted_by: r.by, device: r.device, via: r.from }));
+    const recs = S.recs.map(r => ({ id: r.id, key: r.key, code: r.code, cat: r.cat, name: r.name, size: r.size, unit: r.unit, s: r.s, ss: blocksOf(r), rack: r.rack, shelf: r.shelf, pos: r.pos, place: r.place, qty: r.qty, pack: r.pack || undefined, counted_at: iso(r.at), counted_by: r.by, device: r.device, via: r.from }));
     const items = {}, order = [];
     S.recs.forEach(r => {
       let it = items[r.key];
       if (!it) { it = items[r.key] = { key: r.key, code: r.code, cat: r.cat, name: r.name, size: r.size, unit: r.unit, qty: 0, final: true, counted_at: '', counted_by: r.by, places: [] }; order.push(r.key); }
-      it.qty += r.qty; it.places.push({ rack: r.rack, shelf: r.shelf, pos: r.pos, s: r.s, ss: blocksOf(r), qty: r.qty });
+      it.qty += r.qty; it.places.push({ rack: r.rack, shelf: r.shelf, pos: r.pos, s: r.s, ss: blocksOf(r), qty: r.qty, pack: r.pack || undefined });
       if (!it.counted_at || iso(r.at) > it.counted_at) { it.counted_at = iso(r.at); it.counted_by = r.by; }
     });
     const qty = S.recs.reduce((n, r) => n + r.qty, 0);
-    return { kind: 'bam-stock-count', v: 1, app: APPV, device: S.dev, by: S.name, exported_at: iso(Date.now()), levels: S.levels,
+    return { kind: 'bam-stock-count', v: 1, app: APPV, device: S.dev, by: S.name, exported_at: iso(Date.now()), levels: S.levels, packs: S.packs,
       records: recs, items: order.map(k => items[k]), check: { records: recs.length, items: order.length, qty } };
   }
   // a safety copy in the tablet's Downloads every 25 counts and once a day: it stays if the app's data is cleared
@@ -431,7 +449,10 @@
     const ss = view.ss || [view.s], many = ss.length > 1;
     return bar(many ? t('How many on all {n} blocks together?', { n: ss.length }) : t('How many are on this shelf?')) + itemHead(row) + '<p class="where">' + esc(blocksLabel(ss)) + '</p>' + (many ? miniRack(ss, 1) : '') +
       '<p class="qhint">' + esc(many ? t('One number for all of them') : t('Count them all, then type the number')) + '</p>' +
-      '<div class="qbox"><span data-qv>' + (view.n ? esc(nf(view.n)) : '<i>0</i>') + '</span><em>' + esc(t(unitOf(row) === 'pcs' ? 'pcs' : unitOf(row))) + '</em></div>' +
+      '<div class="units"><span class="units__h">' + esc(t('Count in')) + '</span>' + [''].concat(packsFor(row)).map(u => '<button class="chip' + ((view.u || '') === u ? ' is-on' : '') + '" data-unit="' + u + '">' + esc(u ? t(PACKW[u]) : (unitOf(row) === 'pcs' ? t('Pieces') : baseWord(row))) + '</button>').join('') + '</div>' +
+      (view.u ? '<p class="per">' + esc(t('1 {p} = {n} {u}', { p: t(PACKW[view.u]), n: nf(perOf(row.key, view.u)), u: baseWord(row) })) + (FIXED[view.u] ? '' : ' · <button class="link" data-act="perset">' + esc(t('Change')) + '</button>') + '</p>' : '') +
+      '<div class="qbox"><span data-qv>' + (view.n ? esc(nf(view.n)) : '<i>0</i>') + '</span><em>' + esc(view.u ? t(PACKW[view.u]) : baseWord(row)) + '</em></div>' +
+      '<p class="qtot" data-qt>' + (view.u && view.n ? '= ' + esc(nf(view.n * perOf(row.key, view.u))) + ' ' + esc(baseWord(row)) : '') + '</p>' +
       '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'del'].map(k => '<button class="key' + (k === 'C' || k === 'del' ? ' key--fn' : '') + '" data-key="' + k + '">' + (k === 'del' ? IC.del : k) + '</button>').join('') + '</div>' +
       '<button class="btn btn--go" data-act="qnext"' + (view.n ? '' : ' disabled') + '>' + esc(t('Next')) + '</button>';
   }
@@ -444,7 +465,7 @@
       '<div class="clist">' + (keys.length ? keys.map(k => {
         const rs = groups[k], r0 = rs[0], row = BYKEY[k];
         return '<div class="ci">' + thumb(row ? row.p.img : '') + '<div class="ci__b"><b>' + esc(r0.name) + '</b><small>' + esc([r0.size, r0.code].filter(Boolean).join(' · ')) + '</small>' +
-          rs.map(r => '<span class="ci__p">' + IC.lock + ' ' + esc(blocksLabel(blocksOf(r))) + ' <b>' + nf(r.qty) + '</b><time>' + esc(new Date(r.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(r.by) + '</time></span>').join('') +
+          rs.map(r => '<span class="ci__p">' + IC.lock + ' ' + esc(blocksLabel(blocksOf(r))) + ' <b>' + nf(r.qty) + '</b>' + (r.pack ? '<em class="ci__pk">' + esc(nf(r.pack.n) + ' ' + t(PACKW[r.pack.u]) + ' × ' + nf(r.pack.per)) + '</em>' : '') + '<time>' + esc(new Date(r.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(r.by) + '</time></span>').join('') +
           '</div><div class="ci__t"><small>' + esc(t('Total')) + '</small><b>' + nf(rs.reduce((n, r) => n + r.qty, 0)) + '</b></div></div>';
       }).join('') : '<p class="empty">' + esc(t('Nothing counted yet')) + '</p>') + '</div>';
   }
@@ -455,13 +476,15 @@
   let tt = 0;
   function toast(msg, ms) { const e = $('#toast'); e.textContent = msg; e.hidden = false; e.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => { e.classList.remove('is-on'); e.hidden = true; }, ms || 2600); }
 
+  const qtot = () => view.u ? (view.n || 0) * perOf(view.key, view.u) : (view.n || 0);
+  const qpack = () => view.u ? { u: view.u, n: view.n, per: perOf(view.key, view.u) } : null;
   function confirmLock() {
     const row = BYKEY[view.key];
     openSheet('<h2 class="sure">' + esc(t('Are you sure?')) + '</h2>' + itemHead(row) +
-      ((view.ss || []).length > 1 ? miniRack(view.ss, 0) : '') + '<div class="sure__box"><span>' + esc(blocksLabel(view.ss || [view.s])) + '</span><b>' + nf(view.n) + ' <em>' + esc(t(unitOf(row))) + '</em></b></div>' +
+      ((view.ss || []).length > 1 ? miniRack(view.ss, 0) : '') + '<div class="sure__box"><span>' + esc(blocksLabel(view.ss || [view.s])) + '</span><b>' + nf(qtot()) + ' <em>' + esc(baseWord(row)) + '</em></b>' + (view.u ? '<small class="sure__pk">' + esc(packText(qpack(), row)) + '</small>' : '') + '</div>' +
       '<p class="sure__warn">' + IC.lock + ' ' + esc(t('After this it cannot be changed.')) + '</p>' +
       '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="yes">' + esc(t('Yes, lock it')) + '</button></div>');
-    speak(t('Are you sure?') + ' ' + view.n);
+    speak(t('Are you sure?') + ' ' + qtot());
   }
   function settings() {
     openSheet('<h2 class="sure">' + esc(t('Language')) + '</h2><div class="langs">' + LANGS.map(l => '<button class="chip' + ((S.lang || 'en') === l[0] ? ' is-on' : '') + '" data-lang="' + l[0] + '">' + esc(l[1]) + '</button>').join('') + '</div>' +
@@ -496,6 +519,12 @@
     }
     if (act === 'rmlv2') { const n = levelsOf(view.rack); if (n > 1 && usedLv(view.rack) < n) { S.levels[view.rack] = n - 1; save(); } closeSheet(); render(); return; }
     if (act === 'multi') { view.multi = 1; view.sel = []; render(); speak(t('Tap every block this product is on')); return; }
+    if (act === 'perset' && view.v === 'qty' && view.u) { askPer(view.u); return; }
+    if (act === 'perok') {
+      const v = Math.floor(+($('[data-per]') || {}).value || 0);
+      if (!(v >= 1 && v <= 9999)) { const f = $('[data-per]'); if (f) f.focus(); return; }
+      (S.packs[view.key] = S.packs[view.key] || {})[view.pu] = v; save(); view.u = view.pu; closeSheet(); render(); return;
+    }
     if (act === 'chblocks') {
       const ss = (view.ss || []).slice(); if (!ss.length) return;
       if (view.v === 'qty' && view.n > 0) view.n = 0;
@@ -517,18 +546,19 @@
     if (act === 'qnext') {
       if (!(view.n > 0)) return;
       // an unusual amount is asked twice: a slip of the finger can never be undone on the tablet
-      const others = recsOf(view.key).map(r => r.qty), mx = others.length ? Math.max.apply(null, others) : 0;
-      if (!view.big && (view.n > 500 || (mx && view.n > 10 * mx))) {
-        openSheet('<h2 class="sure sure--bad">' + esc(t('That is a lot: {n}', { n: nf(view.n) })) + '</h2>' + itemHead(BYKEY[view.key]) + '<p class="where">' + esc(t('Count again to be sure. Is {n} right?', { n: nf(view.n) })) + '</p>' +
+      const others = recsOf(view.key).map(r => r.qty), mx = others.length ? Math.max.apply(null, others) : 0, tot = qtot();
+      if (tot > 99999) return;
+      if (!view.big && (tot > 500 || (mx && tot > 10 * mx))) {
+        openSheet('<h2 class="sure sure--bad">' + esc(t('That is a lot: {n}', { n: nf(tot) })) + '</h2>' + itemHead(BYKEY[view.key]) + '<p class="where">' + esc(t('Count again to be sure. Is {n} right?', { n: nf(tot) })) + '</p>' +
           '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="bigok">' + esc(t('Yes, it is right')) + '</button></div>');
-        speak(t('That is a lot: {n}', { n: view.n }) + '. ' + t('Count again to be sure. Is {n} right?', { n: view.n }));
+        speak(t('That is a lot: {n}', { n: tot }) + '. ' + t('Count again to be sure. Is {n} right?', { n: tot }));
         return;
       }
       confirmLock(); return;
     }
     if (act === 'yes') {
-      const row = BYKEY[view.key], ss = view.ss || [view.s], r = lock(row, ss[0], view.n, 'list', ss); closeSheet();
-      if (!r) { const was = ss.map(x => at(row.key, x)).filter(Boolean)[0]; const msg = was ? t('Already counted here: {n}. It cannot be changed.', { n: nf(was.qty) }) : t('Not saved: {n}. Count again.', { n: nf(view.n) }); toast('✗ ' + msg, 5000); speak(msg); return; }
+      const row = BYKEY[view.key], ss = view.ss || [view.s], r = lock(row, ss[0], qtot(), 'list', ss, qpack()); closeSheet();
+      if (!r) { const was = ss.map(x => at(row.key, x)).filter(Boolean)[0]; const msg = was ? t('Already counted here: {n}. It cannot be changed.', { n: nf(was.qty) }) : t('Not saved: {n}. Count again.', { n: nf(qtot()) }); toast('✗ ' + msg, 5000); speak(msg); return; }
       toast('✓ ' + t('Saved and locked') + ': ' + nf(r.qty)); speak(t('Saved'));
       // back to the sizes of this product, so the next size is one tap away
       if (view.rf) { while (stack.length && !(view.v === 'find' && view.s)) view = stack.pop(); render(); return; }   // rack first: back on the same shelf for its next product
@@ -558,10 +588,16 @@
       if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
       go({ v: 'qty', key: view.key, s: sp.dataset.spot, n: 0 }); speak(t('How many are on this shelf?')); return;
     }
+    const un = e.target.closest('[data-unit]'); if (un && view.v === 'qty') {
+      buzz(); const u = un.dataset.unit;
+      if (u && !perOf(view.key, u)) { askPer(u); return; }
+      view.u = u; render(); return;
+    }
     const k = e.target.closest('[data-key]'); if (k && view.v === 'qty') {
       buzz(); const c = k.dataset.key; let n = view.n || 0;
       if (c === 'C') n = 0; else if (c === 'del') n = Math.floor(n / 10); else if (n < 10000) n = n * 10 + (+c);   // 5 digits at most
-      view.n = n; view.big = 0; const qv = $('[data-qv]'); qv.innerHTML = n ? esc(nf(n)) : '<i>0</i>'; $('[data-act="qnext"]').disabled = !n; return;
+      view.n = n; view.big = 0; const qv = $('[data-qv]'); qv.innerHTML = n ? esc(nf(n)) : '<i>0</i>'; $('[data-act="qnext"]').disabled = !n || qtot() > 99999;
+      const qt = $('[data-qt]'); if (qt) qt.textContent = view.u && n ? '= ' + nf(qtot()) + ' ' + baseWord(BYKEY[view.key]) : ''; return;
     }
   });
   document.addEventListener('input', e => {
@@ -570,6 +606,7 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.matches('[data-name]')) { const b = $('[data-act="start"]'); if (b) b.click(); }
+    if (e.key === 'Enter' && e.target.matches('[data-per]')) { const b = $('[data-act="perok"]'); if (b) b.click(); }
     if (view.v === 'qty' && $('#sheet').hidden && !e.target.matches('input')) {
       if (/^[0-9]$/.test(e.key)) { const b = $('[data-key="' + e.key + '"]'); if (b) b.click(); }
       else if (e.key === 'Backspace') { const b = $('[data-key="del"]'); if (b) b.click(); }
@@ -577,6 +614,14 @@
     }
   });
 
+  function askPer(u) {
+    const row = BYKEY[view.key]; view.pu = u;
+    const q = t('How many {u} in one {p}?', { u: baseWord(row), p: t(PACKW[u]) });
+    openSheet('<h2 class="sure">' + esc(q) + '</h2>' + itemHead(row) + '<p class="where">' + esc(t('Open one and count it. The app remembers it for this product.')) + '</p>' +
+      '<input class="field field--big" data-per type="number" inputmode="numeric" min="1" max="9999" value="' + (perOf(view.key, u) || '') + '">' +
+      '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('Cancel')) + '</button><button class="btn btn--go" data-act="perok">' + esc(t('Save')) + '</button></div>');
+    speak(q); setTimeout(() => { const f = $('[data-per]'); if (f) f.focus(); }, 300);
+  }
   // rack first: the shelf is known, the product was just picked
   function toQty(key) {
     const ss = view.ss || [view.s], had = ss.map(x => at(key, x)).filter(Boolean)[0];

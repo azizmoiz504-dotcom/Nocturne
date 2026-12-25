@@ -193,6 +193,14 @@ body.is-who{background:radial-gradient(120% 70% at 50% 0%,#1d2f4b 0%,#0f1b2d 58%
 .cell__tick{position:absolute;top:6px;right:8px;min-width:22px;height:22px;border-radius:11px;background:#f5821f;color:#fff;font-style:normal;font-size:13px;font-weight:800;line-height:22px;text-align:center}
 .rackv.is-multi .cell:not(.is-sel):not([disabled]){border-style:dashed}
 .cell[disabled]{opacity:.55}
+.units{display:flex;flex-wrap:wrap;align-items:center;margin:4px 0 8px}.units .chip{margin:3px}
+.units__h{font-size:13px;color:var(--muted);margin:0 6px 0 2px}
+.per{text-align:center;margin:0 0 8px;color:var(--text-2);font-weight:600}
+.link{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;padding:4px;cursor:pointer}
+.qtot{text-align:center;font-weight:700;font-size:18px;min-height:26px;margin:6px 0}
+.sure__pk{display:block;font-size:14px;color:var(--text-2);margin-top:4px}
+.ci__pk{font-style:normal;font-size:12px;color:var(--muted);margin:0 6px}
+.field--big{font-size:28px;text-align:center;height:64px;margin:6px 0 12px}
 .mr{display:flex;align-items:center;margin:8px 0 12px}
 .mr__rack{background:#e9e4dc;border:4px solid #6b7280;border-radius:10px;padding:6px 6px 2px;min-width:150px}
 .mr__t{display:block;font-size:12px;color:var(--text-2);margin:0 0 4px}
