@@ -110,6 +110,8 @@
     'Open one and count it. The app remembers it for this product.': ['افتح واحداً وعدّه. التطبيق يتذكره لهذا المنتج.', 'एक खोलकर गिनें। ऐप इस सामान के लिए याद रखेगा।', 'ایک کھول کر گنیں۔ ایپ اس سامان کے لیے یاد رکھے گی۔'],
     '1 {p} = {n} {u}': ['1 {p} = {n} {u}', '1 {p} = {n} {u}', '1 {p} = {n} {u}'],
     'Count in': ['العد بـ', 'किसमें गिनें', 'کس میں گنیں'],
+    'Too many: at most {n}': ['كثير جداً: الحد الأقصى {n}', 'बहुत ज़्यादा: अधिकतम {n}', 'بہت زیادہ: زیادہ سے زیادہ {n}'],
+    'Type a whole number from 2 to 9999': ['اكتب رقماً صحيحاً من 2 إلى 9999', '2 से 9999 तक पूरी संख्या लिखें', '2 سے 9999 تک پورا نمبر لکھیں'],
     'Save': ['حفظ', 'सेव करें', 'محفوظ کریں'],
     'Add this shelf?': ['إضافة هذا الرف؟', 'यह शेल्फ जोड़ें?', 'یہ شیلف شامل کریں؟'],
     'Yes, add it': ['نعم، أضفه', 'हाँ, जोड़ें', 'ہاں، شامل کریں'],
@@ -177,7 +179,8 @@
   const FIXED = { dozen: 12, pair: 2 };
   const PACKW = { dozen: 'Dozen', pair: 'Pair', packet: 'Packet', box: 'Box', carton: 'Carton', bag: 'Bag', bundle: 'Bundle' };
   const packsFor = row => { const b = unitOf(row); return (b === 'pcs' ? ['dozen', 'pair', 'packet', 'box', 'carton', 'bag', 'bundle'] : ['packet', 'box', 'carton', 'bag', 'bundle']).filter(u => u !== b); };
-  const perOf = (key, u) => FIXED[u] || ((S.packs[key] || {})[u] || 0);
+  // the tablet's own size first, else the size the office set (bam/packs.js), so both apps start from the same number
+  const perOf = (key, u) => FIXED[u] || (S.packs[key] || {})[u] || ((window.BAM_PACKS || {})[key] || {})[u] || 0;
   const baseWord = row => t(unitOf(row));
   const packText = (pk, row) => pk ? nf(pk.n) + ' ' + t(PACKW[pk.u]) + ' (' + nf(pk.n * pk.per) + ' ' + baseWord(row) + ')' : '';
 
@@ -452,7 +455,7 @@
       '<div class="units"><span class="units__h">' + esc(t('Count in')) + '</span>' + [''].concat(packsFor(row)).map(u => '<button class="chip' + ((view.u || '') === u ? ' is-on' : '') + '" data-unit="' + u + '">' + esc(u ? t(PACKW[u]) : (unitOf(row) === 'pcs' ? t('Pieces') : baseWord(row))) + '</button>').join('') + '</div>' +
       (view.u ? '<p class="per">' + esc(t('1 {p} = {n} {u}', { p: t(PACKW[view.u]), n: nf(perOf(row.key, view.u)), u: baseWord(row) })) + (FIXED[view.u] ? '' : ' · <button class="link" data-act="perset">' + esc(t('Change')) + '</button>') + '</p>' : '') +
       '<div class="qbox"><span data-qv>' + (view.n ? esc(nf(view.n)) : '<i>0</i>') + '</span><em>' + esc(view.u ? t(PACKW[view.u]) : baseWord(row)) + '</em></div>' +
-      '<p class="qtot" data-qt>' + (view.u && view.n ? '= ' + esc(nf(view.n * perOf(row.key, view.u))) + ' ' + esc(baseWord(row)) : '') + '</p>' +
+      '<p class="qtot' + (qtot() > 99999 ? ' qtot--bad' : '') + '" data-qt>' + esc(qtLine()) + '</p>' +
       '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'del'].map(k => '<button class="key' + (k === 'C' || k === 'del' ? ' key--fn' : '') + '" data-key="' + k + '">' + (k === 'del' ? IC.del : k) + '</button>').join('') + '</div>' +
       '<button class="btn btn--go" data-act="qnext"' + (view.n ? '' : ' disabled') + '>' + esc(t('Next')) + '</button>';
   }
@@ -476,6 +479,8 @@
   let tt = 0;
   function toast(msg, ms) { const e = $('#toast'); e.textContent = msg; e.hidden = false; e.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => { e.classList.remove('is-on'); e.hidden = true; }, ms || 2600); }
 
+  // under the number: "= 60 pcs", or why Next is off
+  function qtLine() { const n = qtot(), row = BYKEY[view.key]; return n > 99999 ? t('Too many: at most {n}', { n: nf(99999) + ' ' + (row ? baseWord(row) : '') }) : view.u && view.n ? '= ' + nf(n) + ' ' + (row ? baseWord(row) : '') : ''; }
   const qtot = () => view.u ? (view.n || 0) * perOf(view.key, view.u) : (view.n || 0);
   const qpack = () => view.u ? { u: view.u, n: view.n, per: perOf(view.key, view.u) } : null;
   function confirmLock() {
@@ -521,8 +526,8 @@
     if (act === 'multi') { view.multi = 1; view.sel = []; render(); speak(t('Tap every block this product is on')); return; }
     if (act === 'perset' && view.v === 'qty' && view.u) { askPer(view.u); return; }
     if (act === 'perok') {
-      const v = Math.floor(+($('[data-per]') || {}).value || 0);
-      if (!(v >= 1 && v <= 9999)) { const f = $('[data-per]'); if (f) f.focus(); return; }
+      const f = $('[data-per]'), raw = String((f || {}).value || '').trim(), v = /^[0-9]+$/.test(raw) ? +raw : 0;   // whole numbers only: 2.5 is refused, not cut to 2
+      if (!(v >= 2 && v <= 9999)) { const m = $('[data-perbad]'); if (m) m.hidden = false; if (f) f.focus(); speak(t('Type a whole number from 2 to 9999')); return; }
       (S.packs[view.key] = S.packs[view.key] || {})[view.pu] = v; save(); view.u = view.pu; closeSheet(); render(); return;
     }
     if (act === 'chblocks') {
@@ -597,7 +602,7 @@
       buzz(); const c = k.dataset.key; let n = view.n || 0;
       if (c === 'C') n = 0; else if (c === 'del') n = Math.floor(n / 10); else if (n < 10000) n = n * 10 + (+c);   // 5 digits at most
       view.n = n; view.big = 0; const qv = $('[data-qv]'); qv.innerHTML = n ? esc(nf(n)) : '<i>0</i>'; $('[data-act="qnext"]').disabled = !n || qtot() > 99999;
-      const qt = $('[data-qt]'); if (qt) qt.textContent = view.u && n ? '= ' + nf(qtot()) + ' ' + baseWord(BYKEY[view.key]) : ''; return;
+      const qt = $('[data-qt]'); if (qt) { qt.textContent = qtLine(); qt.classList.toggle('qtot--bad', qtot() > 99999); } return;
     }
   });
   document.addEventListener('input', e => {
@@ -618,7 +623,8 @@
     const row = BYKEY[view.key]; view.pu = u;
     const q = t('How many {u} in one {p}?', { u: baseWord(row), p: t(PACKW[u]) });
     openSheet('<h2 class="sure">' + esc(q) + '</h2>' + itemHead(row) + '<p class="where">' + esc(t('Open one and count it. The app remembers it for this product.')) + '</p>' +
-      '<input class="field field--big" data-per type="number" inputmode="numeric" min="1" max="9999" value="' + (perOf(view.key, u) || '') + '">' +
+      '<input class="field field--big" data-per type="number" inputmode="numeric" min="2" max="9999" step="1" value="' + (perOf(view.key, u) || '') + '">' +
+      '<p class="qtot qtot--bad" data-perbad hidden>' + esc(t('Type a whole number from 2 to 9999')) + '</p>' +
       '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('Cancel')) + '</button><button class="btn btn--go" data-act="perok">' + esc(t('Save')) + '</button></div>');
     speak(q); setTimeout(() => { const f = $('[data-per]'); if (f) f.focus(); }, 300);
   }

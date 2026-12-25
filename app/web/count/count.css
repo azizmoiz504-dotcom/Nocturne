@@ -212,3 +212,4 @@ body.is-who{background:radial-gradient(120% 70% at 50% 0%,#1d2f4b 0%,#0f1b2d 58%
 #sheet .mr{justify-content:center}
 .btn--multi{border-color:var(--navy);color:var(--navy);font-weight:700}
 .btn--rm{color:#c0392b;border-color:rgba(192,57,43,.4)}
+.qtot--bad{color:#c62828;font-weight:700}

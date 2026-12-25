@@ -190,7 +190,7 @@
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
-    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
+    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'Change to {u}?': 'التغيير إلى {u}؟', '{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?': '{q} ليست عدداً كاملاً من {u} (كل {u} = {per} قطعة). هل تجعلها {n} {u} ({m})؟', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
     'Proceed to checkout': 'إتمام الطلب', 'Empty cart': 'إفراغ السلة', 'Empty the cart?': 'إفراغ السلة؟', 'Remove': 'إزالة', 'Change': 'تعديل',
     'All {n} will be removed.': 'ستتم إزالة كل {n}.',
     'Checkout': 'إتمام الطلب', 'Back to cart': 'العودة إلى السلة', 'Saved customers': 'العملاء المحفوظون', 'Saved on this phone': 'محفوظ على هذا الهاتف',
@@ -1582,9 +1582,14 @@
       if (un) {
         const l = lines[+un.closest('[data-lu]').dataset.lu]; if (!l) return draw();
         const u = un.dataset.u, pk = packsOf(l).find(z => z[0] === u);
-        if (!u || !pk) delete l.pk;
-        else { const per = pk[1]; l.pk = { u, per }; l.q = Math.min(Math.floor(99999 / per) * per, Math.max(per, Math.round(l.q / per) * per)); }
-        buzz(); saveLines(); afterChange(l); draw(); return;
+        buzz();
+        if (!u || !pk) { delete l.pk; saveLines(); draw(); return; }
+        const per = pk[1], set = q => { l.pk = { u, per }; l.q = q; saveLines(); afterChange(l); draw(); };
+        if (l.q % per === 0) { set(l.q); return; }
+        // the pieces don't make whole packs: never change the customer's quantity without asking
+        const up = Math.min(Math.floor(99999 / per) * per, Math.ceil(l.q / per) * per), nm = t(PKW[u]);
+        confirmSheet(t('Change to {u}?', { u: nm }), t('{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?', { q: pcs(l.q), u: nm, per: per, n: nfmt(up / per), m: pcs(up) }), t('Change'), () => set(up));
+        return;
       }
       const d = tg.closest('[data-del]');
       if (d) {

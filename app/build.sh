@@ -9,6 +9,15 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 APP=$PWD; SITE=$(cd .. && pwd); OUT=$APP/build
+# packet, box and carton sizes per product, checked by the owner in the office dashboard ({key: {packet: 10}});
+# dozen (12) needs none. Both apps get them: the sales app offers them, the tablet starts from them.
+write_packs() {
+  local PACKS=${BAM_PACKS:-/mnt/project-files/fakhri/app/bam-packs/packs.json}
+  node -e 'const fs = require("fs"), f = process.argv[1], U = ["pair", "packet", "box", "carton", "bag", "bundle"]; let m = {};
+    if (fs.existsSync(f)) { const j = JSON.parse(fs.readFileSync(f, "utf8")); Object.keys(j).forEach(k => { const o = {}; U.forEach(u => { const n = j[k][u]; if (Number.isInteger(n) && n > 1 && n <= 9999) o[u] = n; }); if (Object.keys(o).length && /^bam:/.test(k)) m[k] = o; }); }
+    fs.writeFileSync(process.argv[2], "window.BAM_PACKS = " + JSON.stringify(m) + ";\n"); console.log("packet sizes: " + Object.keys(m).length + " products");' "$PACKS" "$1" || { echo "could not read the packet sizes file $PACKS" >&2; exit 1; }
+
+}
 # SHOP=mabrook app/build.sh ...  makes the Mabrook-only app instead: its own name, icon and package, so it installs
 # next to the main app; only the Mabrook shop (the Fakhri Tools list), no Bait Al Maqdis or Modern Electric data.
 SHOP=${SHOP:-}
@@ -53,6 +62,7 @@ if [ "$SHOP" = count ]; then
   grep -q '"r":\[\["[^"]*","[^"]*",[0-9]' "$W/bam/data.js" && { echo "prices left in the count app's list" >&2; exit 1; }
   while read -r p; do [ -f "bam/$p" ] && { mkdir -p "$W/bam/$(dirname "$p")"; cp "bam/$p" "$W/bam/$p"; }; done < "$W/photos.txt"
   rm -f "$W/photos.txt"
+  write_packs "$W/bam/packs.js"
   if [ -f "$PACK/places.js" ]; then
     cp "$PACK/places.js" "$W/warehouse/places.js"
     if [ -f "$PACK/wh/index.html" ]; then cp -r "$PACK/wh" "$W/wh"; echo 'window.FT_WH3D = true;' >> "$W/warehouse/places.js"; fi
@@ -83,12 +93,7 @@ if [ -z "$SHOP" ]; then
     echo 'window.BAM_PDFS = null;' > "$W/bam/pdfs.js"
   fi
   cp -r me "$W/me"
-  # packet, box and carton sizes per product, checked by the owner in the office dashboard ({key: {packet: 10}});
-  # dozen (12) needs none. Without the file the salesman can still order in pieces or dozens.
-  PACKS=${BAM_PACKS:-/mnt/project-files/fakhri/app/bam-packs/packs.json}
-  node -e 'const fs = require("fs"), f = process.argv[1], U = ["pair", "packet", "box", "carton", "bag", "bundle"]; let m = {};
-    if (fs.existsSync(f)) { const j = JSON.parse(fs.readFileSync(f, "utf8")); Object.keys(j).forEach(k => { const o = {}; U.forEach(u => { const n = j[k][u]; if (Number.isInteger(n) && n > 1 && n <= 9999) o[u] = n; }); if (Object.keys(o).length && /^bam:/.test(k)) m[k] = o; }); }
-    fs.writeFileSync(process.argv[2], "window.BAM_PACKS = " + JSON.stringify(m) + ";\n"); console.log("packet sizes: " + Object.keys(m).length + " products");' "$PACKS" "$W/bam/packs.js" || { echo "could not read the packet sizes file $PACKS" >&2; exit 1; }
+  write_packs "$W/bam/packs.js"
 else
   # one shop: fixed in the page, and the other shops' lists left out
   sed -i -e '/<script src="bam\//d' -e '/<script src="me\//d' -e "0,/<script>/s//<script>window.FT_SHOP = \"$SHOP\";<\/script>\n<script>/" "$W/index.html"
