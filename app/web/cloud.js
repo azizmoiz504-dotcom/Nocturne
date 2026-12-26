@@ -76,15 +76,27 @@
   }
   // the owner locked or signed this phone out: nothing private stays on it. Unsent orders and payments stay (sent after the same person signs in again).
   function wipe() { LS.del(K.data); LS.del('st-open'); }
+  // the owner's lock (a lost or stolen phone): everything private goes, unsent work too. Signed out: the same, but the
+  // unsent outbox stays (sent after the same person signs in again). Kept: the order number counter (bam-seq, so a number
+  // is never used twice), this phone's id, the server address, language and look.
+  var PRIVATE = ['st-orders', 'st-queue', 'st-mine', 'st-incoming', 'st-snap', 'st-places', 'st-wants', 'st-seen', 'bam-orders', 'bam-pays', 'bam-cust', 'bam-list', 'bam-saved', 'bam-searches', 'pay-by', K.loc, K.bad, K.set];
+  function wipeAll(keepOut) {
+    wipe(); PRIVATE.forEach(LS.del); if (!keepOut) LS.del(K.out);
+    try { if (W.indexedDB) W.indexedDB.deleteDatabase('ft-pay'); } catch (e) {}   // cheque and payment photos
+  }
   function lockOut(why, msg) {
     var m = LS.get(K.me, null);
-    LS.del(K.tok); wipe(); LS.set(K.lock, { why: why, msg: msg || '', at: Date.now(), person: m && m.id });
+    LS.del(K.tok); wipeAll(why !== 'locked'); LS.set(K.lock, { why: why, msg: msg || '', at: Date.now(), person: m && m.id });
     try { W.dispatchEvent(new Event('cl-lock')); } catch (e) {}
   }
   function logout() { var t = LS.get(K.tok, ''); var done = function () { LS.del(K.tok); LS.del(K.me); wipe(); }; if (!t) { done(); return Promise.resolve(); } return call('POST', '/v1/logout', {}).then(done, done); }
   function signedIn() { return !!LS.get(K.tok, '') && !!LS.get(K.me, null); }
   // no answer from the server for too long: lock until it answers again (turning the internet off does not dodge a remote lock for long)
-  function offlineLocked() { var s = +LS.get(K.seen, 0); return signedIn() && s > 0 && Date.now() - s > settings().lockH * 3600e3; }
+  function offlineLocked() {
+    var s = +LS.get(K.seen, 0), x = signedIn() && s > 0 && Date.now() - s > settings().lockH * 3600e3;
+    if (x) LS.del(K.data);   // locked for no contact: the shops and balances go too; they come back with the next sync after sign-in
+    return x;
+  }
 
   function me() {
     return call('GET', '/v1/me').then(function (r) {
