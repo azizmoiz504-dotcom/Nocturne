@@ -1,0 +1,25 @@
+00:29:38 Android 15 (API 35)
+00:29:42 adb install : Success
+00:29:42 PASS the old app (v1.5) installs
+00:29:47 adb install : Success
+00:29:47 PASS the new app installs next to the old one
+00:29:47 PASS the phone has the new version (versionName=2.37)
+00:29:47 PASS the old app is still there
+00:30:03 on screen:  topResumedActivity=ActivityRecord{ea37fb0 u0 com.baitalmaqdis.app/.BrandBam t8} 
+00:30:03 PASS the new app opens from its icon
+00:30:07 adb install : Success
+00:30:07 PASS the new app installs on a phone without it
+00:30:23 on screen:  topResumedActivity=ActivityRecord{157efd0 u0 com.baitalmaqdis.app/.BrandBam t9} 
+00:30:23 PASS the new app opens from its icon
+00:30:24 adb install : Success
+00:30:24 PASS the Mabrook app installs next to the main app
+00:30:24 PASS the main app is still on the phone
+00:30:24 home-screen icons: com.baitalmaqdis.app/.BrandBam com.mabrookhardware.catalogue/com.fakhritools.catalogue.BrandMabrook
+00:30:24 PASS the Mabrook app has its own home-screen icon
+00:30:24 PASS the Mabrook app is installed (versionName=2.37)
+00:30:40 on screen:  topResumedActivity=ActivityRecord{510a10b u0 com.mabrookhardware.catalogue/com.fakhritools.catalogue.BrandMabrook t10} 
+00:30:40 PASS the Mabrook app opens from its icon
+00:30:56 on screen:  topResumedActivity=ActivityRecord{157efd0 u0 com.baitalmaqdis.app/.BrandBam t9} 
+00:30:56 PASS the main app still opens
+00:30:56 PASS no crash while installing and opening
+00:30:56 ALL CHECKS PASSED
