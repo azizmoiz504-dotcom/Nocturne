@@ -1,0 +1,190 @@
+00:32:16 Play Services start-up restarts seen: 3, phone up 166 s
+00:32:16 devices List of devices attached emulator-5554 device 
+00:32:16 boot 1
+00:32:16 icons after install: .BrandBam
+args: [-p, com.baitalmaqdis.app, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.baitalmaqdis.app"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.baitalmaqdis.app"
+data="android.intent.category.LAUNCHER"
+00:32:18 attach retry fetch failed
+00:32:22 shot 00-opening
+00:32:25 shot 01-pin
+00:32:25 PASS the app opens locked, on the PIN pad
+00:32:31 PASS a wrong PIN is refused
+00:32:38 PASS the salesman PIN opens Bait Al Maqdis: orange, light look
+00:32:38 PASS Home has the three sections: Building Materials, Electrical Items, Oil Field Items
+00:32:38 PASS a salesman has no Stock tab
+00:32:38 PASS no Fakhri Tools anywhere
+00:32:39 shot 02-bam-home
+00:32:39 PASS home shows only the Bait Al Maqdis categories
+00:32:40 shot 03-bam-home-end
+00:32:41 PASS category pictures load from inside the app (10)
+00:32:45 icons after picking Bait Al Maqdis: .BrandBam
+00:32:45 PASS home-screen icon and name are Bait Al Maqdis
+args: [-p, com.baitalmaqdis.app, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.baitalmaqdis.app"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.baitalmaqdis.app"
+data="android.intent.category.LAUNCHER"
+00:32:52 PASS the Bait Al Maqdis icon opens the app, still logged in
+00:32:53 shot 04-bam-reopened
+00:32:58 shot 05-bam-category
+00:33:50 shot 05b-bam-category-end
+00:33:50 PASS every photo in a 250-product category shows (251 of 251)
+00:33:52 shot 06-flip-prices
+00:33:52 PASS a tap on a card opens that product full screen with its photo and sizes
+00:33:52 PASS every size shows its stock (not counted yet)
+00:33:54 shot 07-flip-added
+00:33:54 PASS a size went into the cart from the product view
+00:33:54 PASS after + Add the card shows − 1 + (1,1)
+00:33:56 PASS + twice shows 3 and the cart has 3 (3,3)
+00:33:57 PASS − twice goes back to 1 (1,1)
+00:33:57 shot 07b-flip-stepper
+00:33:59 PASS phone Back closes the product view first
+00:33:59 PASS Take order is the default mode
+00:34:02 shot 07h-preview-flip
+00:34:02 PASS Preview: a tap turns the card over in place, not full screen
+00:34:03 PASS phone Back turns the card back
+00:34:07 shot 07c-chosen
+00:34:07 PASS Select: two products chosen and the send bar shows
+00:34:11 PASS the send sheet draws the picture of the 2 products
+00:34:12 shot 07d-send-picture
+00:34:17 shot 07e-send-pdf
+00:34:24 shot 07f-send-menu
+00:34:24 PASS the 2 products go out as a PDF ({"kind":"pdf","how":"any","size":133236,"name":"BAM-products-20261226-0034.pdf"})
+00:34:27 PASS after sending, choosing ends
+00:34:41 shot 07g-send-one
+00:34:41 PASS the share button on a card sends one product as a picture ({"kind":"pic","how":"any","size":88232,"name":"BAM-products-20261226-0034.jpg"})
+00:34:46 PASS no Fakhri Tools category in the Bait Al Maqdis app
+00:34:50 shot 12-search-part-no
+00:34:50 PASS search finds part number K-0026
+00:34:52 shot 13-item-sheet
+00:34:53 PASS Back closes the sizes sheet
+00:34:56 shot 14-cart
+00:34:57 shot 15-checkout
+00:35:01 shot 16-placed
+00:35:01 PASS order saved and cart emptied, without WhatsApp
+00:35:01 PASS placing the order stays in the app
+00:35:01 PASS order form PDF is made (15468 chars)
+00:35:07 shot 17-pdf-open
+00:35:07 PASS Order form button hands the PDF to the phone
+00:35:07 after PDF:     topResumedActivity=ActivityRecord{a417d2d u0 com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity} t11}   ResumedActivity: ActivityRecord{a417d2d u0 com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity} t11}
+00:35:15 shot 18-send-whatsapp
+00:35:19 shot 19-pdfs
+00:35:19 PASS PDFs tab lists the catalogues
+00:35:24 shot 20-catalogue-open
+00:35:24 after catalogue:     topResumedActivity=ActivityRecord{5f8494b u0 com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity} t12}   ResumedActivity: ActivityRecord{5f8494b u0 com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity} t12}
+00:35:29 shot 21-orders
+00:35:30 shot 22-order-details
+00:35:38 PASS Arabic turns the screens right to left
+00:35:38 shot 23-arabic
+00:35:45 PASS Urdu works too, right to left
+00:35:46 shot 23b-urdu
+00:35:53 PASS back to English
+00:35:56 shot 24-settings
+00:35:58 shot 24b-dark-look
+00:35:58 PASS Settings turns on the dark look
+00:36:08 PASS switched to Oil Field Items, all Bait Al Maqdis (no other company name)
+00:36:09 shot 26-oilfield-home
+00:36:09 PASS each section keeps its own cart and orders
+00:36:10 shot 27-oilfield-home-end
+00:36:14 icons after switching to Oil Field Items: .BrandBam
+00:36:14 PASS the home-screen icon stays Bait Al Maqdis
+args: [-p, com.baitalmaqdis.app, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.baitalmaqdis.app"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.baitalmaqdis.app"
+data="android.intent.category.LAUNCHER"
+00:36:20 PASS the icon opens Oil Field Items again
+00:36:20 PASS the phone offers voice typing to the app
+00:36:21 PASS Home shows the Order by voice button and the mic in the search box
+00:36:21 PASS voice: "two inch brass ball valve 10 pieces and dedh inch GI elbow 90 bees piece" gives the 2 right lines
+00:36:21 PASS voice: the same in Hindi
+00:36:21 PASS Oil Field Items home shows only its own categories
+00:36:24 shot 08-oilfield-category
+00:36:27 shot 09-oilfield-product
+00:36:27 PASS an Oil Field product shows no stock (only Building Materials are kept in the warehouse)
+00:36:29 PASS Add asks for the size first
+00:36:32 shot 10-oilfield-added
+00:36:32 PASS an Oil Field product went into the cart
+00:36:34 shot 11-zoom
+00:36:34 PASS Back closes the zoom
+00:36:39 shot 28-oilfield-cart
+00:36:42 PASS Oil Field Items asks for the phone number first
+00:36:45 shot 29-oilfield-checkout
+00:36:48 shot 30-oilfield-placed
+00:36:48 PASS Oil Field Items order saved, without WhatsApp
+00:36:48 PASS no screen scrolls sideways
+00:36:52 PASS checked the website for a newer Oil Field Items list
+00:36:59 PASS Back on Home leaves the app
+args: [-p, com.baitalmaqdis.app, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.baitalmaqdis.app"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.baitalmaqdis.app"
+data="android.intent.category.LAUNCHER"
+00:37:02 attach retry fetch failed
+00:37:09 shot 31-offline-home
+00:37:13 shot 32-offline-oilfield
+00:37:13 PASS Oil Field Items photos show with no internet (6)
+00:37:25 shot 33-offline-bam
+00:37:25 PASS Bait Al Maqdis photos show with no internet (5)
+00:37:25 PASS orders kept after closing the app
+00:37:34 PASS switched to Electrical Items
+00:37:34 PASS Electrical Items home shows only its own categories
+00:37:35 shot 34-me-home
+00:37:39 icons after picking Electrical Items: .BrandBam
+00:37:39 PASS the home-screen icon stays Bait Al Maqdis (Electrical Items)
+args: [-p, com.baitalmaqdis.app, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.baitalmaqdis.app"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.baitalmaqdis.app"
+data="android.intent.category.LAUNCHER"
+00:37:44 PASS the icon opens Electrical Items again
+00:37:52 PASS switched to Oil Field Items
+00:37:52 PASS Oil Field Items home shows only its own categories
+00:37:52 shot 34-mabrook-home
+00:37:56 icons after picking Oil Field Items: .BrandBam
+00:37:56 PASS the home-screen icon stays Bait Al Maqdis (Oil Field Items)
+args: [-p, com.baitalmaqdis.app, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.baitalmaqdis.app"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.baitalmaqdis.app"
+data="android.intent.category.LAUNCHER"
+00:37:58 attach retry fetch failed
+00:38:04 PASS the icon opens Oil Field Items again
+00:38:17 PASS Log out goes back to the PIN pad
+00:38:24 PASS the warehouse PIN: Home and Stock tabs only
+00:38:24 PASS the warehouse opens on the Stock tab
+00:38:24 PASS the warehouse sees Building Materials only, no other sections
+00:38:24 shot 40-warehouse-stock
+00:38:29 PASS the warehouse sees Count on every size, no Add
+00:38:32 shot 41-count
+00:38:34 shot 41b-sure
+00:38:36 shot 42-counted
+00:38:36 PASS after counting 27 the size shows "27 in stock"
+00:38:36 PASS the phone can read out loud and talk to the stock sheet
+00:38:41 shot 43-stock-tab
+00:38:41 PASS the Stock tab shows its big buttons
+00:38:41 SKIP 3D map: not in this build
+00:38:48 PASS a PDF viewer can open a catalogue PDF (bam/pdf/castor-catalogue.pdf, 9937 bytes)
+00:38:49 PASS a PDF viewer can open an order form PDF (share/BAM-products-20261226-0034.pdf, 99926 bytes)
+00:38:49 ALL CHECKS PASSED
