@@ -1635,6 +1635,13 @@
     // the link has done its job: a reload (or a shared address) must not bring that category back after other filters
     history.replaceState(history.state, '', location.pathname + location.search);
   }
+  // ?q=... (the search box on the products hub and 404 page): run that search and show the results
+  const qParam = new URLSearchParams(location.search).get('q');
+  if (qParam && qParam.trim()) {
+    history.replaceState(history.state, '', location.pathname + location.hash);
+    const sb = $('#search'); sb.value = qParam.trim().slice(0, 80);
+    setTimeout(() => { sb.dispatchEvent(new Event('input')); setTimeout(scrollKat, 300); }, reduce || loaderSeen ? 0 : Math.round(4100 / LOADER_SPEED));
+  }
   // #find (the search button on the product pages): straight to the product search
   if (location.hash === '#find') {
     history.replaceState(history.state, '', location.pathname + location.search);

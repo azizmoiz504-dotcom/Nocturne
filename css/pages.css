@@ -193,3 +193,10 @@ h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(40p
 @media (max-width:700px){.top .btn--find{width:46px;height:46px}}
 @media (max-width:420px){.top .btn--find{margin-left:auto}.top .btn--call{margin-left:0}}
 @media (max-width:420px){.top__in{gap:8px}.top .btn{flex:none}.top__logo{min-width:0;flex:0 1 auto}.top__logo img{width:100%;max-width:220px;height:auto}}
+
+/* product search box on the products hub and 404 page (opens the home page search) */
+.find{display:flex;gap:10px;margin-top:22px;max-width:640px}
+.find input{flex:1;min-width:0;height:52px;border-radius:99px;border:1.5px solid #c9d0da;background:#fff;padding:0 22px;font:inherit;font-size:18px;color:inherit}
+.find input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(185,26,32,.15)}
+@media (max-width:420px){.find input{font-size:16px;padding:0 16px}.find .btn{padding:0 18px}}
+.find .btn{flex:none;width:auto;border:0;cursor:pointer;font-family:inherit}

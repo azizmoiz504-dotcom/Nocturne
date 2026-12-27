@@ -336,11 +336,14 @@ function prodPage(c, it, i) {
   return shell({ title: prodTitle(c, it, i), desc, canon: here, body: body + '<script src="../../js/pick.js?v=' + PICK_V + '" defer></script>', ld, depth: 2 });
 }
 
+// a search box that opens the home page product search (works without JavaScript: index.html?q=...)
+const findForm = up => '<form class="find" action="' + up + 'index.html" method="get" role="search"><input name="q" type="search" placeholder="Search ' + total + ' products" aria-label="Search products" enterkeyhint="search"><button class="btn btn--dark" type="submit">Search</button></form>';
+
 function hubPage() {
   const body = '<div class="wrap">' +
     '<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><i>/</i><span>Products</span></nav>' +
     '<header class="hero"><p class="eyebrow">' + total + ' products · ' + CATS.length + ' categories</p><h1>Pipes, fittings, flanges and valves in Al Quoz, Dubai</h1>' +
-      '<p class="lead">Every product we offer at our B2B trade counter in Al Quoz Industrial Area 3. Open a category to see sizes and specs, then ask for a quote on WhatsApp.</p></header>' +
+      '<p class="lead">Every product we offer at our B2B trade counter in Al Quoz Industrial Area 3. Open a category to see sizes and specs, then ask for a quote on WhatsApp.</p>' + findForm('../') + '</header>' +
     FAMS.map(f => '<section class="fam"><h2>' + esc(f.name) + '</h2><div class="cats">' +
       CATS.filter(c => c.fam === f.id).map(c => '<a class="cat" href="' + PG(c) + '.html"><span class="cat__img">' + (COV(c) ? '<img src="../' + thumb(COV(c)) + '" alt="" loading="lazy" decoding="async" width="300" height="300">' : '') + '</span><b>' + esc(c.name) + '</b><em>' + nProducts(c.items.length) + '</em></a>').join('') +
     '</div></section>').join('') + '</div>';
@@ -433,7 +436,7 @@ fs.writeFileSync(PAGES_FILE, JSON.stringify(Object.fromEntries(Object.entries(se
 // 404 page: GitHub Pages shows it for any missing address, so its links start from the site root.
 fs.writeFileSync('404.html', shell({ title: 'Page not found | Fakhri Tools', desc: 'This page could not be found.', canon: null, ld: null, noindex: true, abs: true,
   body: '<div class="wrap"><header class="hero"><p class="eyebrow">404</p><h1>That page is not here</h1>' +
-    '<p class="lead">It may have moved. Pick a category below, or send us the part name or a photo on WhatsApp and we will tell you if we have it.</p></header>' +
+    '<p class="lead">It may have moved. Pick a category below, or send us the part name or a photo on WhatsApp and we will tell you if we have it.</p>' + findForm(SITE) + '</header>' +
     '<section class="more"><h2>Products</h2><div class="more__list">' + CATS.map(o => '<a href="' + SITE + 'products/' + PG(o) + '.html">' + esc(NM(o)) + ' <em>' + o.items.length + '</em></a>').join('') + '</div></section></div>' }));
 
 // Sitemap and robots: only real pages. Helper pages (edit, photo pickers) and 404 stay out.
