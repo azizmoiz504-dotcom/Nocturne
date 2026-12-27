@@ -1628,3 +1628,7 @@ body.at-form .qbar.is-on{transform:translate(-50%,160%)}
   /* Footer: the full product list is in the menu and on the products page; keep "All products" here */
   .footer__cats #footCats a:not(:last-child){display:none}
 }
+
+/* search button in the top bar: jumps to the product search (on phones the search box is far down the page) */
+.nav .nav__find{margin-left:6px}
+@media (max-width:420px){.nav .nav__find{display:grid;margin-left:auto;width:33px;height:33px}}
