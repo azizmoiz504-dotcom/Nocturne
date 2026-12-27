@@ -190,7 +190,7 @@
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
-    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'How many pcs in one {u}?': 'كم قطعة في {u} واحد؟', 'For example 10': 'مثلاً 10', 'Type a whole number from 2 to 9999': 'اكتب رقماً كاملاً من 2 إلى 9999', 'Too many: at most {n}': 'كثير جداً: الحد {n}', 'Save': 'حفظ', 'The office did not take {n}: {m}': 'المكتب لم يقبل {n}: {m}', 'a record': 'سجلًا', 'Good to sell on credit': 'البيع بالآجل مقبول', 'Careful: old money unpaid or near the limit': 'انتبه: مبالغ قديمة غير مدفوعة أو قريب من الحد', 'Cash only, or the owner must approve': 'نقدًا فقط، أو بموافقة المالك', 'Red shop: cash only': 'محل أحمر: نقدًا فقط', '{n} is marked red by the office. Take cash, or the order waits for the owner to approve it.': 'المكتب وضع {n} باللون الأحمر. خذ نقدًا، أو ينتظر الطلب موافقة المالك.', 'Send to the owner': 'أرسل للمالك', 'Your mobile number': 'رقم جوالك', 'Type your mobile number first': 'اكتب رقم جوالك أولاً', 'No internet. Connect, then try again.': 'لا يوجد إنترنت. اتصل ثم حاول مرة أخرى.', 'Too many tries. Wait a little, then try again.': 'محاولات كثيرة. انتظر قليلاً ثم حاول.', 'The owner locked this app.': 'قام المالك بقفل التطبيق.', 'Wrong number or PIN. Try again.': 'الرقم أو الرمز غير صحيح. حاول مرة أخرى.', 'This app is not for your role.': 'هذا التطبيق ليس لعملك.', 'You were signed out. Type your PIN again.': 'تم تسجيل خروجك. اكتب رمزك مرة أخرى.', 'Connect to the internet, then type your PIN.': 'اتصل بالإنترنت ثم اكتب رمزك.', 'Share your location at work?': 'مشاركة موقعك أثناء العمل؟', 'Not now': 'ليس الآن', 'Agree': 'موافق', 'Location at work': 'الموقع أثناء العمل', 'On': 'تشغيل', 'Off': 'إيقاف', 'While this app is open in work hours ({a} to {b}), it saves where you are every {n} minutes, and once with each order, payment and return.': 'عندما يكون التطبيق مفتوحاً في ساعات العمل ({a} إلى {b})، يحفظ موقعك كل {n} دقائق، ومرة مع كل طلب ودفعة ومرتجع.', 'Only the owner sees it, on the office map, to plan visits and check deliveries. Nothing is saved when the app is closed. You can change this any time in Settings.': 'لا يراه إلا المالك على خريطة المكتب لتنظيم الزيارات ومتابعة التوصيل. لا يُحفظ شيء والتطبيق مغلق. يمكنك تغيير ذلك في الإعدادات متى شئت.', 'Change to {u}?': 'التغيير إلى {u}؟', '{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?': '{q} ليست عدداً كاملاً من {u} (كل {u} = {per} قطعة). هل تجعلها {n} {u} ({m})؟', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
+    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'Contact': 'الشخص المسؤول', 'Needed by': 'مطلوب بتاريخ', 'Keep {n}': 'أبقِ {n}', 'Do not add': 'لا تُضف', 'How many pcs in one {u}?': 'كم قطعة في {u} واحد؟', 'For example 10': 'مثلاً 10', 'Type a whole number from 2 to 9999': 'اكتب رقماً كاملاً من 2 إلى 9999', 'Too many: at most {n}': 'كثير جداً: الحد {n}', 'Save': 'حفظ', 'The office did not take {n}: {m}': 'المكتب لم يقبل {n}: {m}', 'a record': 'سجلًا', 'Good to sell on credit': 'البيع بالآجل مقبول', 'Careful: old money unpaid or near the limit': 'انتبه: مبالغ قديمة غير مدفوعة أو قريب من الحد', 'Cash only, or the owner must approve': 'نقدًا فقط، أو بموافقة المالك', 'Red shop: cash only': 'محل أحمر: نقدًا فقط', '{n} is marked red by the office. Take cash, or the order waits for the owner to approve it.': 'المكتب وضع {n} باللون الأحمر. خذ نقدًا، أو ينتظر الطلب موافقة المالك.', 'Send to the owner': 'أرسل للمالك', 'Your mobile number': 'رقم جوالك', 'Type your mobile number first': 'اكتب رقم جوالك أولاً', 'No internet. Connect, then try again.': 'لا يوجد إنترنت. اتصل ثم حاول مرة أخرى.', 'Too many tries. Wait a little, then try again.': 'محاولات كثيرة. انتظر قليلاً ثم حاول.', 'The owner locked this app.': 'قام المالك بقفل التطبيق.', 'Wrong number or PIN. Try again.': 'الرقم أو الرمز غير صحيح. حاول مرة أخرى.', 'This app is not for your role.': 'هذا التطبيق ليس لعملك.', 'You were signed out. Type your PIN again.': 'تم تسجيل خروجك. اكتب رمزك مرة أخرى.', 'Connect to the internet, then type your PIN.': 'اتصل بالإنترنت ثم اكتب رمزك.', 'Share your location at work?': 'مشاركة موقعك أثناء العمل؟', 'Not now': 'ليس الآن', 'Agree': 'موافق', 'Location at work': 'الموقع أثناء العمل', 'On': 'تشغيل', 'Off': 'إيقاف', 'While this app is open in work hours ({a} to {b}), it saves where you are every {n} minutes, and once with each order, payment and return.': 'عندما يكون التطبيق مفتوحاً في ساعات العمل ({a} إلى {b})، يحفظ موقعك كل {n} دقائق، ومرة مع كل طلب ودفعة ومرتجع.', 'Only the owner sees it, on the office map, to plan visits and check deliveries. Nothing is saved when the app is closed. You can change this any time in Settings.': 'لا يراه إلا المالك على خريطة المكتب لتنظيم الزيارات ومتابعة التوصيل. لا يُحفظ شيء والتطبيق مغلق. يمكنك تغيير ذلك في الإعدادات متى شئت.', 'Change to {u}?': 'التغيير إلى {u}؟', '{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?': '{q} ليست عدداً كاملاً من {u} (كل {u} = {per} قطعة). هل تجعلها {n} {u} ({m})؟', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
     'Proceed to checkout': 'إتمام الطلب', 'Empty cart': 'إفراغ السلة', 'Empty the cart?': 'إفراغ السلة؟', 'Remove': 'إزالة', 'Change': 'تعديل',
     'All {n} will be removed.': 'ستتم إزالة كل {n}.',
     'Checkout': 'إتمام الطلب', 'Back to cart': 'العودة إلى السلة', 'Saved customers': 'العملاء المحفوظون', 'Saved on this phone': 'محفوظ على هذا الهاتف',
@@ -598,7 +598,7 @@
     if (!lb(l)) return [];
     const k = ST && ST.rowKey ? ST.rowKey(brandId, rawCat(l.k), l.n, l.s || '', l.c || '') : '';
     const m = (window.BAM_PACKS || {})[k] || {}, mine = (store.get(MYPK, {}) || {})[k] || {}, out = [['dozen', 12], ['pair', 2]];
-    Object.keys(PKW).forEach(u => { const n = +(m[u] || mine[u]); if (u !== 'dozen' && u !== 'pair' && n > 1 && n <= 9999 && n === Math.floor(n)) out.push([u, n]); });
+    Object.keys(PKW).forEach(u => { const own = !(+m[u] > 1), n = +(own ? mine[u] : m[u]); if (u !== 'dozen' && u !== 'pair' && n > 1 && n <= 9999 && n === Math.floor(n)) out.push(own ? [u, n, 1] : [u, n]); });
     return out;
   }
   const MYPK = K.list.split('-')[0] + '-mypk';   // packet, box... sizes typed on this phone: rowKey -> { unit: pcs }
@@ -624,14 +624,15 @@
   const rowLine = (o, j) => { const r = o.r[j]; return lines.find(l => lb(l) && l.k === o.c.id && l.n === o.n && (l.x || 0) === o.x && (l.c || null) === r[0] && (l.s || null) === r[1]); };
   const qtyOf = (o, j) => { const l = rowLine(o, j); return l ? l.q : 0; };
   const qtyAll = o => isB(o) ? o.r.reduce((s, r, j) => s + qtyOf(o, j), 0) : lines.filter(l => !lb(l) && l.k === o.c.id && l.n === o.n && l.m === o.matSet && (l.z == null || l.z === o.size)).reduce((s, l) => s + l.q, 0);
-  function setRowQty(o, j, q, pk) {
+  function setRowQty(o, j, q, pk, sure) {
     const r = o.r[j], l = rowLine(o, j), prev = l ? l.q : 0;
     q = Math.max(0, Math.min(99999, q | 0));
+    if (!sure && q > prev && stockAsk(o, j, q, pk, prev)) return false;
     if (l && !q) lines.splice(lines.indexOf(l), 1);
     else if (l) { l.q = q; if (pk && q % pk.per === 0) l.pk = pk; else if (l.pk && q % l.pk.per) delete l.pk; }
     else if (q) { const nl = { src: 'bam', k: o.c.id, n: o.n, c: r[0], s: r[1], p: r[2], q }; if (o.x) nl.x = o.x; if (pk && q % pk.per === 0) nl.pk = pk; lines.push(nl); }
     saveLines(); paintItem(o); markDirty();
-    if (q) stockWarn(o, j, q, prev);
+    return true;
   }
   function addFk(o, pick, q) {
     const l = { src: 'fk', k: o.c.id, n: o.n, m: o.matSet, z: o.size, s: pick.s, sp: pick.sp, mt: pick.mt, q };
@@ -705,7 +706,7 @@
     if (c.person) out.push('Contact: ' + c.person);
     const items = x.lines.map((l, i) => {
       const o = lineProduct(l), num = (x.lines.length > 1 ? (i + 1) + '. ' : '');
-      if (lb(l)) return num + l.n + '\n   ' + [l.c && BR.codeLabel ? BR.codeLabel + ': ' + l.c : l.c, l.s].filter(Boolean).concat(['Qty ' + nfmt(l.q) + (pkOk(l) ? ' pcs (' + pkEn(l) + ')' : '') + (l.p != null ? ' x ' + money(l.p) + ' = ' + money(round2(l.p * l.q)) : ' - price on request')]).join(' · ');
+      if (lb(l)) return num + l.n + '\n   ' + [l.c && BR.codeLabel ? BR.codeLabel + ': ' + l.c : l.c, l.s].filter(Boolean).concat(['Qty ' + nfmt(l.q) + ' pcs' + (pkOk(l) ? ' (' + pkEn(l) + (l.pk.s ? ', size to confirm' : '') + ')' : '') + (l.p != null ? ' x ' + money(l.p) + ' = ' + money(round2(l.p * l.q)) : ' - price on request')]).join(' · ');
       const d = describe(l, o);
       return [num + l.n, 'Group: ' + groupOfLine(l, o), d.size && 'Size: ' + d.size, d.spec && 'Specs & ratings: ' + d.spec, d.mat && 'Material: ' + d.mat, 'Quantity: ' + nfmt(l.q)].filter(Boolean).join('\n');
     });
@@ -721,7 +722,7 @@
       no: x.no, at: x.at, cust: c, priced: x.lines.some(l => lb(l) && l.p != null), vat: vatP(), brand: BR.id, accent: BR.pdfAccent, dark: BR.pdfDark,
       rows: x.lines.map(l => {
         const o = lineProduct(l);
-        if (lb(l)) return { src: 'bam', n: l.n, group: o ? o.c.name : ((catBy(l.k) || {}).name || ''), img: lineImg(l, o), code: l.c || '', size: l.s || '', q: l.q, p: l.p, pk: pkOk(l) ? { u: PKW[l.pk.u], n: pkN(l), per: l.pk.per } : null };
+        if (lb(l)) return { src: 'bam', n: l.n, group: o ? o.c.name : ((catBy(l.k) || {}).name || ''), img: lineImg(l, o), code: l.c || '', size: l.s || '', q: l.q, p: l.p, pk: pkOk(l) ? { u: PKW[l.pk.u], n: pkN(l), per: l.pk.per, s: l.pk.s ? 1 : 0 } : null };
         const d = describe(l, o);
         return { src: 'fk', n: l.n, group: groupOfLine(l, o), img: lineImg(l, o), size: d.size, spec: d.spec, mat: d.mat, q: l.q, p: null };
       }),
@@ -736,7 +737,7 @@
     ['name', 'person', 'phone', 'site', 'pay', 'delivery', 'note'].forEach(k => { if (c[k]) cu[k] = String(c[k]); });
     const key = l => lb(l) && ST && ST.rowKey ? ST.rowKey(brandId, rawCat(l.k), l.n, l.s || '', l.c || '') : '';
     return { t: 'order', no: x.no, id: x.id, at: new Date(x.at).toISOString(), sec: BR.id, by: ME ? ME.name : '', cust: cu,
-      lines: x.lines.map(l => { const z = { k: key(l), c: l.c || '', n: l.n, s: l.s || '', q: +l.q || 0 }; if (lb(l) && l.p != null) z.p = +l.p; if (pkOk(l)) z.pk = { u: l.pk.u, n: pkN(l), per: l.pk.per }; return z; }),
+      lines: x.lines.map(l => { const z = { k: key(l), c: l.c || '', n: l.n, s: l.s || '', q: +l.q || 0 }; if (lb(l) && l.p != null) z.p = +l.p; if (pkOk(l)) { z.pk = { u: l.pk.u, n: pkN(l), per: l.pk.per }; if (l.pk.s) z.pk.s = 1; } return z; }),
       total: x.total != null ? x.total : null, vat: x.total != null && vatP() ? vatOf(x.total) : null, gross: x.total != null && vatP() ? gross(x.total) : null, vatp: vatP() };
   }
   function payMachine(p) {
@@ -928,8 +929,8 @@
       if (u && !z) { askPer(o, +j, u, () => { paintItem(o); const b = $('[data-row="' + id + '|' + j + '"] [data-radd]'); if (b) { const qi2 = $('.rqty', b.closest('[data-row]')); if (qi2) qi2.value = String(n); b.click(); } }); return; }
       const per = z ? z[1] : 1, max = Math.floor(99999 / per);
       if (n > max) { toast(t('Too many: at most {n}', { n: nfmt(max) + ' ' + (z ? t(PKW[u]) : t('pcs')) })); return; }
-      setRowQty(o, +j, n * per, z ? { u, per } : null); flyToCart($('.ph img.is-in', row.closest('[data-item]') || document.body)); toast(t('Added to the cart'), t('Open cart'), () => switchTab('cart')); return; }
-    const st = e.target.closest('[data-st]'); if (st) { e.stopPropagation(); buzz(); const l = rowLine(o, +j), per = l ? perOf(l) : 1; setRowQty(o, +j, Math.min(Math.floor(99999 / per) * per, qtyOf(o, +j) + +st.dataset.st * per)); }
+      if (!setRowQty(o, +j, n * per, z ? (z[2] ? { u, per, s: 1 } : { u, per }) : null)) return; flyToCart($('.ph img.is-in', row.closest('[data-item]') || document.body)); toast(t('Added to the cart'), t('Open cart'), () => switchTab('cart')); return; }
+    const st = e.target.closest('[data-st]'); if (st) { e.stopPropagation(); buzz(); const l = rowLine(o, +j), per = l ? perOf(l) : 1; if (!setRowQty(o, +j, Math.min(Math.floor(99999 / per) * per, qtyOf(o, +j) + +st.dataset.st * per))) paintItem(o); }
   });
   // the unit picked before Add; a packet, box... with no known size asks how many are inside, once per product
   document.addEventListener('change', e => {
@@ -955,7 +956,7 @@
     const row = e.target.closest('[data-row]'); if (!row || e.target.tagName !== 'INPUT' || e.target.classList.contains('rqty') || e.target.hasAttribute('data-per')) return;
     const [id, j] = row.dataset.row.split('|'), o = byId.get(id), d = qtyIn(e.target.value);
     e.target.blur();
-    if (o) setRowQty(o, +j, d != null ? d : qtyOf(o, +j));
+    if (o) { const l = rowLine(o, +j), per = l ? perOf(l) : 1; if (!setRowQty(o, +j, d != null ? Math.min(Math.floor(99999 / per), d) * per : qtyOf(o, +j))) paintItem(o); }
   });
   document.addEventListener('focusin', e => { if (e.target.closest('.st') && e.target.tagName === 'INPUT') e.target.select(); });
   // a typed quantity + Enter adds it
@@ -1666,7 +1667,7 @@
         const u = un.dataset.u, pk = packsOf(l).find(z => z[0] === u);
         buzz();
         if (!u || !pk) { delete l.pk; saveLines(); draw(); return; }
-        const per = pk[1], set = q => { l.pk = { u, per }; l.q = q; saveLines(); afterChange(l); draw(); };
+        const per = pk[1], set = q => { l.pk = pk[2] ? { u, per, s: 1 } : { u, per }; l.q = q; saveLines(); afterChange(l); draw(); };
         if (l.q % per === 0) { set(l.q); return; }
         // the pieces don't make whole packs: never change the customer's quantity without asking
         const up = Math.min(Math.floor(99999 / per) * per, Math.ceil(l.q / per) * per), nm = t(PKW[u]);
@@ -1928,7 +1929,7 @@
     if (!x) return null;
     const c = x.cust, tt = totals(x.lines, true);
     const kv = [[t('Placed on'), new Date(x.at).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })], [t('Name'), c.name], [t('Phone'), c.phone], [t('Location'), c.site],
-      [t('Delivery'), !c.delivery ? '' : c.delivery === 'deliver' ? t('Deliver') : t('Collect from shop')], [t('Payment'), c.pay ? t(c.pay) : ''], ['Needed by', c.by], ['Contact', c.person], [t('Note'), c.note]].filter(r => r[1]);
+      [t('Delivery'), !c.delivery ? '' : c.delivery === 'deliver' ? t('Deliver') : t('Collect from shop')], [t('Payment'), c.pay ? t(c.pay) : ''], [t('Needed by'), c.by], [t('Contact'), c.person], [t('Note'), c.note]].filter(r => r[1]);
     const el = h('<section>' + pageHead(x.no, '', t('All orders')) + '<div class="view__pad">' +
       '<div class="card kv2">' + kv.map(r => '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') +
         (tt.priced && vatP() ? '<div class="sum__r"><span>' + esc(t('Subtotal (without VAT)')) + '</span><b>' + money(tt.sum) + '</b></div><div class="sum__r"><span>' + esc(t('VAT {p}%', { p: vatP() })) + '</span><b>' + money(vatOf(tt.sum)) + '</b></div>' : '') +
@@ -3074,7 +3075,7 @@
       const have = ST.status().url ? null : ST.info(k).qty, d = have == null ? l.q : Math.min(l.q, have);
       l.tk = d; if (d < l.q) { l.over = l.q - d; ST.place('check', k, 'over', true); }
       if (d > 0) ST.change(k, -d, 'sale', { sec: brandId, item: l.n, size: l.s || '', ref: x.no }, ST.dev() + ':' + x.id + '|' + i); });
-    ST.order({ id: brandId + '-' + ST.dev() + '-' + x.id, no: x.no, sec: brandId, at: x.at, cust: (x.cust && x.cust.name) || '', lines: x.lines.map(l => ({ n: l.n, s: l.s || '', c: l.c || '', q: l.q, k: lineStockKey(l), img: (lineProduct(l) || {}).img || '', over: l.over || 0 })) });
+    ST.order({ id: brandId + '-' + ST.dev() + '-' + x.id, no: x.no, sec: brandId, at: x.at, cust: (x.cust && x.cust.name) || '', lines: x.lines.map(l => { const z = { n: l.n, s: l.s || '', c: l.c || '', q: l.q, k: lineStockKey(l), img: (lineProduct(l) || {}).img || '', over: l.over || 0 }; if (pkOk(l)) z.pk = { u: l.pk.u, per: l.pk.per }; return z; }) });
   }
   // an order can be cancelled (goods back) while the warehouse has not started loading it
   function canCancel(x) {
@@ -3096,18 +3097,24 @@
   }
   // a salesman adding more than the racks hold hears about it (the order still goes: the count may be old)
   // stock guard: crossing what the racks hold asks once: take what there is, order anyway, or leave it
-  function stockWarn(o, j, q, prev) {
-    if (!STK || ROLE === 'warehouse') return;
+  // more than the stock: nothing goes in the cart until the salesman answers (true = asked, wait)
+  function stockAsk(o, j, q, pk, prev) {
+    if (!STK || ROLE === 'warehouse') return false;
     const i = ST.info(rowKeyOf(o, j));
-    if (i.qty == null || q <= i.qty || (prev || 0) > i.qty) return;
+    if (i.qty == null || q <= i.qty || (prev || 0) > i.qty) return false;
+    const l = rowLine(o, j), unit = pk || (l && pkOk(l) ? { u: l.pk.u, per: l.pk.per } : null), per = unit ? unit.per : 1;
     const msg = (i.qty > 0 ? t('Only {n} in stock', { n: nfmt(i.qty) }) : t('Out of stock')) + (i.coming ? ' · ' + t('{n} coming', { n: nfmt(i.coming) }) : '');
-    const b = h('<div><h3>' + esc(msg) + '</h3><p class="sub">' + esc(t('You asked for {n}.', { n: nfmt(q) })) + '</p><div class="prow2">' +
-      (i.qty > 0 ? '<button class="btn btn--main" data-take>' + esc(t('Add {n}', { n: nfmt(i.qty) })) + '</button>' : '<button class="btn btn--ghost" data-take>' + esc(t('Remove')) + '</button>') +
+    if ($('#sheet').classList.contains('is-open')) { toast(msg, '', null, 3600); return false; }   // another sheet (voice, a picker) is open: add it and just say it
+    const whole = per > 1 ? Math.floor(i.qty / per) : 0, take = whole ? whole * per : Math.max(0, i.qty);
+    const asked = unit ? nfmt(q / per) + ' ' + t(PKW[unit.u]) + ' (' + pcs(q) + ')' : pcs(q);
+    const lab = whole ? t('Add {n}', { n: nfmt(whole) + ' ' + t(PKW[unit.u]) + ' (' + pcs(take) + ')' }) : t('Add {n}', { n: pcs(take) });
+    const b = h('<div><h3>' + esc(msg) + '</h3><p class="sub">' + esc(t('You asked for {n}.', { n: asked })) + '</p><div class="prow2">' +
+      (take > 0 ? '<button class="btn btn--main" data-take>' + esc(lab) + '</button>' : '<button class="btn btn--ghost" data-close>' + esc(prev ? t('Keep {n}', { n: pcs(prev) }) : t('Do not add')) + '</button>') +
       '<button class="btn btn--ghost" data-anyway>' + esc(t('Order anyway')) + '</button></div></div>');
-    $('[data-take]', b).onclick = () => { closeSheet(); setRowQty(o, j, i.qty); };
-    $('[data-anyway]', b).onclick = () => closeSheet();
-    if ($('#sheet').classList.contains('is-open')) { toast(msg, '', null, 3600); return; }   // another sheet (voice, a picker) is open: just say it
+    const tk = $('[data-take]', b); if (tk) tk.onclick = () => { closeSheet(); setRowQty(o, j, take, whole ? unit : null, true); toast(t('Added to the cart'), t('Open cart'), () => switchTab('cart')); };
+    $('[data-anyway]', b).onclick = () => { closeSheet(); setRowQty(o, j, q, unit, true); toast(t('Added to the cart'), t('Open cart'), () => switchTab('cart')); };
     openSheet(b);
+    return true;
   }
 
   /* ================= STOCK tab (warehouse and owner) ================= */
@@ -3285,7 +3292,7 @@
           (isOpen ? '<div class="wk-ord__l">' + walkOrder(o.lines || []).map((w, j, W) => { const x = w.x, i = w.i, xs = x.k ? extrasOf(x.k) : [];
             return (j === 0 || w.g !== W[j - 1].g ? '<h3 class="wk-walk' + (w.pl && w.pl.spot.floor !== 'G' ? ' is-up' : '') + '">' + (w.pl ? (w.pl.spot.floor !== 'G' ? '<i class="wk-up">&#8593;</i>' : '') + '<b>' + esc(rackShort(w.pl.spot.floor, w.pl.spot.rack)) + '</b><span>' + esc(rackName(w.pl.spot.floor, w.pl.spot.rack)) + ' · ' + esc(t(FLOOR[w.pl.spot.floor] || FLOOR.G)) + '</span>' : '<span>' + esc(t('No rack place')) + '</span>') + '</h3>' : '') +
             '<button class="wk-tick' + (ld[i] != null ? ' is-on' : '') + '" data-tick="' + i + '">' + (linePhoto(x) ? photo(linePhoto(x), x.n) : '<span class="wk-in__ic">' + I.box + '</span>') +
-            '<span class="wk-tick__t"><b dir="auto">' + esc(tn(x.n)) + '</b>' + (x.s ? '<span class="wk-size">' + bd(ts(x.s)) + '</span>' : '') + (w.pl ? '<small>' + I.pin + esc(t('Shelf {n}', { n: w.pl.spot.level })) + (xs.length ? ' · ' + esc(t('also at {p}', { p: xs.map(z => placeText(z, true)).join(', ') })) : '') + '</small>' : '') + (w.heavy ? '<em class="wk-heavy">' + esc(t(w.heavy)) + '</em>' : '') + (shortOf(o, i) ? '<em class="wk-part">' + esc(shortOf(o, i).miss ? t('Not found on the rack: tell the owner') : t('Picked {n} of {m}', { n: shortOf(o, i).got, m: x.q })) + '</em>' : '') + '</span><span class="wk-tick__q">× ' + nfmt(x.q) + '</span><i class="wk-tick__box">' + I.check + '</i></button>'; }).join('') +
+            '<span class="wk-tick__t"><b dir="auto">' + esc(tn(x.n)) + '</b>' + (x.s ? '<span class="wk-size">' + bd(ts(x.s)) + '</span>' : '') + (w.pl ? '<small>' + I.pin + esc(t('Shelf {n}', { n: w.pl.spot.level })) + (xs.length ? ' · ' + esc(t('also at {p}', { p: xs.map(z => placeText(z, true)).join(', ') })) : '') + '</small>' : '') + (w.heavy ? '<em class="wk-heavy">' + esc(t(w.heavy)) + '</em>' : '') + (shortOf(o, i) ? '<em class="wk-part">' + esc(shortOf(o, i).miss ? t('Not found on the rack: tell the owner') : t('Picked {n} of {m}', { n: shortOf(o, i).got, m: x.q })) + '</em>' : '') + '</span><span class="wk-tick__q">× ' + (pkOk(x) ? nfmt(pkN(x)) + ' ' + esc(t(PKW[x.pk.u])) + '<small>' + esc(pcs(x.q)) + '</small>' : nfmt(x.q)) + '</span><i class="wk-tick__box">' + I.check + '</i></button>'; }).join('') +
             (done < n ? (has3D() && o.sec === 'bam' ? '<button class="btn btn--ghost btn--full" data-pick3d>' + I.cube + esc(t('Pick with the warehouse map')) + '</button>' : '') + '<button class="btn btn--main btn--full" data-allld>' + I.check + esc(t('All loaded')) + '</button>' : '') + '</div>' : '') + '</div>';
       }).join('');
       wirePhotos(list);
@@ -3295,7 +3302,7 @@
       const o = ST.orders().find(x => x.id === box.dataset.ord); if (!o) return;
       if (e.target.closest('[data-tog]')) { open = open === o.id ? '' : o.id; buzz(); draw(); return; }
       const tk = e.target.closest('[data-tick]');
-      if (tk) { const i = +tk.dataset.tick, on = !(o.loaded && o.loaded[i] != null); ST.load(o.id, i, on); buzz(); if (on) { const x = o.lines[i]; speak(() => tn(x.n) + (x.s ? ', ' + sizeSay(x.s) : '') + ', ' + t('{n} pieces', { n: x.q }) + '. ' + t('Loaded')); } draw(); return; }
+      if (tk) { const i = +tk.dataset.tick, on = !(o.loaded && o.loaded[i] != null); ST.load(o.id, i, on); buzz(); if (on) { const x = o.lines[i]; speak(() => tn(x.n) + (x.s ? ', ' + sizeSay(x.s) : '') + ', ' + (pkOk(x) ? nfmt(pkN(x)) + ' ' + t(PKW[x.pk.u]) + ', ' : '') + t('{n} pieces', { n: x.q }) + '. ' + t('Loaded')); } draw(); return; }
       if (e.target.closest('[data-pick3d]')) { buzz(); open3D({ order: o }); return; }
       if (e.target.closest('[data-allld]')) {
         const all = () => { (o.lines || []).forEach((x, i) => { if (!(o.loaded && o.loaded[i] != null)) ST.load(o.id, i, true); }); buzz(); toast(t('Loaded')); draw(); };

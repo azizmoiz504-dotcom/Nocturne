@@ -195,7 +195,7 @@
       font('bold', 9.5, /to confirm/.test(r.size) ? C.amber : C.ink); lines(sl, col.sz, y + 26);
       font('bold', 12, C.ink); text(String(r.q), col.q, y + 26, { align: 'right' });
       font('normal', 7, C.mute); text('pcs', col.q, y + 36, { align: 'right' });
-      if (r.pk) { font('bold', 7.2, accT); text(r.pk.n + ' ' + r.pk.u + (r.pk.n === 1 ? '' : 's'), col.q, y + 46, { align: 'right' }); font('normal', 6.6, C.mute); text('of ' + r.pk.per + ' pcs', col.q, y + 54, { align: 'right' }); }
+      if (r.pk) { font('bold', 7.2, accT); text(r.pk.n + ' ' + r.pk.u + (r.pk.n === 1 ? '' : 's'), col.q, y + 46, { align: 'right' }); font('normal', 6.6, C.mute); text('of ' + r.pk.per + ' pcs' + (r.pk.s ? ' (to confirm)' : ''), col.q, y + 54, { align: 'right' }); }
       if (priced) {
         if (r.p != null) {
           const amt = r.p * r.q; sum += amt;

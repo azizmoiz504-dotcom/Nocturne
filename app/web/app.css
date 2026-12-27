@@ -1785,3 +1785,4 @@ html[data-theme=dark] .smark--green{color:#7ee093}html[data-theme=dark] .smark--
 .row__l>.runit{display:flex;margin-top:8px}
 [data-perbad][hidden]{display:none!important}
 .row__r>.row__pk{white-space:nowrap}
+.wk-tick__q small{display:block;font-size:12px;font-weight:600;color:var(--muted);text-align:end}
