@@ -215,7 +215,68 @@
 
     /* ---------- ranges + search + cards ---------- */
     let cat = 'all', q = '';
-    const norm = s => s.toLowerCase().replace(/[.\-_/]/g, ' ').replace(/\s+/g, ' ').trim();
+    // search: the same rules as the main site's search (js/main.js): 1/2 = ½, DN50 = 2", plurals, trade names, "2 inch", small typos
+  const FRAC = { '1/8': '⅛', '1/4': '¼', '3/8': '⅜', '1/2': '½', '3/4': '¾' };
+  const qn = s => String(s).toLowerCase().replace(/[”″“]/g, '"')
+    .replace(/(^|\s)(\d{1,2})[\s-]+(1\/8|1\/4|3\/8|1\/2|3\/4)/g, (m, sp, n, f) => sp + n + FRAC[f])
+    .replace(/(^|[^\d\/])(1\/8|1\/4|3\/8|1\/2|3\/4)/g, (m, sp, f) => sp + FRAC[f])
+    .replace(/([\d⅛¼⅜½¾])"?\s*[x×*]\s*(?=[\d⅛¼⅜½¾])/g, '$1×')   // 4x3, 4" x 3" and 4" × 3" are written the same way
+    .replace(/([a-z])\.(?=[a-z])/g, '$1').replace(/aluminum/g, 'aluminium')
+    .replace(/([a-z])-(?=[a-z])/g, '$1 ')                     // y-strainer = y strainer, butt-weld = butt weld
+    .replace(/(^|[^a-z])(ss|cs|ms|gi|ci)(?=\d)/g, '$1$2 ')     // ss316 = ss 316
+    .replace(/(\d)#/g, '$1')                                  // 150# = 150 (finds CL150)
+    .replace(/(\d)(wog|psi)\b/g, '$1 $2')                     // 800WOG = 800 WOG
+    .replace(/(^|[^a-z0-9])dn ?(\d{2,3})(?!\d)/g, (m, sp, d) => sp + (DN[d] || 'dn' + d));   // DN50 = 2"
+  // metric pipe sizes (DN) and the inch size they are sold as
+  const DN = { 15: '½"', 20: '¾"', 25: '1"', 32: '1¼"', 40: '1½"', 50: '2"', 65: '2½"', 80: '3"', 100: '4"', 125: '5"', 150: '6"', 200: '8"', 250: '10"', 300: '12"', 350: '14"', 400: '16"', 450: '18"', 500: '20"', 600: '24"' };
+  const NUM = '0-9⅛¼⅜½¾', reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tokTest = t => /^[0-9⅛¼⅜½¾]/.test(t) || /[0-9⅛¼⅜½¾]$/.test(t)
+    ? (r => h => r.test(h))(new RegExp((/^[0-9⅛¼⅜½¾]/.test(t) ? '(?:^|[^' + NUM + '])' : '') + reEsc(t) + (/[0-9⅛¼⅜½¾]$/.test(t) ? '(?![' + NUM + '])' : '')))
+    : (r => h => r.test(h))(new RegExp('(?:^|[^a-z0-9])' + reEsc(t) + (t.length === 1 ? '(?![a-z])' : '')));   // one letter (type c, y strainer) is a whole word
+  const sizesOf = o => {
+    const sp = sizeSpec(o), pairs = [];
+    if (sp.t === 'pair') sp.L.forEach(a => sp.S.forEach(b => { if (!sp.lt || rung(b) < rung(a)) pairs.push(a + ' × ' + b); }));
+    return (sp.opts || []).concat(sp.L || [], sp.S || [], pairs).join(' ');
+  };
+    const SALL = [];
+    CATS.forEach(c => c.items.forEach((it, i) => { const o = itemOf(c.slug + ':' + i); o.hay = qn(c.name + ' ' + o.name + ' ' + o.chips.join(' ') + ' ' + o.size + ' ' + o.matSet + ' ' + sizesOf(o)); SALL.push(o); }));
+    SALL.forEach(o => { o.nameQ = qn(o.name); o.specQ = qn(o.chips.join(' ') + ' ' + o.matSet + ' ' + o.size + ' ' + sizesOf(o)); o.catQ = qn(o.c.name); });
+    const HAY = new Map(SALL.map(o => [o.id, o.hay])), SBY = new Map(SALL.map(o => [o.id, o]));
+    let fixNote = '';
+  const SYN = [
+    [/\b(non ?return( valves?)?|nrv)\b/g, 'check valve'], [/\bcheck valve valve\b/g, 'check valve'],
+    [/\bblack (steel )?pipes?\b/g, 'ms pipe'], [/\bmild steel\b/g, 'ms'], [/\bgalvani[sz]ed( iron| steel)?\b/g, 'gi'],
+    [/\bstainless( steel)?\b/g, 'ss'], [/\bcarbon steel\b/g, 'cs'], [/\bcast iron\b/g, 'ci'], [/\bductile iron\b/g, 'di'],
+    [/\bbushing(s)?\b/g, 'bush'], [/\bcam ?locks?\b/g, 'camlock'], [/\bwelding\b/g, 'weld'], [/\bwelded\b/g, 'weld'],
+    [/\bschedule ?(\d)/g, 'sch $1'], [/\b(jubilee|hose) clips?\b/g, 'clamp'], [/\bbends?\b/g, 'elbow'],
+    [/\bquick (release|connect|coupling|couplings|coupler)\b/g, 'qrc'], [/\bvictaulic\b/g, 'grooved'], [/\bteflon\b/g, 'ptfe'],
+    [/\bsluice\b/g, 'gate'], [/\b(ball|float) cock\b/g, 'float valve'], [/\bjointing sheet\b/g, 'gasket sheet'], [/\bscrewed\b/g, 'threaded'],
+    [/\bwn(rf)? flange/g, 'weld neck flange'], [/\bso(rf)? flange/g, 'slip on flange'], [/\bblanking flange/g, 'blind flange'], [/\bu elbow\b/g, 'elbow 180'],
+    [/\b(ball|gate|globe|check|needle|butterfly|foot|float)valves?\b/g, '$1 valve'],
+    [/\bhalf\b/g, '½'], [/\bquarter\b/g, '¼'], [/\bthree ?quarters?\b/g, '¾'],
+    [/([\d⅛¼⅜½¾])\s*(inch(es)?|in)\b/g, '$1'], [/(^|\s)(inch(es)?)\b/g, '$1']
+  ];
+  const plain = w => /^[a-z]{4,}es$/.test(w) && !/(ss|us)es$/.test(w) && w.length > 5 ? w.slice(0, -2) : /^[a-z]{4,}s$/.test(w) && !/(ss|us)$/.test(w) ? w.slice(0, -1) : w;
+  const VOCAB = [...new Set(SALL.flatMap(o => o.hay.split(/[^a-z]+/)).filter(w => w.length > 2))];
+  const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = [...Array(b.length + 1).keys()], q = p; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], q[j - 2] + 1); } q = p; p = c; } return p[b.length]; };
+  // a word nothing contains is swapped for the closest word in the catalogue (flang -> flange, buterfly -> butterfly)
+  function fixWord(w) {
+    if (!/^[a-z]{4,}$/.test(w) || SALL.some(o => tokTest(w)(o.hay))) return w;
+    let best = w, bd = w.length > 6 ? 3 : 2;
+    VOCAB.forEach(v => { if (v[0] !== w[0]) return; const d = Math.min(lev(w, v), v.length > w.length ? lev(w, v.slice(0, w.length)) + 0.5 : 9); if (d < bd) { bd = d; best = v; } });
+    return best;
+  }
+  function searchQ(raw) {
+    let q = ' ' + qn(raw) + ' ';
+    SYN.forEach(([r, t]) => { q = q.replace(r, t); });
+    const words = q.trim().split(/\s+/).filter(Boolean).map(plain);
+    let fixed = words.map(fixWord);
+    const finds = ws => { const t = ws.map(tokTest); return SALL.some(o => t.every(f => f(o.hay))); };
+    if (!finds(fixed)) fixed = words;   // a guess that still finds nothing is no help: keep what was typed
+    fixNote = fixed.some((w, i) => w !== words[i]) ? fixed.join(' ') : '';
+    return fixed.join(' ');
+  }
+
     const chips = $('#chips');
     chips.innerHTML = '<button class="chip is-on" type="button" data-cat="all">All<small>' + total + '</small></button>' +
       CATS.map(c => '<button class="chip" type="button" data-cat="' + esc(c.slug) + '">' + esc(c.name) + '<small>' + c.items.length + '</small></button>').join('');
@@ -248,16 +309,28 @@
       }), { rootMargin: '0px 0px -40px 0px' });
     }
     function render(toTop) {
-      const words = norm(q).split(' ').filter(Boolean);
-      const hit = (c, it) => { if (!words.length) return true; const hay = norm(c.name + ' ' + it[0] + ' ' + (it[1] || []).join(' ') + ' ' + (it[4] || '')); return words.every(w => hay.includes(w)); };
+      const sq = q.trim() ? searchQ(q.trim().replace(/[<>&"]/g, '')) : '', words = sq.split(/\s+/).filter(Boolean), tests = words.map(tokTest);
+      if (!words.length) fixNote = '';
+      const hit = (c, it) => { if (!words.length) return true; const hay = HAY.get(c.slug + ':' + c.items.indexOf(it)); return tests.every(f => f(hay)); };
+      // with a search, the groups and products that match best come first: the word in the product name (3), in its group name (2), in its specs (1)
+      const sz = /^[\d⅛¼⅜½¾×"]+$/;
+      const score = (c, i) => { const o = SBY.get(c.slug + ':' + i); return tests.reduce((t, f, k) => t + (sz.test(words[k]) ? 0 : (f(o.nameQ) ? 3 : f(o.specQ) ? 1 : 0) + (f(o.catQ) ? 2 : 0)), 0); };
       let n = 0, h = '';
-      CATS.forEach(c => {
+      const secs = [];
+      CATS.forEach((c, ci) => {
         if (cat !== 'all' && c.slug !== cat) return;
-        const cards = c.items.map((it, i) => hit(c, it) ? (n++, card(c, it, i)) : '').join('');
-        if (cards) h += '<section class="sec"><h2 class="sec__h">' + esc(c.name) + '<small>' + c.items.filter(it => hit(c, it)).length + '</small></h2><div class="grid">' + cards + '</div></section>';
+        const its = c.items.map((it, i) => ({ it, i, s: words.length ? score(c, i) : 0 })).filter(x => hit(c, x.it));
+        if (!its.length) return;
+        if (words.length) its.sort((a, b) => b.s - a.s || a.i - b.i);
+        secs.push({ c, ci, its, top: its[0].s });
+      });
+      if (words.length) secs.sort((a, b) => b.top - a.top || a.ci - b.ci);
+      secs.forEach(({ c, its }) => {
+        n += its.length;
+        h += '<section class="sec"><h2 class="sec__h">' + esc(c.name) + '<small>' + its.length + '</small></h2><div class="grid">' + its.map(x => card(c, x.it, x.i)).join('') + '</div></section>';
       });
       $('#grid').innerHTML = h;
-      $('#count').textContent = n + (n === 1 ? ' product' : ' products') + (words.length ? ' found' : '');
+      $('#count').textContent = n + (n === 1 ? ' product' : ' products') + (words.length ? ' found' : '') + (words.length && fixNote ? ' · showing “' + fixNote + '”' : '');
       $('#empty').hidden = !!n;
       if (!n) { $('#emptyQ').textContent = q; const a = $('#emptyWa'); a.href = waUrl('Hello Fakhri Tools, I’m looking for: ' + q); a.target = '_blank'; a.rel = 'noopener'; }
       if (io) $$('.card').forEach(c => io.observe(c));
@@ -303,6 +376,23 @@
       $('#pwName').textContent = o.name;
       pk.innerHTML = choicesHTML(o, pwLine ? o : null) || '<p class="chg__none">Nothing to choose: add it to your quote, or ask on WhatsApp.</p>';
       tidyPair(pk, o);
+      // searched "2 inch gi elbow": the 2" size is already chosen
+      if (!pwLine && q.trim()) {
+        const n = t => qn(t).replace(/"/g, ''), toks = searchQ(q.trim().replace(/[<>&"]/g, '')).split(/\s+/);
+        const pair = toks.map(w => w.replace(/"/g, '').match(/^([\d⅛¼⅜½¾]+)×([\d⅛¼⅜½¾]+)$/)).filter(Boolean);
+        if (pair.length === 1) {   // "4x3 reducer": both ends chosen
+          const a = $$('[data-pk-a]', pk).find(x => n(x.dataset.pkA) === pair[0][1]);
+          if (a && !a.classList.contains('is-on')) a.click();
+          const b = $$('[data-pk-b]', pk).find(x => n(x.dataset.pkB) === pair[0][2] && !x.disabled);
+          if (b && !b.classList.contains('is-on')) b.click();
+          const one = !b && $$('[data-pk-a]', pk).find(x => n(x.dataset.pkA) === pair[0][1] + '×' + pair[0][2]);
+          if (one && !one.classList.contains('is-on')) one.click();
+        } else {
+          const want = toks.filter(w => /^[\d⅛¼⅜½¾]+"?$/.test(w)).map(w => w.replace(/"/g, ''));
+          const b = want.length === 1 && $$('[data-pk-a]', pk).find(x => n(x.dataset.pkA) === want[0]);
+          if (b) b.click();
+        }
+      }
       $('#pwQty').value = (pwLine && quote.get(key)) || 1;
       syncPW();
       if (pw.hidden) show(pw);
