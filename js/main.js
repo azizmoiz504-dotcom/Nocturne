@@ -1353,7 +1353,7 @@
   form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f) f.classList.remove('is-err'); });
   function formMessage(how) {
     const v = id => $(id).value.trim();
-    const lines = ['Hello Fakhri Tools, I would like a quote.', '', 'Name: ' + v('#fName'), 'Mobile: ' + v('#fMobile')];
+    const lines = ['Hello Fakhri Tools, I would like a quote.', '', 'Name: ' + v('#fName')].concat(v('#fMobile') ? ['Mobile: ' + v('#fMobile')] : []);
     if (v('#fCompany')) lines.push('Company: ' + v('#fCompany'));
     if (v('#fEmail')) lines.push('Email: ' + v('#fEmail'));
     if (v('#fMsg')) lines.push('', v('#fMsg'));
@@ -1373,11 +1373,12 @@
     }, { rootMargin: '-45% 0px 0px 0px' });
     zones.forEach(z => io.observe(z));
   })();
-  function validForm() {
+  // on WhatsApp the mobile can be left empty: the message itself comes from their number
+  function validForm(how) {
     // a mobile typed in Arabic digits (٠٥٠…) or with dots (050.123.4567) is fine: digits are written the plain way first
     const mob = $('#fMobile', form);
     if (mob) mob.value = mob.value.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0);
-    const checks = [['#fName', v => v.trim().length > 1], ['#fMobile', v => /^\+?[\d\s().\-]{7,20}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7], ['#fEmail', v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())]];
+    const checks = [['#fName', v => v.trim().length > 1], ['#fMobile', v => (how === 'wa' && !v.trim()) || (/^\+?[\d\s().\-]{7,20}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7)], ['#fEmail', v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())]];
     let first = null;
     checks.forEach(([s, fn]) => {
       const el = $(s, form); if (!el) return;
@@ -1386,13 +1387,13 @@
       if (!fn(el.value)) { field.classList.add('is-err'); first = first || el; }
     });
     if (first) {
-      toast(first.id === 'fEmail' ? 'Please check your email address, or leave it empty' : 'Please add your name and mobile number');
+      toast(first.id === 'fEmail' ? 'Please check your email address, or leave it empty' : (first.id === 'fName' ? 'Please add your name' : first.value.trim() ? 'Please check your mobile number' : 'Please add your mobile number'));
       scrollToEl('#form'); setTimeout(() => first.focus({ preventScroll: true }), 700);
     }
     return !first;
   }
   function send(how) {
-    if (!validForm()) return;
+    if (!validForm(how)) return;
     const msg = formMessage(how);
     if (how === 'wa') {
       const u = waUrl(msg);
