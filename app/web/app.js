@@ -1786,7 +1786,20 @@
     // shops whose name has the typed words, best first (for suggestions, and for "Did you mean")
     function shopsLike(q, max) {
       const w = custKey(q).split(' ').filter(Boolean); if (!w.length) return [];
-      return CL.l.map(c => c[0]).filter(n => { const k = custKey(n); return k !== custKey(q) && w.every(x => k.indexOf(x) > -1); }).sort((a, b) => (custKey(a).indexOf(w[0]) === 0 ? 0 : 1) - (custKey(b).indexOf(w[0]) === 0 ? 0 : 1) || a.length - b.length).slice(0, max);
+      const all = CL.l.map(c => c[0]), qk = custKey(q);
+      const hit = all.filter(n => { const k = custKey(n); return k !== qk && w.every(x => k.indexOf(x) > -1); }).sort((a, b) => (custKey(a).indexOf(w[0]) === 0 ? 0 : 1) - (custKey(b).indexOf(w[0]) === 0 ? 0 : 1) || a.length - b.length);
+      if (hit.length >= max || qk.length < 3) return hit.slice(0, max);
+      // a wrong letter or two: every typed word is close to a word of the shop name ("Dev Grean Shop" finds "Dev Green Shop")
+      const near = (x, y) => { if (y.indexOf(x) === 0 && x.length >= 3) return true; const lim = x.length >= 7 ? 2 : x.length >= 4 ? 1 : 0; return lim > 0 && Math.abs(x.length - y.length) <= lim && edits(x, y) <= lim; };
+      const close = all.filter(n => { const k = custKey(n); if (k === qk || hit.indexOf(n) > -1) return false; const nw = k.split(' '); return edits(qk, k) <= 2 || w.every(x => nw.some(y => near(x, y))); })
+        .sort((a, b) => edits(qk, custKey(a)) - edits(qk, custKey(b)));
+      return hit.concat(close).slice(0, max);
+    }
+    function edits(a, b) {   // how many letters differ (added, missing or changed)
+      if (Math.abs(a.length - b.length) > 3) return 9;
+      let p = []; for (let j = 0; j <= b.length; j++) p.push(j);
+      for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c.push(Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))); p = c; }
+      return p[b.length];
     }
     function sugHTML(q) {
       const l = String(q || '').trim().length >= 2 ? shopsLike(q, 5) : [];
