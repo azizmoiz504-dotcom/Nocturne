@@ -371,6 +371,7 @@
   if (CLOUD) {
     window.addEventListener('cl-lock', () => { ST.logout(); location.reload(); });
     // the server said no to something the phone sent (a product it doesn't know, a wrong amount): say so, it is not sent again
+    window.addEventListener('cl-renumber', e => { const d = e.detail || {}; if (!d.from || !d.to) return; putOrders(getOrders().map(o => o.no === d.from ? Object.assign({}, o, { no: d.to }) : o)); const ov = stacks.orders && stacks.orders[0]; if (ov) ov.dirty = true; toast(t('Order {a} is now {b}: the office already had that number.', { a: d.from, b: d.to }), '', null, 9000); });
     window.addEventListener('cl-refused', () => { const r = CLOUD.refused()[0]; if (r) toast(t('The office did not take {n}: {m}', { n: (r.body && (r.body.order_no || r.body.receipt_no)) || t('a record'), m: r.message || r.error || '' }), '', null, 12000); });
     CLOUD.start();
   }
@@ -678,6 +679,8 @@
   const putOrders = list => store.set(K.orders, list.slice(0, 300));
   // a short code for the person who makes the order, so two salesmen never make the same number on the same day
   function whoCode() {
+    const cp = CLOUD && CLOUD.signedIn() ? CLOUD.person() : null;
+    if (cp && cp.id != null) return (String(cp.name || '').toUpperCase().replace(/[^A-Z]/g, '') + 'XXX').slice(0, 3) + String(cp.id).toUpperCase().padStart(2, '0') + String(CLOUD.dev ? CLOUD.dev() : '').replace(/[^a-z0-9]/gi, '').slice(0, 2).toUpperCase() + '-';   // the server's person number and 2 letters of this phone: never the same for two people or two phones
     const me = STK && ST.session && ST.session(); if (!me || !me.name) return '';
     const nm = String(me.name), L = (nm.toUpperCase().replace(/[^A-Z]/g, '') + 'XXX').slice(0, 3);
     let h = 0; for (let i = 0; i < nm.length; i++) h = (h * 31 + nm.charCodeAt(i)) % 1296;
@@ -688,7 +691,8 @@
     const OR = BR.order;
     const stamp = OR.date === 'ymd' ? d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()) : p2(d.getUTCDate()) + p2(d.getUTCMonth() + 1) + String(d.getUTCFullYear()).slice(2);
     const pre = OR.pre + stamp + '-' + whoCode();
-    const used = getOrders().filter(o => o.no.indexOf(pre) === 0).map(o => +o.no.slice(pre.length) || 0), last = store.get(K.seq, {});
+    const used = getOrders().map(o => o.no).concat(CLOUD && CLOUD.myNos ? CLOUD.myNos() : []).filter(no => no.indexOf(pre) === 0).map(no => ({ no }))   // also the numbers the office already has from this person (a new phone or a reinstall starts after them)
+      .filter(o => o.no.indexOf(pre) === 0).map(o => +o.no.slice(pre.length) || 0), last = store.get(K.seq, {});
     const n = Math.max(used.length ? Math.max.apply(null, used) : 0, last.pre === pre ? +last.n || 0 : 0) + 1;   // a deleted order's number is not used again
     store.set(K.seq, { pre, n });
     return pre + String(n).padStart(OR.pad, '0');
@@ -1779,13 +1783,23 @@
           '<div class="book__list">' + (mine.length ? '<p class="book__sub">' + esc(t('Saved on this phone')) + '</p>' + mine.map((c, i) => '<button data-pickmine="' + saved.indexOf(c) + '"><b>' + esc(c.name) + '</b>' + (c.phone ? '<span>' + esc(c.phone) + '</span>' : '') + '</button>').join('') : '') +
             list.slice(0, 300).map(c => { const b = balOf(c[0]), mk = CLOUD ? CLOUD.colourOf(c[0]) : null; return '<button data-pick="' + esc(c[0]) + '"><b>' + (mk && MARKW[mk.colour] ? '<i class="sdot sdot--' + mk.colour + '"></i>' : '') + esc(c[0]) + '</b><span>' + esc([CL.r[c[1]] || '', b ? balShort(b) : ''].filter(Boolean).join(' · ')) + '</span></button>'; }).join('') + '</div></div>' : '') + '</div>';
     }
+    // shops whose name has the typed words, best first (for suggestions, and for "Did you mean")
+    function shopsLike(q, max) {
+      const w = custKey(q).split(' ').filter(Boolean); if (!w.length) return [];
+      return CL.l.map(c => c[0]).filter(n => { const k = custKey(n); return k !== custKey(q) && w.every(x => k.indexOf(x) > -1); }).sort((a, b) => (custKey(a).indexOf(w[0]) === 0 ? 0 : 1) - (custKey(b).indexOf(w[0]) === 0 ? 0 : 1) || a.length - b.length).slice(0, max);
+    }
+    function sugHTML(q) {
+      const l = String(q || '').trim().length >= 2 ? shopsLike(q, 5) : [];
+      return '<div class="sugs" data-sug>' + l.map(n => { const mk = CLOUD ? CLOUD.colourOf(n) : null; return '<button class="chip" data-sugpick="' + esc(n) + '">' + (mk && MARKW[mk.colour] ? '<i class="sdot sdot--' + mk.colour + '"></i>' : '') + esc(n) + '</button>'; }).join('') + '</div>';
+    }
     function draw() {
       const tt = totals(lines);
       el.innerHTML = pageHead(t('Checkout'), '', t('Back to cart')) + '<div class="view__pad">' +
         (!lines.length ? '<div class="empty">' + I.cartBig.replace('<svg', '<svg width="60" height="60"') + '<b>' + esc(t('Your cart is empty')) + '</b><br><button class="btn btn--main" data-tab="home">' + esc(t('Browse products')) + '</button></div></div>' :
         '<div class="card sum">' + sumRows(tt) + '</div>' +
         (ROWS ? '<div id="book">' + book() + '</div>' +
-          field('name', t('Customer name'), t('Full name'), 'text', true) + shopMark(cust.name) + balNote(cust.name) + lastNote(cust.name) + field('person', t('Contact person (optional)'), t('Who to ask for'), 'text') + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('site', t('Address or site (optional)'), t('Area, building or site name'), 'text') + field('note', t('Note (optional)'), t('Anything else'), 'area') +
+          field('name', t('Customer name'), t('Full name'), 'text', true) + sugHTML(cust.name) + shopMark(cust.name) + balNote(cust.name) + lastNote(cust.name) + field('person', t('Contact person (optional)'), t('Who to ask for'), 'text') + field('phone', t('Phone number (optional)'), '05X XXX XXXX', 'tel') + field('site', t('Address or site (optional)'), t('Area, building or site name'), 'text') + field('note', t('Note (optional)'), t('Anything else'), 'area') +
+          '<p class="flab">' + esc(t('Payment (optional)')) + '</p><div class="segs segs--wrap">' + PAY.map(p => seg('pay', p, p)).join('') + '</div>' +
           '<p class="hint hint--save">' + esc(t('Contact, phone and address are saved for this customer and filled in next time.')) + '</p>'
           : field('name', t('Customer (company or workshop)'), '', 'text', true) + shopMark(cust.name) + balNote(cust.name) + lastNote(cust.name) + field('phone', t('Phone / WhatsApp'), '05X XXX XXXX', 'tel', true) + field('site', t('Location or site (optional)'), '', 'text') +
             '<p class="flab">' + esc(t('Delivery')) + '</p><div class="segs">' + seg('delivery', 'pickup', 'Collect from shop') + seg('delivery', 'deliver', 'Deliver') + '</div>' +
@@ -1802,7 +1816,7 @@
     });
     const redrawBook = () => { const b = $('#book', el); if (!b) return; const y = $('.book__list', b) ? $('.book__list', b).scrollTop : 0; b.innerHTML = book(); const l = $('.book__list', b); if (l) l.scrollTop = y; };
     el.addEventListener('input', e => {
-      const f = e.target.closest('[data-c]'); if (f) { cust[f.dataset.c] = f.value; f.classList.remove('is-bad'); saveCust(); if (f.dataset.c === 'name') { const ln = $('[data-last]', el); if (ln) ln.outerHTML = lastNote(cust.name); const mk = $('[data-mark]', el); if (mk) mk.outerHTML = shopMark(cust.name); } return; }
+      const f = e.target.closest('[data-c]'); if (f) { cust[f.dataset.c] = f.value; f.classList.remove('is-bad'); saveCust(); if (f.dataset.c === 'name') { const sg = $('[data-sug]', el); if (sg) sg.outerHTML = sugHTML(cust.name); const ln = $('[data-last]', el); if (ln) ln.outerHTML = lastNote(cust.name); const mk = $('[data-mark]', el); if (mk) mk.outerHTML = shopMark(cust.name); } return; }
       if (e.target.matches('[data-bq]')) { bq = e.target.value; const b = $('#book', el); const list = h(book()); $('.book__list', b).replaceWith($('.book__list', list)); }
     });
     el.addEventListener('click', e => {
@@ -1812,6 +1826,7 @@
       if (o) { const k = o.dataset.opt; cust[k] = cust[k] === o.dataset.val && k === 'pay' ? '' : o.dataset.val; saveCust(); buzz(); const y = el.scrollTop; draw(); el.scrollTop = y; return; }
       if (tg.closest('[data-book]')) { bookOpen = !bookOpen; redrawBook(); return; }
       const rg = tg.closest('[data-region]'); if (rg) { region = +rg.dataset.region; redrawBook(); return; }
+      const sgb = tg.closest('[data-sugpick]'); if (sgb) { if (custKey(cust.name) !== custKey(sgb.dataset.sugpick)) { cust.person = ''; cust.phone = ''; cust.site = ''; } cust.name = sgb.dataset.sugpick; custFill(cust); saveCust(); const y = el.scrollTop; draw(); el.scrollTop = y; buzz(); return; }
       const pk = tg.closest('[data-pick]'); if (pk) { if (custKey(cust.name) !== custKey(pk.dataset.pick)) { cust.person = ''; cust.phone = ''; cust.site = ''; } cust.name = pk.dataset.pick; custFill(cust); saveCust(); bookOpen = false; const y = el.scrollTop; draw(); el.scrollTop = y; buzz(); return; }
       const pm = tg.closest('[data-pickmine]');
       if (pm) { const c = store.get(K.saved, [])[+pm.dataset.pickmine]; if (c) { cust.name = c.name; cust.person = c.person || ''; cust.phone = c.phone || ''; cust.site = c.site || ''; saveCust(); } bookOpen = false; const y = el.scrollTop; draw(); el.scrollTop = y; buzz(); return; }
@@ -1832,8 +1847,18 @@
       if (!lines.length) { draw(); return; }
       const mk = CLOUD ? CLOUD.colourOf(cust.name) : null;
       if (mk && mk.colour === 'red' && cust.pay !== 'Cash' && sure !== true) {
-        confirmSheet(t('Red shop: cash only'), t('{n} is marked red by the office. Take cash, or the order waits for the owner to approve it.', { n: cust.name }), t('Send to the owner'), () => place(true));
-        return;
+        const rb = h('<div><h3>' + esc(t('Red shop: cash only')) + '</h3><p class="sub">' + esc(t('{n} is marked red by the office. Take cash, or the order waits for the owner to approve it.', { n: cust.name })) + '</p><button class="btn btn--main btn--full" data-cash>' + esc(t('Cash: the customer pays now')) + '</button><button class="btn btn--ghost btn--full" data-owner>' + esc(t('Send to the owner')) + '</button><button class="btn btn--ghost btn--full" data-close>' + esc(t('Cancel')) + '</button></div>');
+        $('[data-cash]', rb).onclick = () => { cust.pay = 'Cash'; saveCust(); closeSheet(); place(true); };
+        $('[data-owner]', rb).onclick = () => { closeSheet(); place(true); };
+        openSheet(rb); return;
+      }
+      // a name that is not one of the shops: ask before a new shop is made
+      if (CLOUD && ROWS && sure !== true && sure !== 'new' && CL.l.length && String(cust.name || '').trim() && !CL.l.some(c => custKey(c[0]) === custKey(cust.name))) {
+        const near = shopsLike(cust.name, 4);
+        const nb = h('<div><h3>' + esc(t('New shop?')) + '</h3><p class="sub">' + esc(t('{n} is not in your shop list.', { n: cust.name.trim() })) + (near.length ? ' ' + esc(t('Did you mean:')) : '') + '</p>' + near.map(n => '<button class="btn btn--ghost btn--full" data-near="' + esc(n) + '">' + esc(n) + '</button>').join('') + '<button class="btn btn--main btn--full" data-new>' + esc(t('Yes, a new shop')) + '</button><button class="btn btn--ghost btn--full" data-close>' + esc(t('Cancel')) + '</button></div>');
+        nb.addEventListener('click', e => { const n = e.target.closest('[data-near]'); if (n) { closeSheet(); cust.name = n.dataset.near; custFill(cust); saveCust(); draw(); place(); } });
+        $('[data-new]', nb).onclick = () => { closeSheet(); place('new'); };
+        openSheet(nb); return;
       }
       const miss = [['name', !String(cust.name || '').trim()], ['phone', !ROWS && !phoneDigits(cust.phone)]].filter(x => x[1]).map(x => x[0]);
       if (miss.length) return bad(miss);
@@ -3604,7 +3629,7 @@
         const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return;
         (Array.isArray(m.ss) && m.ss.length ? m.ss : m.s ? [m.s] : []).forEach(x => addPlace(k, String(x)));   // every block of the group
         if (ST.info(k).counted) { toast(t('Counted. It is locked.')); unsub(); return; }
-        if (what.add && what.key === k && Math.round(+m.qty) !== what.add.qty) { toast(t('Not saved: {n}. Count again.', { n: nfmt(+m.qty) }), '', null, 5000); unsub(); return; }   // the map must keep the number typed here
+        if (what.add && what.key === k && Math.round(+m.qty) !== what.add.qty) { unsub(); close(); const msg = () => t('Not saved: the map said {a}, you typed {b}. Count again.', { a: nfmt(+m.qty), b: nfmt(what.add.qty) }); toast(msg(), '', null, 7000); speak(msg); if (what.back) setTimeout(what.back, 350); return; }   // the map must keep the number typed here
         ST.count(k, Math.round(+m.qty), aboutOf(mm.o, mm.size)); checked(k); paintStock(); unsub(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
         if (what.add && what.key === k) { what.saved = 1; speak(() => t('Saved') + '. ' + t('{n} pieces', { n: ST.info(k).qty })); if (what.done) what.done(ST.info(k).qty); }
       }

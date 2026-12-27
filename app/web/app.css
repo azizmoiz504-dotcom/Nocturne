@@ -1797,3 +1797,4 @@ html[data-theme=dark] .smark--green{color:#7ee093}html[data-theme=dark] .smark--
 .wk-tot{text-align:center;font-weight:800;font-size:18px;margin:6px 0 0;min-height:1.2em}
 .wk-sure__u{text-align:center;font-weight:700;margin:-4px 0 6px}
 .wk-sure__n small{font-size:.45em;color:var(--muted)}
+.sugs{display:flex;flex-wrap:wrap;margin:-4px 0 8px}.sugs:empty{display:none}.sugs .chip{margin:0 6px 6px 0;height:34px}

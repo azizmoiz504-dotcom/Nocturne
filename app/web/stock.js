@@ -319,10 +319,12 @@
   function incoming() { return Object.keys(inc).map(function (id) { var l = inc[id], c = {}; for (var k in l) c[k] = l[k]; c.pend = waitingGot(id); return c; }); }
   function orders() { return Object.keys(ords).map(function (id) { return ords[id]; }); }
 
+  // cloud mode: the server's stock number (count + approved moves) is the counted number; changes still waiting on the phone go on top
+  function cloudStock(m) { if (!m) return; Object.keys(m).forEach(function (k) { if (m[k] != null) { snap.q[k] = +m[k] || 0; snap.c[k] = 1; } }); save(); changed('stock'); }
   W.FT_STOCK = {
     dev: function () { return dev; }, place: place, places: places, rowKey: rowKey, fkKey: fkKey, session: session, login: login, logout: logout, url: url, setUrl: setUrl, test: test,
     want: want, missed: missed, info: info, qty: qty, count: count, change: change, receive: receive, order: order, load: load,
-    sync: sync, start: start, onChange: onChange, people: people, status: status, incoming: incoming, orders: orders,
+    cloudStock: cloudStock, sync: sync, start: start, onChange: onChange, people: people, status: status, incoming: incoming, orders: orders,
     recent: function () { return mine.slice(); }, sha: sha, _reset: function () { wants = []; snap = { rev: 0, q: {}, c: {} }; queue = []; inc = {}; ords = {}; mine = []; plc = { extra: {}, full: {}, moves: {}, fits: {}, check: {} }; save(); }
   };
 })();
