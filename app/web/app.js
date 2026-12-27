@@ -3536,7 +3536,7 @@
       const m = e.data; if (!m || m.wh !== 1 || e.source !== fr.contentWindow) return;
       if (m.t === 'ready') { const x = $('.wh3d__x', f); if (x) x.hidden = true;   // the map has its own back button (back on its home closes it)
         post(Object.assign({ t: 'init', mode: 'main', lang: LANG, stock: stock(), can }, placesMsg())); if (what.key) post({ t: 'show', key: what.key.replace(/^bam:/, '') }); if (what.order) pick(what.order); if (what.put && CAN_COUNT) toPut().forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }
-      else if (m.t === 'speak') speak(m.text);
+      else if (m.t === 'speak') speak(m.hi ? (() => (SAYL === 'hi' ? m.hi : m.text)) : m.text);
       else if (m.t === 'picked') { const o = ST.orders().find(x => x.id === m.id); if (o) { const i = (o.lines || []).findIndex((x, j) => String(x.k || '').replace(/^bam:/, '') === m.key && !(o.loaded && o.loaded[j] != null)); if (i > -1) {
         const want = +o.lines[i].q || 0, got = m.qty == null ? want : Math.max(0, +m.qty || 0);
         if (got >= want) ST.load(o.id, i, true);

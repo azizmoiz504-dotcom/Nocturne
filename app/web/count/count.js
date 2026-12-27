@@ -668,7 +668,7 @@
     function onMsg(e) {
       const m = e.data; if (!m || m.wh !== 1 || e.source !== fr.contentWindow) return;
       if (m.t === 'ready') { post(Object.assign({ t: 'init', lang: S.lang || 'en', mode: 'stock', can: ['count'] }, whState())); if (what && what.key) post({ t: 'add', key: nob(what.key) }); }
-      else if (m.t === 'speak') speak(m.text);
+      else if (m.t === 'speak') speak(m.hi ? (() => (S.lang === 'hi' ? m.hi : m.text)) : m.text);
       else if (m.t === 'counted') {
         const row = BYKEY[wb(m.key)], q = Math.round(+m.qty || 0);
         if (!row) return;
