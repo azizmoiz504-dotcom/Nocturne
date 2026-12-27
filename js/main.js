@@ -605,9 +605,17 @@
     $('#qvPos').textContent = pad(o.i + 1) + ' / ' + pad(o.c.items.length);
     syncQV();
   }
+  // searched "2 inch gi elbow": the 2" size is already chosen when that product opens
+  function sizeFromSearch() {
+    if (qvLine || !kf.q || typeof kf.q !== 'string') return;
+    const want = kf.q.split(/\s+/).filter(w => /^[\d⅛¼⅜½¾]+"?$/.test(w)).map(w => w.replace(/"/g, ''));
+    if (want.length !== 1) return;
+    const b = $$('#qvPick [data-pk-a]').find(x => qn(x.dataset.pkA).replace(/"/g, '') === want[0]);
+    if (b && !b.classList.contains('is-on')) b.click();
+  }
   function openQV(key) {
     const wasOpen = qv.classList.contains('is-open');
-    fillQV(key);
+    fillQV(key); sizeFromSearch();
     $('.qv__card', qv).scrollTop = 0;   // each product starts at its photo and name
     qv.classList.add('is-open'); qv.setAttribute('aria-hidden', 'false');
     lenis && lenis.stop();
@@ -899,6 +907,12 @@
     if (on) { lenis && lenis.stop(); ovOpen('menu'); } else { unlock(); ovClosed('menu'); }
   });
 
+  // the search button in the top bar: the keyboard opens straight away (phones only allow that inside the tap), then the page glides to the list
+  $('#navFind').addEventListener('click', () => {
+    closeMenu(); closeMega();
+    $('#search').focus({ preventScroll: true });
+    afterShowroom(scrollKat);
+  });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeTop();
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#qv.is-open, #qs.is-open, #showroom.is-open') && !document.body.classList.contains('is-menu') && !document.body.classList.contains('is-filtering')) {
@@ -925,7 +939,7 @@
   const NUM = '0-9⅛¼⅜½¾', reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const tokTest = t => /^[0-9⅛¼⅜½¾]/.test(t) || /[0-9⅛¼⅜½¾]$/.test(t)
     ? (r => h => r.test(h))(new RegExp((/^[0-9⅛¼⅜½¾]/.test(t) ? '(?:^|[^' + NUM + '])' : '') + reEsc(t) + (/[0-9⅛¼⅜½¾]$/.test(t) ? '(?![' + NUM + '])' : '')))
-    : (r => h => r.test(h))(new RegExp('(?:^|[^a-z0-9])' + reEsc(t)));
+    : (r => h => r.test(h))(new RegExp('(?:^|[^a-z0-9])' + reEsc(t) + (t.length === 1 ? '(?![a-z])' : '')));   // one letter (type c, y strainer) is a whole word
   // every size in a range (½" – 4" also finds 1½"), so searching a size finds the product
   // a reducer is found by its two ends too (4x3 finds a reducer offered from 1" × ½" to 6" × 4")
   const sizesOf = o => {
@@ -1026,7 +1040,8 @@
     else if (kf.q) {   // Recommended + a search: products whose own name has the words first, then their specs, then the rest
       // a size on its own (2, ½", 4×3) doesn't reorder the list: "2" must not put "2PC" valves first
       const words = kf.q.split(/\s+/).filter(Boolean), sz = /^[\d⅛¼⅜½¾×"]+$/;
-      const sc = o => kf.qTests.reduce((n, f, i) => n + (sz.test(words[i]) ? 0 : f(o.nameQ) ? 3 : f(o.specQ) ? 1 : 0), 0);
+      // a word that is also in the product's group name counts extra ("camlock" puts the Camlock group before a camlock washer)
+      const sc = o => kf.qTests.reduce((n, f, i) => n + (sz.test(words[i]) ? 0 : (f(o.nameQ) ? 3 : f(o.specQ) ? 1 : 0) + (f(o.catQ || (o.catQ = qn(o.c.name))) ? 2 : 0)), 0);
       hits.forEach(o => { o.qs = sc(o); });
       hits.sort((a, b) => b.qs - a.qs || a.rank - b.rank);
     }
@@ -1045,7 +1060,7 @@
     kGrid.innerHTML = hits.length ? html.join('') :
       '<div class="kat-empty"><b>Nothing matches that yet.</b><p>Clear a filter, or send us a photo of the part on WhatsApp and we’ll check our stock.</p>' +
       '<div class="kat-empty__btns"><button class="btn btn--ghost-dk" data-kclear>Clear filters</button><a class="btn btn--red" href="#" data-wa-link data-wa-msg="Hello Fakhri Tools, I’m looking for: "><svg><use href="#wa"/></svg> Ask on WhatsApp</a></div></div>';
-    $('#katCount').textContent = hits.length === ALL.length ? 'All ' + ALL.length + ' products' : hits.length + ' of ' + ALL.length + ' products';
+    $('#katCount').textContent = (hits.length === ALL.length ? 'All ' + ALL.length + ' products' : hits.length + ' of ' + ALL.length + ' products') + (kf.q && kf.fixed ? ' · showing “' + kf.fixed + '”' : '');
     $('#katApplyN').textContent = hits.length;
     kMoreBar(hits, shown);
     $('#katFacets').innerHTML = facetsHTML();
@@ -1094,8 +1109,43 @@
     const p = e.target.closest('[data-pg]');
     if (p) { if (p.dataset.pg === 'q') { kf.q = ''; $('#search').value = ''; } else kf[p.dataset.pg].delete(p.dataset.pv); kf.limit = PAGE; renderKat(true); toListTop(); }
   });
+  // what buyers type -> the words our product names use: trade names, UK/US spelling, plurals, "2 inch", and small typos
+  const SYN = [
+    [/\b(non ?return( valves?)?|nrv)\b/g, 'check valve'], [/\bcheck valve valve\b/g, 'check valve'],
+    [/\bblack (steel )?pipes?\b/g, 'ms pipe'], [/\bmild steel\b/g, 'ms'], [/\bgalvani[sz]ed( iron| steel)?\b/g, 'gi'],
+    [/\bstainless( steel)?\b/g, 'ss'], [/\bcarbon steel\b/g, 'cs'], [/\bcast iron\b/g, 'ci'], [/\bductile iron\b/g, 'di'],
+    [/\bbushing(s)?\b/g, 'bush'], [/\bcam ?locks?\b/g, 'camlock'], [/\bwelding\b/g, 'weld'], [/\bwelded\b/g, 'weld'],
+    [/\bschedule ?(\d)/g, 'sch $1'], [/\b(jubilee|hose) clips?\b/g, 'clamp'], [/\bbends?\b/g, 'elbow'],
+    [/\bquick (release|connect|coupling|couplings|coupler)\b/g, 'qrc'], [/\bvictaulic\b/g, 'grooved'], [/\bteflon\b/g, 'ptfe'],
+    [/\b(ball|gate|globe|check|needle|butterfly|foot|float)valves?\b/g, '$1 valve'],
+    [/\bhalf\b/g, '½'], [/\bquarter\b/g, '¼'], [/\bthree ?quarters?\b/g, '¾'],
+    [/([\d⅛¼⅜½¾])\s*(inch(es)?|in)\b/g, '$1'], [/(^|\s)(inch(es)?)\b/g, '$1']
+  ];
+  const plain = w => /^[a-z]{4,}es$/.test(w) && !/(ss|us)es$/.test(w) && w.length > 5 ? w.slice(0, -2) : /^[a-z]{4,}s$/.test(w) && !/(ss|us)$/.test(w) ? w.slice(0, -1) : w;
+  const VOCAB = [...new Set(ALL.flatMap(o => o.hay.split(/[^a-z]+/)).filter(w => w.length > 2))];
+  const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = [...Array(b.length + 1).keys()], q = p; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], q[j - 2] + 1); } q = p; p = c; } return p[b.length]; };
+  // a word nothing contains is swapped for the closest word in the catalogue (flang -> flange, buterfly -> butterfly)
+  function fixWord(w) {
+    if (!/^[a-z]{4,}$/.test(w) || ALL.some(o => tokTest(w)(o.hay))) return w;
+    let best = w, bd = w.length > 6 ? 3 : 2;
+    VOCAB.forEach(v => { if (v[0] !== w[0]) return; const d = Math.min(lev(w, v), v.length > w.length ? lev(w, v.slice(0, w.length)) + 0.5 : 9); if (d < bd) { bd = d; best = v; } });
+    return best;
+  }
+  function searchQ(raw) {
+    let q = ' ' + qn(raw) + ' ';
+    SYN.forEach(([r, t]) => { q = q.replace(r, t); });
+    const words = q.trim().split(/\s+/).filter(Boolean).map(plain);
+    let fixed = words.map(fixWord);
+    const finds = ws => { const t = ws.map(tokTest); return ALL.some(o => t.every(f => f(o.hay))); };
+    if (!finds(fixed)) fixed = words;   // a guess that still finds nothing is no help: keep what was typed
+    kf.fixed = fixed.some((w, i) => w !== words[i]) ? fixed.join(' ') : '';
+    return fixed.join(' ');
+  }
   let kT;
-  $('#search').addEventListener('input', e => { clearTimeout(kT); kT = setTimeout(() => { kf.q = qn(e.target.value.trim().replace(/[<>&"]/g, '')); kf.limit = PAGE; renderKat(true); }, 140); });
+  $('#search').addEventListener('input', e => { clearTimeout(kT); kT = setTimeout(() => { kf.q = searchQ(e.target.value.trim().replace(/[<>&"]/g, '')); kf.limit = PAGE;
+    // a search that finds nothing inside the open category looks in every product instead
+    if (kf.q && (kf.cats.size || kf.mats.size || kf.specs.size) && !ALL.some(o => pass(o)) && ALL.some(o => pass(o, 'all'))) { kf.cats.clear(); kf.mats.clear(); kf.specs.clear(); }
+    renderKat(true); }, 140); });
   $('#katSort').addEventListener('change', e => { kf.sort = e.target.value; renderKat(true); });
 
   // laptops: a filter column taller than the screen moves with the page; scrolling down it stops once its bottom is in view,
@@ -1584,6 +1634,11 @@
     if (catBySlug(ds) && deep[2] && itemOf(ds + ':' + deep[2])) setTimeout(() => openQV(ds + ':' + deep[2]), wait + 1300);
     // the link has done its job: a reload (or a shared address) must not bring that category back after other filters
     history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  // #find (the search button on the product pages): straight to the product search
+  if (location.hash === '#find') {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    setTimeout(() => { scrollKat(); setTimeout(() => $('#search').focus({ preventScroll: true }), 900); }, reduce || loaderSeen ? 0 : Math.round(4100 / LOADER_SPEED));
   }
   const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   fontsReady.then(() => { setupTapes(true); ScrollTrigger.refresh(); });

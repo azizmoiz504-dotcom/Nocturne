@@ -186,3 +186,11 @@ h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(30p
 /* "More in …" and category tiles: every photo box is the same square, whatever the photo's own shape */
 .cat__img{position:relative;width:100%;overflow:hidden;min-height:0}
 .cat__img img{position:absolute;left:10%;top:10%;width:80%;height:80%;object-fit:contain}
+
+/* search button in the top bar: opens the home page product search (phones hide the text links) */
+.btn--find{background:rgba(255,255,255,.1);color:#fff;width:39px;padding:0;flex:none}
+.btn--find:hover{background:rgba(255,255,255,.2)}
+.btn--find svg{width:16.5px;height:16.5px}
+@media (max-width:525px){.top .btn--find{width:34.5px;height:34.5px}}
+@media (max-width:315px){.top .btn--find{margin-left:auto}.top .btn--call{margin-left:0}}
+@media (max-width:315px){.top__in{gap:6px}.top .btn{flex:none}.top__logo{min-width:0;flex:0 1 auto}.top__logo img{width:100%;max-width:165px;height:auto}}
