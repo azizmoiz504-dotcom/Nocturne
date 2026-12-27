@@ -148,12 +148,26 @@
     document.documentElement.dir = (l === 'ar' || l === 'ur') ? 'rtl' : 'ltr';
   }
   const ttsLang = () => ({ ar: 'ar', hi: 'hi', ur: 'ur' })[S.lang] || 'en';
-  function speak(text) {
+  // what to say: a string, or a function that builds it in the language asked (so Urdu can be said in Hindi when there is no Urdu voice)
+  const sayIn = (x, l) => { if (typeof x !== 'function') return String(x); const was = S.lang; S.lang = l; try { return String(x()); } finally { S.lang = was; } };
+  function speak(x) {
     try {
-      if (N && N.speak) { N.speak(String(text), ttsLang()); return; }
-      if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(String(text)); u.lang = ttsLang(); speechSynthesis.cancel(); speechSynthesis.speak(u); }
+      if (N && N.speak) { N.speak(sayIn(x, S.lang), ttsLang()); return; }
+      if (!window.speechSynthesis) return;
+      const v = pickVoice(ttsLang()), l = v ? v.l : ttsLang(), u = new SpeechSynthesisUtterance(sayIn(x, l === 'en' ? '' : l));
+      u.lang = v ? v.v.lang : l; if (v) u.voice = v.v;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
     } catch (e) { /* no voice on this tablet */ }
   }
+  // the voice for a language; spoken Urdu and Hindi are close, so with no Urdu voice (most computers) Urdu is said with the Hindi one
+  function pickVoice(l) {
+    const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [], of = x => vs.filter(v => String(v.lang).toLowerCase().replace('_', '-').indexOf(x) === 0)[0];
+    if (!vs.length) return null;
+    const want = l === 'ur' ? ['ur', 'hi'] : [l];
+    for (let i = 0; i < want.length; i++) { const v = of(want[i]); if (v) return { v, l: want[i] }; }
+    return null;
+  }
+  try { if (window.speechSynthesis) speechSynthesis.getVoices(); } catch (e) { /* none */ }
   function buzz() { try { if (N && N.vibrate) N.vibrate(); else if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* none */ } }
 
   /* ---------------- the product list (Building Materials) ---------------- */
@@ -334,10 +348,12 @@
   const thumb = (src, cls) => '<span class="th ' + (cls || '') + '">' + (src ? '<img src="' + esc(img(src)) + '" alt="" loading="lazy">' : IC.box) + '</span>';
   const sizeText = row => row.size || row.code || '—';
 
+  const viewOf = () => ({ who: vWho, home: vHome, find: vFind, cat: vCat, prod: vProd, rack: vRack, shelf: vShelf, qty: vQty, list: vList })[view.v] || vHome;
+  // the speaker button: the screen's line, built again in the language it is said in
+  const screenSay = () => { const d = document.createElement('div'); d.innerHTML = viewOf()(); const b = d.querySelector('[data-say]'); return b ? b.getAttribute('data-say') : ''; };
   function render() {
     const a = $('#app');
-    const f = ({ who: vWho, home: vHome, find: vFind, cat: vCat, prod: vProd, rack: vRack, shelf: vShelf, qty: vQty, list: vList })[view.v] || vHome;
-    a.innerHTML = f();
+    a.innerHTML = viewOf()();
     a.className = 'v-' + view.v; document.body.classList.toggle('is-who', view.v === 'who');
     const inp = $('[data-focus]', a); if (inp) { inp.focus(); if (inp.value) inp.setSelectionRange(inp.value.length, inp.value.length); }
   }
@@ -489,7 +505,7 @@
       ((view.ss || []).length > 1 ? miniRack(view.ss, 0) : '') + '<div class="sure__box"><span>' + esc(blocksLabel(view.ss || [view.s])) + '</span><b>' + nf(qtot()) + ' <em>' + esc(baseWord(row)) + '</em></b>' + (view.u ? '<small class="sure__pk">' + esc(packText(qpack(), row)) + '</small>' : '') + '</div>' +
       '<p class="sure__warn">' + IC.lock + ' ' + esc(t('After this it cannot be changed.')) + '</p>' +
       '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="yes">' + esc(t('Yes, lock it')) + '</button></div>');
-    speak(t('Are you sure?') + ' ' + qtot());
+    speak(() => t('Are you sure?') + ' ' + qtot());
   }
   function settings() {
     openSheet('<h2 class="sure">' + esc(t('Language')) + '</h2><div class="langs">' + LANGS.map(l => '<button class="chip' + ((S.lang || 'en') === l[0] ? ' is-on' : '') + '" data-lang="' + l[0] + '">' + esc(l[1]) + '</button>').join('') + '</div>' +
@@ -498,7 +514,7 @@
 
   /* ---------------- taps ---------------- */
   document.addEventListener('click', e => {
-    const say = e.target.closest('[data-say]'); if (say) { speak(say.dataset.say); return; }
+    const say = e.target.closest('[data-say]'); if (say) { const was = say.dataset.say; speak(() => screenSay() || was); return; }
     const lg = e.target.closest('[data-lang]'); if (lg) { buzz(); setLang(lg.dataset.lang === 'en' ? '' : lg.dataset.lang); if (!$('#sheet').hidden) settings(); render(); return; }
     const b = e.target.closest('[data-act]'), act = b && b.dataset.act;
     if (b && b.disabled) return;
@@ -507,7 +523,7 @@
     if (act === 'start') { const v = ($('[data-name]').value || '').trim(); if (!v) { $('[data-name]').focus(); return; } S.name = v; save(); home(); return; }
     if (act === 'settings') { settings(); return; }
     if (act === 'rename') { const v = ($('[data-name2]').value || '').trim(); if (v) { S.name = v; save(); } closeSheet(); render(); return; }
-    if (act === 'find') { go({ v: 'find', q: '' }); speak(t('Find a product')); return; }
+    if (act === 'find') { go({ v: 'find', q: '' }); speak(() => t('Find a product')); return; }
     if (act === 'list') { go({ v: 'list' }); return; }
     if (act === 'send') { sendFile(); return; }
     if (act === 'wh') { openWh(); return; }
@@ -523,17 +539,17 @@
       return;
     }
     if (act === 'rmlv2') { const n = levelsOf(view.rack); if (n > 1 && usedLv(view.rack) < n) { S.levels[view.rack] = n - 1; save(); } closeSheet(); render(); return; }
-    if (act === 'multi') { view.multi = 1; view.sel = []; render(); speak(t('Tap every block this product is on')); return; }
+    if (act === 'multi') { view.multi = 1; view.sel = []; render(); speak(() => t('Tap every block this product is on')); return; }
     if (act === 'perset' && view.v === 'qty' && view.u) { askPer(view.u); return; }
     if (act === 'perok') {
       const f = $('[data-per]'), raw = String((f || {}).value || '').trim(), v = /^[0-9]+$/.test(raw) ? +raw : 0;   // whole numbers only: 2.5 is refused, not cut to 2
-      if (!(v >= 2 && v <= 9999)) { const m = $('[data-perbad]'); if (m) m.hidden = false; if (f) f.focus(); speak(t('Type a whole number from 2 to 9999')); return; }
+      if (!(v >= 2 && v <= 9999)) { const m = $('[data-perbad]'); if (m) m.hidden = false; if (f) f.focus(); speak(() => t('Type a whole number from 2 to 9999')); return; }
       (S.packs[view.key] = S.packs[view.key] || {})[view.pu] = v; save(); view.u = view.pu; closeSheet(); render(); return;
     }
     if (act === 'chblocks') {
       const ss = (view.ss || []).slice(); if (!ss.length) return;
       if (view.v === 'qty' && view.n > 0) view.n = 0;
-      go({ v: 'shelf', key: view.v === 'qty' ? view.key : null, rack: rackIdOf(ss[0]), rf: view.rf, multi: 1, sel: ss }); speak(t('Tap every block this product is on')); return;
+      go({ v: 'shelf', key: view.v === 'qty' ? view.key : null, rack: rackIdOf(ss[0]), rf: view.rf, multi: 1, sel: ss }); speak(() => t('Tap every block this product is on')); return;
     }
     if (act === 'multioff') { view.multi = 0; view.sel = []; render(); return; }
     if (act === 'multinext') {
@@ -541,12 +557,12 @@
       // in walking order: shelf by shelf from the bottom, left to right
       sel.sort((a, b) => { const x = spotParts(a), y = spotParts(b); return x.shelf - y.shelf || 'LMR'.indexOf(x.pos) - 'LMR'.indexOf(y.pos); });
       view.multi = 0; view.sel = [];
-      if (!view.key) { go({ v: 'find', s: sel[0], ss: sel, rf: 1, q: '' }); speak(t('What is on this shelf?')); return; }
-      go({ v: 'qty', key: view.key, s: sel[0], ss: sel, n: 0 }); speak(t('How many on all {n} blocks together?', { n: sel.length })); return;
+      if (!view.key) { go({ v: 'find', s: sel[0], ss: sel, rf: 1, q: '' }); speak(() => t('What is on this shelf?')); return; }
+      go({ v: 'qty', key: view.key, s: sel[0], ss: sel, n: 0 }); speak(() => t('How many on all {n} blocks together?', { n: sel.length })); return;
     }
     if (act === 'no') { closeSheet(); return; }
     if (act === 'leave') { closeSheet(); view.n = 0; back(); return; }
-    if (act === 'byrack') { go({ v: 'rack', rf: 1 }); speak(t('Which rack?')); return; }
+    if (act === 'byrack') { go({ v: 'rack', rf: 1 }); speak(() => t('Which rack?')); return; }
     if (act === 'bigok') { closeSheet(); view.big = 1; confirmLock(); return; }
     if (act === 'qnext') {
       if (!(view.n > 0)) return;
@@ -556,15 +572,15 @@
       if (!view.big && (tot > 500 || (mx && tot > 10 * mx))) {
         openSheet('<h2 class="sure sure--bad">' + esc(t('That is a lot: {n}', { n: nf(tot) })) + '</h2>' + itemHead(BYKEY[view.key]) + '<p class="where">' + esc(t('Count again to be sure. Is {n} right?', { n: nf(tot) })) + '</p>' +
           '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('No, go back')) + '</button><button class="btn btn--go" data-act="bigok">' + esc(t('Yes, it is right')) + '</button></div>');
-        speak(t('That is a lot: {n}', { n: tot }) + '. ' + t('Count again to be sure. Is {n} right?', { n: tot }));
+        speak(() => t('That is a lot: {n}', { n: tot }) + '. ' + t('Count again to be sure. Is {n} right?', { n: tot }));
         return;
       }
       confirmLock(); return;
     }
     if (act === 'yes') {
       const row = BYKEY[view.key], ss = view.ss || [view.s], r = lock(row, ss[0], qtot(), 'list', ss, qpack()); closeSheet();
-      if (!r) { const was = ss.map(x => at(row.key, x)).filter(Boolean)[0]; const msg = was ? t('Already counted here: {n}. It cannot be changed.', { n: nf(was.qty) }) : t('Not saved: {n}. Count again.', { n: nf(qtot()) }); toast('✗ ' + msg, 5000); speak(msg); return; }
-      toast('✓ ' + t('Saved and locked') + ': ' + nf(r.qty)); speak(t('Saved'));
+      if (!r) { const was = ss.map(x => at(row.key, x)).filter(Boolean)[0]; const msg = was ? t('Already counted here: {n}. It cannot be changed.', { n: nf(was.qty) }) : t('Not saved: {n}. Count again.', { n: nf(qtot()) }); toast('✗ ' + msg, 5000); speak(() => msg); return; }
+      toast('✓ ' + t('Saved and locked') + ': ' + nf(r.qty)); speak(() => t('Saved'));
       // back to the sizes of this product, so the next size is one tap away
       if (view.rf) { while (stack.length && !(view.v === 'find' && view.s)) view = stack.pop(); render(); return; }   // rack first: back on the same shelf for its next product
       while (stack.length && view.v !== 'prod' && view.v !== 'find' && view.v !== 'cat') view = stack.pop();
@@ -575,12 +591,12 @@
     const pr = e.target.closest('[data-prod]'); if (pr) {
       buzz(); const p = PRODS[+pr.dataset.prod];
       if (p.rows.length === 1) { if (view.s) toQty(p.rows[0].key); else go({ v: 'rack', key: p.rows[0].key }); }
-      else { go({ v: 'prod', p: +pr.dataset.prod, s: view.s, ss: view.ss, rf: view.rf }); speak(t('Which size?')); }
+      else { go({ v: 'prod', p: +pr.dataset.prod, s: view.s, ss: view.ss, rf: view.rf }); speak(() => t('Which size?')); }
       return;
     }
-    const rw = e.target.closest('[data-row]'); if (rw) { buzz(); if (view.s) toQty(rw.dataset.row); else { go({ v: 'rack', key: rw.dataset.row }); speak(t('Where is it?')); } return; }
+    const rw = e.target.closest('[data-row]'); if (rw) { buzz(); if (view.s) toQty(rw.dataset.row); else { go({ v: 'rack', key: rw.dataset.row }); speak(() => t('Where is it?')); } return; }
     const fl = e.target.closest('[data-fl]'); if (fl) { buzz(); view.fl = fl.dataset.fl; render(); return; }
-    const rk = e.target.closest('[data-rack]'); if (rk) { buzz(); go({ v: 'shelf', key: view.key, rack: rk.dataset.rack, rf: view.rf }); speak(t('Which shelf?')); return; }
+    const rk = e.target.closest('[data-rack]'); if (rk) { buzz(); go({ v: 'shelf', key: view.key, rack: rk.dataset.rack, rf: view.rf }); speak(() => t('Which shelf?')); return; }
     const sp = e.target.closest('[data-spot]'); if (sp) {
       if (view.multi) {   // choosing several blocks: a tap adds or takes away one
         if (sp.disabled) return;
@@ -588,10 +604,10 @@
         if (i > -1) sel.splice(i, 1); else sel.push(sp.dataset.spot);
         const y = window.scrollY; render(); window.scrollTo(0, y); return;
       }
-      if (!view.key) { buzz(); go({ v: 'find', s: sp.dataset.spot, rf: 1, q: '' }); speak(t('What is on this shelf?')); return; }   // rack first: now the products on it
+      if (!view.key) { buzz(); go({ v: 'find', s: sp.dataset.spot, rf: 1, q: '' }); speak(() => t('What is on this shelf?')); return; }   // rack first: now the products on it
       buzz(); const had = at(view.key, sp.dataset.spot);
-      if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
-      go({ v: 'qty', key: view.key, s: sp.dataset.spot, n: 0 }); speak(t('How many are on this shelf?')); return;
+      if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(() => t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
+      go({ v: 'qty', key: view.key, s: sp.dataset.spot, n: 0 }); speak(() => t('How many are on this shelf?')); return;
     }
     const un = e.target.closest('[data-unit]'); if (un && view.v === 'qty') {
       buzz(); const u = un.dataset.unit;
@@ -626,13 +642,13 @@
       '<input class="field field--big" data-per type="number" inputmode="numeric" min="2" max="9999" step="1" value="' + (perOf(view.key, u) || '') + '">' +
       '<p class="qtot qtot--bad" data-perbad hidden>' + esc(t('Type a whole number from 2 to 9999')) + '</p>' +
       '<div class="two"><button class="btn btn--ghost" data-act="no">' + esc(t('Cancel')) + '</button><button class="btn btn--go" data-act="perok">' + esc(t('Save')) + '</button></div>');
-    speak(q); setTimeout(() => { const f = $('[data-per]'); if (f) f.focus(); }, 300);
+    speak(() => q); setTimeout(() => { const f = $('[data-per]'); if (f) f.focus(); }, 300);
   }
   // rack first: the shelf is known, the product was just picked
   function toQty(key) {
     const ss = view.ss || [view.s], had = ss.map(x => at(key, x)).filter(Boolean)[0];
-    if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
-    go({ v: 'qty', key, s: ss[0], ss: ss.length > 1 ? ss : null, n: 0, rf: 1 }); speak(ss.length > 1 ? t('How many on all {n} blocks together?', { n: ss.length }) : t('How many are on this shelf?'));
+    if (had) { toast(t('Already counted here: {n}. It cannot be changed.', { n: nf(had.qty) }), 4000); speak(() => t('Already counted here: {n}. It cannot be changed.', { n: had.qty })); return; }
+    go({ v: 'qty', key, s: ss[0], ss: ss.length > 1 ? ss : null, n: 0, rf: 1 }); speak(() => ss.length > 1 ? t('How many on all {n} blocks together?', { n: ss.length }) : t('How many are on this shelf?'));
   }
 
   /* ---------------- the 3D map (mode 'stock') ---------------- */
@@ -662,7 +678,7 @@
         else {   // refused (already counted on one of these blocks, or not a number from 1 to 99999): say so, loud, so nobody thinks it was saved
           const was = ss.map(x => at(row.key, x)).filter(Boolean)[0];
           const msg = was ? t('Already counted here: {n}. It cannot be changed.', { n: nf(was.qty) }) : t('Not saved: {n}. Count again.', { n: nf(Math.round(+m.qty || 0)) });
-          toast('✗ ' + msg, 6000); speak(msg);
+          toast('✗ ' + msg, 6000); speak(() => msg);
         }
         post(Object.assign({ t: 'stock' }, whState()));   // the page's copy follows the tablet's, which is the truth
       }

@@ -1777,3 +1777,11 @@ html.role-warehouse .vfab{display:none!important}
 html[data-theme=dark] .smark--green{color:#7ee093}html[data-theme=dark] .smark--amber{color:#ffc65c}html[data-theme=dark] .smark--red{color:#ff8a8a}
 .sdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:7px;vertical-align:1px}
 .sdot--green{background:#2ea043}.sdot--amber{background:#db8c00}.sdot--red{background:#d22b2b}
+/* Order in: pcs, Dozen, Pair, Packet... chosen on the size row before Add */
+.runit{display:inline-flex;align-items:center;font-size:12px;color:var(--muted)}
+.runit span{margin-inline-end:6px}
+.runit select{font:600 13px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--card,#fff);border:1px solid var(--line);border-radius:10px;padding:6px 8px;max-width:150px}
+.row__pk{font-size:12px;color:var(--muted);font-weight:600}
+.row__l>.runit{display:flex;margin-top:8px}
+[data-perbad][hidden]{display:none!important}
+.row__r>.row__pk{white-space:nowrap}

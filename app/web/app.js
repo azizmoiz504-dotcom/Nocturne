@@ -190,7 +190,7 @@
     'Added to the cart': 'تمت الإضافة إلى السلة', 'Open cart': 'فتح السلة', 'Removed': 'تمت الإزالة', 'Undo': 'تراجع',
     'Your cart is empty': 'سلة التسوق فارغة', 'Browse products': 'تصفح المنتجات', 'Add products, then place the order from here.': 'أضف المنتجات ثم أكمل الطلب من هنا.',
     'Items': 'عدد الأصناف', 'Pieces': 'القطع', 'Priced subtotal': 'المجموع الفرعي', 'Awaiting price': 'بانتظار السعر', 'Total': 'الإجمالي',
-    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'The office did not take {n}: {m}': 'المكتب لم يقبل {n}: {m}', 'a record': 'سجلًا', 'Good to sell on credit': 'البيع بالآجل مقبول', 'Careful: old money unpaid or near the limit': 'انتبه: مبالغ قديمة غير مدفوعة أو قريب من الحد', 'Cash only, or the owner must approve': 'نقدًا فقط، أو بموافقة المالك', 'Red shop: cash only': 'محل أحمر: نقدًا فقط', '{n} is marked red by the office. Take cash, or the order waits for the owner to approve it.': 'المكتب وضع {n} باللون الأحمر. خذ نقدًا، أو ينتظر الطلب موافقة المالك.', 'Send to the owner': 'أرسل للمالك', 'Your mobile number': 'رقم جوالك', 'Type your mobile number first': 'اكتب رقم جوالك أولاً', 'No internet. Connect, then try again.': 'لا يوجد إنترنت. اتصل ثم حاول مرة أخرى.', 'Too many tries. Wait a little, then try again.': 'محاولات كثيرة. انتظر قليلاً ثم حاول.', 'The owner locked this app.': 'قام المالك بقفل التطبيق.', 'Wrong number or PIN. Try again.': 'الرقم أو الرمز غير صحيح. حاول مرة أخرى.', 'This app is not for your role.': 'هذا التطبيق ليس لعملك.', 'You were signed out. Type your PIN again.': 'تم تسجيل خروجك. اكتب رمزك مرة أخرى.', 'Connect to the internet, then type your PIN.': 'اتصل بالإنترنت ثم اكتب رمزك.', 'Share your location at work?': 'مشاركة موقعك أثناء العمل؟', 'Not now': 'ليس الآن', 'Agree': 'موافق', 'Location at work': 'الموقع أثناء العمل', 'On': 'تشغيل', 'Off': 'إيقاف', 'While this app is open in work hours ({a} to {b}), it saves where you are every {n} minutes, and once with each order, payment and return.': 'عندما يكون التطبيق مفتوحاً في ساعات العمل ({a} إلى {b})، يحفظ موقعك كل {n} دقائق، ومرة مع كل طلب ودفعة ومرتجع.', 'Only the owner sees it, on the office map, to plan visits and check deliveries. Nothing is saved when the app is closed. You can change this any time in Settings.': 'لا يراه إلا المالك على خريطة المكتب لتنظيم الزيارات ومتابعة التوصيل. لا يُحفظ شيء والتطبيق مغلق. يمكنك تغيير ذلك في الإعدادات متى شئت.', 'Change to {u}?': 'التغيير إلى {u}؟', '{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?': '{q} ليست عدداً كاملاً من {u} (كل {u} = {per} قطعة). هل تجعلها {n} {u} ({m})؟', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
+    'Subtotal (without VAT)': 'المجموع بدون الضريبة', 'VAT {p}%': 'ضريبة القيمة المضافة {p}%', 'Total with VAT': 'الإجمالي مع الضريبة', 'Dozen': 'دزينة', 'Packet': 'باكيت', 'Box': 'علبة', 'Carton': 'كرتون', 'Bag': 'كيس', 'Bundle': 'ربطة', 'Pair': 'زوج', 'pcs': 'قطعة', 'Order in': 'اطلب بـ', 'How many pcs in one {u}?': 'كم قطعة في {u} واحد؟', 'For example 10': 'مثلاً 10', 'Type a whole number from 2 to 9999': 'اكتب رقماً كاملاً من 2 إلى 9999', 'Too many: at most {n}': 'كثير جداً: الحد {n}', 'Save': 'حفظ', 'The office did not take {n}: {m}': 'المكتب لم يقبل {n}: {m}', 'a record': 'سجلًا', 'Good to sell on credit': 'البيع بالآجل مقبول', 'Careful: old money unpaid or near the limit': 'انتبه: مبالغ قديمة غير مدفوعة أو قريب من الحد', 'Cash only, or the owner must approve': 'نقدًا فقط، أو بموافقة المالك', 'Red shop: cash only': 'محل أحمر: نقدًا فقط', '{n} is marked red by the office. Take cash, or the order waits for the owner to approve it.': 'المكتب وضع {n} باللون الأحمر. خذ نقدًا، أو ينتظر الطلب موافقة المالك.', 'Send to the owner': 'أرسل للمالك', 'Your mobile number': 'رقم جوالك', 'Type your mobile number first': 'اكتب رقم جوالك أولاً', 'No internet. Connect, then try again.': 'لا يوجد إنترنت. اتصل ثم حاول مرة أخرى.', 'Too many tries. Wait a little, then try again.': 'محاولات كثيرة. انتظر قليلاً ثم حاول.', 'The owner locked this app.': 'قام المالك بقفل التطبيق.', 'Wrong number or PIN. Try again.': 'الرقم أو الرمز غير صحيح. حاول مرة أخرى.', 'This app is not for your role.': 'هذا التطبيق ليس لعملك.', 'You were signed out. Type your PIN again.': 'تم تسجيل خروجك. اكتب رمزك مرة أخرى.', 'Connect to the internet, then type your PIN.': 'اتصل بالإنترنت ثم اكتب رمزك.', 'Share your location at work?': 'مشاركة موقعك أثناء العمل؟', 'Not now': 'ليس الآن', 'Agree': 'موافق', 'Location at work': 'الموقع أثناء العمل', 'On': 'تشغيل', 'Off': 'إيقاف', 'While this app is open in work hours ({a} to {b}), it saves where you are every {n} minutes, and once with each order, payment and return.': 'عندما يكون التطبيق مفتوحاً في ساعات العمل ({a} إلى {b})، يحفظ موقعك كل {n} دقائق، ومرة مع كل طلب ودفعة ومرتجع.', 'Only the owner sees it, on the office map, to plan visits and check deliveries. Nothing is saved when the app is closed. You can change this any time in Settings.': 'لا يراه إلا المالك على خريطة المكتب لتنظيم الزيارات ومتابعة التوصيل. لا يُحفظ شيء والتطبيق مغلق. يمكنك تغيير ذلك في الإعدادات متى شئت.', 'Change to {u}?': 'التغيير إلى {u}؟', '{q} is not a whole number of {u} ({per} pcs each). Make it {n} {u} ({m})?': '{q} ليست عدداً كاملاً من {u} (كل {u} = {per} قطعة). هل تجعلها {n} {u} ({m})؟', 'The phone is full: stock changes could not be saved. Delete some old orders or photos, then try again.': 'ذاكرة الهاتف ممتلئة: لم يتم حفظ تغييرات المخزون. احذف بعض الطلبات أو الصور القديمة ثم حاول مرة أخرى.',
     'Proceed to checkout': 'إتمام الطلب', 'Empty cart': 'إفراغ السلة', 'Empty the cart?': 'إفراغ السلة؟', 'Remove': 'إزالة', 'Change': 'تعديل',
     'All {n} will be removed.': 'ستتم إزالة كل {n}.',
     'Checkout': 'إتمام الطلب', 'Back to cart': 'العودة إلى السلة', 'Saved customers': 'العملاء المحفوظون', 'Saved on this phone': 'محفوظ على هذا الهاتف',
@@ -249,7 +249,8 @@
   // screen words: t('Search {n} products', { n: 597 })
   function micBtn() { return window.FT_VOICE_TEXT ? '<span class="sbmic" role="button" data-voice="search" aria-label="' + esc(t('Search by voice')) + '">' + I.mic + '</span>' : ''; }
   const XT = window.FT_XT || { ar: {}, hi: {}, ur: {} };   // web/lang-stock.js: the words of the PIN, stock and warehouse screens
-  const t = (s, v) => { let x = lang === 'ar' ? (AR[s] || XT.ar[s] || BAR_[s] || s) : (LANG !== 'en' && XT[LANG] && XT[LANG][s]) || s; if (v) Object.keys(v).forEach(k => { x = x.split('{' + k + '}').join(v[k]); }); return x; };
+  let SAYL = null;   // while a line is built to be said in another language (Urdu said with a Hindi voice)
+  const t = (s, v) => { const LL = SAYL || LANG; let x = !SAYL && lang === 'ar' ? (AR[s] || XT.ar[s] || BAR_[s] || s) : (LL === 'ar' ? (AR[s] || XT.ar[s] || BAR_[s] || s) : (LL !== 'en' && XT[LL] && XT[LL][s]) || s); if (v) Object.keys(v).forEach(k => { x = x.split('{' + k + '}').join(v[k]); }); return x; };
   window.FT_T = s => t(s);   // the cheque scanner's words
   // Bait Al Maqdis names and sizes in Arabic from their own word list (only used on their products; Fakhri Tools names stay as written)
   const tn = s => lang === 'ar' && s ? (BAR_[s] || BLOW[String(s).toLowerCase().replace(/\s+/g, ' ').trim()] || s) : s;
@@ -596,9 +597,22 @@
   function packsOf(l) {
     if (!lb(l)) return [];
     const k = ST && ST.rowKey ? ST.rowKey(brandId, rawCat(l.k), l.n, l.s || '', l.c || '') : '';
-    const m = (window.BAM_PACKS || {})[k] || {}, out = [['dozen', 12]];
-    Object.keys(PKW).forEach(u => { const n = +m[u]; if (u !== 'dozen' && n > 1 && n <= 9999 && n === Math.floor(n)) out.push([u, n]); });
+    const m = (window.BAM_PACKS || {})[k] || {}, mine = (store.get(MYPK, {}) || {})[k] || {}, out = [['dozen', 12], ['pair', 2]];
+    Object.keys(PKW).forEach(u => { const n = +(m[u] || mine[u]); if (u !== 'dozen' && u !== 'pair' && n > 1 && n <= 9999 && n === Math.floor(n)) out.push([u, n]); });
     return out;
+  }
+  const MYPK = K.list.split('-')[0] + '-mypk';   // packet, box... sizes typed on this phone: rowKey -> { unit: pcs }
+  // a size row before it is in the cart: every unit, with its size when known (0 = ask how many are inside)
+  const rowL = (o, j) => ({ src: 'bam', k: o.c.id, n: o.n, c: o.r[j][0], s: o.r[j][1] });
+  function rowUnits(o, j) {
+    const known = packsOf(rowL(o, j)), out = known.slice();
+    Object.keys(PKW).forEach(u => { if (!known.some(z => z[0] === u)) out.push([u, 0]); });
+    return out;
+  }
+  const RU = {};   // the unit picked on each size row: id|j -> unit
+  function teachPack(o, j, u, n) {
+    const k = ST && ST.rowKey ? ST.rowKey(brandId, rawCat(o.c.id), o.n, o.r[j][1] || '', o.r[j][0] || '') : '';
+    const all = store.get(MYPK, {}) || {}; all[k] = all[k] || {}; all[k][u] = n; store.set(MYPK, all);
   }
   // a line's unit counts only while its pieces are a whole number of that unit
   const pkOk = l => !!(l && l.pk && l.pk.per > 1 && l.q % l.pk.per === 0 && PKW[l.pk.u]);
@@ -610,12 +624,12 @@
   const rowLine = (o, j) => { const r = o.r[j]; return lines.find(l => lb(l) && l.k === o.c.id && l.n === o.n && (l.x || 0) === o.x && (l.c || null) === r[0] && (l.s || null) === r[1]); };
   const qtyOf = (o, j) => { const l = rowLine(o, j); return l ? l.q : 0; };
   const qtyAll = o => isB(o) ? o.r.reduce((s, r, j) => s + qtyOf(o, j), 0) : lines.filter(l => !lb(l) && l.k === o.c.id && l.n === o.n && l.m === o.matSet && (l.z == null || l.z === o.size)).reduce((s, l) => s + l.q, 0);
-  function setRowQty(o, j, q) {
+  function setRowQty(o, j, q, pk) {
     const r = o.r[j], l = rowLine(o, j), prev = l ? l.q : 0;
     q = Math.max(0, Math.min(99999, q | 0));
     if (l && !q) lines.splice(lines.indexOf(l), 1);
-    else if (l) l.q = q;
-    else if (q) { const nl = { src: 'bam', k: o.c.id, n: o.n, c: r[0], s: r[1], p: r[2], q }; if (o.x) nl.x = o.x; lines.push(nl); }
+    else if (l) { l.q = q; if (pk && q % pk.per === 0) l.pk = pk; else if (l.pk && q % l.pk.per) delete l.pk; }
+    else if (q) { const nl = { src: 'bam', k: o.c.id, n: o.n, c: r[0], s: r[1], p: r[2], q }; if (o.x) nl.x = o.x; if (pk && q % pk.per === 0) nl.pk = pk; lines.push(nl); }
     saveLines(); paintItem(o); markDirty();
     if (q) stockWarn(o, j, q, prev);
   }
@@ -847,9 +861,20 @@
     const r = o.r[j], q = qtyOf(o, j);
     if (ROLE === 'warehouse') return '<div class="row row--wh" data-row="' + o.id + '|' + j + '"><div class="row__l"><b>' + bd(ts(r[1]) || r[0]) + '</b>' + (r[1] && r[0] ? '<small>' + bd(r[0]) + '</small>' : '') + stkTag(rowKeyOf(o, j)) + placeChip(rowKeyOf(o, j)) + '</div>' +
       '<div class="row__r"><button class="rcount" data-count="' + o.id + '|' + j + '">' + I.count + '<span>' + esc(t('Count')) + '</span></button></div></div>';
-    return '<div class="row' + (q ? ' is-in' : '') + '" data-row="' + o.id + '|' + j + '"><div class="row__l"><b>' + bd(ts(r[1]) || r[0]) + '</b>' + (r[1] && r[0] ? '<small>' + bd(r[0]) + '</small>' : '') + (STK ? stkTag(rowKeyOf(o, j)) + placeChip(rowKeyOf(o, j)) + wantBtn(rowKeyOf(o, j)) : '') + '</div>' +
+    return '<div class="row' + (q ? ' is-in' : '') + '" data-row="' + o.id + '|' + j + '"><div class="row__l"><b>' + bd(ts(r[1]) || r[0]) + '</b>' + (r[1] && r[0] ? '<small>' + bd(r[0]) + '</small>' : '') + (STK ? stkTag(rowKeyOf(o, j)) + placeChip(rowKeyOf(o, j)) + wantBtn(rowKeyOf(o, j)) : '') + (q ? '' : unitSel(o, j)) + '</div>' +
       '<div class="row__r"><span class="row__p">' + (r[2] != null ? money(r[2]) : '<em>' + esc(t('On request')) + '</em>') + '</span>' +
-      (q ? stepper(q) : '<span class="raddw"><input class="rqty" inputmode="numeric" pattern="[0-9]*" placeholder="' + esc(t('Qty')) + '" aria-label="' + esc(t('Quantity')) + '"><button class="radd" data-radd>+ ' + esc(t('Add')) + '</button></span>') + '</div></div>';
+      (q ? rowStep(o, j) : '<span class="raddw"><input class="rqty" inputmode="numeric" pattern="[0-9]*" placeholder="' + esc(t('Qty')) + '" aria-label="' + esc(t('Quantity')) + '"><button class="radd" data-radd>+ ' + esc(t('Add')) + '</button></span>') + '</div></div>';
+  }
+  // Order in: pcs, Dozen (12), Pair (2), and Packet, Box, Carton, Bag, Bundle (with the size, or "..." to type it once)
+  function unitSel(o, j) {
+    const on = RU[o.id + '|' + j] || '';
+    return '<label class="runit"><span>' + esc(t('Order in')) + '</span><select data-runit aria-label="' + esc(t('Order in')) + '"><option value=""' + (on ? '' : ' selected') + '>' + esc(t('pcs')) + '</option>' +
+      rowUnits(o, j).map(z => '<option value="' + z[0] + '"' + (on === z[0] ? ' selected' : '') + '>' + esc(t(PKW[z[0]])) + (z[1] ? ' (' + z[1] + ' ' + esc(t('pcs')) + ')' : ' …') + '</option>').join('') + '</select></label>';
+  }
+  function rowStep(o, j) {
+    const l = rowLine(o, j);
+    if (!l || !pkOk(l)) return stepper(qtyOf(o, j)) + '<small class="row__pk">' + esc(t('pcs')) + '</small>';
+    return stepper(pkN(l)) + '<small class="row__pk">' + esc(t(PKW[l.pk.u])) + ' = ' + esc(pcs(l.q)) + '</small>';
   }
   const qtyTag = o => { const q = qtyAll(o); return '<span class="qtag"' + (q ? '' : ' hidden') + '>' + (q ? esc(nfmt(q) + ' ' + t('in cart')) : '') + '</span>'; };
   // the card in a category: the front shows the product, a tap flips it over to every size with its price
@@ -896,11 +921,38 @@
     const row = e.target.closest('[data-row]'); if (!row) return;
     const [id, j] = row.dataset.row.split('|'), o = byId.get(id); if (!o) return;
     if (e.target.closest('[data-want]')) { e.stopPropagation(); const [id2, j2] = e.target.closest('[data-row]').dataset.row.split('|'), o2 = byId.get(id2); if (o2) wantSheet(o2, +j2); return; }
-    if (e.target.closest('[data-radd]')) { e.stopPropagation(); const qi = $('.rqty', row), want = qi ? qtyIn(qi.value) : null; setRowQty(o, +j, want && want > 0 ? Math.min(99999, want) : 1); flyToCart($('.ph img.is-in', row.closest('[data-item]') || document.body)); toast(t('Added to the cart'), t('Open cart'), () => switchTab('cart')); return; }
-    const st = e.target.closest('[data-st]'); if (st) { e.stopPropagation(); buzz(); setRowQty(o, +j, qtyOf(o, +j) + +st.dataset.st); }
+    if (e.target.closest('[data-runit]')) { e.stopPropagation(); return; }
+    if (e.target.closest('[data-radd]')) {
+      e.stopPropagation(); const qi = $('.rqty', row), want = qi ? qtyIn(qi.value) : null, n = want && want > 0 ? want : 1;
+      const u = RU[id + '|' + j] || '', z = u ? packsOf(rowL(o, +j)).find(x => x[0] === u) : null;
+      if (u && !z) { askPer(o, +j, u, () => { paintItem(o); const b = $('[data-row="' + id + '|' + j + '"] [data-radd]'); if (b) { const qi2 = $('.rqty', b.closest('[data-row]')); if (qi2) qi2.value = String(n); b.click(); } }); return; }
+      const per = z ? z[1] : 1, max = Math.floor(99999 / per);
+      if (n > max) { toast(t('Too many: at most {n}', { n: nfmt(max) + ' ' + (z ? t(PKW[u]) : t('pcs')) })); return; }
+      setRowQty(o, +j, n * per, z ? { u, per } : null); flyToCart($('.ph img.is-in', row.closest('[data-item]') || document.body)); toast(t('Added to the cart'), t('Open cart'), () => switchTab('cart')); return; }
+    const st = e.target.closest('[data-st]'); if (st) { e.stopPropagation(); buzz(); const l = rowLine(o, +j), per = l ? perOf(l) : 1; setRowQty(o, +j, Math.min(Math.floor(99999 / per) * per, qtyOf(o, +j) + +st.dataset.st * per)); }
   });
+  // the unit picked before Add; a packet, box... with no known size asks how many are inside, once per product
   document.addEventListener('change', e => {
-    const row = e.target.closest('[data-row]'); if (!row || e.target.tagName !== 'INPUT' || e.target.classList.contains('rqty')) return;
+    const sel = e.target.closest && e.target.closest('[data-runit]'); if (!sel) return;
+    const row = sel.closest('[data-row]'), id = row.dataset.row.split('|')[0], j = +row.dataset.row.split('|')[1], o = byId.get(id); if (!o) return;
+    const u = sel.value; RU[id + '|' + j] = u; buzz();
+    if (u && !packsOf(rowL(o, j)).some(x => x[0] === u)) askPer(o, j, u, () => paintItem(o), () => { RU[id + '|' + j] = ''; paintItem(o); });
+  });
+  function askPer(o, j, u, done, cancel) {
+    const nm = t(PKW[u]), b = h('<div><h3>' + esc(t('How many pcs in one {u}?', { u: nm })) + '</h3><p class="sub">' + esc(o.n + (o.r[j][1] ? ' · ' + ts(o.r[j][1]) : '')) + '</p>' +
+      '<input class="field" data-per inputmode="numeric" pattern="[0-9]*" placeholder="' + esc(t('For example 10')) + '"><p class="sub warn" data-perbad hidden>' + esc(t('Type a whole number from 2 to 9999')) + '</p>' +
+      '<div class="prow2"><button class="btn btn--ghost" data-close>' + esc(t('Cancel')) + '</button><button class="btn btn--main" data-ok>' + esc(t('Save')) + '</button></div></div>');
+    let ok = false;
+    $('[data-ok]', b).onclick = () => {
+      const v = String($('[data-per]', b).value || '').trim();
+      if (!/^[0-9]+$/.test(v) || +v < 2 || +v > 9999) { $('[data-perbad]', b).hidden = false; return; }
+      ok = true; teachPack(o, j, u, +v); closeSheet(); done();
+    };
+    $$('[data-close]', b).forEach(x => x.addEventListener('click', () => { if (!ok && cancel) cancel(); }));
+    openSheet(b); setTimeout(() => { const f = $('[data-per]', b); if (f) f.focus(); }, 250);
+  }
+  document.addEventListener('change', e => {
+    const row = e.target.closest('[data-row]'); if (!row || e.target.tagName !== 'INPUT' || e.target.classList.contains('rqty') || e.target.hasAttribute('data-per')) return;
     const [id, j] = row.dataset.row.split('|'), o = byId.get(id), d = qtyIn(e.target.value);
     e.target.blur();
     if (o) setRowQty(o, +j, d != null ? d : qtyOf(o, +j));
@@ -1577,7 +1629,7 @@
     const ps = packsOf(l); if (!ps.length) return '';
     const on = pkOk(l) ? l.pk.u : '';
     return '<div class="line__u" data-lu="' + i + '"><span>' + esc(t('Order in')) + '</span><button data-u=""' + (on ? '' : ' class="is-on"') + '>' + esc(t('pcs')) + '</button>' +
-      ps.map(z => '<button data-u="' + z[0] + '"' + (on === z[0] ? ' class="is-on"' : '') + '>' + esc(t(PKW[z[0]])) + (z[0] === 'dozen' ? '' : ' <i>' + z[1] + '</i>') + '</button>').join('') +
+      ps.map(z => '<button data-u="' + z[0] + '"' + (on === z[0] ? ' class="is-on"' : '') + '>' + esc(t(PKW[z[0]])) + (z[0] === 'dozen' || z[0] === 'pair' ? '' : ' <i>' + z[1] + '</i>') + '</button>').join('') +
       (on ? '<b>= ' + esc(pcs(l.q)) + '</b>' : '') + '</div>';
   }
 
@@ -2831,15 +2883,29 @@
   }
 
   // the phone reads a line out (the warehouse may not read well)
-  function speak(text) {
-    const lg = LANG;
-    try { if (N && N.speak) { N.speak(String(text), lg); return; } } catch (e) {}
-    try { const u = new SpeechSynthesisUtterance(String(text)); u.lang = { en: 'en-IN', ar: 'ar-AE', hi: 'hi-IN', ur: 'ur-PK' }[lg] || 'en-IN'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  // what to say: a string, or a function that builds it (so Urdu can be said in Hindi on a phone or computer with no Urdu voice)
+  const sayIn = (x, l) => { if (typeof x !== 'function') return String(x); SAYL = l; try { return String(x()); } finally { SAYL = null; } };
+  function sayVoice(l) {
+    const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [], of = x => vs.filter(v => String(v.lang).toLowerCase().replace('_', '-').indexOf(x) === 0)[0];
+    if (!vs.length) return null;
+    const want = l === 'ur' ? ['ur', 'hi'] : [l];
+    for (let i = 0; i < want.length; i++) { const v = of(want[i]); if (v) return { v, l: want[i] }; }
+    return null;
   }
+  function speak(x) {
+    const lg = LANG;
+    try { if (N && N.speak) { N.speak(sayIn(x, lg), lg); return; } } catch (e) {}
+    try {
+      const v = sayVoice(lg), l = v ? v.l : lg, u = new SpeechSynthesisUtterance(sayIn(x, l));
+      u.lang = v ? v.v.lang : ({ en: 'en-IN', ar: 'ar-AE', hi: 'hi-IN', ur: 'ur-PK' }[lg] || 'en-IN'); if (v) u.voice = v.v;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  try { if (window.speechSynthesis) speechSynthesis.getVoices(); } catch (e) {}
   const sizeSay = s => String(s || '').replace(/"/g, ' ' + t('inch') + ' ').replace(/×/g, ' ' + t('by') + ' ').replace(/\s+/g, ' ').trim();
   function sayStock(name, size, key) {
     const i = ST.info(key), st = stkState(i);
-    speak(name + (size ? ', ' + sizeSay(size) : '') + '. ' + (i.qty == null ? t('Not counted') : t('{n} pieces', { n: i.qty }) + '.'));
+    speak(() => name + (size ? ', ' + sizeSay(size) : '') + '. ' + (i.qty == null ? t('Not counted') : t('{n} pieces', { n: i.qty }) + '.'));
     return st;
   }
 
@@ -2873,7 +2939,7 @@
   function showPlace(key) {
     const pl = placeOf(key); if (!pl) return;
     if (has3D()) { closeSheet(); open3D({ key }); return; }
-    toast(placeText(pl)); speak(placeText(pl));
+    toast(placeText(pl)); speak(() => placeText(pl));
   }
   document.addEventListener('click', e => {
     const c = STK && e.target.closest('[data-map]'); if (!c) return;
@@ -2954,7 +3020,7 @@
         const n = val, sure = h('<div class="wk-sure"><h3>' + esc(t('Are you sure?')) + '</h3><p class="wk-sure__n">' + esc(nfmt(n)) + '</p><p class="sub">' + esc(name) + (size ? ' · ' + esc(ts(size)) : '') + '</p>' +
           '<p class="wk-sure__w">' + esc(t('After this it cannot be changed.')) + '</p>' +
           '<div class="prow2"><button class="btn btn--ghost" data-no>' + esc(t('No, go back')) + '</button><button class="btn btn--main" data-yes>' + esc(t('Yes, save {n}', { n: nfmt(n) })) + '</button></div></div>');
-        speak(t('Are you sure?') + ' ' + n + '. ' + t('After this it cannot be changed.'));
+        speak(() => t('Are you sure?') + ' ' + n + '. ' + t('After this it cannot be changed.'));
         buzz(); closeSheet();
         setTimeout(() => {
           sure.addEventListener('click', ev => {
@@ -2965,7 +3031,7 @@
             const q = ST.info(key).qty;
             buzz(); closeSheet(); paintStock();
             toast(t('Saved: {n} on the racks', { n: nfmt(q) }));
-            speak(t('Saved') + '. ' + t('{n} pieces', { n: q }));
+            speak(() => t('Saved') + '. ' + t('{n} pieces', { n: q }));
             if (opts.done) opts.done(q);
           });
           openSheet(sure);
@@ -3090,7 +3156,7 @@
       '<p class="foot">' + esc(t('Stock is counted once. Every sale takes it off for everyone; goods that arrive put it back up.')) + '</p></section>');
     el.addEventListener('click', e => {
       const c = e.target.closest('[data-whgo="count"]');
-      if (c) { buzz(); switchTab('home'); toast(t('Tap a product, then Count'), '', null, 4000); speak(t('Tap a product, then Count')); return; }
+      if (c) { buzz(); switchTab('home'); toast(t('Tap a product, then Count'), '', null, 4000); speak(() => t('Tap a product, then Count')); return; }
       if (e.target.closest('[data-3d]')) { buzz(); open3D({}); }
       const tl = e.target.closest('.wk-tile--big'); if (tl && ROLE === 'warehouse') { const b = $('b', tl); if (b) speak(b.textContent); }
     });
@@ -3167,9 +3233,9 @@
   // after goods came in: say how many, and where they go on the racks
   function cameIn(key, n) {
     const pl = placeOf(key), msg = t('Added {n} to the stock', { n: nfmt(n) });
-    if (!pl) { toast(msg); speak(t('Added {n} to the stock', { n: n })); return; }
+    if (!pl) { toast(msg); speak(() => t('Added {n} to the stock', { n: n })); return; }
     toast(msg + ' · ' + placeText(pl, true), has3D() ? t('Show where it goes') : '', () => showPlace(key), 7000);
-    speak(t('Added {n} to the stock', { n: n }) + '. ' + t('Put it on {p}', { p: placeText(pl) }));
+    speak(() => t('Added {n} to the stock', { n: n }) + '. ' + t('Put it on {p}', { p: placeText(pl) }));
   }
   // choose the product and size an LPO line is (the bot wrote it in its own words)
   function pickItem(text, done) {
@@ -3229,7 +3295,7 @@
       const o = ST.orders().find(x => x.id === box.dataset.ord); if (!o) return;
       if (e.target.closest('[data-tog]')) { open = open === o.id ? '' : o.id; buzz(); draw(); return; }
       const tk = e.target.closest('[data-tick]');
-      if (tk) { const i = +tk.dataset.tick, on = !(o.loaded && o.loaded[i] != null); ST.load(o.id, i, on); buzz(); if (on) { const x = o.lines[i]; speak(tn(x.n) + (x.s ? ', ' + sizeSay(x.s) : '') + ', ' + t('{n} pieces', { n: x.q }) + '. ' + t('Loaded')); } draw(); return; }
+      if (tk) { const i = +tk.dataset.tick, on = !(o.loaded && o.loaded[i] != null); ST.load(o.id, i, on); buzz(); if (on) { const x = o.lines[i]; speak(() => tn(x.n) + (x.s ? ', ' + sizeSay(x.s) : '') + ', ' + t('{n} pieces', { n: x.q }) + '. ' + t('Loaded')); } draw(); return; }
       if (e.target.closest('[data-pick3d]')) { buzz(); open3D({ order: o }); return; }
       if (e.target.closest('[data-allld]')) {
         const all = () => { (o.lines || []).forEach((x, i) => { if (!(o.loaded && o.loaded[i] != null)) ST.load(o.id, i, true); }); buzz(); toast(t('Loaded')); draw(); };
@@ -3346,9 +3412,9 @@
       hist = hist || [];
       let k = i;
       if (!exact) while (k < r.items.length && (r.items[k].extra || (!all && ST.info(r.items[k].key).counted))) k++;
-      if (k >= r.items.length) { toast(t('Rack done')); speak(t('Rack done')); draw(); return; }
+      if (k >= r.items.length) { toast(t('Rack done')); speak(() => t('Rack done')); draw(); return; }
       const x = r.items[k], mine = r.items.map((y, n) => n).filter(n => !r.items[n].extra);
-      speak(pName(x.m.o) + (x.m.size ? ', ' + sizeSay(x.m.size) : '') + '. ' + t('Shelf {n}', { n: x.sp.level }));
+      speak(() => pName(x.m.o) + (x.m.size ? ', ' + sizeSay(x.m.size) : '') + '. ' + t('Shelf {n}', { n: x.sp.level }));
       countSheet(x.m.o, x.m.j, x.m.size, x.key, {
         step: t('{a} of {b}', { a: mine.indexOf(k) + 1, b: mine.length }),
         done: () => { draw(); setTimeout(() => seq(k + 1, all, hist.concat(k)), 450); },
