@@ -608,9 +608,20 @@
   // searched "2 inch gi elbow": the 2" size is already chosen when that product opens
   function sizeFromSearch() {
     if (qvLine || !kf.q || typeof kf.q !== 'string') return;
-    const want = kf.q.split(/\s+/).filter(w => /^[\d⅛¼⅜½¾]+"?$/.test(w)).map(w => w.replace(/"/g, ''));
+    const n = t => qn(t).replace(/"/g, ''), toks = kf.q.split(/\s+/);
+    const pair = toks.map(w => w.replace(/"/g, '').match(/^([\d⅛¼⅜½¾]+)×([\d⅛¼⅜½¾]+)$/)).filter(Boolean);
+    if (pair.length === 1) {   // "4x3 reducer": both ends chosen
+      const a = $$('#qvPick [data-pk-a]').find(x => n(x.dataset.pkA) === pair[0][1]);
+      if (a && !a.classList.contains('is-on')) a.click();
+      const b = $$('#qvPick [data-pk-b]').find(x => n(x.dataset.pkB) === pair[0][2] && !x.disabled);
+      if (b && !b.classList.contains('is-on')) b.click();
+      const one = !b && $$('#qvPick [data-pk-a]').find(x => n(x.dataset.pkA) === pair[0][1] + '×' + pair[0][2]);   // a size list with "4" × 3"" in it
+      if (one && !one.classList.contains('is-on')) one.click();
+      return;
+    }
+    const want = toks.filter(w => /^[\d⅛¼⅜½¾]+"?$/.test(w)).map(w => w.replace(/"/g, ''));
     if (want.length !== 1) return;
-    const b = $$('#qvPick [data-pk-a]').find(x => qn(x.dataset.pkA).replace(/"/g, '') === want[0]);
+    const b = $$('#qvPick [data-pk-a]').find(x => n(x.dataset.pkA) === want[0]);
     if (b && !b.classList.contains('is-on')) b.click();
   }
   function openQV(key) {
