@@ -165,6 +165,33 @@ const SERVICE = [
   [/\bHose$|Composite Hose/, 'Can you cut the hose to length?', 'Yes. We cut hose to length at our counter in Al Quoz Industrial Area 3, and crimp fittings onto hydraulic hose. See our [hose crimping service](HOSE).']
 ];
 
+// Other names buyers use for the same product, so a search for "NRV" or "sluice valve" finds the page.
+// General trade names only (no brands).
+const ALSO = [
+  [/Knife Edge Gate Valve/i, 'knife gate valve, slurry valve'],
+  [/Gate Valve/i, 'sluice valve, isolation valve'],
+  [/Check Valve/i, 'non-return valve, NRV'],
+  [/Y Strainer/i, 'Y-type strainer, pipeline strainer'],
+  [/Float Valve/i, 'ball cock, float cock'],
+  [/Elbow.*180/i, 'return bend, U bend'],
+  [/Street Elbow/i, 'street bend, male-female elbow'],
+  [/Elbow/i, 'pipe bend'],
+  [/^M\.S PIPES/i, 'black steel pipe, mild steel pipe, carbon steel pipe'],
+  [/^G\.I PIPES/i, 'galvanised iron pipe, galvanized steel pipe'],
+  [/Bush\b/i, 'bushing, hex bush'],
+  [/Reducing Socket|Reducer Socket/i, 'reducing coupling'],
+  [/^(G\.I|BRASS|S\.S FORGED) SOCKET\b/i, 'coupling, threaded coupling'],
+  [/Bolt Clamp/i, 'hose clip, hose clamp'],
+  [/GASKET SHEETS?$/i, 'jointing sheet, CNAF sheet'],
+  [/Weld Neck Flange/i, 'WN flange, WNRF flange'],
+  [/Slip On Flange/i, 'SO flange, SORF flange'],
+  [/Blind Flange/i, 'BL flange, blanking flange'],
+  [/Socket Weld Flange/i, 'SW flange'],
+  [/Threaded Flange/i, 'screwed flange'],
+  [/Swage Nipple/i, 'swage reducer, swage nipple reducer'],
+  [/QRC/, 'quick release coupling'],
+  [/End Cap/i, 'pipe cap']
+];
 function about(name, specs, mat) {
   const t = TYPES.find(([r]) => r.test(name)), e = ENDS.filter(([r]) => r.test(name)).map(x => x[1]);
   const facts = (specs.join(' ') + ' ' + mat).toUpperCase();
@@ -172,6 +199,8 @@ function about(name, specs, mat) {
   const p = [];
   if (t || e.length) p.push([t && t[1]].concat(e).filter(Boolean).join(' '));
   if (n.length) p.push(n.join(' '));
+  const al = ALSO.find(([r]) => r.test(name));
+  if (al) p.push('Also called: ' + al[1] + '.');
   return p;
 }
 

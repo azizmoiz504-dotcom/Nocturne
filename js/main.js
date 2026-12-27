@@ -1117,6 +1117,8 @@
     [/\bbushing(s)?\b/g, 'bush'], [/\bcam ?locks?\b/g, 'camlock'], [/\bwelding\b/g, 'weld'], [/\bwelded\b/g, 'weld'],
     [/\bschedule ?(\d)/g, 'sch $1'], [/\b(jubilee|hose) clips?\b/g, 'clamp'], [/\bbends?\b/g, 'elbow'],
     [/\bquick (release|connect|coupling|couplings|coupler)\b/g, 'qrc'], [/\bvictaulic\b/g, 'grooved'], [/\bteflon\b/g, 'ptfe'],
+    [/\bsluice\b/g, 'gate'], [/\b(ball|float) cock\b/g, 'float valve'], [/\bjointing sheet\b/g, 'gasket sheet'], [/\bscrewed\b/g, 'threaded'],
+    [/\bwn(rf)? flange/g, 'weld neck flange'], [/\bso(rf)? flange/g, 'slip on flange'], [/\bblanking flange/g, 'blind flange'], [/\bu elbow\b/g, 'elbow 180'],
     [/\b(ball|gate|globe|check|needle|butterfly|foot|float)valves?\b/g, '$1 valve'],
     [/\bhalf\b/g, '½'], [/\bquarter\b/g, '¼'], [/\bthree ?quarters?\b/g, '¾'],
     [/([\d⅛¼⅜½¾])\s*(inch(es)?|in)\b/g, '$1'], [/(^|\s)(inch(es)?)\b/g, '$1']
