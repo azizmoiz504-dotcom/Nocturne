@@ -685,6 +685,7 @@
       else if (m.t === 'levels') { const r = RACKS.filter(x => x.id === m.r || x.short === m.r)[0]; const n = Math.max(1, Math.min(MAXLV, +m.n || 0)); if (r && n) { S.levels[r.id] = n; save(); post(Object.assign({ t: 'stock' }, whState())); } }
       else if (m.t === 'lang' && ['en', 'ar', 'hi', 'ur'].indexOf(m.lang) > -1) { setLang(m.lang === 'en' ? '' : m.lang); }
       else if (m.t === 'exit') closeWh();
+      else if (m.t === 'packsize' && m.key && /^(packet|box|carton|bag|bundle)$/.test(m.u) && +m.per >= 2 && +m.per <= 9999) { const k = 'bam:' + nob(m.key); (S.packs[k] = S.packs[k] || {})[m.u] = Math.round(+m.per); save(); }
     }
     window.addEventListener('message', onMsg);
     wh = { f, post, off: () => window.removeEventListener('message', onMsg) };

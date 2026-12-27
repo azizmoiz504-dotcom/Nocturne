@@ -1586,7 +1586,7 @@
   function myMonth() {
     if (!ME || ROLE === 'warehouse') return '';
     const d = new Date(), from = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
-    const os = getOrders().filter(o => o.at >= from && o.st !== 'deleted');
+    const os = getOrders().filter(o => o.at >= from && o.st !== 'deleted' && !o.cancelled);
     const val = os.reduce((a, o) => a + (+o.total || 0), 0);
     const ps = PAYS.filter(p => p.at >= from && (!p.by || p.by === ME.name));
     const paid = ps.reduce((a, p) => a + (+p.amount || 0), 0);
@@ -1660,7 +1660,7 @@
     el.addEventListener('click', e => {
       const tg = e.target;
       const st = tg.closest('[data-lq] [data-st]');
-      if (st) { const l = lines[+st.closest('[data-lq]').dataset.lq]; if (!l) return draw(); const per = perOf(l); l.q = Math.max(per, Math.min(Math.floor(99999 / per) * per, l.q + +st.dataset.st * per)); buzz(); saveLines(); afterChange(l); draw(); return; }
+      if (st) { const l = lines[+st.closest('[data-lq]').dataset.lq]; if (!l) return draw(); const per = perOf(l); buzz(); cartQty(l, Math.max(per, Math.min(Math.floor(99999 / per) * per, l.q + +st.dataset.st * per))); return; }
       const un = tg.closest('[data-lu] [data-u]');
       if (un) {
         const l = lines[+un.closest('[data-lu]').dataset.lu]; if (!l) return draw();
@@ -1695,8 +1695,14 @@
     el.addEventListener('change', e => {
       const box = e.target.closest('[data-lq]'); if (!box) return;
       const l = lines[+box.dataset.lq], d = qtyIn(e.target.value); if (!l) return draw();
-      const per = perOf(l); l.q = d != null ? Math.max(per, Math.min(Math.floor(99999 / per) * per, d * per)) : l.q; saveLines(); afterChange(l); draw();
+      const per = perOf(l); cartQty(l, d != null ? Math.max(per, Math.min(Math.floor(99999 / per) * per, d * per)) : l.q);
     });
+    // a new quantity in the cart: more than the stock asks first, the same as on the product
+    function cartQty(l, q) {
+      const o = lb(l) ? lineProduct(l) : null, j = o ? o.r.findIndex(r => r[0] === (l.c || null) && r[1] === (l.s || null)) : -1;
+      if (o && j > -1 && q > l.q) { if (!setRowQty(o, j, q)) { draw(); return; } afterChange(l); draw(); return; }
+      l.q = q; saveLines(); afterChange(l); draw();
+    }
     draw();
     v.refresh = draw;
     v.onShow = () => { if (v.dirty) draw(); };
@@ -2980,7 +2986,10 @@
   function countSheet(o, j, size, key, opts) {
     opts = opts || {};
     const i0 = ST.info(key), name = pName(o), pl = placeOf(key), locked = !!i0.counted;
-    let mode = 'count', val = null;
+    let mode = 'count', val = null, unit = '', per = 1;
+    // units: pcs, Dozen 12, Pair 2, the office's sizes, and Packet/Box... that ask how many are inside (Building Materials only)
+    const UN = j >= 0 && isB(o) && !locked ? rowUnits(o, j) : null;
+    const pcsOf = () => (val == null ? null : val * per);
     const body = h('<div class="wk-cs">' +
       '<div class="wk-cs__h">' + photo(o.img, o.n) + '<div><small>' + esc(secName(BR)) + ' · ' + esc(tn(o.c.name)) + '</small><b dir="auto">' + esc(name) + '</b>' + (size ? '<span class="wk-size">' + bd(ts(size)) + '</span>' : '') +
         (j >= 0 && o.r[j][0] && o.r[j][1] ? '<small class="wk-code">' + bd(o.r[j][0]) + '</small>' : '') + '</div>' +
@@ -2991,7 +3000,9 @@
       (locked ? '<div class="wk-lock">' + I.check + '<div><b>' + esc(t('Counted. It is locked.')) + '</b><span>' + esc(t('A count cannot be changed on the phone. If it is wrong, tell the owner: he fixes it in the dashboard.')) + '</span></div></div>' +
         (opts.skip ? '<button class="btn btn--main btn--full wk-save" data-skip>' + esc(t('Next')) + ' ›</button>' : '<button class="btn btn--main btn--full wk-save" data-close>' + esc(t('OK')) + '</button>') :
       '<p class="wk-ask" data-ask></p>' +
-      '<div data-padbox>' + padHTML('') + '</div>' +
+      (UN ? '<div class="wk-units" data-units><span>' + esc(t('Count in')) + '</span>' + [['', 1]].concat(UN).map(z => '<button class="chip' + (z[0] ? '' : ' is-on') + '" data-wu="' + z[0] + '">' + esc(z[0] ? t(PKW[z[0]]) : t('Pieces')) + (z[0] && z[0] !== 'dozen' && z[0] !== 'pair' && z[1] ? ' <i>' + z[1] + '</i>' : '') + '</button>').join('') + '</div>' +
+        '<div class="wk-per" data-perbox hidden><label data-perq></label><input class="field" data-wper inputmode="numeric" pattern="[0-9]*" placeholder="' + esc(t('For example 10')) + '"><p class="sub warn" data-perbad hidden>' + esc(t('Type a whole number from 2 to 9999')) + '</p></div>' : '') +
+      '<div data-padbox>' + padHTML('') + '</div>' + (UN ? '<p class="wk-tot" data-tot></p>' : '') +
       '<button class="btn btn--main btn--full wk-save" data-save disabled>' + I.check + '<span data-savet></span></button>') +
       '</div>');
     // walking a rack: Back, "3 of 18" and Skip sit at the very top, where they show without scrolling
@@ -3004,30 +3015,49 @@
       if (locked) return;
       $$('[data-m]', body).forEach(b => b.classList.toggle('is-on', b.dataset.m === mode));
       ask.textContent = t(mode === 'count' ? 'How many are there? Count them all.' : mode === 'add' ? 'How many more did you find?' : 'How many to take off (broken or missing)?');
-      const cur = ST.info(key).qty;
-      save.disabled = val == null || (mode !== 'count' && !val);
-      savet.textContent = val == null ? t('Type the number') : mode === 'count' ? t('Save: {n} on the racks', { n: nfmt(val) }) + (cur != null && cur !== val ? ' (' + t('was {n}', { n: nfmt(cur) }) + ')' : '') : mode === 'add' ? t('Add {n}', { n: nfmt(val) }) + (cur != null ? ' → ' + nfmt(cur + val) : '') : t('Take off {n}', { n: nfmt(val) }) + (cur != null ? ' → ' + nfmt(Math.max(0, cur - val)) : '');
+      const cur = ST.info(key).qty, n = pcsOf(), go3 = mode === 'count' && to3D();
+      if (UN) { const tt = $('[data-tot]', body); tt.textContent = unit && val != null ? nfmt(val) + ' ' + t(PKW[unit]) + ' = ' + pcs(n) : ''; }
+      save.disabled = val == null || (mode !== 'count' && !val) || (unit && per < 2) || n > 99999;
+      savet.textContent = val == null ? t('Type the number') : n > 99999 ? t('Too many: at most {n}', { n: pcs(99999) }) : go3 ? t('Next: choose the rack') : mode === 'count' ? t('Save: {n} on the racks', { n: nfmt(n) }) + (cur != null && cur !== n ? ' (' + t('was {n}', { n: nfmt(cur) }) + ')' : '') : mode === 'add' ? t('Add {n}', { n: nfmt(n) }) + (cur != null ? ' → ' + nfmt(cur + n) : '') : t('Take off {n}', { n: nfmt(n) }) + (cur != null ? ' → ' + nfmt(Math.max(0, cur - n)) : '');
+    }
+    // a Building Materials count goes on to the warehouse map to choose the rack and blocks, then it is saved
+    function to3D() { return has3D() && String(key).indexOf('bam:') === 0 && !opts.step && !opts.skip && !opts.no3d; }   // walking a rack: the place is that rack already
+    function pickUnit(u) {
+      unit = u; const z = UN.find(x => x[0] === u); per = u ? (z && z[1]) || 0 : 1;
+      $$('[data-wu]', body).forEach(b => b.classList.toggle('is-on', b.dataset.wu === u));
+      const pb = $('[data-perbox]', body); pb.hidden = !(u && !per);
+      if (u && !per) { $('[data-perq]', body).textContent = t('How many pcs in one {u}?', { u: t(PKW[u]) }); const f = $('[data-wper]', body); f.value = ''; setTimeout(() => f.focus(), 50); speak(() => t('How many pcs in one {u}?', { u: t(PKW[u]) })); }
+      else speak(() => (u ? t(PKW[u]) : t('Pieces')));
+      paint();
     }
     const pad = locked ? null : wirePad($('[data-padbox]', body), null, v => { val = v; paint(); });
+    if (UN) $('[data-wper]', body).addEventListener('input', e => {
+      const v = String(e.target.value || '').trim(), okv = /^[0-9]+$/.test(v) && +v >= 2 && +v <= 9999;
+      $('[data-perbad]', body).hidden = okv || !v; per = okv ? +v : 0; paint();
+    });
     body.addEventListener('click', e => {
       if (e.target.closest('[data-say]')) { sayStock(name, size, key); return; }
+      const wu = e.target.closest('[data-wu]'); if (wu) { buzz(); pickUnit(wu.dataset.wu); return; }
       if (e.target.closest('[data-skip]') && opts.skip) { buzz(); closeSheet(); setTimeout(opts.skip, 300); return; }
       if (e.target.closest('[data-back1]') && opts.back) { buzz(); closeSheet(); setTimeout(opts.back, 300); return; }
       if (e.target.closest('[data-3d]') && has3D()) { closeSheet(); open3D({ key }); return; }
       const xo = e.target.closest('[data-xoff]');
       if (xo) { buzz(); ST.place('extra', key, xo.dataset.xoff, false); xo.closest('.wk-xpl').remove(); toast(t('Extra place is free again')); paintStock(); return; }
-      if (e.target.closest('[data-save]') && val != null && !locked && !ST.info(key).counted) {
+      if (e.target.closest('[data-save]') && val != null && !locked && !ST.info(key).counted && !save.disabled) {
         // one last check, read out, because it cannot be changed afterwards
-        const n = val, sure = h('<div class="wk-sure"><h3>' + esc(t('Are you sure?')) + '</h3><p class="wk-sure__n">' + esc(nfmt(n)) + '</p><p class="sub">' + esc(name) + (size ? ' · ' + esc(ts(size)) : '') + '</p>' +
-          '<p class="wk-sure__w">' + esc(t('After this it cannot be changed.')) + '</p>' +
-          '<div class="prow2"><button class="btn btn--ghost" data-no>' + esc(t('No, go back')) + '</button><button class="btn btn--main" data-yes>' + esc(t('Yes, save {n}', { n: nfmt(n) })) + '</button></div></div>');
-        speak(() => t('Are you sure?') + ' ' + n + '. ' + t('After this it cannot be changed.'));
+        const n = pcsOf(), uTxt = unit ? nfmt(val) + ' ' + t(PKW[unit]) + ' (' + pcs(n) + ')' : '', go3 = to3D(), pk = unit ? { u: unit, n: val, per } : null;
+        if (unit && UN.some(x => x[0] === unit && !x[1])) teachPack(o, j, unit, per);   // a size typed here is kept for this product
+        const sure = h('<div class="wk-sure"><h3>' + esc(t('Are you sure?')) + '</h3><p class="wk-sure__n">' + esc(nfmt(n)) + ' <small>' + esc(t('pcs')) + '</small></p>' + (uTxt ? '<p class="wk-sure__u">' + esc(uTxt) + '</p>' : '') + '<p class="sub">' + esc(name) + (size ? ' · ' + esc(ts(size)) : '') + '</p>' +
+          '<p class="wk-sure__w">' + esc(t('After this it cannot be changed.')) + '</p>' + (go3 ? '<p class="sub">' + esc(t('Next, choose the rack and blocks on the map.')) + '</p>' : '') +
+          '<div class="prow2"><button class="btn btn--ghost" data-no>' + esc(t('No, go back')) + '</button><button class="btn btn--main" data-yes>' + esc(go3 ? t('Yes, choose the rack') : t('Yes, save {n}', { n: nfmt(n) })) + '</button></div></div>');
+        speak(() => t('Are you sure?') + ' ' + (unit ? nfmt(val) + ' ' + t(PKW[unit]) + ', ' : '') + t('{n} pieces', { n: n }) + '. ' + t('After this it cannot be changed.'));
         buzz(); closeSheet();
         setTimeout(() => {
           sure.addEventListener('click', ev => {
             if (ev.target.closest('[data-no]')) { closeSheet(); setTimeout(() => countSheet(o, j, size, key, opts), 300); return; }
             if (!ev.target.closest('[data-yes]')) return;
             if (ST.info(key).counted) { closeSheet(); toast(t('Counted. It is locked.')); return; }
+            if (go3) { buzz(); closeSheet(); setTimeout(() => open3D({ key, add: { qty: n, pk }, done: opts.done, back: () => countSheet(o, j, size, key, Object.assign({}, opts, { pre: { unit, val, per } })) }), 300); return; }
             ST.count(key, n, aboutOf(o, size)); checked(key);
             const q = ST.info(key).qty;
             buzz(); closeSheet(); paintStock();
@@ -3039,6 +3069,7 @@
         }, 300);
       }
     });
+    if (opts.pre && UN && !locked) { if (opts.pre.unit) { pickUnit(opts.pre.unit); if (!per && opts.pre.per > 1) { per = opts.pre.per; const f = $('[data-wper]', body); f.value = String(per); $('[data-perbox]', body).hidden = false; } } if (opts.pre.val != null) { val = opts.pre.val; pad.set(val); } }
     paint();
     openSheet(body);
   }
@@ -3542,7 +3573,7 @@
     function onMsg(e) {
       const m = e.data; if (!m || m.wh !== 1 || e.source !== fr.contentWindow) return;
       if (m.t === 'ready') { const x = $('.wh3d__x', f); if (x) x.hidden = true;   // the map has its own back button (back on its home closes it)
-        post(Object.assign({ t: 'init', mode: 'main', lang: LANG, stock: stock(), can }, placesMsg())); if (what.key) post({ t: 'show', key: what.key.replace(/^bam:/, '') }); if (what.order) pick(what.order); if (what.put && CAN_COUNT) toPut().forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }
+        post(Object.assign({ t: 'init', mode: 'main', lang: LANG, stock: stock(), can }, placesMsg())); if (what.key && what.add) { post(what.add.pk ? { t: 'add', key: nob(what.key), qty: what.add.qty, pack: what.add.pk } : { t: 'add', key: nob(what.key), qty: what.add.qty }); speak(() => t('Choose the rack and blocks for {n}', { n: pcs(what.add.qty) })); } else if (what.key) post({ t: 'show', key: what.key.replace(/^bam:/, '') }); if (what.order) pick(what.order); if (what.put && CAN_COUNT) toPut().forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }
       else if (m.t === 'speak') speak(m.hi ? (() => (SAYL === 'hi' ? m.hi : m.text)) : m.text);
       else if (m.t === 'picked') { const o = ST.orders().find(x => x.id === m.id); if (o) { const i = (o.lines || []).findIndex((x, j) => String(x.k || '').replace(/^bam:/, '') === m.key && !(o.loaded && o.loaded[j] != null)); if (i > -1) {
         const want = +o.lines[i].q || 0, got = m.qty == null ? want : Math.max(0, +m.qty || 0);
@@ -3552,9 +3583,11 @@
       else if (m.t === 'missing') { const o = ST.orders().find(x => x.id === m.id), i = o ? (o.lines || []).findIndex((x, j) => String(x.k || '').replace(/^bam:/, '') === m.key && !(o.loaded && o.loaded[j] != null)) : -1;
         if (i > -1) { ST.load(o.id, i, false, { got: 0, miss: true }); ST.place('check', 'bam:' + m.key, 'miss', true); }   // the line stays open and says so; the item goes on Count again
         toast(t('Not found on the rack: tell the owner'), '', null, 4000); }
+      else if (m.t === 'done' && m.add) close();   // a count from a product page is saved: back to the list
       else if (m.t === 'done') toast(t('Order picked'));
       else if (m.t === 'orders') chooseOrder();
-      else if (m.t === 'exit') close();
+      else if (m.t === 'exit') { close(); if (what.add && !what.saved) { toast(t('Not saved: choose the rack to save the count'), '', null, 4500); speak(() => t('Not saved: choose the rack to save the count')); if (what.back) setTimeout(what.back, 350); } }
+      else if (m.t === 'packsize' && m.key && PKW[m.u] && +m.per >= 2 && +m.per <= 9999) { const k = wb(m.key), mm = keyIndex().get(k); if (mm && mm.j >= 0) teachPack(mm.o, mm.j, m.u, Math.round(+m.per)); }
       else if (m.t === 'listen') whListen(m.lang, text => { if ($('#wh3d')) post({ t: 'heard', text: text || '' }); });
       else if (m.t === 'lang' && ['en', 'ar', 'hi', 'ur'].indexOf(m.lang) > -1 && m.lang !== LANG) { close(); setLang(m.lang); }
       else if (m.t === 'open' && m.key) { const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return; close(); if (CAN_COUNT) countSheet(mm.o, mm.j, mm.size, k); else sayStock(pName(mm.o), mm.size, k); }
@@ -3571,7 +3604,9 @@
         const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return;
         (Array.isArray(m.ss) && m.ss.length ? m.ss : m.s ? [m.s] : []).forEach(x => addPlace(k, String(x)));   // every block of the group
         if (ST.info(k).counted) { toast(t('Counted. It is locked.')); unsub(); return; }
+        if (what.add && what.key === k && Math.round(+m.qty) !== what.add.qty) { toast(t('Not saved: {n}. Count again.', { n: nfmt(+m.qty) }), '', null, 5000); unsub(); return; }   // the map must keep the number typed here
         ST.count(k, Math.round(+m.qty), aboutOf(mm.o, mm.size)); checked(k); paintStock(); unsub(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
+        if (what.add && what.key === k) { what.saved = 1; speak(() => t('Saved') + '. ' + t('{n} pieces', { n: ST.info(k).qty })); if (what.done) what.done(ST.info(k).qty); }
       }
       else if (m.t === 'arrivals') { const ls = toPut(); if (!ls.length) { toast(t('Nothing on the way')); return; } ls.forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }
       else if (m.t === 'placed' && m.id) {

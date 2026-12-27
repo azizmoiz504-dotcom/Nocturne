@@ -1786,3 +1786,14 @@ html[data-theme=dark] .smark--green{color:#7ee093}html[data-theme=dark] .smark--
 [data-perbad][hidden]{display:none!important}
 .row__r>.row__pk{white-space:nowrap}
 .wk-tick__q small{display:block;font-size:12px;font-weight:600;color:var(--muted);text-align:end}
+/* warehouse count: the unit, then the number, then the rack on the map */
+.wk-units{display:flex;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.wk-units>*{margin:0 6px 6px 0}
+.wk-units>span{font-size:13px;color:var(--muted)}
+.wk-units .chip{font-size:15px;padding:9px 14px}
+.wk-units .chip i{font-style:normal;opacity:.7;margin-inline-start:4px}
+.wk-per{margin:0 0 8px}
+.wk-per label{display:block;font-weight:700;margin-bottom:6px}
+.wk-tot{text-align:center;font-weight:800;font-size:18px;margin:6px 0 0;min-height:1.2em}
+.wk-sure__u{text-align:center;font-weight:700;margin:-4px 0 6px}
+.wk-sure__n small{font-size:.45em;color:var(--muted)}
