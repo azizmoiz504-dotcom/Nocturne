@@ -3643,7 +3643,8 @@
         const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return;
         (Array.isArray(m.ss) && m.ss.length ? m.ss : m.s ? [m.s] : []).forEach(x => addPlace(k, String(x)));   // every block of the group
         if (ST.info(k).counted) { toast(t('Counted. It is locked.')); unsub(); return; }
-        // the person may change the number or unit on the map (No at "Is this right?"): what the map sends is what is saved   // the map must keep the number typed here
+        // the person may change the number or unit on the map (No at "Is this right?"): what the map sends is saved, but only a whole number 1 to 99,999
+        if (!(Math.round(+m.qty) >= 1 && Math.round(+m.qty) <= 99999)) { unsub(); close(); const msg = () => t('Not saved: {n} is not a number from 1 to 99,999. Count again.', { n: String(m.qty) }); toast(msg(), '', null, 7000); speak(msg); if (what.back) setTimeout(what.back, 350); return; }
         const ce = ST.count(k, Math.round(+m.qty), aboutOf(mm.o, mm.size)); checked(k); if (CLOUD && CLOUD.signedIn() && ce) CLOUD.count({ id: ce.id, key: k, qty: Math.round(+m.qty), s: m.s || (m.ss && m.ss[0]) || '', ss: m.ss, pack: m.pack || (what.add && what.add.pk && Math.round(+m.qty) === what.add.qty && { u: what.add.pk.u, n: what.add.pk.n, per: what.add.pk.per }) }); paintStock(); unsub(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
         if (what.add && what.key === k) { what.saved = 1; speak(() => t('Saved') + '. ' + t('{n} pieces', { n: ST.info(k).qty })); if (what.done) what.done(ST.info(k).qty); }
       }
