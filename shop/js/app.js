@@ -11,7 +11,23 @@
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const waUrl = t => 'https://wa.me/' + WA + (t ? '?text=' + encodeURIComponent(t) : '');
-  const mailUrl = (subject, body) => 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
+  // an email link longer than MAIL_MAX can be cut short (Windows, Outlook): a long body keeps its first lines, says the rest
+  // was copied, and the link's click copies the full text (data-full)
+  const MAIL_MAX = 1900, MAIL_NOTE = '\n\n[The full list was too long for one email link. It has been copied: please paste it here.]';
+  const mailUrl = (subject, body) => {
+    const u = t => 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + (t ? '&body=' + encodeURIComponent(t) : '');
+    if (!body || u(body).length <= MAIL_MAX) return u(body);
+    const lines = body.split('\n\n');
+    while (lines.length > 1 && u(lines.join('\n\n') + MAIL_NOTE).length > MAIL_MAX) lines.pop();
+    return u(lines.join('\n\n') + MAIL_NOTE);
+  };
+  const fitMail = (a, subject, body) => { const h = mailUrl(subject, body); a.href = h; if (h.endsWith(encodeURIComponent(MAIL_NOTE))) a.dataset.full = body; else delete a.dataset.full; };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-full]'); if (!a || !navigator.clipboard) return;
+    e.preventDefault(); const href = a.href;
+    navigator.clipboard.writeText(a.dataset.full).then(() => toast('Your full list was copied: paste it into the email'), () => {});
+    setTimeout(() => { location.href = href; }, 400);
+  });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let toastT;
@@ -239,7 +255,7 @@
     return (sp.opts || []).concat(sp.L || [], sp.S || [], pairs).join(' ');
   };
     const SALL = [];
-    CATS.forEach(c => c.items.forEach((it, i) => { const o = itemOf(c.slug + ':' + i); o.hay = qn(c.name + ' ' + o.name + ' ' + o.chips.join(' ') + ' ' + o.size + ' ' + o.matSet + ' ' + sizesOf(o)); SALL.push(o); }));
+    CATS.forEach(c => c.items.forEach((it, i) => { const o = itemOf(c.slug + ':' + i); o.hay = qn(c.name + ' ' + o.name + ' ' + o.chips.join(' ') + ' ' + o.size + ' ' + o.matSet + ' ' + sizesOf(o)); o.hay += (/butt weld/.test(o.hay) ? ' bw' : '') + (/socket weld/.test(o.hay) ? ' sw' : ''); SALL.push(o); }));
     SALL.forEach(o => { o.nameQ = qn(o.name); o.specQ = qn(o.chips.join(' ') + ' ' + o.matSet + ' ' + o.size + ' ' + sizesOf(o)); o.catQ = qn(o.c.name); });
     const HAY = new Map(SALL.map(o => [o.id, o.hay])), SBY = new Map(SALL.map(o => [o.id, o]));
     let fixNote = '';
@@ -253,7 +269,10 @@
     [/\bsluice\b/g, 'gate'], [/\b(ball|float) cock\b/g, 'float valve'], [/\bjointing sheet\b/g, 'gasket sheet'], [/\bscrewed\b/g, 'threaded'],
     [/\bwn(rf)? flange/g, 'weld neck flange'], [/\bso(rf)? flange/g, 'slip on flange'], [/\bblanking flange/g, 'blind flange'], [/\bu elbow\b/g, 'elbow 180'],
     [/\b(ball|gate|globe|check|needle|butterfly|foot|float)valves?\b/g, '$1 valve'],
-    [/\bhalf\b/g, '½'], [/\bquarter\b/g, '¼'], [/\bthree ?quarters?\b/g, '¾'],
+    [/\bthree ?quarters? (inch(es)?|in)\b/g, '¾'], [/\bhalf (inch(es)?|in)\b/g, '½'], [/\bquarter (inch(es)?|in)\b/g, '¼'],
+    [/\bms (flanges?|elbows?|tees?|reducers?|caps?)\b/g, 'cs $1'], [/\bclass ?(150|300|600|900|1500|2500)\b/g, 'cl$1'], [/\b(rf|raised face|lever)\b/g, ''],
+    [/\b(\d) ?(piece|pieces|pc|pcs)\b/g, '$1pc'], [/\b(\d+) ?(degrees?|deg)\b/g, '$1'], [/\b(male|female) (adaptors?|adapters?|couplers?)\b/g, 'camlock'],
+    [/\bglycerine?( filled)?\b/g, 'liquid filled'], [/\b\d+ ?(to|-) ?\d+ ?bar\b/g, ''],
     [/([\d⅛¼⅜½¾])\s*(inch(es)?|in)\b/g, '$1'], [/(^|\s)(inch(es)?)\b/g, '$1']
   ];
   const plain = w => /^[a-z]{4,}es$/.test(w) && !/(ss|us)es$/.test(w) && w.length > 5 ? w.slice(0, -2) : /^[a-z]{4,}s$/.test(w) && !/(ss|us)$/.test(w) ? w.slice(0, -1) : w;
@@ -262,7 +281,7 @@
   // a word nothing contains is swapped for the closest word in the catalogue (flang -> flange, buterfly -> butterfly)
   function fixWord(w) {
     if (!/^[a-z]{4,}$/.test(w) || SALL.some(o => tokTest(w)(o.hay))) return w;
-    let best = w, bd = w.length > 6 ? 3 : 2;
+    let best = w, bd = w.length > 8 ? 3 : 2;   // one slip in a short word, two in a long one (sockolet is not a socket)
     VOCAB.forEach(v => { if (v[0] !== w[0]) return; const d = Math.min(lev(w, v), v.length > w.length ? lev(w, v.slice(0, w.length)) + 0.5 : 9); if (d < bd) { bd = d; best = v; } });
     return best;
   }
@@ -347,12 +366,23 @@
     const pw = $('#pw'), pk = $('#pwPick');
     let pwId = null, pwLine = null, lastFocus = null;
     function lock(on) { document.body.classList.toggle('is-locked', on); }
+    // the phone's back button closes an open window instead of leaving the site (one history step while any window is open)
+    let histOpen = false;
+    const isOpen = el => !el.hidden && el.classList.contains('is-open');
     function show(el) {
       lastFocus = document.activeElement;
       el.hidden = false; lock(true);
       requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-open')));
+      if (!histOpen) { histOpen = true; history.pushState({ shopWin: 1 }, ''); }
     }
-    function hide(el) {
+    window.addEventListener('popstate', () => {
+      if (!histOpen) return;
+      histOpen = false;
+      [pw, $('#ql')].forEach(x => { if (!x.hidden) hide(x, true); });
+    });
+    function hide(el, fromBack) {
+      const others = [pw, $('#ql')].some(x => x !== el && isOpen(x));
+      if (!fromBack && !others && histOpen) { histOpen = false; history.back(); }
       el.classList.remove('is-open');
       setTimeout(() => { el.hidden = true; if (pw.hidden && $('#ql').hidden) lock(false); }, reduce ? 0 : 380);
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -366,7 +396,7 @@
       if (lines.length) $('#pwState').textContent = 'In your quote: ' + lines.reduce((n, [, x]) => n + x, 0) + ' pcs';
       const now = Object.assign({}, o, { pick: p.ok ? p.v : null, specPick: readSpecs(pk), matPick: readMat(pk, o) });
       const a = $('#pwWa'); a.href = waUrl(priceMessage(now, parseQty($('#pwQty').value))); a.target = '_blank'; a.rel = 'noopener';
-      $('#pwMail').href = mailUrl('Price request — ' + o.name, priceMessage(now, parseQty($('#pwQty').value), true));
+      fitMail($('#pwMail'), 'Price request — ' + o.name, priceMessage(now, parseQty($('#pwQty').value), true));
     }
     function openPW(key) {
       const o = itemOf(key); if (!o) return;
@@ -463,7 +493,7 @@
         $('#qlClear').hidden = false;
       }
       const a = $('#qlSend'); a.href = waUrl(quoteMessage()); a.target = '_blank'; a.rel = 'noopener';
-      $('#qlMail').href = mailUrl('Quote request — Fakhri Tools', quoteMessage(true));
+      fitMail($('#qlMail'), 'Quote request — Fakhri Tools', quoteMessage(true));
       $('#qlMail').lastChild.textContent = quote.size ? 'Send quote by email' : 'Email us';
     }
     $('#qlList').addEventListener('click', e => {
