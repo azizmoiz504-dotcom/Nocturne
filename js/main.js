@@ -32,6 +32,15 @@
   const waUrl = text => CFG.whatsappDigits ? 'https://wa.me/' + CFG.whatsappDigits + (text ? '?text=' + encodeURIComponent(text) : '') : '';
   const mapsUrl = () => CFG.mapsUrl || CFG.mapsSearchUrl;
   const WA_HELLO = 'Hello Fakhri Tools, I would like a quote.';
+  // an email link longer than this can be cut short (Windows, Outlook), so a long body keeps its first lines and says the rest was copied
+  const MAIL_MAX = 1900;
+  function mailHref(subject, body) {
+    const u = t => 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(t);
+    if (u(body).length <= MAIL_MAX) return { href: u(body), cut: false };
+    const note = '\n\n[The full list was too long for one email link. It has been copied: please paste it here.]', lines = body.split('\n\n');
+    while (lines.length > 1 && u(lines.join('\n\n') + note).length > MAIL_MAX) lines.pop();
+    return { href: u(lines.join('\n\n') + note), cut: true };
+  }
 
   function applyLinks(root) {
     root = root || document;
@@ -965,6 +974,7 @@
     // a product can be in more than one material ("Brass, Stainless"): it shows under each of them
     o.mats = o.matSet ? matGroups(o.matSet) : /^C\.S & S\.S/.test(o.name) ? ['Carbon steel', 'Stainless'] : [o.mat];
     o.hay = qn(o.name + ' ' + o.chips.join(' ') + ' ' + o.size + ' ' + c.name + ' ' + o.mats.join(' ') + ' ' + o.matSet + ' ' + sizesOf(o));
+    o.hay += (/butt weld/.test(o.hay) ? ' bw' : '') + (/socket weld/.test(o.hay) ? ' sw' : '');   // BW elbow, SW tee
     o.nameQ = qn(o.name); o.specQ = qn(o.chips.join(' ') + ' ' + o.matSet + ' ' + o.size + ' ' + sizesOf(o));
     o.rank = ALL.length;
     ALL.push(o);
@@ -1131,7 +1141,10 @@
     [/\bsluice\b/g, 'gate'], [/\b(ball|float) cock\b/g, 'float valve'], [/\bjointing sheet\b/g, 'gasket sheet'], [/\bscrewed\b/g, 'threaded'],
     [/\bwn(rf)? flange/g, 'weld neck flange'], [/\bso(rf)? flange/g, 'slip on flange'], [/\bblanking flange/g, 'blind flange'], [/\bu elbow\b/g, 'elbow 180'],
     [/\b(ball|gate|globe|check|needle|butterfly|foot|float)valves?\b/g, '$1 valve'],
-    [/\bhalf\b/g, '½'], [/\bquarter\b/g, '¼'], [/\bthree ?quarters?\b/g, '¾'],
+    [/\bthree ?quarters? (inch(es)?|in)\b/g, '¾'], [/\bhalf (inch(es)?|in)\b/g, '½'], [/\bquarter (inch(es)?|in)\b/g, '¼'],
+    [/\bms (flanges?|elbows?|tees?|reducers?|caps?)\b/g, 'cs $1'], [/\bclass ?(150|300|600|900|1500|2500)\b/g, 'cl$1'], [/\b(rf|raised face|lever)\b/g, ''],
+    [/\b(\d) ?(piece|pieces|pc|pcs)\b/g, '$1pc'], [/\b(\d+) ?(degrees?|deg)\b/g, '$1'], [/\b(male|female) (adaptors?|adapters?|couplers?)\b/g, 'camlock'],
+    [/\bglycerine?( filled)?\b/g, 'liquid filled'], [/\b\d+ ?(to|-) ?\d+ ?bar\b/g, ''],
     [/([\d⅛¼⅜½¾])\s*(inch(es)?|in)\b/g, '$1'], [/(^|\s)(inch(es)?)\b/g, '$1']
   ];
   const plain = w => /^[a-z]{4,}es$/.test(w) && !/(ss|us)es$/.test(w) && w.length > 5 ? w.slice(0, -2) : /^[a-z]{4,}s$/.test(w) && !/(ss|us)$/.test(w) ? w.slice(0, -1) : w;
@@ -1140,7 +1153,7 @@
   // a word nothing contains is swapped for the closest word in the catalogue (flang -> flange, buterfly -> butterfly)
   function fixWord(w) {
     if (!/^[a-z]{4,}$/.test(w) || ALL.some(o => tokTest(w)(o.hay))) return w;
-    let best = w, bd = w.length > 6 ? 3 : 2;
+    let best = w, bd = w.length > 8 ? 3 : 2;   // one slip in a short word, two in a long one (sockolet is not a socket)
     VOCAB.forEach(v => { if (v[0] !== w[0]) return; const d = Math.min(lev(w, v), v.length > w.length ? lev(w, v.slice(0, w.length)) + 0.5 : 9); if (d < bd) { bd = d; best = v; } });
     return best;
   }
@@ -1401,7 +1414,10 @@
       window.open(u, '_blank', 'noopener');
     } else {
       if (!CFG.email) return toast('[Email address] not added yet — please call ' + PHONE);
-      location.href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent('Quote request — Fakhri Tools') + '&body=' + encodeURIComponent(msg);
+      // a long list is too big for one email link (Windows and Outlook cut it short), so the full list is copied to paste in
+      const m = mailHref('Quote request — Fakhri Tools', msg);
+      if (m.cut && navigator.clipboard) navigator.clipboard.writeText(msg).then(() => toast('Your full list was copied: paste it into the email'), () => {});
+      setTimeout(() => { location.href = m.href; }, m.cut ? 400 : 0);
     }
   }
   form.addEventListener('submit', e => { e.preventDefault(); send('wa'); });
@@ -1463,6 +1479,7 @@
   gsap.set('.hero__title .line > span', { yPercent: 115, rotate: 3 });
   gsap.set(['.hero__eyebrow', '.hero__sub', '.hero__ctas', '.hero__hud > *'], { opacity: 0, y: 30 });
 
+  let heroDone = false;
   function heroIntro() {
     const tl = gsap.timeline();
     tl.to('.hero__title .line > span', { yPercent: 0, rotate: 0, duration: 1.5, ease: 'expo.out', stagger: 0.11 })
@@ -1470,6 +1487,7 @@
       .to(['.hero__sub', '.hero__ctas'], { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1 }, 0.45)
       .to('.hero__hud > *', { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.06 }, 0.65)
       .fromTo('.nav', { yPercent: -100 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', clearProps: 'transform' }, 0.2);
+    heroDone = true;
     window.FT3D && window.FT3D.intro();
   }
 
@@ -1640,6 +1658,10 @@
   bindAnchors();
   setupScroll();
   runLoader();
+  // the 3D valve (three.js is by far the biggest file) loads after the page already works, so search and the products
+  // are ready sooner on slow phones; if the intro already ran, the valve starts its intro the moment it arrives
+  const addScript = src => new Promise((ok, no) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.body.appendChild(el); });
+  addScript('vendor/three.min.js').catch(() => {}).then(() => addScript('js/valve3d.js?v=18')).then(() => { if (heroDone && window.FT3D) window.FT3D.intro(); }).catch(() => {});
   // #products/<slug> opens a category; #products/<slug>/<n> (the "Add to quote" buttons on the product pages) also opens that product
   const deep = location.hash.match(/^#products\/([^/]+)(?:\/(\d+))?$/);
   if (deep) {
