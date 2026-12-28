@@ -215,7 +215,7 @@
   const rackOf = id => RACKS.filter(r => r.id === id)[0];
   // how many shelves a rack has: 4 at the start (the plan's "shelves"), more when the storekeeper adds some, up to 6;
   // saved by rack id ("G-3B"), the same key the 3D page uses
-  const MAXLV = (PL && +PL.maxShelves) || 6, STARTLV = (PL && +PL.shelves) || 4;
+  const MAXLV = (PL && +PL.maxShelves) || 6, STARTLV = (PL && +PL.shelves) || 2;
   Object.keys(S.levels).forEach(k => { if (!/^[GU]-/.test(k)) { const r = RACKS.filter(x => x.short === k)[0]; if (r && !S.levels[r.id]) S.levels[r.id] = S.levels[k]; delete S.levels[k]; } });
   // the highest shelf of this rack that holds a count (it can never be removed)
   const usedLv = rid => S.recs.reduce((m, x) => blocksOf(x).reduce((mm, b) => rackIdOf(b) === rid ? Math.max(mm, spotParts(b).shelf) : mm, m), 0);

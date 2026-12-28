@@ -320,11 +320,20 @@
   function orders() { return Object.keys(ords).map(function (id) { return ords[id]; }); }
 
   // cloud mode: the server's stock number (count + approved moves) is the counted number; changes still waiting on the phone go on top
-  function cloudStock(m) { if (!m) return; Object.keys(m).forEach(function (k) { if (m[k] != null) { snap.q[k] = +m[k] || 0; snap.c[k] = 1; } }); save(); changed('stock'); }
+  // done: order numbers the office has finished (approved, rejected, cancelled, refused): their sales are in the server's number now, or never
+  // will be, so they leave the phone's list. A count sent to the office leaves it once a later sync has it (at: when that sync started).
+  function cloudStock(m, done, at) {
+    if (!m) return; done = done || {};
+    Object.keys(m).forEach(function (k) { if (m[k] != null) { snap.q[k] = +m[k] || 0; snap.c[k] = 1; } });
+    queue = queue.filter(function (o) { return !((o.kind === 'change' && o.ref && done[o.ref]) || (o.kind === 'count' && o.clSent && at && o.clSent < at)); });
+    save(); changed('stock');
+  }
+  function cloudSent(id) { queue.forEach(function (o) { if (o.id === id) o.clSent = Date.now(); }); save(); }
+  function reref(from, to) { queue.forEach(function (o) { if (o.ref === from) o.ref = to; }); save(); }
   W.FT_STOCK = {
     dev: function () { return dev; }, place: place, places: places, rowKey: rowKey, fkKey: fkKey, session: session, login: login, logout: logout, url: url, setUrl: setUrl, test: test,
     want: want, missed: missed, info: info, qty: qty, count: count, change: change, receive: receive, order: order, load: load,
-    cloudStock: cloudStock, sync: sync, start: start, onChange: onChange, people: people, status: status, incoming: incoming, orders: orders,
+    cloudStock: cloudStock, cloudSent: cloudSent, reref: reref, sync: sync, start: start, onChange: onChange, people: people, status: status, incoming: incoming, orders: orders,
     recent: function () { return mine.slice(); }, sha: sha, _reset: function () { wants = []; snap = { rev: 0, q: {}, c: {} }; queue = []; inc = {}; ords = {}; mine = []; plc = { extra: {}, full: {}, moves: {}, fits: {}, check: {} }; save(); }
   };
 })();

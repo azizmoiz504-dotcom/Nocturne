@@ -371,7 +371,7 @@
   if (CLOUD) {
     window.addEventListener('cl-lock', () => { ST.logout(); location.reload(); });
     // the server said no to something the phone sent (a product it doesn't know, a wrong amount): say so, it is not sent again
-    window.addEventListener('cl-renumber', e => { const d = e.detail || {}; if (!d.from || !d.to) return; putOrders(getOrders().map(o => o.no === d.from ? Object.assign({}, o, { no: d.to }) : o)); const ov = stacks.orders && stacks.orders[0]; if (ov) ov.dirty = true; toast(t('Order {a} is now {b}: the office already had that number.', { a: d.from, b: d.to }), '', null, 9000); });
+    window.addEventListener('cl-renumber', e => { const d = e.detail || {}; if (!d.from || !d.to) return; putOrders(getOrders().map(o => o.no === d.from ? Object.assign({}, o, { no: d.to }) : o)); if (ST && ST.reref) ST.reref(d.from, d.to); const ov = stacks.orders && stacks.orders[0]; if (ov) ov.dirty = true; toast(t('Order {a} is now {b}: the office already had that number.', { a: d.from, b: d.to }), '', null, 9000); });
     window.addEventListener('cl-refused', () => { const r = CLOUD.refused()[0]; if (r) toast(t('The office did not take {n}: {m}', { n: (r.body && (r.body.order_no || r.body.receipt_no)) || t('a record'), m: r.message || r.error || '' }), '', null, 12000); });
     CLOUD.start();
   }
@@ -2915,6 +2915,7 @@
   }
   function netState() {
     const st = ST.status();
+    if (CLOUD && CLOUD.signedIn()) { const w = CLOUD.outbox().length; return w ? { s: 'warn', txt: t('{n} waiting to send', { n: nfmt(w) }) } : { s: 'ok', txt: t('Live stock') }; }   // cloud: what waits is the outbox
     if (!st.url) return { s: 'off', txt: t('On this phone only') };
     if (!st.online) return { s: 'warn', txt: t(st.error === 'pin' ? 'Not on the stock list yet' : 'Connecting…') };
     if (st.waiting) return { s: 'warn', txt: t('{n} waiting to send', { n: nfmt(st.waiting) }) };
@@ -3096,7 +3097,7 @@
             if (!ev.target.closest('[data-yes]')) return;
             if (ST.info(key).counted) { closeSheet(); toast(t('Counted. It is locked.')); return; }
             if (go3) { buzz(); closeSheet(); setTimeout(() => open3D({ key, add: { qty: n, pk }, done: opts.done, back: () => countSheet(o, j, size, key, Object.assign({}, opts, { pre: { unit, val, per } })) }), 300); return; }
-            ST.count(key, n, aboutOf(o, size)); checked(key);
+            const ce = ST.count(key, n, aboutOf(o, size)); checked(key); if (CLOUD && CLOUD.signedIn() && ce) CLOUD.count({ id: ce.id, key, qty: n, s: opts.step || ST.places().moves[key] || '', pack: pk ? { u: pk.u, n: pk.n, per: pk.per } : null });
             const q = ST.info(key).qty;
             buzz(); closeSheet(); paintStock();
             toast(t('Saved: {n} on the racks', { n: nfmt(q) }));
@@ -3642,8 +3643,8 @@
         const k = wb(m.key), mm = keyIndex().get(k); if (!mm) return;
         (Array.isArray(m.ss) && m.ss.length ? m.ss : m.s ? [m.s] : []).forEach(x => addPlace(k, String(x)));   // every block of the group
         if (ST.info(k).counted) { toast(t('Counted. It is locked.')); unsub(); return; }
-        if (what.add && what.key === k && Math.round(+m.qty) !== what.add.qty) { unsub(); close(); const msg = () => t('Not saved: the map said {a}, you typed {b}. Count again.', { a: nfmt(+m.qty), b: nfmt(what.add.qty) }); toast(msg(), '', null, 7000); speak(msg); if (what.back) setTimeout(what.back, 350); return; }   // the map must keep the number typed here
-        ST.count(k, Math.round(+m.qty), aboutOf(mm.o, mm.size)); checked(k); paintStock(); unsub(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
+        // the person may change the number or unit on the map (No at "Is this right?"): what the map sends is what is saved   // the map must keep the number typed here
+        const ce = ST.count(k, Math.round(+m.qty), aboutOf(mm.o, mm.size)); checked(k); if (CLOUD && CLOUD.signedIn() && ce) CLOUD.count({ id: ce.id, key: k, qty: Math.round(+m.qty), s: m.s || (m.ss && m.ss[0]) || '', ss: m.ss, pack: m.pack || (what.add && what.add.pk && Math.round(+m.qty) === what.add.qty && { u: what.add.pk.u, n: what.add.pk.n, per: what.add.pk.per }) }); paintStock(); unsub(); toast(t('Saved: {n} on the racks', { n: nfmt(ST.info(k).qty) }));
         if (what.add && what.key === k) { what.saved = 1; speak(() => t('Saved') + '. ' + t('{n} pieces', { n: ST.info(k).qty })); if (what.done) what.done(ST.info(k).qty); }
       }
       else if (m.t === 'arrivals') { const ls = toPut(); if (!ls.length) { toast(t('Nothing on the way')); return; } ls.forEach(x => post({ t: 'put', id: x.l.id, lines: [{ key: nob(x.l.k), qty: x.left }] })); }

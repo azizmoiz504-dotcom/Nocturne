@@ -112,7 +112,7 @@
   /* ---------------- what the server lets this person see ---------------- */
   function data() { return LS.get(K.data, null) || { cursor: '', customers: {}, prices: {}, stock: {}, orders: {}, payments: {}, returns: {}, at: 0, etag: '' }; }
   function sync() {
-    var d = data(), rounds = 0;
+    var d = data(), rounds = 0, t0 = Date.now();
     function step() {
       return call('GET', '/v1/sync?cursor=' + encodeURIComponent(d.cursor || '')).then(function (r) {
         if (r.status !== 200 || !r.body) return false;
@@ -131,7 +131,7 @@
     }
     return step().then(function (ok) {
       if (!ok) return false;
-      return catalog(d).then(function () { LS.set(K.data, d); if (W.FT_STOCK && W.FT_STOCK.cloudStock) W.FT_STOCK.cloudStock(d.stock); flush(); try { W.dispatchEvent(new Event('cl-data')); } catch (e) {} return true; });
+      return catalog(d).then(function () { LS.set(K.data, d); if (W.FT_STOCK && W.FT_STOCK.cloudStock) W.FT_STOCK.cloudStock(d.stock, doneNos(d), t0); flush(); try { W.dispatchEvent(new Event('cl-data')); } catch (e) {} return true; });
     });
   }
   function catalog(d) {
@@ -149,11 +149,22 @@
     var bal = cs.filter(function (c) { return c.balance_fils != null; });
     W.ACCT = bal.length ? { bam: { at: new Date(d.at || Date.now()).toISOString().slice(0, 10), l: bal.map(function (c) { return [c.name, c.balance_fils / 100, null, c.oldest_unpaid_days == null ? null : c.oldest_unpaid_days, null, c.emirate || '', null]; }) } } : {};
     var ST = W.FT_STOCK, D = W.BAM_DATA;
-    if (ST && ST.cloudStock) ST.cloudStock(d.stock);
+    if (ST && ST.cloudStock) ST.cloudStock(d.stock, doneNos(d), 0);
     if (ST && ST.rowKey && D && D.cats) D.cats.forEach(function (c) { (c.secs || []).forEach(function (s) { (s.items || []).forEach(function (it) { (it.r || []).forEach(function (r) {
       if (r.length > 2) { var f = d.prices[ST.rowKey('bam', c.id.replace(/^b-/, ''), it.n, r[1] || '', r[0] || '')]; r[2] = f == null ? null : f / 100; }
     }); }); }); });
     return true;
+  }
+  // order numbers the office has finished with, and the ones it refused: their sales leave the phone's stock list
+  function doneNos(d) {
+    var o = {}; Object.keys(d.orders || {}).forEach(function (k) { var x = d.orders[k]; if (x.order_no && x.status && x.status !== 'pending') o[x.order_no] = 1; });
+    LS.get(K.bad, []).forEach(function (b) { if (b.path === '/v1/orders' && b.body && b.body.order_no) o[b.body.order_no] = 1; });
+    return o;
+  }
+  // a count made on this phone goes to the office as a one-record stock count file (the same shape as the tablet's)
+  function count(r) {
+    var rec = { id: r.id, key: r.key, qty: r.qty, s: r.s || '', at: Date.now() }; if (r.ss && r.ss.length) rec.ss = r.ss; if (r.pack) rec.pack = r.pack;
+    return queue('/v1/counts', { file: { kind: 'bam-stock-count', v: 1, records: [rec], check: { records: 1, qty: rec.qty } }, sid: r.id });
   }
   function colourOf(name) {
     var d = LS.get(K.data, null); if (!d) return null;
@@ -181,7 +192,7 @@
     return call('POST', next.path, next.body).then(function (r) {
       flushing = false;
       var left = LS.get(K.out, []).filter(function (x) { return x.body.cid !== next.body.cid; });
-      if (r.status >= 200 && r.status < 300) { LS.set(K.out, left); return flush(); }
+      if (r.status >= 200 && r.status < 300) { LS.set(K.out, left); if (next.path === '/v1/counts' && next.body.sid && W.FT_STOCK && W.FT_STOCK.cloudSent) W.FT_STOCK.cloudSent(next.body.sid); return flush(); }
       if (r.status === 409 && r.body && r.body.error === 'order_no_used' && next.path === '/v1/orders' && !next.renum) {   // the office has this number for another shop: the order gets a new number and goes again
         var from = next.body.order_no, to = from + '-' + uuid().replace(/[^a-z0-9]/gi, '').slice(0, 3).toUpperCase();
         var all = LS.get(K.out, []); all.forEach(function (x) { if (x.body.cid === next.body.cid) { x.body.order_no = to; x.renum = 1; } }); LS.set(K.out, all);
@@ -270,7 +281,7 @@
     login: login, logout: logout, signedIn: signedIn, person: function () { return LS.get(K.me, null); }, phone: function () { return LS.get(K.phone, ''); },
     lock: function () { return LS.get(K.lock, null); }, offlineLocked: offlineLocked, settings: settings,
     myNos: function () { var d = LS.get(K.data, null), o = (d && d.orders) || {}; return Object.keys(o).map(function (k) { return String(o[k].order_no || ''); }).filter(Boolean); },
-    apply: apply, sync: sync, me: me, start: start, flush: flush, order: order, payment: payment, colourOf: colourOf,
+    count: count, apply: apply, sync: sync, me: me, start: start, flush: flush, order: order, payment: payment, colourOf: colourOf,
     outbox: function () { return LS.get(K.out, []); }, refused: function () { return LS.get(K.bad, []); },
     loc: locState, setLoc: setLoc, inHours: inHours, dev: dev, _uuid: uuid
   };
