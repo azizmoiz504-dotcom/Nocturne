@@ -123,7 +123,7 @@
         (b.stock || []).forEach(function (s) { d.stock[s.k] = s.q; });
         ['orders', 'payments', 'returns'].forEach(function (k) { (b[k] || []).forEach(function (o) { d[k][o.cid || o.id] = o; }); });
         if (b.settings) LS.set(K.set, b.settings);
-        if (b.balances_as_of) d.balances_as_of = b.balances_as_of;
+        if ('balances_as_of' in b) d.balances_as_of = b.balances_as_of;   // null: no Tally list now (the last one was undone)
         if (b.lock) { lockOut('locked', b.lock.reason); return false; }
         d.cursor = b.cursor || d.cursor; d.at = Date.now();
         if (b.more && ++rounds < 50) return step();
