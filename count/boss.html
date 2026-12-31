@@ -66,6 +66,12 @@ input.s{padding:10px 12px;border-radius:10px;border:2px solid var(--line);font-s
     </ol>
     <p class="muted">Paper sheets already filled in: send photos of them to Claude to turn into a list, or type them in on a phone (put the counter's name with "(paper)").</p>
   </details>
+  <div class="card" id="lockCard">
+    <b>🔑 Bought amounts and prices (boss only)</b>
+    <div id="lockIn"><p class="muted" style="margin:4px 0 8px">Open the private prices file (al-quoz-bought-and-prices.json, sent to you separately) to see what the shop bought (Al Quoz LPOs, Jun 2025 to Feb 2026), the last price, and the value of what is counted. The file is never put online.</p>
+    <label class="btn" for="pf" style="display:inline-block">📂 Open prices file</label><input type="file" id="pf" accept=".json,application/json" class="hide"></div>
+    <div id="lockOut" class="hide"><span class="muted">Prices file open on this device. </span><button class="btn sec" id="bl">Remove from this device</button></div>
+  </div>
   <div id="out" class="hide">
     <div class="stats" id="stats"></div>
     <div style="margin-top:12px">
@@ -78,6 +84,7 @@ input.s{padding:10px 12px;border-radius:10px;border:2px solid var(--line);font-s
       <button data-t="chk">To check <span id="nchk"></span></button>
       <button data-t="oth">Not in list (photos) <span id="noth"></span></button>
       <button data-t="miss">Not counted yet <span id="nmiss"></span></button>
+      <button data-t="val" id="tval" class="hide">Value &amp; bought</button>
       <button data-t="all">Every count</button>
       <button data-t="ppl">Who counted what</button>
     </div>
@@ -86,12 +93,41 @@ input.s{padding:10px 12px;border-radius:10px;border:2px solid var(--line);font-s
 </main>
 <script src="../js/data.js"></script>
 <script src="xlsx.js"></script>
+
 <script>
 (function () {
 'use strict';
 var KEY = 'aq_boss_v1';
 var CATS = window.FT_CATS || [];
 var recs = {}, fileNames = [], tab = 'tot', q = '';
+var BOSS = null, BKEY = 'aq_boss_prices';
+function fmt(n) { return (Math.round(n * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+function bossOpen(o) { BOSS = o; el('lockIn').classList.add('hide'); el('lockOut').classList.remove('hide'); el('tval').classList.remove('hide'); draw(); }
+el('pf').onchange = function () {
+  var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    var o; try { o = JSON.parse(rd.result); } catch (e) {}
+    if (!o || o.kind !== 'fakhri-alquoz-boss-prices' || !o.items) { alert('That is not the prices file.'); return; }
+    try { localStorage.setItem(BKEY, rd.result); } catch (e) {}
+    bossOpen(o);
+  };
+  rd.readAsText(f);
+};
+el('bl').onclick = function () { localStorage.removeItem(BKEY); BOSS = null; el('lockIn').classList.remove('hide'); el('lockOut').classList.add('hide'); el('tval').classList.add('hide'); if (tab === 'val') tab = 'tot'; draw(); };
+(function () { try { var o = JSON.parse(localStorage.getItem(BKEY) || 'null'); if (o && o.items) bossOpen(o); } catch (e) {} })();
+// shop items counted: per item, the counted qty in the shop's own unit, bought, last price, value
+function valueRows(L) {
+  if (!BOSS) return null;
+  var m = {};
+  L.forEach(function (r) {
+    if (!r.key || r.key.indexOf('L:') !== 0) return;
+    var k = r.key.slice(2), b = BOSS.items[k], x = m[k] || (m[k] = { item: r.item, group: r.group, unit: r.listUnit || k.split('|').pop(), qty: 0, other: [], b: b });
+    if (r.unit === x.unit) x.qty += r.qty; else x.other.push(r.qty + ' ' + r.unit);
+  });
+  return Object.keys(m).map(function (k) { var x = m[k]; x.price = x.b ? x.b[2] : 0; x.bought = x.b ? x.b[0] : 0; x.value = x.qty * x.price; return x; })
+    .sort(function (a, b) { return b.value - a.value; });
+}
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function el(id) { return document.getElementById(id); }
 try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { recs = sv.recs || {}; fileNames = sv.files || []; } } catch (e) {}
@@ -178,6 +214,11 @@ function missing(L) {
   CATS.forEach(function (c) { c.items.forEach(function (p, pi) { if (!have[c.slug + '#' + pi]) out.push({ group: c.name, item: p[0], size: p[2] }); }); });
   return out;
 }
+function costlyMissing(L) {
+  var have = {}; L.forEach(function (r) { have[r.key] = 1; });
+  return Object.keys(BOSS.items).filter(function (k) { return BOSS.items[k][4] && !have['L:' + k]; }).map(function (k) { var b = BOSS.items[k], i = k.lastIndexOf('|');
+    return { item: k.slice(0, i), unit: k.slice(i + 1), bought: b[0], price: b[2], group: b[5] }; }).sort(function (a, b) { return b.price * b.bought - a.price * a.bought; });
+}
 function placesTxt(o) { return Object.keys(o).map(function (p) { return p + ': ' + o[p]; }).join(', '); }
 function match(r) { if (!q) return true; var h = (r.group + ' ' + r.item + ' ' + (r.size || '') + ' ' + (r.type || '') + ' ' + (r.by ? (typeof r.by === 'string' ? r.by : Object.keys(r.by).join(' ')) : '') + ' ' + (r.place || '') + (r.places ? Object.keys(r.places).join(' ') : '')).toLowerCase(); return q.toLowerCase().split(/\s+/).every(function (w) { return h.indexOf(w) >= 0; }); }
 
@@ -188,18 +229,20 @@ function draw() {
   if (!Object.keys(recs).length) el('how').open = true;
   if (!Object.keys(recs).length) return;
   var T = totals(L), C = checks(L), M = missing(L), O = L.filter(function (r) { return r.key === 'other'; });
+  var V = valueRows(L), totalV = V ? V.reduce(function (a, x) { return a + x.value; }, 0) : 0;
   var people = {}, places = {}; L.forEach(function (r) { people[r.by] = 1; places[r.place] = 1; });
   var prodDone = CATS.reduce(function (a, c) { return a + c.items.length; }, 0) - M.length;
   el('stats').innerHTML =
     '<div class="stat"><b>' + L.length + '</b><span>counts</span></div>' +
     '<div class="stat"><b>' + T.length + '</b><span>different items &amp; sizes</span></div>' +
-    '<div class="stat"><b>' + prodDone + ' / ' + (prodDone + M.length) + '</b><span>list products with a count</span></div>' +
+    '<div class="stat"><b>' + prodDone + ' / ' + (prodDone + M.length) + '</b><span>pipes &amp; valves list products counted</span></div>' +
     '<div class="stat"><b>' + O.length + '</b><span>items not in the list</span></div>' +
     '<div class="stat"><b>' + Object.keys(places).length + '</b><span>places counted</span></div>' +
-    '<div class="stat"><b>' + Object.keys(people).length + '</b><span>people counting</span></div>';
+    '<div class="stat"><b>' + Object.keys(people).length + '</b><span>people counting</span></div>' +
+    (V ? '<div class="stat"><b>AED ' + fmt(totalV) + '</b><span>value of counted shop items (last price, no VAT)</span></div>' : '');
   el('nchk').textContent = C.length ? '(' + C.length + ')' : '';
   el('noth').textContent = O.length ? '(' + O.length + ')' : '';
-  el('nmiss').textContent = '(' + M.length + ')';
+  el('nmiss').textContent = '(' + (BOSS ? costlyMissing(L).length + ' ⭐ + ' : '') + M.length + ')';
   [].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-t') === tab); });
   var h = '<input class="s" id="q" placeholder="Search (item, size, person, place)" value="' + esc(q) + '">';
   if (tab === 'tot') {
@@ -219,7 +262,18 @@ function draw() {
       return '<div class="card">' + (r.photo ? '<img src="' + r.photo + '" alt="">' : '<div class="muted">' + (r.hadPhoto ? '(photo too big to keep here: open the file again)' : '(no photo)') + '</div>') +
         '<b>' + esc(r.item) + '</b><div>' + esc(r.size) + '</div><div style="font-size:20px;font-weight:800">' + r.qty + ' ' + esc(r.unit) + '</div><div class="muted">' + esc(r.place) + ' · ' + esc(r.by) + '</div></div>';
     }).join('') + '</div>' : '<p class="muted">No items outside the list yet.</p>';
+  } else if (tab === 'val' && V) {
+    h += '<p class="muted">Shop items counted, at the last LPO price (without VAT). "Bought" is everything on the LPOs from Jun 2025 to Feb 2026: some was sold, so counted should be less. Counted MORE than bought means a count or unit mistake, or an LPO we don\'t have.</p>' +
+      '<div class="wrap"><table><tr><th>Item</th><th style="text-align:right">Counted</th><th>Unit</th><th style="text-align:right">Bought</th><th style="text-align:right">Last price</th><th style="text-align:right">Value AED</th><th>Note</th></tr>' +
+      V.filter(match).map(function (x) {
+        var note = (x.other.length ? 'Also counted as ' + x.other.join(', ') + ' (not in value). ' : '') + (!x.b ? 'Not on the LPOs. ' : (x.qty > x.bought + 1e-9 ? '⚠ More than bought. ' : ''));
+        return '<tr><td>' + esc(x.item) + '<div class="muted">' + esc(x.group) + '</div></td><td class="n">' + fmt(x.qty) + '</td><td>' + esc(x.unit) + '</td><td class="n" style="font-weight:400">' + fmt(x.bought) + '</td><td class="n" style="font-weight:400">' + fmt(x.price) + '</td><td class="n">' + fmt(x.value) + '</td><td class="muted" style="color:' + (/⚠/.test(note) ? 'var(--warn)' : '') + '">' + esc(note) + '</td></tr>';
+      }).join('') + '<tr><td><b>Total</b></td><td></td><td></td><td></td><td></td><td class="n">' + fmt(totalV) + '</td><td></td></tr></table></div>';
   } else if (tab === 'miss') {
+    if (BOSS) { var CF = costlyMissing(L);
+      h += '<h3 style="margin:6px 0">⭐ Costly shop items not counted yet (' + CF.length + ')</h3><p class="muted">Items over AED 150 each or AED 1,000+ bought. Make sure each one is counted, even if the answer is zero.</p>' +
+        '<div class="wrap" style="max-height:45vh;margin-bottom:16px"><table><tr><th>Item</th><th>Group</th><th style="text-align:right">Bought</th><th>Unit</th><th style="text-align:right">Last price</th></tr>' +
+        CF.filter(match).map(function (x) { return '<tr><td>' + esc(x.item) + '</td><td class="muted">' + esc(x.group) + '</td><td class="n" style="font-weight:400">' + fmt(x.bought) + '</td><td>' + esc(x.unit) + '</td><td class="n">' + fmt(x.price) + '</td></tr>'; }).join('') + '</table></div><h3 style="margin:6px 0">Pipes, valves &amp; fittings list</h3>'; }
     h += '<p class="muted">Products from the Fakhri Tools list that nobody has counted yet. If the shop doesn\'t have them, that is fine: it means zero.</p><div class="wrap"><table><tr><th>Group</th><th>Item</th><th>Sizes on the list</th></tr>' +
       M.filter(match).map(function (m) { return '<tr><td>' + esc(m.group) + '</td><td>' + esc(m.item) + '</td><td class="muted">' + esc(m.size) + '</td></tr>'; }).join('') + '</table></div>';
   } else if (tab === 'all') {
@@ -234,9 +288,9 @@ function draw() {
   }
   el('view').innerHTML = h;
   var qi = el('q'); qi.oninput = function () { q = this.value; var p = this.selectionStart; draw(); var n = el('q'); n.focus(); n.setSelectionRange(p, p); };
-  el('xl').onclick = function () { excel(L, T, C, M, O); };
+  el('xl').onclick = function () { excel(L, T, C, M, O, V); };
 }
-function excel(L, T, C, M, O) {
+function excel(L, T, C, M, O, V) {
   var d = new Date();
   var sheets = [
     { name: 'Stock totals', widths: [34, 42, 16, 22, 10, 8, 50], rows: [['Group', 'Item', 'Size', 'Type / class', 'Total', 'Unit', 'Where (how many)']].concat(T.map(function (t) { return [t.group, t.item, t.size, t.type, t.qty, t.unit, placesTxt(t.places)]; })) },
@@ -246,6 +300,11 @@ function excel(L, T, C, M, O) {
     { name: 'Not in list', widths: [40, 16, 9, 8, 18, 18], rows: [['Item', 'Size', 'Qty', 'Unit', 'Place', 'Counted by']].concat(O.map(function (r) { return [r.item, r.size, r.qty, r.unit, r.place, r.by]; })) },
     { name: 'Not counted yet', widths: [34, 46, 30], rows: [['Group', 'Item', 'Sizes on the list']].concat(M.map(function (m) { return [m.group, m.item, m.size]; })) }
   ];
+  if (V) {
+    sheets.splice(1, 0, { name: 'Value (boss)', widths: [46, 26, 10, 8, 10, 11, 13, 40], rows: [['Item', 'Group', 'Counted', 'Unit', 'Bought', 'Last price', 'Value AED', 'Note']].concat(V.map(function (x) {
+      return [x.item, x.group, x.qty, x.unit, x.bought, x.price, Math.round(x.value * 100) / 100, (x.other.length ? 'Also counted as ' + x.other.join(', ') + '. ' : '') + (!x.b ? 'Not on the LPOs.' : (x.qty > x.bought ? 'More than bought.' : ''))]; })) });
+    sheets.push({ name: 'Costly not counted', widths: [46, 26, 10, 8, 11], rows: [['Item', 'Group', 'Bought', 'Unit', 'Last price']].concat(costlyMissing(L).map(function (x) { return [x.item, x.group, x.bought, x.unit, x.price]; })) });
+  }
   var blob = AQ_XLSX.make(sheets);
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'al-quoz-stock-' + d.toISOString().slice(0, 10) + '.xlsx';
   document.body.appendChild(a); a.click(); a.remove();

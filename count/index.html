@@ -84,6 +84,8 @@ input.f{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--l
 <script src="../js/data.js"></script>
 <script src="../js/choices.js"></script>
 <script src="sizes.js"></script>
+<script src="lock.js"></script>
+<script src="shop.enc.js"></script>
 <script>
 (function () {
 'use strict';
@@ -95,6 +97,8 @@ var app = document.getElementById('app');
 var st = load();
 var view = [];            // stack of screens: {k:'home'} ...
 var cur = null;           // the count being typed
+var SHOP = null;          // the shop's own item list (from the Al Quoz LPOs), opened with the shop code
+var GICON = { 'Cable and electrical': '🔌', 'Fasteners': '🔩', 'Pipes and fittings': '🚰', 'Other': '📦', 'Cutting and abrasives': '💿', 'Hand tools': '🔧', 'Safety': '🦺', 'Power tools': '🛠️', 'Lifting, locks and hardware': '🔒', 'Welding': '⚡', 'Building materials': '🧱', 'Paint, chemicals, sealants': '🎨', 'Pumps and motors': '⚙️' };
 
 function load() {
   var d = null;
@@ -119,7 +123,7 @@ function unitsFor(name, cat) {
   if (/PIPE\b|PIPES/.test(n) && !/FITTING|NIPPLE|ELBOW|TEE/.test(n)) return ['length', 'm', 'pcs'];
   return ['pcs', 'box', 'set'];
 }
-var UNIT_HI = { pcs: 'पीस', box: 'डिब्बा', set: 'सेट', m: 'मीटर', roll: 'रोल', sheet: 'शीट', kg: 'किलो', length: 'लंबाई' };
+var UNIT_HI = { pcs: 'पीस', box: 'डिब्बा', set: 'सेट', m: 'मीटर', roll: 'रोल', sheet: 'शीट', kg: 'किलो', length: 'लंबाई', pkt: 'पैकेट', pair: 'जोड़ी', bag: 'बोरी', drum: 'ड्रम', gallon: 'गैलन', carton: 'कार्टन', bundle: 'बंडल' };
 
 /* ---------- screens ---------- */
 function go(v) { view.push(v); render(); window.scrollTo(0, 0); }
@@ -138,8 +142,9 @@ function render() {
   var v = view[view.length - 1];
   el('savebar').classList.add('hide');
   if (!st.name && v.k !== 'name') { view = [{ k: 'name' }]; v = view[0]; }
-  else if (st.name && !st.place && v.k !== 'place' && v.k !== 'name') { view.push({ k: 'place', first: true }); v = view[view.length - 1]; }
-  ({ name: vName, place: vPlace, home: vHome, cat: vCat, prod: vProd, other: vOther, list: vList, send: vSend, search: vSearch })[v.k](v);
+  else if (st.name && !SHOP && !st.noCode && window.AQ_SHOP_ENC && v.k !== 'code' && v.k !== 'name') { view.push({ k: 'code' }); v = view[view.length - 1]; }
+  else if (st.name && !st.place && v.k !== 'place' && v.k !== 'name' && v.k !== 'code') { view.push({ k: 'place', first: true }); v = view[view.length - 1]; }
+  ({ name: vName, code: vCode, sgrp: vShopGroup, sitem: vShopItem, place: vPlace, home: vHome, cat: vCat, prod: vProd, other: vOther, list: vList, send: vSend, search: vSearch })[v.k](v);
 }
 
 function vName() {
@@ -152,6 +157,79 @@ function vName() {
     var n = el('nm').value.trim();
     if (!n) { toast('Type your name', true); return; }
     st.name = n; save(); view = [{ k: 'home' }]; render();
+  };
+}
+
+function vCode() {
+  head('Open the shop list', 'दुकान की लिस्ट खोलें');
+  app.innerHTML = '<div class="note">To find shop items by name, open the <b>staff link</b> the boss sent you on WhatsApp (tap it once). ' +
+    '<span class="hi">बॉस का भेजा हुआ लिंक एक बार खोलें।</span></div>' +
+    '<label class="f">Or paste the link here</label><input class="f" id="cd" autocomplete="off" placeholder="https://ftoolsuae.com/count/#k=…">' +
+    '<button class="btn" id="ok">Open shop list<span class="hi">खोलें</span></button>' +
+    '<button class="btn sec" id="skip">No link: use only the pipes &amp; valves list</button>';
+  el('ok').onclick = function () {
+    var k = AQ_LOCK.keyFrom(el('cd').value); if (!k) { toast('That is not the staff link', true); return; }
+    AQ_LOCK.openKey(window.AQ_SHOP_ENC, k).then(function (o) {
+      SHOP = o; st.shopKey = k; st.noCode = false; save(); view.pop(); if (!view.length) view = [{ k: 'home' }]; render(); toast('✓ Shop list open: ' + SHOP.items.length + ' items');
+    }).catch(function () { toast('That link does not open the list. Ask the boss for the new link.', true); });
+  };
+  el('skip').onclick = function () { st.noCode = true; save(); view.pop(); if (!view.length) view = [{ k: 'home' }]; render(); };
+}
+function shopKey(i) { var it = SHOP.items[i]; return 'L:' + it[0] + '|' + it[1]; }
+function shopCounts() { var m = {}; live().forEach(function (r) { if (r.key && r.key.indexOf('L:') === 0) m[r.key] = (m[r.key] || 0) + 1; }); return m; }
+function shopRows(idxs, limit) {
+  var m = shopCounts(), more = idxs.length > limit ? idxs.length - limit : 0;
+  return idxs.slice(0, limit).map(function (i) {
+    var it = SHOP.items[i], n = m[shopKey(i)];
+    return '<button class="row srow" data-si="' + i + '" style="padding:8px 12px;margin-bottom:6px;width:100%;text-align:left;font:inherit;cursor:pointer"><div class="t"><b>' + (it[3] ? '⭐ ' : '') + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div>' +
+      (n ? '<div class="q" style="color:var(--ok);font-size:16px">✓ ' + n + '</div>' : '') + '</button>';
+  }).join('') + (more ? '<p class="muted">' + more + ' more: type more words to find it.</p>' : '');
+}
+function bindShopRows() { [].forEach.call(app.querySelectorAll('[data-si]'), function (b) { b.onclick = function () { go({ k: 'sitem', i: +b.getAttribute('data-si') }); }; }); }
+function shopMatch(q) {
+  var words = q.toUpperCase().replace(/"/g, '').split(/\s+/).filter(Boolean), out = [];
+  SHOP.items.forEach(function (it, i) { var h = it[0].replace(/"/g, ''); if (words.every(function (w) { return h.indexOf(w) >= 0; })) out.push(i); });
+  return out;
+}
+function vShopGroup(v) {
+  var g = SHOP.groups[v.g];
+  head(g, st.place);
+  var all = []; SHOP.items.forEach(function (it, i) { if (it[2] === v.g) all.push(i); });
+  var q = v.q || '', list = q ? shopMatch(q).filter(function (i) { return SHOP.items[i][2] === v.g; }) : all;
+  app.innerHTML = placeBar() + '<input class="search" id="q" value="' + esc(q) + '" placeholder="Find in ' + esc(g) + ' (' + all.length + ' items)…" autocomplete="off">' +
+    '<div id="rows">' + shopRows(list, 150) + '</div>' +
+    '<button class="btn dark" id="oth" style="margin-top:14px">📷 Not here? Take a photo<span class="hi">यहाँ नहीं है? फोटो लें</span></button>';
+  bindPlace(); bindShopRows();
+  el('oth').onclick = function () { go({ k: 'other', cat: g }); };
+  el('q').oninput = function () { v.q = this.value.trim(); var l = v.q ? shopMatch(v.q).filter(function (i) { return SHOP.items[i][2] === v.g; }) : all; el('rows').innerHTML = shopRows(l, 150); bindShopRows(); };
+}
+function vShopItem(v) {
+  var it = SHOP.items[v.i], key = shopKey(v.i), g = SHOP.groups[it[2]];
+  head('Count', st.place);
+  var units = [it[1]].concat(['pcs', 'box', 'pkt', 'set', 'm', 'roll', 'kg'].filter(function (u) { return u !== it[1]; })).slice(0, 6);
+  if (!cur || cur.key !== key) cur = { key: key, unit: it[1], q: '', size: '' };
+  var here = live().filter(function (r) { return r.key === key && r.place === st.place; }).reduce(function (a, r) { return a + r.qty; }, 0);
+  var h = '<div class="prodhead"><div style="font-size:40px;flex:none">' + (GICON[g] || '📦') + '</div><div><b>' + (it[3] ? '⭐ ' : '') + esc(it[0]) + '</b><div class="muted">' + esc(g) + '</div>' +
+    (it[3] ? '<div class="muted" style="color:var(--warn)">⭐ Costly item: count carefully</div>' : '') + (here ? '<div style="color:var(--ok);font-weight:700">✓ ' + here + ' already counted here</div>' : '') + '</div></div>';
+  h += placeBar();
+  h += '<h2 id="hQty">How many? <span class="hi">कितने?</span></h2><div class="chips" style="margin-bottom:8px">' + units.map(function (u) {
+    return '<button class="chip' + (cur.unit === u ? ' on' : '') + '" data-u="' + esc(u) + '">' + esc(u) + '<small>' + (UNIT_HI[u] || '') + '</small></button>'; }).join('') + '</div>';
+  if (cur.unit !== it[1]) h += '<div class="note">The shop buys this in <b>' + esc(it[1]) + '</b>. Use ' + esc(cur.unit) + ' only if it is really kept that way.</div>';
+  h += padHtml();
+  app.innerHTML = h; bindPlace(); showQty();
+  function check() { el('savebtn').disabled = !qtyNum(); }
+  [].forEach.call(app.querySelectorAll('[data-u]'), function (b) { b.onclick = function () { cur.unit = b.getAttribute('data-u'); var y = window.scrollY; render(); window.scrollTo(0, y); }; });
+  bindPad(check);
+  el('savebar').classList.remove('hide'); check();
+  el('savebtn').onclick = function () {
+    var q = qtyNum(); if (!q) return;
+    if (q > 5000 && !confirm(q + ' ' + cur.unit + '? Is this right?')) return;
+    var rec = { id: st.dev + '-' + Date.now().toString(36), t: Date.now(), by: st.name, place: st.place, key: key, group: g, item: it[0], size: '', type: '', qty: q, unit: cur.unit, listUnit: it[1] };
+    if (here && !confirm('You already counted ' + here + ' here.\n\nOK = add ' + q + ' more (different box/shelf)\nCancel = go back')) return;
+    st.recs.push(rec);
+    if (!save()) { st.recs.pop(); return; }
+    toast('✓ Saved: ' + q + ' ' + rec.unit);
+    cur = null; back();
   };
 }
 
@@ -191,9 +269,17 @@ function vHome() {
   var h = placeBar();
   if (n && (unsent >= 40 || (st.sentAt && Date.now() - st.sentAt > 6 * 3600e3 && unsent > 0)))
     h += '<div class="note"><b>' + unsent + ' counts not sent yet.</b> Send them to the boss now so nothing is lost. <span class="hi">गिनती बॉस को भेजें।</span></div>';
-  h += '<input class="search" id="q" placeholder="Search product… (e.g. ball valve, elbow)" autocomplete="off">';
+  h += '<input class="search" id="q" placeholder="Search… (e.g. drill bit 10mm, cable lug, ball valve)" autocomplete="off">';
   h += '<button class="btn dark" id="oth">📷 Item not in this list<span class="hi">लिस्ट में नहीं है — फोटो लें</span></button>';
-  h += '<h2>Pick the group</h2><div class="grid">' + CATS.map(function (c, ci) {
+  if (SHOP) {
+    var gc = SHOP.groups.map(function () { return 0; }), sc = {};
+    live().forEach(function (r) { if (r.key && r.key.indexOf('L:') === 0) sc[r.group] = (sc[r.group] || 0) + 1; });
+    SHOP.items.forEach(function (it) { gc[it[2]]++; });
+    h += '<h2>Shop items <span class="hi">दुकान का सामान</span></h2><div class="grid">' + SHOP.groups.map(function (g, gi) {
+      return '<button class="tile" data-g="' + gi + '"><div class="ph">' + (GICON[g] || '📦') + '</div><span>' + esc(g) + '</span><em style="color:var(--mut)">' + gc[gi] + ' items</em>' + (sc[g] ? '<em>✓ ' + sc[g] + ' counted</em>' : '') + '</button>';
+    }).join('') + '</div>';
+  } else if (st.noCode && window.AQ_SHOP_ENC) h += '<button class="btn sec" id="unlock">🔑 Open the staff link to see all shop items</button>';
+  h += '<h2>' + (SHOP ? 'Pipes, valves &amp; fittings (with photos)' : 'Pick the group') + '</h2><div class="grid">' + CATS.map(function (c, ci) {
     var k = countedIn(ci);
     return '<button class="tile" data-c="' + ci + '">' + (c.cover ? '<img loading="lazy" alt="" src="' + IMG + esc(c.cover) + '" onerror="this.outerHTML=\'<div class=ph>📦</div>\'">' : '<div class="ph">📦</div>') +
       '<span>' + esc(c.name) + '</span>' + (k ? '<em>✓ ' + k + ' counted</em>' : '') + '</button>';
@@ -204,6 +290,8 @@ function vHome() {
   el('snd').onclick = function () { go({ k: 'send' }); };
   el('q').oninput = function () { var q = this.value.trim(); if (q.length >= 2) { view.push({ k: 'search', q: q }); render(); var i = el('q'); i.focus(); i.setSelectionRange(q.length, q.length); } };
   [].forEach.call(app.querySelectorAll('[data-c]'), function (b) { b.onclick = function () { go({ k: 'cat', ci: +b.getAttribute('data-c') }); }; });
+  [].forEach.call(app.querySelectorAll('[data-g]'), function (b) { b.onclick = function () { go({ k: 'sgrp', g: +b.getAttribute('data-g') }); }; });
+  var u = el('unlock'); if (u) u.onclick = function () { st.noCode = false; save(); go({ k: 'code' }); };
 }
 
 function prodTiles(list) {
@@ -233,10 +321,13 @@ function vSearch(v) {
     var hay = (p[0] + ' ' + c.name + ' ' + (p[4] || '')).toUpperCase();
     if (words.every(function (w) { return hay.indexOf(w) >= 0 || hay.replace(/\./g, '').indexOf(w.replace(/\./g, '')) >= 0; })) out.push({ ci: ci, pi: pi });
   }); });
+  var so = SHOP ? shopMatch(v.q) : [];
   app.innerHTML = '<input class="search" id="q" value="' + esc(v.q) + '" autocomplete="off">' +
-    (out.length ? prodTiles(out) : '<p class="muted">Nothing found. Try one word, or take a photo.</p>') +
+    (so.length ? '<h2>Shop items (' + so.length + ')</h2>' + shopRows(so, 60) : '') +
+    (out.length ? (SHOP ? '<h2>Pipes, valves &amp; fittings</h2>' : '') + prodTiles(out) : '') +
+    (!so.length && !out.length ? '<p class="muted">Nothing found. Try one word, or take a photo.</p>' : '') +
     '<button class="btn dark" id="oth" style="margin-top:14px">📷 Item not in this list<span class="hi">लिस्ट में नहीं है — फोटो लें</span></button>';
-  bindProds();
+  bindProds(); bindShopRows();
   el('oth').onclick = function () { go({ k: 'other' }); };
   el('q').oninput = function () { var q = this.value.trim(); if (q.length < 2) { view.pop(); render(); return; } v.q = q; render(); var i = el('q'); i.focus(); i.setSelectionRange(q.length, q.length); };
 }
@@ -447,7 +538,21 @@ function vSend() {
 }
 
 view = [{ k: 'home' }];
-render();
+// the staff link carries the key after #: keep it on this phone, then take it out of the address bar
+var hk = AQ_LOCK.keyFrom(location.hash);
+if (hk) { st.shopKey = hk; st.noCode = false; save(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+// the link tapped while the page is already open only changes the part after #
+window.addEventListener('hashchange', function () {
+  var k = AQ_LOCK.keyFrom(location.hash); if (!k) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  AQ_LOCK.openKey(window.AQ_SHOP_ENC, k).then(function (o) { SHOP = o; st.shopKey = k; st.noCode = false; save(); view = [{ k: 'home' }]; render(); toast('✓ Shop list open: ' + o.items.length + ' items'); })
+    .catch(function () { toast('This link does not open the list. Ask the boss for the new link.', true); });
+});
+if (st.shopKey && window.AQ_SHOP_ENC) {
+  app.innerHTML = '<p class="muted" style="text-align:center;margin-top:40px">Opening shop list…</p>';
+  AQ_LOCK.openKey(window.AQ_SHOP_ENC, st.shopKey).then(function (o) { SHOP = o; render(); })
+    .catch(function () { st.shopKey = ''; save(); render(); if (hk) toast('This link does not open the list. Ask the boss for the new link.', true); });   // list remade with a new key: ask again
+} else render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 window.AQ_DEBUG = { st: function () { return st; } };
 })();
