@@ -1300,7 +1300,8 @@
           "h2": "How to read the chart",
           "p": [
             "The nominal pipe size (NPS) is a name, not a measurement. For every NPS the outside diameter stays the same, and the schedule sets the wall thickness. A higher schedule means a thicker wall and a smaller bore.",
-            "From 8\" upwards, XXS is thinner than SCH 160, so do not assume XXS is always the heaviest wall."
+            "From 8\" upwards, XXS is thinner than SCH 160, so do not assume XXS is always the heaviest wall.",
+            "To work out the weight of a length, or to find the size of a pipe you have, use the [pipe weight calculator](pipe-weight-calculator.html)."
           ]
         },
         {
@@ -1926,7 +1927,8 @@
           "h2": "How to read the chart",
           "p": [
             "NPS is the nominal pipe size. The flange OD is the outside diameter of the flange plate. The bolt circle, or PCD (pitch circle diameter), is the circle through the centres of the bolt holes. Two flanges bolt together only when the PCD, the number of bolts and the bolt size all match.",
-            "For the same pipe size, a Class 300 flange is larger than a Class 150 flange and usually has more or bigger bolts, so the two classes do not bolt together. Weld neck, slip-on, socket weld, threaded and blind flanges of the same class and size share the same OD and drilling."
+            "For the same pipe size, a Class 300 flange is larger than a Class 150 flange and usually has more or bigger bolts, so the two classes do not bolt together. Weld neck, slip-on, socket weld, threaded and blind flanges of the same class and size share the same OD and drilling.",
+            "To count the bolts for your joints, or to find a flange with no marking, use the [flange bolt calculator](flange-bolt-chart.html)."
           ]
         },
         {
@@ -2314,6 +2316,109 @@
       ],
       "wa": "Hello Fakhri Tools, I need flanges. Standard (ASME / PN / JIS): , class: , size: , type: , material: , quantity: ",
       "crumb": "Flange chart"
+    },
+    {
+      "path": "guides/pipe-weight-calculator.html",
+      "title": "Pipe Weight Calculator: kg per metre, OD and Wall | Fakhri",
+      "desc": "Steel pipe weight in kg for any length, with OD, wall and bore in mm for SCH 10S to 160, ¼\" to 12\". Measure a pipe to find its size. Free, by Fakhri Tools.",
+      "h1": "Pipe weight and size calculator",
+      "eyebrow": "Calculator",
+      "crumb": "Pipe weight calculator",
+      "lead": "Pick the pipe, the size and the schedule, and type a length. You get the outside diameter, wall, bore and weight, then ask us the price on WhatsApp in one tap.",
+      "tool": "pipe",
+      "sections": [
+        {
+          "h2": "How the weight is worked out",
+          "p": [
+            "The sizes and walls come from ASME B36.10M for carbon steel and galvanised pipe, and ASME B36.19M for the stainless steel 10S, 40S and 80S schedules.",
+            "The weight is for plain-end steel pipe: kg per metre = (OD − wall) × wall × 0.02466, with OD and wall in mm. That is the formula the standard uses. Real pipe can be a little lighter or heavier within the mill tolerance, so use it to plan transport and lifting, not to bill by weight.",
+            "Stainless steel is about 1 to 2% heavier than carbon steel, and the zinc on galvanised pipe adds a little weight."
+          ]
+        },
+        {
+          "h2": "Find the size of a pipe you already have",
+          "p": [
+            "The size name of a pipe (for example 2\") is not its outside measurement: a 2\" steel pipe is 60.3 mm across the outside. Measure across the outside, or wrap a tape round the pipe and type that number, and the calculator finds the nearest steel pipe size.",
+            "This works for steel pipe to ASME sizes. Copper, PVC and other plastic pipes have their own sizes."
+          ]
+        },
+        {
+          "h2": "STD, SCH 40 and 40S are not always the same",
+          "p": [
+            "Up to 10\", STD and SCH 40 carbon steel pipe have the same wall. At 12\", STD is 9.53 mm and SCH 40 is 10.31 mm.",
+            "For stainless steel, 40S and 80S match SCH 40 and SCH 80 up to 8\". At 10\" and 12\" the S walls are thinner, so say which one your drawing asks for.",
+            "Need the full tables? See the [pipe schedule chart](pipe-schedule-chart.html)."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "How much does a 6 metre length of 2\" SCH 40 pipe weigh?",
+          "About 32.6 kg. 2\" SCH 40 is 60.3 mm outside with a 3.91 mm wall, which works out at 5.44 kg per metre."
+        ],
+        [
+          "What is DN?",
+          "DN is the metric name for the same pipe size: ½\" is DN15, 1\" is DN25, 2\" is DN50, 4\" is DN100 and 6\" is DN150. The outside diameter does not change."
+        ],
+        [
+          "Which pipes do you list?",
+          "M.S pipe, ERW and seamless, in SCH STD, 40, 80 and 160 from ½\" to 12\"; S.S pipe in SCH 10, 40 and 80 from ¼\" to 12\"; and G.I pipe from ½\" to 6\". Send your list on WhatsApp for a price."
+        ]
+      ],
+      "cats": [
+        "ms-forged-low-pressure-bw-fittings",
+        "butt-weld-fittings",
+        "gi-pipe-fittings"
+      ],
+      "wa": "Hello Fakhri Tools, I need pipe. Material: , size: , schedule: , length: ",
+      "askTitle": "Send us your pipe list"
+    },
+    {
+      "path": "guides/flange-bolt-chart.html",
+      "title": "Flange Bolt Chart: How Many Bolts for a Flange? | Fakhri",
+      "desc": "Bolts per joint, bolt size, bolt circle and flange OD for ASME B16.5 Class 150 and 300, ½\" to 24\". Find a flange with no marking. By Fakhri Tools, Dubai.",
+      "h1": "Flange bolt calculator and finder",
+      "eyebrow": "Calculator",
+      "crumb": "Flange bolt calculator",
+      "lead": "Pick the class and the size to see how many bolts a joint takes, the bolt size and the bolt circle. Add the flanges to your quote list, or find a flange that has no marking.",
+      "tool": "flange",
+      "sections": [
+        {
+          "h2": "Where the numbers come from",
+          "p": [
+            "Bolt count, bolt size, bolt circle (PCD) and flange outside diameter are from ASME B16.5 for Class 150 and Class 300 flanges. Slip-on, weld neck, blind, socket weld and threaded flanges of the same class and size share the same drilling.",
+            "Two flanges make one joint, with a gasket between them, so each joint takes the number of bolts shown. The bolt length depends on the flange type, the thickness and the gasket."
+          ]
+        },
+        {
+          "h2": "Finding a flange with no marking",
+          "p": [
+            "Count the bolt holes, then measure the bolt circle: from the centre of one hole to the centre of the hole straight across. On a 4-hole flange, measure across the diagonal.",
+            "If it does not match Class 150 or Class 300, it may be a PN16 or a JIS 10K flange, which do not bolt to ASME flanges. Send us a photo and the measurements on WhatsApp.",
+            "See the full [flange chart](flange-chart.html) for every size, and why Class 150, PN16 and JIS 10K do not swap."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "How many bolts does a 4\" Class 150 flange take?",
+          "8 bolts of ⅝\" on a 190.5 mm bolt circle. A 4\" Class 300 flange takes 8 bolts of ¾\" on a 200 mm bolt circle."
+        ],
+        [
+          "Do Class 150 and Class 300 flanges bolt together?",
+          "No. For the same size, Class 300 has a larger bolt circle and often more or bigger bolts."
+        ],
+        [
+          "Which flanges do you list?",
+          "C.S A105 and S.S F304/304L and F316/316L flanges: slip-on, threaded, weld neck, blind and socket weld, ½\" to 24\", in PN16, CL150, CL300, CL600, 5K, 10K and 16K."
+        ]
+      ],
+      "cats": [
+        "ss-ms-flanges-forging-casting",
+        "gaskets-sheets"
+      ],
+      "wa": "Hello Fakhri Tools, I need flanges. Class: , size: , type: , material: , quantity: ",
+      "askTitle": "Send us your flange list"
     }
   ]
 }
