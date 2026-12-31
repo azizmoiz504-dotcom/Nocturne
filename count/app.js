@@ -100,16 +100,18 @@ function search(q, limit) {
   if (!words.length) return [];
   const out = [];
   for (const it of ITEMS) {
-    let sc = 0, hit = 0;
+    let sc = 0, hit = 0, numMiss = 0;
     for (const w of words) {
       let i = it.h.indexOf(w);
       if (/^\d/.test(w)) { while (i >= 0 && (/[\d.\/-]/.test(it.h[i - 1] || ' ') || (/\d$/.test(w) && /[\d.\/-]/.test(it.h[i + w.length] || ' ')))) i = it.h.indexOf(w, i + 1); }   // "50MM" must not hit "150MM"; "1" must not hit "1/2", "12" or "1-1/2"
-      if (i >= 0) { hit++; sc += w.length + (it.h[i - 1] === ' ' ? 2 : 0) + (/\d/.test(w) ? 3 : 0); }
+      if (i >= 0) { hit++; sc += w.length + (it.h[i - 1] === ' ' ? 2 : 0) + (/\d/.test(w) ? 3 : 0); } else if (/^\d/.test(w)) numMiss++;
     }
-    if (hit && hit >= Math.max(1, words.length - (words.length > 2 ? 1 : 0))) { if (hit === words.length) sc += 6; sc -= it.name.length / 60; out.push({ it, sc }); }
+    if (hit && hit >= Math.max(1, words.length - (words.length > 2 ? 1 : 0))) { if (hit === words.length) sc += 6; if (numMiss) sc -= 20; sc -= it.name.length / 60; out.push({ it, sc, part: hit < words.length }); }
   }
   out.sort((a, b) => b.sc - a.sc);
-  return out.slice(0, limit || 40).map(x => x.it);
+  const res = out.slice(0, limit || 40);
+  search.partial = !!(res[0] && res[0].part);   // the best one misses a word that was said (often the size): never pick it by itself
+  return res.map(x => x.it);
 }
 
 /* ---------------- records, racks, stock ---------------- */
@@ -261,7 +263,10 @@ function bindMap(racks) {
       const rot = +el.dataset.rot, nx = Math.max(0, Math.min(COLS - (rot ? 2 : 3), ox + dx)), ny = Math.max(0, oy + dy); el.style.left = (nx * c) + 'px'; el.style.top = (ny * c) + 'px'; el.dataset.nx = nx; el.dataset.ny = ny; };
     el.onpointerup = () => { el.classList.remove('drag');
       const L = st.layout[name] = st.layout[name] || { x: ox, y: oy, rot: +el.dataset.rot };
+      const was = { x: L.x, y: L.y, rot: L.rot };
       if (moved) { L.x = +el.dataset.nx; L.y = +el.dataset.ny; } else { L.rot = L.rot ? 0 : 1; if (L.x > COLS - (L.rot ? 2 : 3)) L.x = COLS - (L.rot ? 2 : 3); }
+      const mine = new Set(cells(L)), others = allRacks().filter(r => r.name !== name && r.x != null);
+      if (others.some(r => cells(r).some(c => mine.has(c)))) { Object.assign(L, was); toast('Another rack is there. Put it on an empty spot.', true); }
       if (st.racks[name]) Object.assign(st.racks[name], L);
       save(); render(); };
   });
@@ -359,7 +364,7 @@ function vCount() {
   $('oth').onclick = () => otherSheet({ kind: 'count', rack: rk.name, shelf });
   const q = $('q');
   q.oninput = () => { const v = q.value.trim(); heard = v.length >= 2 ? Object.assign(parseSaid(v), { text: v, typed: true }) : null; $('res').innerHTML = heard ? resultsHtml(heard) : ''; bindResults({ kind: 'count', rack: rk.name, shelf }); };
-  q.onkeydown = e => { if (e.key === 'Enter') { const b = document.querySelector('#res [data-k]'); if (b) b.click(); } };
+  q.onkeydown = e => { if (e.key === 'Enter') { const b = document.querySelector('#res [data-k]'); if (b && !$('nosize')) b.click(); else if ($('nosize')) toast('No exact match: tap the right item', true); } };
   bindResults({ kind: 'count', rack: rk.name, shelf });
   const mic = $('mic'); if (mic) mic.onclick = () => listen(mic, txt => { heard = Object.assign(parseSaid(txt), { text: txt }); q.value = ''; $('res').innerHTML = resultsHtml(heard); bindResults({ kind: 'count', rack: rk.name, shelf }); });
 }
@@ -384,7 +389,9 @@ function resultsHtml(hd) {
   const L = hd.q ? search(hd.q, 8) : [];
   let h = hd.typed ? '' : `<div class="heard"><em>I heard</em>“${esc(hd.text)}”${hd.qty ? ` → <b>${fmt(hd.qty)}${hd.unit ? ' ' + hd.unit : ''}</b>` : ''}</div>`;
   if (!L.length) return h + `<div class="note">No item found for “${esc(hd.q || hd.text)}”. Say it another way, or use 📷 Not in list.</div>`;
-  h += (hd.typed ? '' : '<p class="mut" style="margin:4px 4px 8px">Tap the right one:</p>') + L.map((it, i) => itemRow(it, i === 0 && !hd.typed, hd.qty ? `<div class="q">${fmt(hd.qty)} <small>${esc(hd.unit || it.unit)}</small></div>` : '')).join('');
+  const miss = search.partial;
+  if (miss) h += `<div class="note" id="nosize">No exact match for every word (maybe that size is not in the list). Tap the right item below, or use 📷 Not in list.</div>`;
+  h += (hd.typed || miss ? '' : '<p class="mut" style="margin:4px 4px 8px">Tap the right one:</p>') + L.map((it, i) => itemRow(it, i === 0 && !hd.typed && !miss, hd.qty ? `<div class="q">${fmt(hd.qty)} <small>${esc(hd.unit || it.unit)}</small></div>` : '')).join('');
   return h;
 }
 function itemRow(it, best, right) {
