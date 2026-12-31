@@ -370,6 +370,17 @@ const UI = {
   en: { home: 'Home', faq: 'Questions buyers ask', ask: 'Send us your list', askP: 'Sizes, rating, end connection and quantity. We reply with stock and a price.', send: 'Send on WhatsApp', products: 'Products', shop: 'Shop these categories', hello: 'Hello Fakhri Tools, I would like a quote.' },
   ar: { home: 'الرئيسية', faq: 'أسئلة يطرحها المشترون', ask: 'أرسل لنا قائمتك', askP: 'المقاس والضغط ونوع الطرف والكمية، ونرد عليك بالتوفر والسعر.', send: 'أرسل على واتساب', products: 'المنتجات', shop: 'تصفح هذه الأقسام', hello: 'مرحباً فخري للعدد، أريد عرض سعر.' }
 };
+// The calculators (js/calc.js) on the guide pages: the products they price, found by name so the quote list
+// still finds them after the list is edited (the home page matches a saved line by its name)
+const CALC_ITEMS = new Set(['M.S PIPES ERW', 'M.S PIPES SEAMLESS', 'SS PIPES ERW', 'SS PIPE SEAMLESS', 'G.I PIPES'].concat(...['S.S ', 'C.S '].map(m => ['SLIP ON', 'THREADED', 'WELD NECK', 'BLIND', 'SOCKET WELD'].map(t => m + t + ' FLANGE'))));
+function calcBlock(tool, up) {
+  const items = {}, pages = {};
+  CATS.forEach(c => c.items.forEach((it, i) => { if (CALC_ITEMS.has(it[0]) && !items[it[0]]) { items[it[0]] = [c.slug + ':' + i, it[4] || '']; pages[it[0]] = up + PROD.get(c.slug + '/' + i); } }));
+  return '<section class="calc" id="calculator" data-tool="' + tool + '" data-wa="' + CFG.whatsappDigits + '" data-items="' + esc(JSON.stringify(items)) + '" data-pages="' + esc(JSON.stringify(pages)) + '">' +
+    '<noscript><p>The calculator needs JavaScript. The full tables are below.</p></noscript></section>' +
+    '<script src="' + up + 'js/calc.js?v=' + CALC_V + '" defer></script>';
+}
+const CALC_V = require('crypto').createHash('md5').update(fs.readFileSync('js/calc.js')).digest('hex').slice(0, 8);
 function extraPage(pg, lang = 'en') {
   const T = UI[lang];
   const depth = pg.path.includes('/') ? 1 : 0, up = depth ? '../' : '';
@@ -381,6 +392,7 @@ function extraPage(pg, lang = 'en') {
     '<header class="hero">' + (pg.eyebrow ? '<p class="eyebrow">' + esc(pg.eyebrow) + '</p>' : '') + '<h1>' + fmt(pg.h1, lang) + '</h1>' +
       (pg.lead ? '<p class="lead">' + fmt(pg.lead, lang, true) + '</p>' : '') + '</header>' +
     (pg.photo ? '<figure class="shopfront"><img src="' + up + pg.photo.src + '" srcset="' + up + pg.photo.src.replace('.jpg', '-960.jpg') + ' 960w, ' + up + pg.photo.src + ' 1665w" sizes="(min-width:1100px) 1040px, 100vw" alt="' + esc(pg.photo.alt) + '" width="1665" height="945" fetchpriority="high"><figcaption>' + esc(pg.photo.caption || pg.photo.alt) + '</figcaption></figure>' : '') +
+    (pg.tool ? calcBlock(pg.tool, up) : '') +
     (pg.sections || []).map(s => '<section class="guide">' + (s.h2 ? '<h2>' + fmt(s.h2, lang) + '</h2>' : '') +
       (s.p || []).map(x => '<p>' + fmt(x, lang, true) + '</p>').join('') +
       (s.list && s.list.length ? '<ul>' + s.list.map(x => '<li>' + fmt(x, lang, true) + '</li>').join('') + '</ul>' : '') +

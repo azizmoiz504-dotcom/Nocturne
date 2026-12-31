@@ -1683,6 +1683,11 @@
     history.replaceState(history.state, '', location.pathname + location.search);
     setTimeout(() => { scrollKat(); setTimeout(() => $('#search').focus({ preventScroll: true }), 900); }, reduce || loaderSeen ? 0 : Math.round(4100 / LOADER_SPEED));
   }
+  // #quote (the calculators on the guide pages, after "Add to my quote list"): open the quote list
+  if (location.hash === '#quote') {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    setTimeout(openSheet, reduce || loaderSeen ? 300 : Math.round(4100 / LOADER_SPEED) + 300);
+  }
   const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   fontsReady.then(() => { setupTapes(true); ScrollTrigger.refresh(); });
   let rsT; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { setupTapes(); }, 200); });
