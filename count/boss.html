@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Al Quoz stock count · Boss page</title>
+<style>
+:root{--red:#c8102e;--ink:#15181d;--mut:#5d6470;--line:#e2e5ea;--bg:#f4f5f7;--ok:#13824a;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--red);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:21px}
+header p{margin:2px 0 0;opacity:.9;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.drop{display:block;border:3px dashed #c9ced6;border-radius:14px;padding:26px 16px;text-align:center;background:#fff;cursor:pointer}
+.drop.on{border-color:var(--red);background:#fff5f6}
+.drop b{font-size:19px;display:block;margin-bottom:4px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:16px;background:var(--red);color:#fff;cursor:pointer;margin:4px 6px 4px 0}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:28px}
+.stat span{color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:15px}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#fafbfc;position:sticky;top:0;font-size:13px;text-transform:uppercase;color:var(--mut);letter-spacing:.03em}
+td.n{text-align:right;font-weight:800;white-space:nowrap}
+tr.grp td{background:#f0f2f5;font-weight:800}
+.wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px}
+.flag{background:#fff4e5;border:1px solid #f3d9a4;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.flag b{color:var(--warn)}
+.ph{width:120px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.others .card{margin:0;padding:10px}
+.others img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#eee}
+.muted{color:var(--mut);font-size:14px}
+.files{font-size:14px;color:var(--mut);margin-top:8px}
+.hide{display:none}
+input.s{padding:10px 12px;border-radius:10px;border:2px solid var(--line);font-size:16px;width:100%;max-width:360px;margin-bottom:10px}
+@media print{#how,header,.drop,.tabs,.btn,input.s,#filesCard{display:none!important}.wrap{max-height:none;overflow:visible;border:0}main{padding:0}th{position:static}}
+</style>
+</head>
+<body>
+<header><h1>Al Quoz stock count · Boss page</h1><p>Open the files the staff send on WhatsApp. Everything stays on this computer or phone.</p></header>
+<main>
+  <div class="card" id="filesCard">
+    <label class="drop" id="drop" for="fi"><b>📂 Open count files</b>Tap here and pick the <b style="display:inline;font-size:inherit">.json</b> files from WhatsApp (you can pick many at once). On a computer you can also drag them here.</label>
+    <input type="file" id="fi" accept=".json,application/json" multiple class="hide">
+    <div class="files" id="files"></div>
+  </div>
+  <details class="card" id="how"><summary style="font-weight:800;font-size:18px;cursor:pointer">How to run the shop count (8 steps)</summary>
+    <ol style="margin:10px 0 0;padding-left:22px;line-height:1.55">
+      <li><b>Number every place.</b> Stick a paper number on each rack (Rack 1, Rack 2…). The floor, store room and outside are places too.</li>
+      <li><b>Give each person their own racks.</b> Two people never count the same rack. Write on a paper who has which racks.</li>
+      <li><b>One rack at a time</b>, top shelf to bottom, left to right. When a rack is finished, mark it (chalk tick or sticker).</li>
+      <li><b>Each person counts on their own phone</b> with the count link, or on the paper sheet. Open box: count pieces. Closed box: count boxes.</li>
+      <li><b>Don't sell or move stock from a rack while it is being counted.</b> If something is sold during the count days, write it down with the date.</li>
+      <li><b>Spot check:</b> a second person picks a few lines from each rack and counts them again. If one is wrong, recount that rack.</li>
+      <li><b>End of every day</b> everyone presses "Send counts to boss" and sends the file on WhatsApp. Open the files here and look at "To check" and "Not counted yet".</li>
+      <li><b>When all racks are done</b>, press "Download Excel". That is the shop stock on that date. From then on, add purchases and take away sales from that date.</li>
+    </ol>
+    <p class="muted">Paper sheets already filled in: send photos of them to Claude to turn into a list, or type them in on a phone (put the counter's name with "(paper)").</p>
+  </details>
+  <div id="out" class="hide">
+    <div class="stats" id="stats"></div>
+    <div style="margin-top:12px">
+      <button class="btn" id="xl">⬇ Download Excel</button>
+      <button class="btn sec" id="pr">🖨 Print this list</button>
+      <button class="btn sec" id="clr">Clear and start again</button>
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-t="tot" class="on">Stock totals</button>
+      <button data-t="chk">To check <span id="nchk"></span></button>
+      <button data-t="oth">Not in list (photos) <span id="noth"></span></button>
+      <button data-t="miss">Not counted yet <span id="nmiss"></span></button>
+      <button data-t="all">Every count</button>
+      <button data-t="ppl">Who counted what</button>
+    </div>
+    <div id="view"></div>
+  </div>
+</main>
+<script src="../js/data.js"></script>
+<script src="xlsx.js"></script>
+<script>
+(function () {
+'use strict';
+var KEY = 'aq_boss_v1';
+var CATS = window.FT_CATS || [];
+var recs = {}, fileNames = [], tab = 'tot', q = '';
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function el(id) { return document.getElementById(id); }
+try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { recs = sv.recs || {}; fileNames = sv.files || []; } } catch (e) {}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify({ recs: recs, files: fileNames })); }
+  catch (e) { // too big with photos: keep everything but photos
+    try { var lite = {}; Object.keys(recs).forEach(function (k) { var r = Object.assign({}, recs[k]); if (r.photo) { r.photo = ''; r.hadPhoto = 1; } lite[k] = r; });
+      localStorage.setItem(KEY, JSON.stringify({ recs: lite, files: fileNames })); } catch (e2) {}
+  }
+}
+function addFile(name, text) {
+  var d; try { d = JSON.parse(text); } catch (e) { return name + ': not a count file'; }
+  if (!d || d.kind !== 'fakhri-alquoz-stock-count' || !Array.isArray(d.recs)) return name + ': not a count file';
+  var n = 0;
+  d.recs.forEach(function (r) {
+    if (!r || !r.id) return;
+    var old = recs[r.id];
+    // newer file wins (a delete made later on the phone removes the count)
+    if (!old || (r.del && !old.del) || (r.photo && !old.photo)) { recs[r.id] = r; if (!old) n++; }
+  });
+  fileNames.push(name + ' (' + (d.by || '?') + ', ' + n + ' new)');
+  return null;
+}
+function readFiles(list) {
+  var files = [].slice.call(list), errs = [], left = files.length;
+  if (!left) return;
+  files.forEach(function (f) {
+    var rd = new FileReader();
+    rd.onload = function () { var e = addFile(f.name, rd.result); if (e) errs.push(e); if (!--left) { persist(); draw(); if (errs.length) alert(errs.join('\n')); } };
+    rd.onerror = function () { errs.push(f.name + ': could not open'); if (!--left) { persist(); draw(); alert(errs.join('\n')); } };
+    rd.readAsText(f);
+  });
+}
+el('fi').onchange = function () { readFiles(this.files); this.value = ''; };
+var dz = el('drop');
+dz.addEventListener('dragover', function (e) { e.preventDefault(); dz.classList.add('on'); });
+dz.addEventListener('dragleave', function () { dz.classList.remove('on'); });
+dz.addEventListener('drop', function (e) { e.preventDefault(); dz.classList.remove('on'); readFiles(e.dataTransfer.files); });
+el('clr').onclick = function () { if (confirm('Remove all counts from this page? (The staff phones still have them.)')) { recs = {}; fileNames = []; persist(); draw(); } };
+el('pr').onclick = function () { window.print(); };
+[].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.onclick = function () { tab = b.getAttribute('data-t'); draw(); }; });
+
+function live() { return Object.keys(recs).map(function (k) { return recs[k]; }).filter(function (r) { return !r.del; }).sort(function (a, b) { return a.t - b.t; }); }
+function catOrder() { var o = {}; CATS.forEach(function (c, i) { o[c.name] = i; }); return o; }
+function totals(L) {
+  var m = {}, co = catOrder();
+  L.forEach(function (r) {
+    var k = [r.group, r.item, r.size, r.type, r.unit].join('|');
+    var t = m[k] || (m[k] = { group: r.group, item: r.item, size: r.size, type: r.type, unit: r.unit, qty: 0, places: {}, by: {}, n: 0, key: r.key });
+    t.qty += r.qty; t.n++; t.places[r.place] = (t.places[r.place] || 0) + r.qty; t.by[r.by] = 1;
+  });
+  return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) {
+    var ga = co[a.group] == null ? 999 : co[a.group], gb = co[b.group] == null ? 999 : co[b.group];
+    return ga - gb || (a.key || '').localeCompare(b.key || '', undefined, { numeric: true }) || a.item.localeCompare(b.item) || sizeRank(a.size) - sizeRank(b.size) || a.type.localeCompare(b.type);
+  });
+}
+var FR = { '⅛': .125, '¼': .25, '⅜': .375, '½': .5, '¾': .75 };
+function sizeRank(s) { // ½" < 1" < 1½" ...; "3" × 2"" by big side then small
+  var p = String(s || '').split('×').map(function (x) { x = x.trim(); var m = x.match(/^(\d+)?\s*([⅛¼⅜½¾])?\s*"/); if (!m) { var mm = x.match(/^(\d+(?:\.\d+)?)\s*mm/); return mm ? +mm[1] / 25.4 : 999; } return (+m[1] || 0) + (FR[m[2]] || 0); });
+  return p[0] * 1000 + (p[1] || 0);
+}
+function checks(L) {
+  var out = [], seen = {};
+  // the same item, size and place counted by two different people: maybe counted twice
+  L.forEach(function (r) {
+    var k = [r.key === 'other' ? 'o:' + r.item.toLowerCase() : r.key, r.size, r.type, r.unit, r.place.toLowerCase()].join('|');
+    (seen[k] = seen[k] || []).push(r);
+  });
+  Object.keys(seen).forEach(function (k) {
+    var g = seen[k], people = {}; g.forEach(function (r) { people[r.by] = (people[r.by] || 0) + r.qty; });
+    if (Object.keys(people).length > 1) out.push({ why: 'Counted by ' + Object.keys(people).length + ' people at the same place. Maybe counted twice.', r: g[0],
+      detail: Object.keys(people).map(function (p) { return p + ': ' + people[p]; }).join(', ') });
+  });
+  L.forEach(function (r) {
+    if (r.qty >= 2000) out.push({ why: 'Very big number. Check it is not a typing mistake.', r: r, detail: r.qty + ' ' + r.unit + ' by ' + r.by });
+    if (r.qty % 1 && r.unit === 'pcs') out.push({ why: 'Part of a piece (' + r.qty + ' pcs). Check.', r: r, detail: 'by ' + r.by });
+    if (r.key === 'other' && r.item === '(photo only)') out.push({ why: 'Photo only, no name. Look at the photo and name it.', r: r, detail: r.qty + ' ' + r.unit + ' by ' + r.by, photo: r.photo });
+  });
+  return out;
+}
+function missing(L) {
+  var have = {}; L.forEach(function (r) { have[r.key] = 1; });
+  var out = [];
+  CATS.forEach(function (c) { c.items.forEach(function (p, pi) { if (!have[c.slug + '#' + pi]) out.push({ group: c.name, item: p[0], size: p[2] }); }); });
+  return out;
+}
+function placesTxt(o) { return Object.keys(o).map(function (p) { return p + ': ' + o[p]; }).join(', '); }
+function match(r) { if (!q) return true; var h = (r.group + ' ' + r.item + ' ' + (r.size || '') + ' ' + (r.type || '') + ' ' + (r.by ? (typeof r.by === 'string' ? r.by : Object.keys(r.by).join(' ')) : '') + ' ' + (r.place || '') + (r.places ? Object.keys(r.places).join(' ') : '')).toLowerCase(); return q.toLowerCase().split(/\s+/).every(function (w) { return h.indexOf(w) >= 0; }); }
+
+function draw() {
+  var L = live();
+  el('files').innerHTML = fileNames.length ? 'Opened: ' + fileNames.map(esc).join(' · ') : '';
+  el('out').classList.toggle('hide', !Object.keys(recs).length);
+  if (!Object.keys(recs).length) el('how').open = true;
+  if (!Object.keys(recs).length) return;
+  var T = totals(L), C = checks(L), M = missing(L), O = L.filter(function (r) { return r.key === 'other'; });
+  var people = {}, places = {}; L.forEach(function (r) { people[r.by] = 1; places[r.place] = 1; });
+  var prodDone = CATS.reduce(function (a, c) { return a + c.items.length; }, 0) - M.length;
+  el('stats').innerHTML =
+    '<div class="stat"><b>' + L.length + '</b><span>counts</span></div>' +
+    '<div class="stat"><b>' + T.length + '</b><span>different items &amp; sizes</span></div>' +
+    '<div class="stat"><b>' + prodDone + ' / ' + (prodDone + M.length) + '</b><span>list products with a count</span></div>' +
+    '<div class="stat"><b>' + O.length + '</b><span>items not in the list</span></div>' +
+    '<div class="stat"><b>' + Object.keys(places).length + '</b><span>places counted</span></div>' +
+    '<div class="stat"><b>' + Object.keys(people).length + '</b><span>people counting</span></div>';
+  el('nchk').textContent = C.length ? '(' + C.length + ')' : '';
+  el('noth').textContent = O.length ? '(' + O.length + ')' : '';
+  el('nmiss').textContent = '(' + M.length + ')';
+  [].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-t') === tab); });
+  var h = '<input class="s" id="q" placeholder="Search (item, size, person, place)" value="' + esc(q) + '">';
+  if (tab === 'tot') {
+    var lastG = null;
+    h += '<div class="wrap"><table><tr><th>Item</th><th>Size</th><th>Type / class</th><th style="text-align:right">Total</th><th>Unit</th><th>Where (how many)</th></tr>' +
+      T.filter(match).map(function (t) {
+        var g = t.group !== lastG ? '<tr class="grp"><td colspan="6">' + esc(t.group) + '</td></tr>' : ''; lastG = t.group;
+        return g + '<tr><td>' + esc(t.item) + '</td><td>' + esc(t.size) + '</td><td>' + esc(t.type) + '</td><td class="n">' + t.qty + '</td><td>' + esc(t.unit) + '</td><td class="muted">' + esc(placesTxt(t.places)) + '</td></tr>';
+      }).join('') + '</table></div>';
+  } else if (tab === 'chk') {
+    h += C.length ? C.filter(function (c) { return match(c.r); }).map(function (c) {
+      return '<div class="flag"><b>' + esc(c.why) + '</b><br>' + esc(c.r.item) + ' ' + esc(c.r.size) + (c.r.type ? ' · ' + esc(c.r.type) : '') + ' — ' + esc(c.r.place) + ' — ' + esc(c.detail) +
+        (c.photo ? '<br><img class="ph" src="' + c.photo + '" alt="">' : '') + '</div>';
+    }).join('') : '<p class="muted">Nothing to check. 👍</p>';
+  } else if (tab === 'oth') {
+    h += O.length ? '<div class="others">' + O.filter(match).map(function (r) {
+      return '<div class="card">' + (r.photo ? '<img src="' + r.photo + '" alt="">' : '<div class="muted">' + (r.hadPhoto ? '(photo too big to keep here: open the file again)' : '(no photo)') + '</div>') +
+        '<b>' + esc(r.item) + '</b><div>' + esc(r.size) + '</div><div style="font-size:20px;font-weight:800">' + r.qty + ' ' + esc(r.unit) + '</div><div class="muted">' + esc(r.place) + ' · ' + esc(r.by) + '</div></div>';
+    }).join('') + '</div>' : '<p class="muted">No items outside the list yet.</p>';
+  } else if (tab === 'miss') {
+    h += '<p class="muted">Products from the Fakhri Tools list that nobody has counted yet. If the shop doesn\'t have them, that is fine: it means zero.</p><div class="wrap"><table><tr><th>Group</th><th>Item</th><th>Sizes on the list</th></tr>' +
+      M.filter(match).map(function (m) { return '<tr><td>' + esc(m.group) + '</td><td>' + esc(m.item) + '</td><td class="muted">' + esc(m.size) + '</td></tr>'; }).join('') + '</table></div>';
+  } else if (tab === 'all') {
+    h += '<div class="wrap"><table><tr><th>When</th><th>Who</th><th>Place</th><th>Item</th><th>Size</th><th>Type</th><th style="text-align:right">Qty</th><th>Unit</th></tr>' +
+      L.slice().reverse().filter(match).map(function (r) { var d = new Date(r.t);
+        return '<tr><td class="muted">' + d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '</td><td>' + esc(r.by) + '</td><td>' + esc(r.place) + '</td><td>' + esc(r.item) + '</td><td>' + esc(r.size) + '</td><td>' + esc(r.type) + '</td><td class="n">' + r.qty + '</td><td>' + esc(r.unit) + '</td></tr>';
+      }).join('') + '</table></div>';
+  } else if (tab === 'ppl') {
+    var P = {}; L.forEach(function (r) { var p = P[r.by] || (P[r.by] = { n: 0, places: {}, first: r.t, last: r.t }); p.n++; p.places[r.place] = 1; p.first = Math.min(p.first, r.t); p.last = Math.max(p.last, r.t); });
+    h += '<div class="wrap"><table><tr><th>Person</th><th style="text-align:right">Counts</th><th>Places</th><th>From</th><th>To</th></tr>' + Object.keys(P).map(function (k) { var p = P[k];
+      return '<tr><td>' + esc(k) + '</td><td class="n">' + p.n + '</td><td class="muted">' + esc(Object.keys(p.places).join(', ')) + '</td><td class="muted">' + new Date(p.first).toLocaleString('en-GB') + '</td><td class="muted">' + new Date(p.last).toLocaleString('en-GB') + '</td></tr>'; }).join('') + '</table></div>';
+  }
+  el('view').innerHTML = h;
+  var qi = el('q'); qi.oninput = function () { q = this.value; var p = this.selectionStart; draw(); var n = el('q'); n.focus(); n.setSelectionRange(p, p); };
+  el('xl').onclick = function () { excel(L, T, C, M, O); };
+}
+function excel(L, T, C, M, O) {
+  var d = new Date();
+  var sheets = [
+    { name: 'Stock totals', widths: [34, 42, 16, 22, 10, 8, 50], rows: [['Group', 'Item', 'Size', 'Type / class', 'Total', 'Unit', 'Where (how many)']].concat(T.map(function (t) { return [t.group, t.item, t.size, t.type, t.qty, t.unit, placesTxt(t.places)]; })) },
+    { name: 'Every count', widths: [12, 7, 16, 18, 34, 42, 16, 22, 9, 8], rows: [['Date', 'Time', 'Counted by', 'Place', 'Group', 'Item', 'Size', 'Type / class', 'Qty', 'Unit']].concat(L.map(function (r) { var x = new Date(r.t);
+      return [x.toLocaleDateString('en-GB'), x.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), r.by, r.place, r.group, r.item, r.size, r.type, r.qty, r.unit]; })) },
+    { name: 'To check', widths: [60, 42, 16, 18, 40], rows: [['What to check', 'Item', 'Size', 'Place', 'Details']].concat(C.map(function (c) { return [c.why, c.r.item, c.r.size, c.r.place, c.detail]; })) },
+    { name: 'Not in list', widths: [40, 16, 9, 8, 18, 18], rows: [['Item', 'Size', 'Qty', 'Unit', 'Place', 'Counted by']].concat(O.map(function (r) { return [r.item, r.size, r.qty, r.unit, r.place, r.by]; })) },
+    { name: 'Not counted yet', widths: [34, 46, 30], rows: [['Group', 'Item', 'Sizes on the list']].concat(M.map(function (m) { return [m.group, m.item, m.size]; })) }
+  ];
+  var blob = AQ_XLSX.make(sheets);
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'al-quoz-stock-' + d.toISOString().slice(0, 10) + '.xlsx';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+draw();
+})();
+</script>
+</body>
+</html>
