@@ -372,6 +372,11 @@
     window.addEventListener('cl-lock', () => { ST.logout(); location.reload(); });
     // the server said no to something the phone sent (a product it doesn't know, a wrong amount): say so, it is not sent again
     window.addEventListener('cl-renumber', e => { const d = e.detail || {}; if (!d.from || !d.to) return; putOrders(getOrders().map(o => o.no === d.from ? Object.assign({}, o, { no: d.to }) : o)); if (ST && ST.reref) ST.reref(d.from, d.to); const ov = stacks.orders && stacks.orders[0]; if (ov) ov.dirty = true; toast(t('Order {a} is now {b}: the office already had that number.', { a: d.from, b: d.to }), '', null, 9000); });
+    // payments refused before 2.39 because the shop's name was not sent: send them again with the name (same cid)
+    if (CLOUD && CLOUD.signedIn()) setTimeout(() => { CLOUD.refused().filter(r => r.path === '/v1/payments' && r.body && r.body.customer && !r.body.customer.id && !r.body.customer.name).forEach(r => {
+      const p = PAYS.find(x => x.no === r.body.receipt_no); if (!p) return;
+      CLOUD.unrefuse(r.body.cid); CLOUD.payment(Object.assign({}, p, { cloudCid: r.body.cid }));
+    }); }, 1500);
     window.addEventListener('cl-refused', () => { const r = CLOUD.refused()[0]; if (r) toast(t('The office did not take {n}: {m}', { n: (r.body && (r.body.order_no || r.body.receipt_no)) || t('a record'), m: r.message || r.error || '' }), '', null, 12000); });
     CLOUD.start();
   }

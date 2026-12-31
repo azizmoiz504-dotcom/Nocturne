@@ -123,6 +123,7 @@
         (b.stock || []).forEach(function (s) { d.stock[s.k] = s.q; });
         ['orders', 'payments', 'returns'].forEach(function (k) { (b[k] || []).forEach(function (o) { d[k][o.cid || o.id] = o; }); });
         if (b.settings) LS.set(K.set, b.settings);
+        if (b.balances_as_of) d.balances_as_of = b.balances_as_of;
         if (b.lock) { lockOut('locked', b.lock.reason); return false; }
         d.cursor = b.cursor || d.cursor; d.at = Date.now();
         if (b.more && ++rounds < 50) return step();
@@ -147,7 +148,7 @@
     var cs = Object.keys(d.customers).map(function (id) { return d.customers[id]; }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
     W.BAM_CLIENTS = { r: [], l: cs.map(function (c) { return [c.name, 0]; }), ids: cs.map(function (c) { return c.id; }), colour: cs.map(function (c) { return c.colour || ''; }) };
     var bal = cs.filter(function (c) { return c.balance_fils != null; });
-    W.ACCT = bal.length ? { bam: { at: new Date(d.at || Date.now()).toISOString().slice(0, 10), l: bal.map(function (c) { return [c.name, c.balance_fils / 100, null, c.oldest_unpaid_days == null ? null : c.oldest_unpaid_days, null, c.emirate || '', null]; }) } } : {};
+    W.ACCT = bal.length ? { bam: { at: String(d.balances_as_of || '').slice(0, 10) || new Date(d.at || Date.now()).toISOString().slice(0, 10), l: bal.map(function (c) { return [c.name, c.balance_fils / 100, null, c.oldest_unpaid_days == null ? null : c.oldest_unpaid_days, null, c.emirate || '', null]; }) } } : {};
     var ST = W.FT_STOCK, D = W.BAM_DATA;
     if (ST && ST.cloudStock) ST.cloudStock(d.stock, doneNos(d), 0);
     if (ST && ST.rowKey && D && D.cats) D.cats.forEach(function (c) { (c.secs || []).forEach(function (s) { (s.items || []).forEach(function (it) { (it.r || []).forEach(function (r) {
@@ -216,10 +217,12 @@
     return withGps('order', body).then(function (b) { return queue('/v1/orders', b); });
   }
   function payment(p) {
-    var col = colourOf(p.cust && p.cust.name), ch = p.cheque || {};
-    var body = { receipt_no: p.no, customer: col ? { id: col.id } : { name: (p.cust && p.cust.name) || '' }, method: p.method, amount_fils: fils(p.amount), paid_at: new Date(p.at).toISOString(), note: p.note || '' };
+    var nm = typeof p.cust === 'string' ? p.cust : (p.cust && p.cust.name) || '';   // the app keeps the shop as its name
+    var col = colourOf(nm), ch = p.cheque || {};
+    var body = { receipt_no: p.no, customer: col ? { id: col.id } : { name: nm }, method: p.method, amount_fils: fils(p.amount), paid_at: new Date(p.at).toISOString(), note: p.note || '' };
     if (p.method === 'cheque') body.cheque = { no: ch.no || '', bank: ch.bank || '', date: ch.date || '' };
     if (p.ref) body.ref = p.ref;
+    if (p.cloudCid) body.cid = p.cloudCid;   // sent again after a refusal: the same cid, so the office keeps it once
     return withGps('payment', body).then(function (b) { return queue('/v1/payments', b); });
   }
 
@@ -266,6 +269,7 @@
   function start() {
     if (!base() || !signedIn()) return;
     me().then(function () { sync(); flush(); sendPoints(); });
+    W.addEventListener('online', function () { if (signedIn()) flush(); });   // the connection is back: send what waits now, not at the next minute
     if (beat) clearInterval(beat);
     beat = setInterval(function () {
       if (document.hidden) return;
@@ -283,6 +287,7 @@
     myNos: function () { var d = LS.get(K.data, null), o = (d && d.orders) || {}; return Object.keys(o).map(function (k) { return String(o[k].order_no || ''); }).filter(Boolean); },
     count: count, apply: apply, sync: sync, me: me, start: start, flush: flush, order: order, payment: payment, colourOf: colourOf,
     outbox: function () { return LS.get(K.out, []); }, refused: function () { return LS.get(K.bad, []); },
+    unrefuse: function (cid) { LS.set(K.bad, LS.get(K.bad, []).filter(function (b) { return !b.body || b.body.cid !== cid; })); },
     loc: locState, setLoc: setLoc, inHours: inHours, dev: dev, _uuid: uuid
   };
 })();
