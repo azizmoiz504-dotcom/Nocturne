@@ -310,6 +310,13 @@
 
   /* ================= Quote basket (line key -> qty) ================= */
   const rfq = new Map();
+  // lines that were not matched, kept as typed; and what each matched line said, so the shop can check our match
+  let typedLines = [];
+  try { const t = JSON.parse(localStorage.getItem('ft-rfq-typed') || '[]'); if (Array.isArray(t)) typedLines = t.filter(x => typeof x === 'string').slice(0, 300); } catch (e) {}
+  const saveTyped = () => { try { localStorage.setItem('ft-rfq-typed', JSON.stringify(typedLines)); } catch (e) {} };
+  let lineNotes = {};
+  try { const n = JSON.parse(localStorage.getItem('ft-rfq-notes') || '{}'); if (n && typeof n === 'object' && !Array.isArray(n)) lineNotes = n; } catch (e) {}
+  const qCount = () => rfq.size + typedLines.length;
   // a saved size the product no longer offers becomes "size to confirm", so the list never shows one size and sends another
   function cleanPick(o, pick) {
     const sp = sizeSpec(o), [base, len] = String(pick).split(' · ');
@@ -344,17 +351,23 @@
       const m = matOpts(o).opts, specs = specOpts(o);
       const key = keyOf(o, o.pick === null ? defaultPick(o) : cleanPick(o, o.pick), o.specPick.filter(x => x === '?' ? specs.length > 1 : specs.includes(x)), (m.length > 1 && m.includes(o.matPick)) || (m.length && o.matPick === '?') ? o.matPick : '');
       rfq.set(key, Math.min(99999, (rfq.get(key) || 0) + Math.max(1, Math.round(+q) || 1)));
+      if (lineNotes[String(k)] && key !== String(k)) lineNotes[key] = lineNotes[String(k)];
     });
   } catch (e) {}
-  const saveRfq = () => { try { localStorage.setItem('ft-rfq', JSON.stringify([...rfq].map(([k, q]) => { const o = itemOf(k); return [k, q, o ? o.name : '', o ? o.matSet : '']; }))); } catch (e) {} };
+  const saveRfq = () => { try { localStorage.setItem('ft-rfq', JSON.stringify([...rfq].map(([k, q]) => { const o = itemOf(k); return [k, q, o ? o.name : '', o ? o.matSet : '']; })));
+    Object.keys(lineNotes).forEach(k => { if (!rfq.has(k)) delete lineNotes[k]; }); localStorage.setItem('ft-rfq-notes', JSON.stringify(lineNotes)); } catch (e) {} };
   if (rfq.size || lostLines) saveRfq();   // older saved quotes get product names added, so they survive list changes
   if (lostLines) setTimeout(() => toast((lostLines === 1 ? '1 product' : lostLines + ' products') + ' in your saved quote changed on our list, please add ' + (lostLines === 1 ? 'it' : 'them') + ' again'), 4600);
   const hasAny = id => [...rfq.keys()].some(k => k.startsWith(id + '|'));
   // the items of the quote, one block each, numbered
-  const itemsText = plain => [...rfq].map(([k, q], i) => itemBlock(itemOf(k), q, rfq.size > 1 ? i + 1 : 0, plain)).join('\n\n');
+  // a line from a pasted list also carries the buyer's own words, so the shop can check the match;
+  // lines that matched no product go at the end exactly as typed
+  const typedText = plain => typedLines.length ? (plain ? '' : '*') + 'Also on my list, as I typed it:' + (plain ? '' : '*') + '\n' + typedLines.map(t => '- ' + t).join('\n') : '';
+  const itemsText = plain => [[...rfq].map(([k, q], i) => itemBlock(itemOf(k), q, rfq.size > 1 ? i + 1 : 0, plain) + (lineNotes[k] ? '\nMy words: ' + lineNotes[k] : '')).join('\n\n'), typedText(plain)].filter(Boolean).join('\n\n');
   function quoteMessage() {
-    if (!rfq.size) return 'Hello Fakhri Tools, I would like a quote.';
-    return 'Hello Fakhri Tools, please send me a quote for ' + (rfq.size === 1 ? 'this item' : 'these ' + rfq.size + ' items') + ':\n\n' + itemsText() + '\n\nThank you.';
+    const n = qCount();
+    if (!n) return 'Hello Fakhri Tools, I would like a quote.';
+    return 'Hello Fakhri Tools, please send me a quote for ' + (n === 1 ? 'this item' : 'these ' + n + ' items') + ':\n\n' + itemsText() + '\n\nThank you.';
   }
   // asking the price of one product (from a card or the product window); the quantity is left for the customer when not known
   // (a card's message ends on "Quantity: " so the customer can type it straight away)
@@ -375,6 +388,7 @@
     if (oldKey === newKey || !rfq.has(oldKey)) return;
     const q = rfq.get(oldKey), next = new Map();
     rfq.forEach((v, k) => { if (k === oldKey) next.set(newKey, (rfq.get(newKey) || 0) + q); else if (k !== newKey) next.set(k, v); });
+    if (lineNotes[oldKey] && !lineNotes[newKey]) lineNotes[newKey] = lineNotes[oldKey];
     rfq.clear(); next.forEach((v, k) => rfq.set(k, v));
     saveRfq(); syncRfq(false);
   }
@@ -424,7 +438,7 @@
     const l = $('.lbl', b); if (l && l.dataset.on !== String(on)) { l.dataset.on = on; l.innerHTML = on ? 'Added' : 'Add<span class="lbl__x"> to quote</span>'; }
   }
   function syncRfq(bump, keepSheet) {
-    const n = rfq.size;
+    const n = qCount();
     $('#rfqCount').textContent = n; $$('.js-rfq-n').forEach(e => { e.textContent = n; });
     if (bump) { const b = $('#rfqBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
     $$('[data-add]').forEach(paintAdd);
@@ -437,6 +451,13 @@
       li.innerHTML = '<span></span><button type="button" aria-label="Remove">×</button>';
       li.firstChild.textContent = withSummary(o) + ' × ' + q;
       li.lastChild.addEventListener('click', () => setQty(k, 0));
+      list.appendChild(li);
+    });
+    typedLines.forEach((t, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span></span><button type="button" aria-label="Remove">×</button>';
+      li.firstChild.textContent = '“' + t + '” (as typed)';
+      li.lastChild.addEventListener('click', () => { typedLines.splice(i, 1); saveTyped(); syncRfq(false); });
       list.appendChild(li);
     });
     $('#qsWa').dataset.waMsg = quoteMessage(); applyLinks($('.qs__foot'));
@@ -482,7 +503,7 @@
   });
   // a typed size or length
   document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.pk && e.target.closest('#qvPick')) syncQV(); });
-  $('#rfqClear').addEventListener('click', () => { rfq.clear(); saveRfq(); syncRfq(true); });
+  $('#rfqClear').addEventListener('click', () => { rfq.clear(); typedLines = []; saveTyped(); saveRfq(); syncRfq(true); });
 
 
   // the Back button closes an open window (quick view, quote list, filters, phone menu) instead of leaving the site:
@@ -497,7 +518,7 @@
   function unlock() {
     if (!lenis) return;
     const b = document.body.classList;
-    if ($('#qv').classList.contains('is-open') || $('#qs').classList.contains('is-open') || $('#showroom').classList.contains('is-open') || b.contains('is-menu') || b.contains('is-filtering') || b.contains('is-loading')) return;
+    if ($('#qv').classList.contains('is-open') || $('#qs').classList.contains('is-open') || $('#pl').classList.contains('is-open') || $('#showroom').classList.contains('is-open') || b.contains('is-menu') || b.contains('is-filtering') || b.contains('is-loading')) return;
     lenis.start();
   }
   // dialogs: focus moves into them and goes back to the button that opened them
@@ -506,7 +527,7 @@
   // Tab and Shift+Tab stay inside an open quick view or quote list
   document.addEventListener('keydown', e => {
     if (e.key !== 'Tab') return;
-    const box = $('#qv.is-open .qv__card') || $('#qs.is-open .qs__panel'); if (!box) return;
+    const box = $('#qv.is-open .qv__card') || $('#qs.is-open .qs__panel') || $('#pl.is-open .qs__panel'); if (!box) return;
     const f = $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea', box).filter(el => el.getClientRects().length && !el.closest('[hidden]'));
     if (!f.length) return;
     const i = f.indexOf(document.activeElement);
@@ -524,7 +545,7 @@
     return h ? '<small class="qs__pick">' + h + '</small>' : '';
   }
   function renderSheet() {
-    const n = rfq.size;
+    const n = qCount();
     const a = document.activeElement, was = a && a.closest && a.closest('#qsList .qs__row');
     const back = was && { id: was.dataset.id, i: $$('#qsList .qs__row').indexOf(was), sel: a.dataset.q ? '[data-q="' + a.dataset.q + '"]' : a.classList.contains('qs__change') ? '.qs__change' : a.classList.contains('qs__rm') ? '.qs__rm' : a.classList.contains('qs__img') ? '.qs__img' : '.qty input' };
     $('#qsCount').textContent = n;
@@ -532,11 +553,13 @@
       const o = itemOf(k);
       return '<div class="qs__row" data-id="' + esc(k) + '">' +
         '<button class="qs__img" data-qv="' + esc(k) + '">' + imgTag(o.img) + '</button>' +
-        '<div class="qs__info"><span class="mono">' + esc(o.c.name) + '</span><b>' + esc(o.name) + '</b>' + lineHTML(o) +
+        '<div class="qs__info"><span class="mono">' + esc(o.c.name) + '</span><b>' + esc(o.name) + '</b>' + lineHTML(o) + (lineNotes[k] ? '<em class="qs__words">Your words: ' + esc(lineNotes[k]) + '</em>' : '') +
           (hasChoices(o) ? '<button type="button" class="qs__change mono" data-qv="' + esc(k) + '">Change</button>' : '') + '</div>' +
         '<div class="qty"><button type="button" data-q="-1" aria-label="Less">−</button><input type="text" inputmode="numeric" value="' + q + '" aria-label="Quantity"><button type="button" data-q="1" aria-label="More">+</button></div>' +
         '<button class="qs__rm" type="button" aria-label="Remove">×</button></div>';
-    }).join('') : '<div class="qs__empty"><b>Your quote is empty.</b><p>Browse the catalogue, open a product, choose what you need and tap “Add to quote”. Quantities can be changed here.</p><div class="qs__empty-btns"><button class="btn btn--red" id="qsBrowse" type="button">Browse the catalogue</button><a class="btn btn--ghost" href="tel:+97142850135">Call +971 4 285 0135</a></div></div>';
+    }).join('') + typedLines.map((t, i) => '<div class="qs__row qs__row--typed" data-typed="' + i + '"><span class="qs__img qs__img--typed" aria-hidden="true">“ ”</span>' +
+      '<div class="qs__info"><span class="mono">As you typed it</span><b>' + esc(t) + '</b><em class="qs__words">We will read this line ourselves.</em></div>' +
+      '<button class="qs__rm" type="button" aria-label="Remove">×</button></div>').join('') : '<div class="qs__empty"><b>Your quote is empty.</b><p>Browse the catalogue, open a product, choose what you need and tap “Add to quote”. Quantities can be changed here.</p><div class="qs__empty-btns"><button class="btn btn--red" id="qsBrowse" type="button">Browse the catalogue</button><button class="btn btn--ghost" type="button" data-paste>Paste a whole list</button><a class="btn btn--ghost" href="tel:+97142850135">Call +971 4 285 0135</a></div></div>';
     $('.qs__foot').hidden = n === 0;
     if (back) {
       const rows = $$('#qsList .qs__row'), r = rows.find(x => x.dataset.id === back.id) || rows[Math.min(back.i, rows.length - 1)];
@@ -564,6 +587,7 @@
   $('#qsList').addEventListener('click', e => {
     if (e.target.closest('#qsBrowse')) { afterShowroom(() => scrollToEl('#catalogue')); return; }
     const row = e.target.closest('.qs__row'); if (!row) return;
+    if (row.dataset.typed) { if (e.target.closest('.qs__rm')) { typedLines.splice(+row.dataset.typed, 1); saveTyped(); syncRfq(false); } return; }
     const id = row.dataset.id;
     const step = e.target.closest('[data-q]');
     if (step) setQty(id, Math.max(1, (rfq.get(id) || 0) + (+step.dataset.q)));   // − stops at 1; × removes the line
@@ -876,6 +900,7 @@
   function closeTop() {
     if (qv.classList.contains('is-open')) return closeQV();
     if (qs.classList.contains('is-open')) return closeSheet();
+    if (pl.classList.contains('is-open')) return closePaste();
     if (sr.classList.contains('is-open')) return closeShowroom();
     closeMega(); closeMenu();
   }
@@ -974,8 +999,9 @@
     // a product can be in more than one material ("Brass, Stainless"): it shows under each of them
     o.mats = o.matSet ? matGroups(o.matSet) : /^C\.S & S\.S/.test(o.name) ? ['Carbon steel', 'Stainless'] : [o.mat];
     o.hay = qn(o.name + ' ' + o.chips.join(' ') + ' ' + o.size + ' ' + c.name + ' ' + o.mats.join(' ') + ' ' + o.matSet + ' ' + sizesOf(o));
-    o.hay += (/butt weld/.test(o.hay) ? ' bw' : '') + (/socket weld/.test(o.hay) ? ' sw' : '');   // BW elbow, SW tee
-    o.nameQ = qn(o.name); o.specQ = qn(o.chips.join(' ') + ' ' + o.matSet + ' ' + o.size + ' ' + sizesOf(o));
+    o.hay += (/butt weld/.test(o.hay) ? ' bw' : '') + (/socket weld/.test(o.hay) ? ' sw' : '') + (/f\/t/.test(o.hay) ? ' flanged' : '') + (/\bsh(40|80)\b/.test(o.hay) ? ' sch40 sch80'.replace(/sch(40|80)/g, (m, d) => o.hay.includes('sh' + d) ? m : '') : '');   // BW elbow, SW tee
+    o.nameQ = qn(o.name); o.specQ = qn(o.chips.join(' ') + ' ' + o.matSet + ' ' + o.size + ' ' + sizesOf(o))
+    if (/f\/t/.test(o.nameQ)) o.specQ += ' flanged';
     o.rank = ALL.length;
     ALL.push(o);
   }));
@@ -1132,11 +1158,13 @@
   });
   // what buyers type -> the words our product names use: trade names, UK/US spelling, plurals, "2 inch", and small typos
   const SYN = [
+    [/(^|[\s×])(\d*)\.(5|25|75)0?\s*(?="|inch|in\b)/g, (m, sp, n, d) => sp + (n === '0' ? '' : n) + ({ 5: '½', 25: '¼', 75: '¾' })[d]],   // 1.5" = 1½", 2.5 inch = 2½"
+    [/\bwnrf\b/g, 'weld neck flange'], [/\bsorf\b/g, 'slip on flange'], [/\bswrf\b/g, 'socket weld flange'],
     [/\b(non ?return( valves?)?|nrv)\b/g, 'check valve'], [/\bcheck valve valve\b/g, 'check valve'],
     [/\bblack (steel )?pipes?\b/g, 'ms pipe'], [/\bmild steel\b/g, 'ms'], [/\bgalvani[sz]ed( iron| steel)?\b/g, 'gi'],
     [/\bstainless( steel)?\b/g, 'ss'], [/\bcarbon steel\b/g, 'cs'], [/\bcast iron\b/g, 'ci'], [/\bductile iron\b/g, 'di'],
     [/\bbushing(s)?\b/g, 'bush'], [/\bcam ?locks?\b/g, 'camlock'], [/\bwelding\b/g, 'weld'], [/\bwelded\b/g, 'weld'],
-    [/\bschedule ?(\d)/g, 'sch $1'], [/\b(jubilee|hose) clips?\b/g, 'clamp'], [/\bbends?\b/g, 'elbow'],
+    [/\bschedule ?(\d)/g, 'sch $1'], [/\bjubilee clips?\b/g, 'hose clip'], [/\bhose clips\b/g, 'hose clip'], [/\bbends?\b/g, 'elbow'],
     [/\bquick (release|connect|coupling|couplings|coupler)\b/g, 'qrc'], [/\bvictaulic\b/g, 'grooved'], [/\bteflon\b/g, 'ptfe'],
     [/\bsluice\b/g, 'gate'], [/\b(ball|float) cock\b/g, 'float valve'], [/\bjointing sheet\b/g, 'gasket sheet'], [/\bscrewed\b/g, 'threaded'],
     [/\bwn(rf)? flange/g, 'weld neck flange'], [/\bso(rf)? flange/g, 'slip on flange'], [/\bblanking flange/g, 'blind flange'], [/\bu elbow\b/g, 'elbow 180'],
@@ -1145,23 +1173,26 @@
     [/\bms (flanges?|elbows?|tees?|reducers?|caps?)\b/g, 'cs $1'], [/\bclass ?(150|300|600|900|1500|2500)\b/g, 'cl$1'], [/\b(rf|raised face|lever)\b/g, ''],
     [/\b(\d) ?(piece|pieces|pc|pcs)\b/g, '$1pc'], [/\b(\d+) ?(degrees?|deg)\b/g, '$1'], [/\b(male|female) (adaptors?|adapters?|couplers?)\b/g, 'camlock'],
     [/\bglycerine?( filled)?\b/g, 'liquid filled'], [/\b\d+ ?(to|-) ?\d+ ?bar\b/g, ''],
-    [/([\d⅛¼⅜½¾])\s*(inch(es)?|in)\b/g, '$1'], [/(^|\s)(inch(es)?)\b/g, '$1']
+    [/([\d⅛¼⅜½¾])\s*(inch(es)?|in)\b/g, '$1'], [/(^|\s)(inch(es)?)\b/g, '$1'], [/\b(sch|pn) (\d{1,3}s?)\b/g, '$1$2']
   ];
   const plain = w => /^[a-z]{4,}es$/.test(w) && !/(ss|us)es$/.test(w) && w.length > 5 ? w.slice(0, -2) : /^[a-z]{4,}s$/.test(w) && !/(ss|us)$/.test(w) ? w.slice(0, -1) : w;
   const VOCAB = [...new Set(ALL.flatMap(o => o.hay.split(/[^a-z]+/)).filter(w => w.length > 2))];
   const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = [...Array(b.length + 1).keys()], q = p; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], q[j - 2] + 1); } q = p; p = c; } return p[b.length]; };
   // a word nothing contains is swapped for the closest word in the catalogue (flang -> flange, buterfly -> butterfly)
-  function fixWord(w) {
+  // with the other words of the search, a word that fits them wins a tie (pressure gage -> gauge, not gate)
+  function fixWord(w, i, all) {
     if (!/^[a-z]{4,}$/.test(w) || ALL.some(o => tokTest(w)(o.hay))) return w;
-    let best = w, bd = w.length > 8 ? 3 : 2;   // one slip in a short word, two in a long one (sockolet is not a socket)
-    VOCAB.forEach(v => { if (v[0] !== w[0]) return; const d = Math.min(lev(w, v), v.length > w.length ? lev(w, v.slice(0, w.length)) + 0.5 : 9); if (d < bd) { bd = d; best = v; } });
-    return best;
+    let bd = w.length > 8 ? 3 : 2, best = [];   // one slip in a short word, two in a long one (sockolet is not a socket)
+    VOCAB.forEach(v => { if (v[0] !== w[0]) return; const d = Math.min(lev(w, v), v.length > w.length ? lev(w, v.slice(0, w.length)) + 0.5 : 9); if (d < bd) { bd = d; best = [v]; } else if (d === bd) best.push(v); });
+    if (!best.length) return w;
+    const others = (all || []).filter((x, j) => j !== i && !/^[\d⅛¼⅜½¾×"]+$/.test(x)).map(tokTest);
+    return (others.length && best.find(v => { const t = tokTest(v); return ALL.some(o => t(o.hay) && others.every(f => f(o.hay))); })) || best[0];
   }
   function searchQ(raw) {
     let q = ' ' + qn(raw) + ' ';
     SYN.forEach(([r, t]) => { q = q.replace(r, t); });
     const words = q.trim().split(/\s+/).filter(Boolean).map(plain);
-    let fixed = words.map(fixWord);
+    let fixed = words.map((w, i) => fixWord(w, i, words));
     const finds = ws => { const t = ws.map(tokTest); return ALL.some(o => t.every(f => f(o.hay))); };
     if (!finds(fixed)) fixed = words;   // a guess that still finds nothing is no help: keep what was typed
     kf.fixed = fixed.some((w, i) => w !== words[i]) ? fixed.join(' ') : '';
@@ -1173,6 +1204,202 @@
     if (kf.q && (kf.cats.size || kf.mats.size || kf.specs.size) && !ALL.some(o => pass(o)) && ALL.some(o => pass(o, 'all'))) { kf.cats.clear(); kf.mats.clear(); kf.specs.clear(); }
     renderKat(true); }, 140); });
   $('#katSort').addEventListener('change', e => { kf.sort = e.target.value; renderKat(true); });
+
+  /* ---------------- Paste a whole list ---------------- */
+  // A buyer pastes a list from an email or WhatsApp. Each line is matched to a product and its size, the buyer checks it,
+  // and it goes into the quote list. No line is ever dropped: a line we can't match goes in exactly as typed.
+  const QU = 'pcs|pc|pieces?|nos|no|numbers?|units?|ea|each|sets?|pairs?|prs|mtrs?|meters?|metres?|mtr|rmt|m|lengths?|lgths?|rolls?|coils?|boxes|box|kgs?|kg|ltrs?|litres?|liters?|ltr';
+  const UNIT_KEEP = /^(mtrs?|meters?|metres?|mtr|rmt|m|lengths?|lgths?|rolls?|coils?|boxes|box|kgs?|kg|sets?|pairs?|prs|ltrs?|litres?|liters?|ltr)$/;
+  const NOISE = new Set(['pcs', 'pc', 'nos', 'qty', 'quantity', 'required', 'require', 'please', 'pls', 'need', 'needed', 'want', 'supply', 'price', 'rate', 'of', 'for', 'with', 'and', 'the', 'a', 'an', 'to', 'size', 'each', 'ea', 'number', 'item', 'items', 'quote', 'quotation', 'urgent', 'also', 'some', 'kindly', 'type', 'make', 'nos.']);
+  const GREET = /^(hi+|hello|hey|dear\b|good (morning|afternoon|evening|day)|please (send|quote|share|give)|pls (send|quote)|kindly (send|quote|share)|thanks?\b|thank you|regards|best regards|warm regards|br\b|sir\b|madam|salam|as+alam|assalam|we need|we required?|need (a |the )?(quot|price|rate)|quotation|rfq|from:|to:|subject:|sent from|cc:|mob(ile)?\s*[:.]|tel\s*[:.]|ph(one)?\s*[:.]|email\s*[:.]|www\.|company\s*[:.])/i;
+  function qWords(raw) {
+    let q = ' ' + qn(raw) + ' ';
+    SYN.forEach(([r, t]) => { q = q.replace(r, t); });
+    const words = q.trim().split(/\s+/).filter(Boolean).map(plain);
+    let fixed = words.map((w, i) => fixWord(w, i, words));
+    const finds = ws => { const t = ws.map(tokTest); return ALL.some(o => t.every(f => f(o.hay))); };
+    // a pasted line keeps a fix when its words (not the size, which may be one we don't list) then find a product
+    const guess = finds(fixed.filter(w => !/^[\d⅛¼⅜½¾×"]+$/.test(w))) ? fixed.slice() : words;
+    if (!finds(fixed)) fixed = words;
+    return { words, fixed, guess };
+  }
+  // the quantity in a line: "20 pcs", "qty: 20", "x 20", "- 20", "20 nos"; a "3pc ball valve" is a kind of valve, not 3 of them
+  function lineQty(line) {
+    let s = line, q = null, unit = '';
+    const take = (re, ui) => {
+      const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
+      const m = [...s.matchAll(g)].find(m => !(ui && /^(pc|piece)$/i.test(m[ui] || '') && +m[1] <= 3 && /^\s*\.?\s*(ball|valve|body|type|construction)/i.test(s.slice(m.index + m[0].length))));   // a 3pc ball valve is a kind of valve
+      if (!m) return false;
+      q = +m[1].replace(/,/g, ''); unit = ui ? (m[ui] || '').toLowerCase() : ''; s = (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)).trim(); return true; };
+    take(new RegExp('(?:^|[\\s,;(])(?:qty|q\'?ty|quantity|qnty)\\s*[:=\\-.]?\\s*(\\d[\\d,]*(?:\\.\\d+)?)\\s*(' + QU + ')?(?![a-z\\d])', 'i'), 2) ||
+    take(new RegExp('(?:^|[\\s,;(:\\-])(\\d[\\d,]*(?:\\.\\d+)?)\\s*(' + QU + ')\\.?(?![a-z\\d"/])', 'i'), 2) ||
+    take(/(?:^|\s)[x×*]\s*(\d[\d,]*)\s*$/i) ||
+    take(/[-–—:=,]\s*(\d[\d,]*)\s*$/);
+    // "4 x 3" is a reducer size, not "4 pieces of 3": a trailing "x 3" right after a size stays a size
+    if (q !== null && /(?:^|\s)[\d⅛¼⅜½¾\/.\-]+(?:"|''|in|inch)?\s*$/i.test(s) && /(?:^|\s)[x×*]\s*\d[\d,]*\s*$/i.test(line) && !/(qty|pcs|nos)/i.test(line)) { s = line; q = null; unit = ''; }
+    // a bare number at the end, after a size in inches ("2 inch elbow 50", "elbow 2\" 20") or too big to be a size, is the quantity
+    if (q === null) { const m = s.match(/^(.*\S)\s+(\d{1,5})\s*$/); if (m && (+m[2] > 48 || /(\d\s*(?:"|''|inch(?:es)?\b|in\b)|\bdn\s?\d)/i.test(m[1]))) { q = +m[2]; s = m[1]; } }
+    if (q !== null && (q <= 0 || q > 99999)) { s = line; q = null; unit = ''; }
+    return { rest: s, q, unit: UNIT_KEEP.test(unit) ? unit : '' };
+  }
+  // the size picks a product offers, in the words of the line ("2", "4×3")
+  function sizeOptions(o) {
+    const sp = sizeSpec(o);
+    if (sp.t === 'sel') return sp.opts.slice();
+    if (sp.t === 'pair') { const out = []; sp.L.forEach(a => sp.S.forEach(b => { if (!sp.lt || rung(b) < rung(a)) out.push(a + ' × ' + b); })); return out; }
+    return [];
+  }
+  function pickFor(o, toks) {
+    const sp = sizeSpec(o), n = t => qn(t).replace(/"/g, '');
+    const pair = toks.map(w => w.replace(/"/g, '').match(/^([\d⅛¼⅜½¾]+)×([\d⅛¼⅜½¾]+)$/)).filter(Boolean);
+    const one = toks.filter(w => /^[\d⅛¼⅜½¾]+"?$/.test(w)).map(w => w.replace(/"/g, ''));
+    if (sp.t === 'one') return { pick: sp.v, ok: true };
+    const opts = sizeOptions(o);
+    if (pair.length === 1) { const hit = opts.find(x => n(x).replace(/ /g, '') === pair[0][1] + '×' + pair[0][2]); if (hit) return { pick: hit, ok: true }; }
+    if (!pair.length && one.length) {
+      const fits = [...new Set(one)].map(t => opts.find(x => n(x) === t) || (sp.t === 'pair' ? opts.find(x => n(x).replace(/ /g, '') === t + '×' + t) : null)).filter(Boolean);
+      if (fits.length === 1) return { pick: fits[0], ok: true };
+      if (sp.t === 'text' && o.size && one.length === 1) return { pick: one[0] + '"', ok: true };
+    }
+    const said = pair.length || one.length;
+    return { pick: defaultPick(o), ok: !said && sp.t !== 'sel' && sp.t !== 'pair' && sp.t !== 'text', said: !!said };
+  }
+  function specsFor(o, words) {
+    const flat = words.join(' '), squash = words.join('');
+    const grade = words.map(w => (w.match(/^(?:ss|f|cf)?(304|316)l?$/) || [])[1]).filter(Boolean);
+    return specOpts(o).filter(s => { const k = qn(s).replace(/[^a-z0-9⅛¼⅜½¾]/g, ''); return k.length > 1 && (tokTest(qn(s))(' ' + flat + ' ') || (k.length > 3 && squash.includes(k) && /\d/.test(k)) || grade.some(g => /^(ss|f|cf8?m?)?(304|316)/.test(k) && k.includes(g))); });
+  }
+  let afterSign = false;   // lines after "Regards" are a signature
+  function matchLine(raw) {
+    const typed = raw.replace(/\s+/g, ' ').trim();
+    const L = { typed, q: null, unit: '', cands: [], status: 'none', pick: '', specs: [], sizeSaid: false };
+    if (!typed) return null;
+    const body = typed.replace(/^\s*(?:\(?\d{1,3}[.)]\s+|[-•*·▪►]\s*|\d{1,3}\s*[-–]\s+(?=[a-z]))/i, '');
+    if ((!/\d/.test(body) && (GREET.test(body) || afterSign)) || !/[a-z]{2}/i.test(body) || /^(mob(ile)?|tel|ph(one)?|email|e-mail|from|to|cc|subject|sent from|www\.|fax|p\.?o\.? box)\b/i.test(body)) { L.status = 'skip'; if (/^(thanks?|thank you|regards|best regards|warm regards|br)\b/i.test(body)) afterSign = true; return L; }
+    const lq = lineQty(body); L.q = lq.q; L.unit = lq.unit;
+    // a pasted line keeps its typo fixes even when the whole line finds nothing (the size may be one we don't list)
+    const qw = qWords(lq.rest.replace(/[<>&]/g, ' ')), toks = qw.guess.filter(w => !NOISE.has(w));
+    L.guessed = qw.guess.some((w, i) => w !== qw.words[i]);
+    const sz = /^[\d⅛¼⅜½¾×"]+$/, nonSize = toks.filter(w => !sz.test(w));
+    if (!nonSize.length) return L;
+    const tests = toks.map(tokTest), wordTests = nonSize.map(tokTest);
+    const flat = ' ' + toks.join(' ') + ' ';
+    // names with fewer words the buyer didn't say come first; a plain "elbow" is a 90°, a plain "reducer" is concentric
+    const extra = o => o.nameQ.split(/[^a-z0-9⅛¼⅜½¾]+/).filter(w => w.length > 1 && !/^(cs|ss|ms|gi|ci|di|ft|forged)$/.test(w) && !toks.some(t => t === w || plain(w) === t)).length;
+    const deflt = o => (/ elbow /.test(flat) && !/ (45|180|street|reducing) /.test(flat) && /\b90/.test(o.nameQ) ? 0.5 : 0) + (/ reducer /.test(flat) && !/ (eccentric|tee|socket|bush) /.test(flat) && /concentric/.test(o.nameQ) ? 0.5 : 0);
+    const score = o => nonSize.reduce((n, w, i) => n + (wordTests[i](o.nameQ) ? 3 : wordTests[i](o.specQ) ? 1 : 0) + (wordTests[i](o.catQ || (o.catQ = qn(o.c.name))) ? 2 : 0), 0) - 0.2 * extra(o) + deflt(o);
+    let hits = ALL.filter(o => tests.every(f => f(o.hay)));
+    let strict = hits.length > 0;
+    if (!strict) hits = ALL.filter(o => wordTests.every(f => f(o.hay)));   // the size may be one we don't list: match the words
+    if (!hits.length) {   // most of the words, at least one in the product's name
+      const cnt = o => wordTests.filter(f => f(o.hay)).length, need = Math.max(1, Math.ceil(nonSize.length * 0.6));
+      hits = ALL.filter(o => cnt(o) >= need && wordTests.some(f => f(o.nameQ)));
+      const best = Math.max(0, ...hits.map(cnt)); hits = hits.filter(o => cnt(o) === best);
+    }
+    if (!hits.length) return L;
+    const saidSize = toks.some(w => sz.test(w));
+    hits.forEach(o => { o.ps = score(o) + (saidSize && pickFor(o, toks).ok ? 0.5 : 0); });   // one that offers the size asked for comes first
+    hits.sort((a, b) => b.ps - a.ps || a.rank - b.rank);
+    L.cands = hits.slice(0, 6);
+    const top = L.cands[0], p = pickFor(top, toks);
+    L.pick = p.pick; L.sizeSaid = !!p.said; L.specs = specsFor(top, toks);
+    const clear = hits.length === 1 || top.ps - hits[1].ps >= 0.49;   // fewer extra words alone is not enough to be sure
+    L.status = strict && clear && !L.guessed && (p.ok || p.pick !== defaultPick(top)) ? 'ok' : 'check';
+    return L;
+  }
+
+  const pl = $('#pl');
+  let plRows = [];
+  const PL_TAG = { ok: 'Matched', check: 'Please check', none: 'Goes as typed', skip: 'Not a product line' };
+  function plRowHTML(L, i) {
+    const o = L.cands[L.ci];
+    const opts = L.cands.map((c, j) => '<option value="' + j + '"' + (j === L.ci ? ' selected' : '') + '>' + esc(c.name) + ' · ' + esc(c.c.name) + '</option>').join('') +
+      '<option value="-1"' + (L.ci < 0 ? ' selected' : '') + '>' + (L.cands.length ? 'None of these: send my words' : 'No match: send my words') + '</option>';
+    const sizes = o ? sizeOptions(o) : [], sp = o && sizeSpec(o);
+    const sizeEl = !o ? '' : sp.t === 'one' ? '<span class="pl__one">' + esc(sp.v) + '</span>' :
+      sp.t === 'text' ? '<input class="pl__size" data-sz type="text" value="' + esc(L.pick === '?' ? '' : L.pick) + '" placeholder="Size" aria-label="Size">' :
+      !sizes.length ? '' : '<select class="pl__size" data-sz aria-label="Size"><option value="?"' + (L.pick === '?' ? ' selected' : '') + '>Size to confirm</option>' + sizes.map(s => '<option' + (s === L.pick ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select>';
+    const st = L.status === 'skip' ? (L.inc ? 'none' : 'skip') : L.ci < 0 ? 'none' : L.status;
+    return '<div class="pl__row is-' + st + '" data-i="' + i + '">' +
+      '<div class="pl__top"><p class="pl__typed">' + esc(L.typed) + '</p><span class="pl__tag mono">' + PL_TAG[st] + '</span></div>' +
+      (L.status === 'skip' ? '<label class="pl__inc"><input type="checkbox" data-inc' + (L.inc ? ' checked' : '') + '> Send this line too</label>' :
+      '<div class="pl__pick">' +
+        '<select class="pl__prod" data-prod aria-label="Product">' + opts + '</select>' + sizeEl +
+        (L.ci >= 0 ? '<label class="pl__qty"><span class="mono">Qty</span><input data-qty type="text" inputmode="numeric" value="' + (L.q !== null ? Math.round(L.q) : '') + '" placeholder="?" aria-label="Quantity"></label>' : '') +
+      '</div>' +
+      (L.ci >= 0 && L.status === 'check' ? '<p class="pl__why">' + (L.sizeSaid && L.pick === '?' ? 'We don’t list that size for this product: please check.' : L.cands.length > 1 ? 'Several products fit: pick the right one.' : 'Please check this is the right product.') + '</p>' : '') +
+      (L.ci < 0 ? '<p class="pl__why">This line goes to us exactly as you typed it.</p>' : '') +
+      (L.unit && L.ci >= 0 ? '<p class="pl__why">Quantity in ' + esc(L.unit) + ': your words go with the line.</p>' : '')) +
+    '</div>';
+  }
+  function plSummary() {
+    const c = { ok: 0, check: 0, none: 0, skip: 0 };
+    plRows.forEach(L => { c[L.status === 'skip' ? (L.inc ? 'none' : 'skip') : L.ci < 0 ? 'none' : L.status]++; });
+    const n = plRows.length - c.skip;
+    $('#plSum').textContent = n ? n + (n === 1 ? ' line' : ' lines') + ': ' + [c.ok && c.ok + ' matched', c.check && c.check + ' to check', c.none && c.none + ' as typed'].filter(Boolean).join(', ') : 'No product lines yet';
+    $('#plAdd').disabled = !n;
+  }
+  function plRender() { $('#plRows').innerHTML = plRows.map(plRowHTML).join(''); plSummary(); }
+  function plMatch() {
+    const text = $('#plText').value;
+    const lines = text.split(/\r?\n|;(?=\s*\S)/).map(s => s.trim()).filter(Boolean).slice(0, 200);
+    afterSign = false;
+    plRows = lines.map(matchLine).filter(Boolean).map(L => Object.assign(L, { ci: L.cands.length && L.status !== 'none' ? 0 : -1, inc: false }));
+    if (!plRows.length) { toast('Paste or type your list first, one item on each line'); $('#plText').focus(); return; }
+    pl.classList.add('is-step2'); plRender();
+    $('#plRows').scrollTop = 0; $('.qs__list', pl).scrollTop = 0;
+  }
+  function openPaste() {
+    closeMenu(); closeQV(); if (qs.classList.contains('is-open')) closeSheet();
+    $('#toast').classList.remove('is-on');
+    pl.classList.remove('is-step2');
+    pl.classList.add('is-open'); pl.setAttribute('aria-hidden', 'false');
+    lenis && lenis.stop(); ovOpen('pl'); focusIn(pl, '#plText');
+  }
+  function closePaste(fromBack) {
+    if (!pl.classList.contains('is-open')) return;
+    pl.classList.remove('is-open'); pl.setAttribute('aria-hidden', 'true');
+    unlock(); focusOut(pl);
+    if (fromBack !== true) ovClosed('pl');
+  }
+  $$('[data-pl-close]', pl).forEach(b => b.addEventListener('click', () => closePaste()));
+  $('#plGo').addEventListener('click', plMatch);
+  $('#plBack').addEventListener('click', () => { pl.classList.remove('is-step2'); $('#plText').focus(); });
+  $('#plText').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) plMatch(); });
+  $('#plRows').addEventListener('change', e => {
+    const row = e.target.closest('.pl__row'); if (!row) return;
+    const L = plRows[+row.dataset.i];
+    if (e.target.matches('[data-prod]')) {
+      L.ci = +e.target.value;
+      if (L.ci >= 0) { const o = L.cands[L.ci], toks = qWords(lineQty(L.typed).rest).guess; const p = pickFor(o, toks); L.pick = p.pick; L.specs = specsFor(o, toks); if (L.status === 'none') L.status = 'check'; }
+      row.outerHTML = plRowHTML(L, +row.dataset.i); plSummary();
+    } else if (e.target.matches('[data-sz]')) { L.pick = e.target.value.trim() || '?'; }
+    else if (e.target.matches('[data-inc]')) { L.inc = e.target.checked; row.outerHTML = plRowHTML(L, +row.dataset.i); plSummary(); }
+  });
+  $('#plRows').addEventListener('input', e => {
+    const row = e.target.closest('.pl__row'); if (!row) return;
+    const L = plRows[+row.dataset.i];
+    if (e.target.matches('[data-qty]')) L.q = parseQty(e.target.value);
+    if (e.target.matches('input[data-sz]')) L.pick = e.target.value.trim() || '?';
+  });
+  $('#plAdd').addEventListener('click', () => {
+    let added = 0, typed = 0;
+    plRows.forEach(L => {
+      if (L.status === 'skip' && !L.inc) return;
+      const o = L.ci >= 0 && L.status !== 'skip' ? L.cands[L.ci] : null;
+      if (!o) { if (!typedLines.includes(L.typed)) typedLines.push(L.typed); typed++; return; }
+      const key = keyOf(o, cleanPick(o, L.pick || defaultPick(o)), L.specs, '');
+      const q = Math.max(1, Math.min(99999, Math.round(L.q || 1)));
+      rfq.set(key, Math.min(99999, (rfq.get(key) || 0) + q));
+      lineNotes[key] = L.typed;
+      added++;
+    });
+    saveTyped(); saveRfq(); syncRfq(true);
+    closePaste();
+    setTimeout(() => { openSheet(); toast((added ? added + (added === 1 ? ' product' : ' products') + ' added' : '') + (added && typed ? ', ' : '') + (typed ? typed + (typed === 1 ? ' line' : ' lines') + ' kept as you typed' : '') + '. Check the sizes and quantities, then send.'); }, 250);
+    $('#plText').value = ''; plRows = [];
+  });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-paste]'); if (!b) return; e.preventDefault(); openPaste(); });
 
   // laptops: a filter column taller than the screen moves with the page; scrolling down it stops once its bottom is in view,
   // scrolling up once its top is in view (no scroll box inside a scroll box)
@@ -1370,7 +1597,7 @@
     if (v('#fCompany')) lines.push('Company: ' + v('#fCompany'));
     if (v('#fEmail')) lines.push('Email: ' + v('#fEmail'));
     if (v('#fMsg')) lines.push('', v('#fMsg'));
-    if (rfq.size) lines.push('', 'Items (' + rfq.size + '):', '', itemsText(how === 'email'));
+    if (qCount()) lines.push('', 'Items (' + qCount() + '):', '', itemsText(how === 'email'));
     return lines.join('\n');
   }
   // the floating Call / WhatsApp buttons step aside while product cards or the form sit under them (every card has its own WhatsApp button)
@@ -1647,6 +1874,7 @@
     const cur = history.state && history.state.ov;
     if (cur !== 'qv') closeQV(true);
     if (cur !== 'qs') closeSheet(true);
+    if (cur !== 'pl') closePaste(true);
     if (cur !== 'filt' && document.body.classList.contains('is-filtering')) kOpen(false, true);
     if (cur !== 'menu') closeMenu(true);
     if (!cur) try { history.scrollRestoration = 'auto'; } catch (e) {}
@@ -1682,6 +1910,11 @@
   if (location.hash === '#find') {
     history.replaceState(history.state, '', location.pathname + location.search);
     setTimeout(() => { scrollKat(); setTimeout(() => $('#search').focus({ preventScroll: true }), 900); }, reduce || loaderSeen ? 0 : Math.round(4100 / LOADER_SPEED));
+  }
+  // #paste (the "paste your list" links on the other pages): open the paste window
+  if (location.hash === '#paste') {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    setTimeout(openPaste, reduce || loaderSeen ? 300 : Math.round(4100 / LOADER_SPEED) + 300);
   }
   // #quote (the calculators on the guide pages, after "Add to my quote list"): open the quote list
   if (location.hash === '#quote') {

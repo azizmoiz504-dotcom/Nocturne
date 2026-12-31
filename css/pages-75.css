@@ -252,3 +252,4 @@ h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(30p
 .calc-toast a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2.25px;white-space:nowrap}
 @media (max-width:674.985px){.calc__grid{grid-template-columns:1fr;grid-template-areas:'form' 'out' 'more';grid-template-rows:auto}.calc__more{padding-top:clamp(13.5px,3vw,25.5px)}.calc__od{border-top:0;padding-top:0}}
 @media (max-width:315px){.calc__row--2{grid-template-columns:1fr 1fr;gap:7.5px}.seg button{padding:0 9.75px;font-size:12px}.calc__tiles b{font-size:19.5px}.calc__act .btn{width:100%}}
+.find__paste{margin-top:9px;font-size:12.75px;color:var(--mute)}.find__paste a{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:2.25px}

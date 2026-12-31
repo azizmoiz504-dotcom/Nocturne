@@ -337,7 +337,8 @@ function prodPage(c, it, i) {
 }
 
 // a search box that opens the home page product search (works without JavaScript: index.html?q=...)
-const findForm = up => '<form class="find" action="' + up + 'index.html" method="get" role="search"><input name="q" type="search" placeholder="Search ' + total + ' products" aria-label="Search products" enterkeyhint="search"><button class="btn btn--dark" type="submit">Search</button></form>';
+const findForm = up => '<form class="find" action="' + up + 'index.html" method="get" role="search"><input name="q" type="search" placeholder="Search ' + total + ' products" aria-label="Search products" enterkeyhint="search"><button class="btn btn--dark" type="submit">Search</button></form>' +
+  '<p class="find__paste">Have a whole list? <a href="' + up + 'index.html#paste">Paste it here</a> and we match every line.</p>';
 
 function hubPage() {
   const body = '<div class="wrap">' +
