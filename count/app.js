@@ -45,6 +45,7 @@ function load() {
   d.racks = d.racks || {}; d.mins = d.mins || {}; d.layout = d.layout || {};
   return d;
 }
+function unesc(x) { return String(x).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { toast('Phone memory is full. Send counts to the boss now.', true); return false; } }
 function loadBoss() { try { const b = JSON.parse(localStorage.getItem(BKEY) || 'null'); if (b && b.recs) return b; } catch (e) {} return { recs: {}, racks: {}, files: [] }; }
 function saveBoss() {
@@ -67,7 +68,7 @@ function catUnits(name, cat) {
   return ['pcs', 'box', 'set'];
 }
 const FRAC = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅛': '1/8', '⅜': '3/8' };
-function normName(s) { return ' ' + String(s).toUpperCase().replace(/(\d)\s*([½¼¾⅛⅜])/g, '$1-$2').replace(/[½¼¾⅛⅜]/g, c => FRAC[c]).replace(/\bDISC\b/g, 'DISK').replace(/\bINCHES\b/g, 'INCH').replace(/["”″]/g, ' INCH ').replace(/(\d)\s*(MM|MTR|M|KG|HP|V|W|A|PCS)\b/g, '$1$2').replace(/[^A-Z0-9.\/\s½¼¾⅛⅜]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+function normName(s) { return ' ' + String(s).toUpperCase().replace(/(\d)\s*([½¼¾⅛⅜])/g, '$1-$2').replace(/[½¼¾⅛⅜]/g, c => FRAC[c]).replace(/\bDISC\b/g, 'DISK').replace(/\bINCHES\b/g, 'INCH').replace(/["”″]/g, ' INCH ').replace(/(\d)\s*(MM|MTR|M|KG|HP|V|W|A|PCS)\b/g, '$1$2').replace(/[^A-Z0-9.\/\s½¼¾⅛⅜]/g, ' ').replace(/(^|[^\d.\/])(\d)([1357]\/(?:2|4|8|16))(?!\d)/g, '$1$2-$3').replace(/(\d)\s+(\d+\/\d+)/g, '$1-$2').replace(/\s+/g, ' ').trim() + ' '; }
 function buildItems() {
   ITEMS = []; BYKEY = {};
   if (SHOP) SHOP.items.forEach((it, i) => {
@@ -102,7 +103,7 @@ function search(q, limit) {
     let sc = 0, hit = 0;
     for (const w of words) {
       let i = it.h.indexOf(w);
-      if (/^\d/.test(w)) { while (i > 0 && /[\d.\/-]/.test(it.h[i - 1])) i = it.h.indexOf(w, i + 1); }   // "50MM" must not hit "150MM"
+      if (/^\d/.test(w)) { while (i >= 0 && (/[\d.\/-]/.test(it.h[i - 1] || ' ') || (/\d$/.test(w) && /[\d.\/-]/.test(it.h[i + w.length] || ' ')))) i = it.h.indexOf(w, i + 1); }   // "50MM" must not hit "150MM"; "1" must not hit "1/2", "12" or "1-1/2"
       if (i >= 0) { hit++; sc += w.length + (it.h[i - 1] === ' ' ? 2 : 0) + (/\d/.test(w) ? 3 : 0); }
     }
     if (hit && hit >= Math.max(1, words.length - (words.length > 2 ? 1 : 0))) { if (hit === words.length) sc += 6; sc -= it.name.length / 60; out.push({ it, sc }); }
@@ -142,10 +143,12 @@ function lineKey(r) { return [r.key, r.size || '', r.type || '', r.unit].join('|
 /* stock per item line: counted + in - out, and where it is */
 function stockLines(recs) {
   const m = {};
+  const lastCount = {};   // a move made before an item's latest count is already inside that count
+  recs.forEach(r => { if (r.kind === 'count') { const k = lineKey(r); lastCount[k] = Math.max(lastCount[k] || 0, r.t || 0); } });
   recs.forEach(r => {
     const k = lineKey(r);
-    const x = m[k] || (m[k] = { k, key: r.key, item: r.item, group: r.group, size: r.size || '', type: r.type || '', unit: r.unit, counted: 0, inQ: 0, outQ: 0, where: {}, by: {}, n: 0, photo: '', listUnit: r.listUnit });
-    if (r.kind === 'in') x.inQ += r.qty; else if (r.kind === 'out') x.outQ += r.qty;
+    const x = m[k] || (m[k] = { k, key: r.key, item: r.item, group: r.group, size: r.size || '', type: r.type || '', unit: r.unit, counted: 0, inQ: 0, outQ: 0, early: 0, where: {}, by: {}, n: 0, photo: '', listUnit: r.listUnit });
+    if (r.kind === 'in' || r.kind === 'out') { if (lastCount[k] && (r.t || 0) <= lastCount[k]) { x.early++; return; } if (r.kind === 'in') x.inQ += r.qty; else x.outQ += r.qty; }
     else { x.counted += r.qty; const w = r.rack + (r.shelf ? ' · S' + r.shelf : ''); x.where[w] = r3((x.where[w] || 0) + r.qty); x.by[r.by] = 1; x.n++; }
   });
   return Object.values(m).map(x => { x.counted = r3(x.counted); x.inQ = r3(x.inQ); x.outQ = r3(x.outQ); x.bal = r3(x.counted + x.inQ - x.outQ); x.price = priceOf(x); x.value = Math.max(0, x.bal) * x.price; return x; });
@@ -213,13 +216,15 @@ function ring(pct, size, color) {
 /* map: 12 columns; a rack is 3 x 1 cells (or 1 x 3 turned) */
 const COLS = 12;
 function autoPlace(racks) {
+  let placed = 0;   // once a rack has been shown somewhere it keeps that spot (saved), so moving one rack never shuffles the others
   const taken = new Set(); racks.forEach(r => { if (r.x != null) cells(r).forEach(c => taken.add(c)); });
   racks.forEach(r => {
     if (r.x != null) return;
     for (let y = 0; y < 90; y += 3) for (let x = 0; x <= COLS - 3; x += 4) {
-      const t = { x, y, rot: 0 }; if (cells(t).every(c => !taken.has(c))) { r.x = x; r.y = y; r.rot = 0; cells(r).forEach(c => taken.add(c)); return; }
+      const t = { x, y, rot: 0 }; if (cells(t).every(c => !taken.has(c))) { r.x = x; r.y = y; r.rot = 0; cells(r).forEach(c => taken.add(c)); st.layout[r.name] = { x, y, rot: 0 }; placed = 1; return; }
     }
   });
+  if (placed) save();
 }
 function cells(r) { const w = r.rot ? 2 : 3, hh = r.rot ? 3 : 2, out = []; for (let i = 0; i < w; i++) for (let j = 0; j < hh; j++) out.push((r.x + i) + ',' + (r.y + j)); return out; }
 function mapHtml(racks, recs) {
@@ -329,7 +334,7 @@ function vCount() {
   }
   const rk = racks.find(r => r.name === st.cur.rack), shelf = st.cur.shelf || 1;
   const recs = allRecs().filter(r => r.kind === 'count' && r.rack === rk.name && String(r.shelf) === String(shelf));
-  bar('Counting', st.name, null, `<button class="pill" id="snd">📤 Send</button>`);
+  bar('Counting', st.name, null, `<button class="pill" id="snd">📤 ${unsent() ? unsent() + ' to send' : 'Send'}</button>`);
   let h = `<div class="where"><div style="flex:1"><span class="mut" style="color:#94a3b8">You are at <span style="display:inline">· यहाँ गिन रहे हैं</span></span><b style="display:block">${esc(rk.name)} · Shelf ${shelf}<span style="font-size:14px;font-weight:600;opacity:.7"> of ${rk.shelves}</span></b></div><button id="chg">Change</button></div>`;
   if (SR) h += `<button class="mic" id="mic"><i>🎙️</i><span>Tap and say item + number<span class="hi">आइटम और गिनती बोलें</span></span></button>`;
   h += `<input class="search" id="q" placeholder="${SR ? 'Or type' : 'Type or tap 🎤 on the keyboard'}: e.g. cable lug 50mm 40" autocomplete="off" enterkeyhint="search">`;
@@ -489,7 +494,7 @@ function vFind() {
     const hits = lines.filter(x => words.every(w => normName(x.item + ' ' + x.size).indexOf(w) >= 0)).sort((a, b) => b.bal - a.bal).slice(0, 40);
     let h = hits.length ? hits.map(x => `<div class="card" style="padding:13px"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1"><b>${esc(x.item)}</b>${x.size ? ' <span class="badge b">' + esc(x.size) + '</span>' : ''}${x.type ? ' <span class="mut">' + esc(x.type) + '</span>' : ''}
       <div class="mut" style="margin-top:4px">📍 ${Object.keys(x.where).length ? Object.entries(x.where).map(([w, n]) => esc(w) + ': <b>' + fmt(n) + '</b>').join(' · ') : 'not on a shelf yet'}</div>
-      ${x.inQ || x.outQ ? `<div class="mut">Counted ${fmt(x.counted)}${x.inQ ? ' · in +' + fmt(x.inQ) : ''}${x.outQ ? ' · out −' + fmt(x.outQ) : ''}</div>` : ''}</div>
+      ${x.inQ || x.outQ || x.early ? `<div class="mut">${x.n ? 'Counted ' + fmt(x.counted) : 'Not counted yet'}${x.inQ ? ' · in +' + fmt(x.inQ) : ''}${x.outQ ? ' · out −' + fmt(x.outQ) : ''}${x.early ? ' · ' + x.early + ' move' + (x.early === 1 ? '' : 's') + ' before the count left out' : ''}</div>` : ''}</div>
       <div style="text-align:right"><div style="font-size:24px;font-weight:850">${fmt(x.bal)}</div><div class="mut">${esc(x.unit)}</div>${x.price ? '<div class="mut">' + money(x.value) + '</div>' : ''}</div></div></div>`).join('') : '';
     const notYet = search(v, 6).filter(it => !lines.some(x => x.key === it.key));
     if (notYet.length) h += `<h2 class="sec">Not counted yet</h2>` + notYet.map(it => itemRow(it, false, '<span class="badge">0 counted</span>')).join('');
@@ -648,7 +653,7 @@ function excel(recs, lines, todo) {
   const d = new Date(), sh = [
     { name: 'Stock', widths: [28, 44, 14, 18, 10, 8, 10, 10, 40], rows: [['Group', 'Item', 'Size', 'Type', 'Stock', 'Unit', 'Counted', 'In − out', 'Where']].concat(lines.filter(x => x.counted || x.inQ || x.outQ).sort((a, b) => a.group.localeCompare(b.group) || a.item.localeCompare(b.item)).map(x => [x.group, x.item, x.size, x.type, x.bal, x.unit, x.counted, x.inQ - x.outQ, Object.entries(x.where).map(([a, b]) => a + ': ' + b).join(', ')])) },
     { name: 'Every record', widths: [12, 7, 16, 8, 14, 6, 28, 44, 14, 9, 8], rows: [['Date', 'Time', 'By', 'Kind', 'Rack', 'Shelf', 'Group', 'Item', 'Size', 'Qty', 'Unit']].concat(recs.map(r => { const t = new Date(r.t); return [t.toLocaleDateString('en-GB'), t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), r.by, r.kind, r.rack, r.shelf, r.group, r.item, r.size, r.qty, r.unit]; })) },
-    { name: 'Check', widths: [70, 70], rows: [['What', 'Details']].concat(todo.filter(t => !t.all).map(t => [t.t, String(t.d).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')])) }
+    { name: 'Check', widths: [70, 70], rows: [['What', 'Details']].concat(todo.filter(t => !t.all).map(t => [t.t, unesc(String(t.d).replace(/<[^>]+>/g, ''))])) }
   ];
   const cm = todo.find(t => t.all); if (cm) sh.push({ name: 'Costly not counted', widths: [50, 10, 8, 12], rows: [['Item', 'Bought', 'Unit', 'Last price']].concat(cm.all.map(([k, b]) => [k.slice(0, k.lastIndexOf('|')), b[0], k.split('|').pop(), b[2]])) });
   if (PRICES) sh.splice(1, 0, { name: 'Value (boss)', widths: [46, 10, 8, 10, 11, 13], rows: [['Item', 'Counted', 'Unit', 'Bought', 'Last price', 'Value AED']].concat(valueRows(recs).map(x => [x.item, x.qty, x.unit, x.bought, x.price, Math.round(x.value * 100) / 100])) });
@@ -680,5 +685,5 @@ window.addEventListener('hashchange', () => { const k = AQ_LOCK.keyFrom(location
 const key = hk || st.shopKey;
 if (key && window.AQ_SHOP_ENC) openShop(key, !!hk).finally(() => { if (!SHOP) { if (!hk) { st.shopKey = ''; save(); } start(); } else if (!ITEMS.length) start(); else start(); });
 else start();
-window.AQ_DEBUG = { st: () => st, boss: () => boss, parse: parseSaid, search: (q) => search(q, 5).map(i => i.name) };
+window.AQ_DEBUG = { st: () => st, boss: () => boss, parse: parseSaid, search: (q) => search(q, 5).map(i => i.name), stock: () => stockLines(allRecs()) };
 })();
