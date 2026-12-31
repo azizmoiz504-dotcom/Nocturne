@@ -1,0 +1,497 @@
+12-31 17:44:56.713 I/ActivityManager(  495): Start proc 2806:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-31 17:44:56.792 W/webview_servic( 2806): Unexpected CPU variant for X86 using defaults: x86_64
+12-31 17:44:56.943 I/webview_servic( 2806): The ClassLoaderContext is a special shared library.
+12-31 17:44:56.943 D/nativeloader( 2806): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-31 17:44:56.944 I/webview_servic( 2806): The ClassLoaderContext is a special shared library.
+12-31 17:44:56.944 D/nativeloader( 2806): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-31 17:44:57.381 W/ActivityManager(  495): Unable to start service Intent { cmp=com.google.android.gm/com.android.email.service.AttachmentService } U=0: not found
+12-31 17:44:57.664 I/ActivityManager(  495):   Force stopping service ServiceRecord{51f318 u0 com.google.android.apps.messaging/com.google.android.ims.binding.SystemBindingService}
+12-31 17:44:57.936 W/ActivityManager(  495): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-31 17:44:57.936 I/ActivityManager(  495): Start proc 2960:com.google.android.gms.ui/u0a119 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+12-31 17:44:57.938 W/ActivityManager(  495): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-31 17:44:58.451 W/ActivityManager(  495): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-31 17:44:58.716 W/ActivityManager(  495): Unable to start service Intent { act=com.google.android.ims.SIM_LOADED cmp=com.google.android.ims/eew (has extras) } U=0: not found
+12-31 17:44:58.748 W/ActivityManager(  495): Receiver with filter android.content.IntentFilter@795dae0 already registered for pid 2316, callerPackage is com.google.android.ims
+12-31 17:44:59.492 I/ActivityManager(  495): Start proc 3118:com.android.managedprovisioning/u0a91 for broadcast {com.android.managedprovisioning/com.android.managedprovisioning.ota.PreBootListener}
+12-31 17:44:59.850 I/ActivityManager(  495): Killing 1062:com.android.settings:CryptKeeper/1000 (adj 985): empty #17
+12-31 17:44:59.980 I/ActivityManager(  495): Killing 1104:com.google.android.setupwizard/u0a115 (adj 925): empty #17
+12-31 17:45:00.902 I/ActivityManager(  495): Start proc 3246:com.google.android.gms.unstable/u0a119 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-31 17:45:01.362 W/ActivityManager(  495): Slow operation: 60ms so far, now at getContentProviderImpl: before checkContentProviderPermission
+12-31 17:45:01.362 W/ActivityManager(  495): Slow operation: 60ms so far, now at getContentProviderImpl: after checkContentProviderPermission
+12-31 17:45:01.362 W/ActivityManager(  495): Slow operation: 60ms so far, now at getContentProviderImpl: incProviderCountLocked
+12-31 17:45:01.362 W/ActivityManager(  495): Slow operation: 60ms so far, now at getContentProviderImpl: before updateOomAdj
+12-31 17:45:01.362 W/ActivityManager(  495): Slow operation: 60ms so far, now at getContentProviderImpl: after updateOomAdj
+12-31 17:45:01.362 W/ActivityManager(  495): Slow operation: 60ms so far, now at getContentProviderImpl: done!
+12-31 17:45:02.656 I/ActivityManager(  495): Start proc 3374:com.android.externalstorage/u0a84 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+12-31 17:45:02.859 I/anhw    ( 1161): Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-31 17:45:02.900 I/ActivityManager(  495): Killing 1449:com.android.carrierconfig/u0a156 (adj 975): empty #17
+12-31 17:45:02.930 I/ActivityManager(  495): Start proc 3406:com.google.android.apps.photos/u0a138 for broadcast {com.google.android.apps.photos/com.google.android.apps.photos.sdcard.envcache.ExternalStorageStateChangeBroadcastReceiver}
+12-31 17:45:03.144 I/ActivityManager(  495): Killing 2057:com.android.cellbroadcastreceiver/u0a80 (adj 985): empty #17
+12-31 17:45:03.517 I/ActivityManager(  495): Start proc 3463:com.google.android.packageinstaller/u0a90 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver}
+12-31 17:45:03.816 I/ActivityManager(  495): Start proc 3495:com.google.android.documentsui/u0a92 for broadcast {com.google.android.documentsui/com.android.documentsui.PreBootReceiver}
+12-31 17:45:03.960 I/ActivityManager(  495): Killing 1834:com.android.keychain/1000 (adj 985): empty #17
+12-31 17:45:04.013 I/ActivityManager(  495): Posting BOOT_COMPLETED user #0
+12-31 17:45:04.013 I/SystemServerTimingAsync(  495): ssm.onUnlockedUser-0_com.android.server.am.ActivityManagerService$Lifecycle
+12-31 17:45:04.013 D/SystemServerTimingAsync(  495): ssm.onUnlockedUser-0_com.android.server.am.ActivityManagerService$Lifecycle took to complete: 0ms
+12-31 17:45:04.013 I/SystemServerTimingAsync(  495): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+12-31 17:45:04.013 D/SystemServerTimingAsync(  495): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-31 17:45:04.015 W/ActivityManager(  495): UserLifecycleEvent 6 received without an active userJourneySession.
+12-31 17:45:04.529 W/ActivityManager(  495): Slow operation: 68ms so far, now at startProcess: returned from zygote!
+12-31 17:45:04.529 W/ActivityManager(  495): Slow operation: 68ms so far, now at startProcess: done updating battery stats
+12-31 17:45:04.529 W/ActivityManager(  495): Slow operation: 68ms so far, now at startProcess: building log message
+12-31 17:45:04.529 I/ActivityManager(  495): Start proc 3529:com.google.android.apps.docs/u0a140 for content provider {com.google.android.apps.docs/com.google.android.apps.docs.storagebackend.StorageBackendContentProvider}
+12-31 17:45:04.529 W/ActivityManager(  495): Slow operation: 68ms so far, now at startProcess: starting to update pids map
+12-31 17:45:04.529 W/ActivityManager(  495): Slow operation: 69ms so far, now at startProcess: done updating pids map
+12-31 17:45:04.667 I/ActivityManager(  495): Killing 2532:com.android.localtransport/1000 (adj 985): empty #17
+12-31 17:45:05.152 I/ActivityManager(  495): Start proc 3591:com.android.camera2/u0a134 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
+12-31 17:45:05.351 I/ActivityManager(  495): Killing 1692:com.google.android.apps.youtube.music/u0a139 (adj 985): empty #17
+12-31 17:45:05.361 I/ActivityManager(  495): Start proc 3641:com.android.contacts/u0a121 for broadcast {com.android.contacts/com.android.contacts.interactions.OnBootOrUpgradeReceiver}
+12-31 17:45:05.527 I/ActivityManager(  495): Killing 1717:com.google.android.youtube/u0a147 (adj 985): empty #17
+12-31 17:45:05.544 I/ActivityManager(  495): Start proc 3670:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+12-31 17:45:05.631 I/ActivityManager(  495): Killing 2446:com.android.printspooler/u0a110 (adj 985): empty #17
+12-31 17:45:05.650 I/ActivityManager(  495): Start proc 3693:com.android.nfc/1027 for broadcast {com.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
+12-31 17:45:05.743 I/ActivityManager(  495): Killing 3693:com.android.nfc/1027 (adj 0): change com.android.nfc
+12-31 17:45:05.888 I/ActivityManager(  495): Start proc 3735:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+12-31 17:45:05.995 I/ActivityManager(  495): Killing 1336:com.google.android.deskclock/u0a129 (adj 985): empty #17
+12-31 17:45:06.017 I/ActivityManager(  495): Start proc 3763:com.android.traceur/u0a101 for broadcast {com.android.traceur/com.android.traceur.Receiver}
+12-31 17:45:06.282 I/ActivityManager(  495): Killing 2806:com.google.android.webview:webview_service/u0a144 (adj 985): empty #17
+12-31 17:45:06.312 I/ActivityManager(  495): Start proc 3791:com.google.android.apps.maps/u0a136 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.navigation.service.detection.StartDetectionReceiver}
+12-31 17:45:06.715 I/ActivityManager(  495): Killing 2960:com.google.android.gms.ui/u0a119 (adj 935): empty #17
+12-31 17:45:08.552 I/ActivityManager(  495): Start proc 3906:com.google.android.apps.wallpaper/u0a151 for broadcast {com.google.android.apps.wallpaper/com.android.wallpaper.module.RotationWallpaperUpdateReceiver}
+12-31 17:45:09.066 I/ActivityManager(  495): Killing 3374:com.android.externalstorage/u0a84 (adj 975): empty #17
+12-31 17:45:09.396 I/ActivityManager(  495): Killing 3463:com.google.android.packageinstaller/u0a90 (adj 975): empty #17
+12-31 17:45:09.731 I/ActivityManager(  495): Start proc 3999:com.google.android.apps.youtube.music/u0a139 for broadcast {com.google.android.apps.youtube.music/com.google.android.libraries.youtube.mdx.background.MdxBackgroundScanBootReceiver}
+12-31 17:45:10.111 I/ActivityManager(  495): Start proc 4104:com.google.android.configupdater/u0a118 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-31 17:45:10.271 I/ActivityManager(  495): Killing 3495:com.google.android.documentsui/u0a92 (adj 985): empty #17
+12-31 17:45:10.272 I/ActivityManager(  495): Start proc 4153:com.google.android.deskclock/u0a129 for broadcast {com.google.android.deskclock/com.android.deskclock.AlarmInitReceiver}
+12-31 17:45:10.413 I/ActivityManager(  495): Killing 1965:com.google.android.cellbroadcastreceiver/u0a160 (adj 985): empty #17
+12-31 17:45:10.452 I/ActivityManager(  495): Killing 2119:com.google.android.gm/u0a133 (adj 0): change com.google.android.gm
+12-31 17:45:10.453 W/ActivityManager(  495): Scheduling restart of crashed service com.google.android.gm/com.android.email.job.UpgradeJob$UpgradeJobService in 1000ms for connection
+12-31 17:45:10.453 W/ActivityManager(  495): Scheduling restart of crashed service com.google.android.gm/com.android.email.job.MigrateDaJob$MigrateDaJobService in 11000ms for connection
+12-31 17:45:10.453 W/ActivityManager(  495): Scheduling restart of crashed service com.google.android.gm/.job.GmailInitialSetupJob$GmailInitialSetupJobService in 21000ms for connection
+12-31 17:45:10.464 I/ActivityManager(  495): Start proc 4200:com.google.android.gm/u0a133 for broadcast {com.google.android.gm/com.google.android.libraries.notifications.entrypoints.restart.RestartReceiver}
+12-31 17:45:10.715 I/ActivityManager(  495): Force stopping com.baitalmaqdis.app appid=10167 user=0: from pid 4259
+12-31 17:45:10.877 W/ActivityManager(  495): Unable to start service Intent { cmp=com.google.android.gm/com.android.email.service.AttachmentService } U=0: not found
+12-31 17:45:10.885 D/AndroidRuntime( 4268): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:45:10.887 I/AndroidRuntime( 4268): Using default boot image
+12-31 17:45:10.887 I/AndroidRuntime( 4268): Leaving lock profiling enabled
+12-31 17:45:10.916 W/ActivityManager(  495): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-31 17:45:10.927 W/ActivityManager(  495): Unbind failed: could not find connection for android.os.BinderProxy@c66a520
+12-31 17:45:11.060 I/ActivityManager(  495): Start proc 4318:com.android.chrome/u0a130 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-31 17:45:11.111 I/ActivityManager(  495): Start proc 4339:com.google.android.onetimeinitializer/u0a149 for broadcast {com.google.android.onetimeinitializer/com.google.android.onetimeinitializer.OneTimeInitializerReceiver}
+12-31 17:45:11.176 D/AndroidRuntime( 4268): Calling main entry com.android.commands.monkey.Monkey
+12-31 17:45:11.183 I/ActivityManager(  495): Killing 3591:com.android.camera2/u0a134 (adj 985): empty #17
+12-31 17:45:11.193 I/ActivityManager(  495): Start proc 4377:com.google.android.packageinstaller/u0a90 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.TemporaryFileManager}
+12-31 17:45:11.352 I/ActivityManager(  495): Killing 3641:com.android.contacts/u0a121 (adj 975): empty #17
+12-31 17:45:11.353 W/ActivityManager(  495): Slow operation: 141ms so far, now at startProcess: returned from zygote!
+12-31 17:45:11.353 W/ActivityManager(  495): Slow operation: 141ms so far, now at startProcess: done updating battery stats
+12-31 17:45:11.353 W/ActivityManager(  495): Slow operation: 141ms so far, now at startProcess: building log message
+12-31 17:45:11.353 I/ActivityManager(  495): Start proc 4393:com.baitalmaqdis.app/u0a167 for pre-top-activity {com.baitalmaqdis.app/com.baitalmaqdis.app.BrandBam}
+12-31 17:45:11.353 W/ActivityManager(  495): Slow operation: 141ms so far, now at startProcess: starting to update pids map
+12-31 17:45:11.356 W/ActivityManager(  495): Slow operation: 143ms so far, now at startProcess: done updating pids map
+12-31 17:45:11.405 I/AndroidRuntime( 4268): VM exiting with result code 0.
+12-31 17:45:11.589 I/ActivityManager(  495): Killing 3670:com.android.dynsystem/1000 (adj 985): empty #17
+12-31 17:45:11.625 I/ActivityManager(  495): Killing 3118:com.android.managedprovisioning/u0a91 (adj 985): empty #17
+12-31 17:45:11.797 I/WebViewFactory( 4393): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-31 17:45:11.799 D/nativeloader( 4393): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:45:11.911 D/nativeloader( 4393): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:45:12.048 I/ActivityManager(  495): Start proc 4443:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-31 17:45:12.062 W/webview_servic( 4443): Unexpected CPU variant for X86 using defaults: x86_64
+12-31 17:45:12.084 I/ActivityManager(  495): Start proc 4460:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.baitalmaqdis.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 17:45:12.087 E/chromium( 4393): [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.baitalmaqdis.app/cache/WebView/Crashpad: No such file or directory (2)
+12-31 17:45:12.154 I/webview_servic( 4443): The ClassLoaderContext is a special shared library.
+12-31 17:45:12.155 D/nativeloader( 4443): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-31 17:45:12.170 I/webview_servic( 4443): The ClassLoaderContext is a special shared library.
+12-31 17:45:12.170 D/nativeloader( 4443): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-31 17:45:12.597 I/ActivityManager(  495): Killing 1190:com.android.settings/1000 (adj 985): empty #17
+12-31 17:45:12.859 W/ActivityManager(  495): setHasOverlayUi called on unknown pid: 1190
+12-31 17:45:13.020 I/ActivityManager(  495): Start proc 4536:com.google.android.projection.gearhead:shared/u0a117 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.components.app.fzero.FzeroReceiver}
+12-31 17:45:13.073 I/chromium( 4393): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:45:13.107 W/.android.chrom( 4318): Long monitor contention with owner CrAsyncTask #1 (4363) at boolean hj.g(java.lang.String)(chromium-TrichromeChromeGoogle.aab-stable-410410686:13) waiters=0 in boolean hj.g(java.lang.String) for 1.515s
+12-31 17:45:13.263 I/ActivityManager(  495): Killing 3735:com.android.shell/2000 (adj 985): empty #17
+12-31 17:45:13.288 I/ActivityManager(  495): Start proc 4578:com.google.android.projection.gearhead:car/u0a117 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.frx.FrxReceiver}
+12-31 17:45:13.449 I/ActivityManager(  495): Killing 1997:com.google.android.syncadapters.contacts/u0a143 (adj 985): empty #17
+12-31 17:45:13.644 W/system_server(  495): Long monitor contention with owner Binder:495_20 (2236) at void com.android.server.am.ActivityManagerService.serviceDoneExecuting(android.os.IBinder, int, int, int)(ActivityManagerService.java:15232) waiters=1 in boolean com.android.server.am.ActivityManagerService.refContentProvider(android.os.IBinder, int, int) for 146ms
+12-31 17:45:13.751 I/ActivityManager(  495): Killing 3763:com.android.traceur/u0a101 (adj 985): empty #17
+12-31 17:45:13.784 I/ActivityManager(  495): Start proc 4619:com.google.android.setupwizard/u0a115 for broadcast {com.google.android.setupwizard/com.google.android.setupwizard.deferred.ComponentStateMitigationReceiver}
+12-31 17:45:13.901 I/ActivityManager(  495): Killing 3529:com.google.android.apps.docs/u0a140 (adj 985): empty #17
+12-31 17:45:13.917 I/ActivityManager(  495): Start proc 4643:com.google.android.syncadapters.contacts/u0a143 for broadcast {com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterBroadcastReceiver}
+12-31 17:45:14.031 I/ActivityManager(  495): Start proc 4667:com.google.android.videos/u0a142 for broadcast {com.google.android.videos/com.google.android.apps.play.movies.common.service.pinning.TransferService$Receiver}
+12-31 17:45:14.091 I/ActivityManager(  495): Killing 3791:com.google.android.apps.maps/u0a136 (adj 945): empty #17
+12-31 17:45:14.283 W/ActivityManager(  495): Unable to start service Intent { act=com.android.vending.contentfilters.IContentFiltersService.BIND pkg=com.android.vending } U=0: not found
+12-31 17:45:14.515 W/ActivityManager(  495): Foreground service started from background can not have location/camera/microphone access: service com.google.android.videos/com.google.android.apps.play.movies.common.service.pinning.TransferService
+12-31 17:45:14.593 I/ActivityManager(  495): Start proc 4744:com.google.android.youtube/u0a147 for broadcast {com.google.android.youtube/com.google.android.libraries.youtube.mdx.background.MdxBackgroundScanBootReceiver}
+12-31 17:45:14.658 I/ActivityManager(  495): Start proc 4764:com.google.android.gms.ui/u0a119 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+12-31 17:45:14.866 I/ActivityManager(  495): Killing 1538:com.google.android.apps.messaging:rcs/u0a145 (adj 945): empty #17
+12-31 17:45:16.015 I/ActivityManager(  495): Finished processing BOOT_COMPLETED for u0
+12-31 17:45:16.017 I/ActivityManager(  495): Killing 3906:com.google.android.apps.wallpaper/u0a151 (adj 985): empty #17
+12-31 17:45:16.746 I/ActivityManager(  495): Start proc 4948:com.google.android.apps.docs/u0a140 for broadcast {com.google.android.apps.docs/com.google.firebase.iid.FirebaseInstanceIdReceiver}
+12-31 17:45:17.061 I/ActivityManager(  495): Killing 2150:com.google.android.calendar/u0a146 (adj 985): empty #17
+12-31 17:45:17.074 I/ActivityManager(  495): Start proc 5031:com.google.android.apps.maps/u0a136 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.ugc.ataplace.AtAPlaceService}
+12-31 17:45:17.500 I/ActivityManager(  495): Killing 3999:com.google.android.apps.youtube.music/u0a139 (adj 985): empty #17
+12-31 17:45:17.852 I/ActivityManager(  495): Killing 3406:com.google.android.apps.photos/u0a138 (adj 945): empty #17
+12-31 17:45:17.881 I/ActivityManager(  495): Killing 4104:com.google.android.configupdater/u0a118 (adj 975): empty #17
+12-31 17:45:18.343 I/ActivityManager(  495): Start proc 5102:com.google.android.cellbroadcastreceiver/u0a160 for broadcast {com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver}
+12-31 17:45:18.390 I/ActivityManager(  495): Killing 4153:com.google.android.deskclock/u0a129 (adj 985): empty #17
+12-31 17:45:18.431 I/ActivityManager(  495): Start proc 5126:com.google.android.apps.youtube.music/u0a139 for broadcast {com.google.android.apps.youtube.music/com.google.firebase.iid.FirebaseInstanceIdReceiver}
+12-31 17:45:19.413 W/ActivityManager(  495): Unable to start service Intent { act=com.google.android.c2dm.intent.REGISTRATION pkg=com.google.android.apps.maps } U=0: not found
+12-31 17:45:19.918 I/ActivityManager(  495): Killing 4318:com.android.chrome/u0a130 (adj 975): empty #17
+12-31 17:45:22.081 I/ActivityManager(  495): Start proc 5347:com.google.android.apps.photos/u0a138 for broadcast {com.google.android.apps.photos/com.google.android.apps.photos.experiments.phenotype.full.PhenotypeUpdateBroadcastReceiver}
+12-31 17:45:22.185 I/ActivityManager(  495): Start proc 5372:com.google.android.apps.pixelmigrate/u0a112 for broadcast {com.google.android.apps.pixelmigrate/com.google.android.apps.pixelmigrate.component.PhenotypeUpdateReceiver}
+12-31 17:45:22.526 I/ActivityManager(  495): Start proc 5423:com.google.android.apps.restore/u0a122 for broadcast {com.google.android.apps.restore/com.google.android.apps.pixelmigrate.component.PhenotypeUpdateReceiver}
+12-31 17:45:22.565 I/ActivityManager(  495): Killing 4339:com.google.android.onetimeinitializer/u0a149 (adj 975): empty #17
+12-31 17:45:22.629 I/ActivityManager(  495): Killing 4377:com.google.android.packageinstaller/u0a90 (adj 985): empty #17
+12-31 17:45:22.634 I/ActivityManager(  495): Start proc 5458:com.google.android.configupdater/u0a118 for broadcast {com.google.android.configupdater/com.google.android.configupdater.PhenotypeBroadcastReceiver}
+12-31 17:45:22.689 I/ActivityManager(  495): Killing 4443:com.google.android.webview:webview_service/u0a144 (adj 985): empty #17
+12-31 17:45:22.690 I/ActivityManager(  495): Start proc 5482:com.google.android.calendar/u0a146 for broadcast {com.google.android.calendar/com.google.android.apps.calendar.config.phenotypesupport.broadcast.PhenotypeBroadcastReceiver}
+12-31 17:45:22.959 I/ActivityManager(  495): Killing 4619:com.google.android.setupwizard/u0a115 (adj 985): empty #17
+12-31 17:45:27.176 I/chromium( 4393): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:45:27.341 I/chromium( 4393): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:45:28.571 I/ActivityManager(  495): Killing 4643:com.google.android.syncadapters.contacts/u0a143 (adj 985): empty #17
+12-31 17:45:32.189 I/ActivityManager(  495): Killing 4764:com.google.android.gms.ui/u0a119 (adj 985): empty #17
+12-31 17:45:33.716 I/ActivityManager(  495): Killing 3246:com.google.android.gms.unstable/u0a119 (adj 975): empty #17
+12-31 17:45:35.278 D/AndroidRuntime( 5625): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:45:35.283 I/AndroidRuntime( 5625): Using default boot image
+12-31 17:45:35.283 I/AndroidRuntime( 5625): Leaving lock profiling enabled
+12-31 17:45:35.390 D/AndroidRuntime( 5625): Calling main entry com.android.commands.input.Input
+12-31 17:45:35.392 D/AndroidRuntime( 5625): Shutting down VM
+12-31 17:45:36.391 I/ActivityManager(  495): Killing 1654:android.process.acore/u0a79 (adj 985): empty #17
+12-31 17:45:39.281 I/ActivityManager(  495): Killing 5102:com.google.android.cellbroadcastreceiver/u0a160 (adj 985): empty #17
+12-31 17:45:39.283 I/ActivityManager(  495): Killing 5126:com.google.android.apps.youtube.music/u0a139 (adj 935): empty #17
+12-31 17:45:39.942 I/ActivityManager(  495): Force stopping com.baitalmaqdis.app appid=10167 user=0: from pid 5667
+12-31 17:45:39.943 I/ActivityManager(  495): Killing 4393:com.baitalmaqdis.app/u0a167 (adj 700): stop com.baitalmaqdis.app due to from pid 5667
+12-31 17:45:39.947 I/ActivityManager(  495): Killing 4460:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i0 (adj 0): isolated not needed
+12-31 17:45:39.987 W/ActivityManager(  495): setHasOverlayUi called on unknown pid: 4393
+12-31 17:45:40.070 D/AndroidRuntime( 5673): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:45:40.072 I/AndroidRuntime( 5673): Using default boot image
+12-31 17:45:40.072 I/AndroidRuntime( 5673): Leaving lock profiling enabled
+12-31 17:45:40.130 D/AndroidRuntime( 5673): Calling main entry com.android.commands.monkey.Monkey
+12-31 17:45:40.173 I/ActivityManager(  495): Start proc 5693:com.baitalmaqdis.app/u0a167 for pre-top-activity {com.baitalmaqdis.app/com.baitalmaqdis.app.BrandBam}
+12-31 17:45:40.176 I/AndroidRuntime( 5673): VM exiting with result code 0.
+12-31 17:45:40.309 I/WebViewFactory( 5693): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-31 17:45:40.312 D/nativeloader( 5693): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:45:40.326 D/nativeloader( 5693): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:45:40.745 W/ActivityManager(  495): Slow operation: 168ms so far, now at startProcess: returned from zygote!
+12-31 17:45:40.745 W/ActivityManager(  495): Slow operation: 169ms so far, now at startProcess: done updating battery stats
+12-31 17:45:40.745 W/ActivityManager(  495): Slow operation: 169ms so far, now at startProcess: building log message
+12-31 17:45:40.745 I/ActivityManager(  495): Start proc 5742:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.baitalmaqdis.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 17:45:40.745 W/ActivityManager(  495): Slow operation: 169ms so far, now at startProcess: starting to update pids map
+12-31 17:45:40.749 W/ActivityManager(  495): Slow operation: 172ms so far, now at startProcess: done updating pids map
+12-31 17:45:40.848 I/ActivityManager(  495): Killing 4667:com.google.android.videos/u0a142 (adj 975): empty #17
+12-31 17:45:41.265 I/chromium( 5693): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:45:41.575 I/chromium( 5693): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:45:43.618 I/ActivityManager(  495): Killing 4744:com.google.android.youtube/u0a147 (adj 985): empty #17
+12-31 17:45:48.348 I/ActivityManager(  495): Start proc 5832:com.google.android.setupwizard/u0a115 for service {com.google.android.setupwizard/com.google.android.setupwizard.logging.ClearcutLogsUploaderService}
+12-31 17:45:52.944 W/ActivityManager(  495): Slow operation: 65ms so far, now at startProcess: returned from zygote!
+12-31 17:45:52.945 W/ActivityManager(  495): Slow operation: 65ms so far, now at startProcess: done updating battery stats
+12-31 17:45:52.945 W/ActivityManager(  495): Slow operation: 65ms so far, now at startProcess: building log message
+12-31 17:45:52.945 I/ActivityManager(  495): Start proc 5868:com.google.android.gms.unstable/u0a119 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-31 17:45:52.945 W/ActivityManager(  495): Slow operation: 65ms so far, now at startProcess: starting to update pids map
+12-31 17:45:52.945 W/ActivityManager(  495): Slow operation: 65ms so far, now at startProcess: done updating pids map
+12-31 17:45:56.008 I/ActivityManager(  495): Start proc 5907:com.google.android.apps.youtube.music/u0a139 for service {com.google.android.apps.youtube.music/androidx.work.impl.background.systemjob.SystemJobService}
+12-31 17:45:56.374 I/ActivityManager(  495): Killing 5031:com.google.android.apps.maps/u0a136 (adj 985): empty #17
+12-31 17:45:58.297 I/ActivityManager(  495): Killing 1911:android.process.media/u0a81 (adj 975): empty #17
+12-31 17:46:01.680 I/ActivityManager(  495): Killing 1287:com.google.android.apps.wellbeing/u0a113 (adj 975): empty #17
+12-31 17:46:05.749 I/ActivityManager(  495): Start proc 6037:android.process.acore/u0a79 for content provider {com.android.providers.contacts/com.android.providers.contacts.VoicemailContentProvider}
+12-31 17:46:05.884 I/ActivityManager(  495): Start proc 6068:com.google.android.syncadapters.contacts/u0a143 for content provider {com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-31 17:46:12.462 D/AndroidRuntime( 6129): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:46:12.464 I/AndroidRuntime( 6129): Using default boot image
+12-31 17:46:12.464 I/AndroidRuntime( 6129): Leaving lock profiling enabled
+12-31 17:46:12.518 D/AndroidRuntime( 6129): Calling main entry com.android.commands.input.Input
+12-31 17:46:12.526 D/AndroidRuntime( 6129): Shutting down VM
+12-31 17:46:14.817 I/ActivityManager(  495): Killing 2338:com.google.android.partnersetup/u0a116 (adj 975): empty #17
+12-31 17:46:16.513 D/AndroidRuntime( 6152): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:46:16.514 I/AndroidRuntime( 6152): Using default boot image
+12-31 17:46:16.514 I/AndroidRuntime( 6152): Leaving lock profiling enabled
+12-31 17:46:16.572 D/AndroidRuntime( 6152): Calling main entry com.android.commands.input.Input
+12-31 17:46:16.578 D/AndroidRuntime( 6152): Shutting down VM
+12-31 17:46:17.399 I/ActivityManager(  495): Start proc 6170:com.google.android.apps.wallpaper/u0a151 for broadcast {com.google.android.apps.wallpaper/com.android.wallpaper.module.DailyLoggingAlarmReceiver}
+12-31 17:46:17.938 I/ActivityManager(  495): Start proc 6247:android.process.media/u0a81 for content provider {com.android.providers.downloads/com.android.providers.downloads.DownloadProvider}
+12-31 17:46:18.930 W/ActivityManager(  495): Slow operation: 78ms so far, now at startProcess: returned from zygote!
+12-31 17:46:18.930 W/ActivityManager(  495): Slow operation: 78ms so far, now at startProcess: done updating battery stats
+12-31 17:46:18.930 W/ActivityManager(  495): Slow operation: 78ms so far, now at startProcess: building log message
+12-31 17:46:18.930 I/ActivityManager(  495): Start proc 6292:com.google.android.partnersetup/u0a116 for content provider {com.google.android.partnersetup/com.google.android.partnersetup.RlzAppProvider}
+12-31 17:46:18.930 W/ActivityManager(  495): Slow operation: 78ms so far, now at startProcess: starting to update pids map
+12-31 17:46:18.930 W/ActivityManager(  495): Slow operation: 78ms so far, now at startProcess: done updating pids map
+12-31 17:46:26.992 I/ActivityManager(  495): Killing 2542:com.google.android.apps.messaging/u0a145 (adj 985): empty #17
+12-31 17:46:27.538 W/ActivityManager(  495): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-31 17:46:32.454 I/ActivityManager(  495): Start proc 6357:android:ui/1000 for pre-top-activity {android/com.android.internal.app.ChooserActivity}
+12-31 17:46:33.114 W/ActivityManager(  495): Slow operation: 106ms so far, now at startProcess: returned from zygote!
+12-31 17:46:33.114 W/ActivityManager(  495): Slow operation: 106ms so far, now at startProcess: done updating battery stats
+12-31 17:46:33.114 W/ActivityManager(  495): Slow operation: 106ms so far, now at startProcess: building log message
+12-31 17:46:33.114 I/ActivityManager(  495): Start proc 6388:com.google.android.apps.docs:UploadToFolder/u0a140 for service {com.google.android.apps.docs/com.google.android.apps.docs.drive.directsharing.ChooserTargetService}
+12-31 17:46:33.114 W/ActivityManager(  495): Slow operation: 106ms so far, now at startProcess: starting to update pids map
+12-31 17:46:33.115 W/ActivityManager(  495): Slow operation: 106ms so far, now at startProcess: done updating pids map
+12-31 17:46:33.478 I/ActivityManager(  495): Killing 5372:com.google.android.apps.pixelmigrate/u0a112 (adj 975): empty #17
+12-31 17:46:33.957 I/ActivityManager(  495): Killing 4948:com.google.android.apps.docs/u0a140 (adj 975): empty #17
+12-31 17:46:37.350 D/AndroidRuntime( 6433): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:46:37.352 I/AndroidRuntime( 6433): Using default boot image
+12-31 17:46:37.352 I/AndroidRuntime( 6433): Leaving lock profiling enabled
+12-31 17:46:37.411 D/AndroidRuntime( 6433): Calling main entry com.android.commands.input.Input
+12-31 17:46:37.472 D/AndroidRuntime( 6433): Shutting down VM
+12-31 17:46:42.632 I/ActivityManager(  495): Killing 5423:com.google.android.apps.restore/u0a122 (adj 985): empty #17
+12-31 17:46:42.633 I/ActivityManager(  495): Killing 4536:com.google.android.projection.gearhead:shared/u0a117 (adj 985): empty #18
+12-31 17:46:42.659 W/ActivityManager(  495): Failure disconnecting service com.google.android.projection.gearhead/com.google.android.gearhead.service.SharedService to connection android.os.BinderProxy@6daeab5 (in com.google.android.projection.gearhead:shared)
+12-31 17:46:42.659 W/ActivityManager(  495): android.os.DeadObjectException
+12-31 17:46:42.659 W/ActivityManager(  495): 	at android.os.BinderProxy.transactNative(Native Method)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at android.os.BinderProxy.transact(BinderProxy.java:540)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at android.app.IServiceConnection$Stub$Proxy.connected(IServiceConnection.java:129)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at com.android.server.am.ActiveServices.bringDownServiceLocked(ActiveServices.java:3289)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at com.android.server.am.ActiveServices.bringDownServiceIfNeededLocked(ActiveServices.java:3270)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:3566)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at com.android.server.am.ActiveServices.killServicesLocked(ActiveServices.java:3947)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at com.android.server.am.ActivityManagerService.cleanUpApplicationRecordLocked(ActivityManagerService.java:14771)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3772)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3926)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied(ActivityManagerService.java:1601)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at android.os.IBinder$DeathRecipient.binderDied(IBinder.java:305)
+12-31 17:46:42.659 W/ActivityManager(  495): 	at android.os.BinderProxy.sendDeathNotice(BinderProxy.java:654)
+12-31 17:46:43.708 I/ActivityManager(  495): Killing 4578:com.google.android.projection.gearhead:car/u0a117 (adj 985): empty #17
+12-31 17:46:44.749 I/ActivityManager(  495): Killing 5482:com.google.android.calendar/u0a146 (adj 975): empty #17
+12-31 17:46:53.975 D/AndroidRuntime( 6479): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:46:53.977 I/AndroidRuntime( 6479): Using default boot image
+12-31 17:46:53.977 I/AndroidRuntime( 6479): Leaving lock profiling enabled
+12-31 17:46:54.035 D/AndroidRuntime( 6479): Calling main entry com.android.commands.input.Input
+12-31 17:46:54.078 D/AndroidRuntime( 6479): Shutting down VM
+12-31 17:46:57.085 D/AndroidRuntime( 6494): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:46:57.086 I/AndroidRuntime( 6494): Using default boot image
+12-31 17:46:57.087 I/AndroidRuntime( 6494): Leaving lock profiling enabled
+12-31 17:46:57.142 D/AndroidRuntime( 6494): Calling main entry com.android.commands.input.Input
+12-31 17:46:57.149 D/AndroidRuntime( 6494): Shutting down VM
+12-31 17:46:58.527 D/AndroidRuntime( 6518): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:46:58.528 I/AndroidRuntime( 6518): Using default boot image
+12-31 17:46:58.528 I/AndroidRuntime( 6518): Leaving lock profiling enabled
+12-31 17:46:58.583 D/AndroidRuntime( 6518): Calling main entry com.android.commands.input.Input
+12-31 17:46:58.587 D/AndroidRuntime( 6518): Shutting down VM
+12-31 17:47:05.329 D/AndroidRuntime( 6544): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:47:05.330 I/AndroidRuntime( 6544): Using default boot image
+12-31 17:47:05.330 I/AndroidRuntime( 6544): Leaving lock profiling enabled
+12-31 17:47:05.385 D/AndroidRuntime( 6544): Calling main entry com.android.commands.input.Input
+12-31 17:47:05.391 D/AndroidRuntime( 6544): Shutting down VM
+12-31 17:47:05.863 I/ActivityManager(  495): Start proc 6557:com.google.android.apps.messaging/u0a145 for service {com.google.android.apps.messaging/com.google.android.apps.messaging.shared.datamodel.action.execution.ActionJobService}
+12-31 17:47:05.943 W/ActivityManager(  495): Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=6557 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-31 17:47:06.753 D/AndroidRuntime( 6628): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:47:06.754 I/AndroidRuntime( 6628): Using default boot image
+12-31 17:47:06.754 I/AndroidRuntime( 6628): Leaving lock profiling enabled
+12-31 17:47:06.814 D/AndroidRuntime( 6628): Calling main entry com.android.commands.input.Input
+12-31 17:47:06.818 D/AndroidRuntime( 6628): Shutting down VM
+12-31 17:47:11.975 W/ActivityManager(  495): Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=6557 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-31 17:47:11.976 W/ActivityManager(  495): Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=6557 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-31 17:47:14.432 I/ActivityManager(  495): Start proc 6712:com.google.android.apps.docs/u0a140 for pre-top-activity {com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity}
+12-31 17:47:15.472 I/ActivityManager(  495): Start proc 6791:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0i2 for service {com.google.android.apps.docs/com.google.android.apps.viewer.pdflib.PdfDocumentService}
+12-31 17:47:17.132 W/ActivityManager(  495): Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=6557 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-31 17:47:19.631 D/AndroidRuntime( 6834): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:47:19.632 I/AndroidRuntime( 6834): Using default boot image
+12-31 17:47:19.632 I/AndroidRuntime( 6834): Leaving lock profiling enabled
+12-31 17:47:19.685 D/AndroidRuntime( 6834): Calling main entry com.android.commands.input.Input
+12-31 17:47:19.690 D/AndroidRuntime( 6834): Shutting down VM
+12-31 17:47:20.430 I/ActivityManager(  495): Killing 6791:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0a140i2 (adj 0): isolated not needed
+12-31 17:47:27.019 D/AndroidRuntime( 6873): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:47:27.021 I/AndroidRuntime( 6873): Using default boot image
+12-31 17:47:27.021 I/AndroidRuntime( 6873): Leaving lock profiling enabled
+12-31 17:47:27.075 D/AndroidRuntime( 6873): Calling main entry com.android.commands.input.Input
+12-31 17:47:27.110 D/AndroidRuntime( 6873): Shutting down VM
+12-31 17:47:27.269 W/Looper  (  495): Slow dispatch took 121ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=31
+12-31 17:47:31.615 I/ActivityManager(  495): Start proc 6902:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0i3 for service {com.google.android.apps.docs/com.google.android.apps.viewer.pdflib.PdfDocumentService}
+12-31 17:47:31.655 W/ActivityManager(  495): Slow operation: 87ms so far, now at startProcess: done updating pids map
+12-31 17:47:32.240 I/ActivityManager(  495): Killing 5458:com.google.android.configupdater/u0a118 (adj 985): empty #17
+12-31 17:47:36.735 D/AndroidRuntime( 6936): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:47:36.736 I/AndroidRuntime( 6936): Using default boot image
+12-31 17:47:36.736 I/AndroidRuntime( 6936): Leaving lock profiling enabled
+12-31 17:47:36.797 D/AndroidRuntime( 6936): Calling main entry com.android.commands.input.Input
+12-31 17:47:36.801 D/AndroidRuntime( 6936): Shutting down VM
+12-31 17:47:37.590 I/ActivityManager(  495): Killing 5832:com.google.android.setupwizard/u0a115 (adj 975): empty #17
+12-31 17:47:37.594 I/ActivityManager(  495): Killing 5347:com.google.android.apps.photos/u0a138 (adj 975): empty #18
+12-31 17:47:37.618 I/ActivityManager(  495): Killing 6902:com.google.android.apps.docs:com.google.android.apps.viewer.pdflib.PdfDocumentService/u0a140i3 (adj 0): isolated not needed
+12-31 17:47:42.554 D/AndroidRuntime( 6967): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:47:42.556 I/AndroidRuntime( 6967): Using default boot image
+12-31 17:47:42.556 I/AndroidRuntime( 6967): Leaving lock profiling enabled
+12-31 17:47:42.613 D/AndroidRuntime( 6967): Calling main entry com.android.commands.input.Input
+12-31 17:47:42.619 D/AndroidRuntime( 6967): Shutting down VM
+12-31 17:47:46.594 I/chromium( 5693): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:47:46.750 I/chromium( 5693): [INFO:CONSOLE(5792)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/app.js (5792)
+12-31 17:47:53.592 I/chromium( 5693): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:47:53.692 I/chromium( 5693): [INFO:CONSOLE(5792)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/app.js (5792)
+12-31 17:47:54.782 I/ActivityManager(  495): Killing 5907:com.google.android.apps.youtube.music/u0a139 (adj 975): empty #17
+12-31 17:48:00.544 I/chromium( 5693): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:48:00.684 I/chromium( 5693): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:48:09.848 D/AndroidRuntime( 7042): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:48:09.849 I/AndroidRuntime( 7042): Using default boot image
+12-31 17:48:09.849 I/AndroidRuntime( 7042): Leaving lock profiling enabled
+12-31 17:48:09.904 D/AndroidRuntime( 7042): Calling main entry com.android.commands.input.Input
+12-31 17:48:09.909 D/AndroidRuntime( 7042): Shutting down VM
+12-31 17:48:12.656 I/chromium( 5693): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:48:12.756 I/chromium( 5693): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:48:19.200 D/AndroidRuntime( 7078): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:48:19.201 I/AndroidRuntime( 7078): Using default boot image
+12-31 17:48:19.201 I/AndroidRuntime( 7078): Leaving lock profiling enabled
+12-31 17:48:19.258 D/AndroidRuntime( 7078): Calling main entry com.android.commands.input.Input
+12-31 17:48:19.264 D/AndroidRuntime( 7078): Shutting down VM
+12-31 17:48:23.689 I/ActivityManager(  495): Force stopping com.baitalmaqdis.app appid=10167 user=0: from pid 7110
+12-31 17:48:23.689 I/ActivityManager(  495): Killing 5693:com.baitalmaqdis.app/u0a167 (adj 700): stop com.baitalmaqdis.app due to from pid 7110
+12-31 17:48:23.693 I/AndroidRuntime( 5742): VM exiting with result code 0, cleanup skipped.
+12-31 17:48:23.694 I/ActivityManager(  495): Killing 5742:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i1 (adj 0): isolated not needed
+12-31 17:48:23.722 W/ActivityManager(  495): setHasOverlayUi called on unknown pid: 5693
+12-31 17:48:23.788 D/AndroidRuntime( 7118): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:48:23.790 I/AndroidRuntime( 7118): Using default boot image
+12-31 17:48:23.790 I/AndroidRuntime( 7118): Leaving lock profiling enabled
+12-31 17:48:23.846 D/AndroidRuntime( 7118): Calling main entry com.android.commands.monkey.Monkey
+12-31 17:48:23.909 I/ActivityManager(  495): Start proc 7137:com.baitalmaqdis.app/u0a167 for pre-top-activity {com.baitalmaqdis.app/com.baitalmaqdis.app.BrandBam}
+12-31 17:48:23.957 I/AndroidRuntime( 7118): VM exiting with result code 0.
+12-31 17:48:24.014 I/WebViewFactory( 7137): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-31 17:48:24.021 D/nativeloader( 7137): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:48:24.028 D/nativeloader( 7137): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:48:24.126 I/ActivityManager(  495): Start proc 7167:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.baitalmaqdis.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 17:48:24.731 I/chromium( 7137): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:48:25.413 I/chromium( 7137): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:48:39.966 D/AndroidRuntime( 7267): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:48:39.968 I/AndroidRuntime( 7267): Using default boot image
+12-31 17:48:39.968 I/AndroidRuntime( 7267): Leaving lock profiling enabled
+12-31 17:48:40.023 D/AndroidRuntime( 7267): Calling main entry com.android.commands.input.Input
+12-31 17:48:40.029 D/AndroidRuntime( 7267): Shutting down VM
+12-31 17:48:41.405 D/AndroidRuntime( 7280): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:48:41.406 I/AndroidRuntime( 7280): Using default boot image
+12-31 17:48:41.406 I/AndroidRuntime( 7280): Leaving lock profiling enabled
+12-31 17:48:41.460 D/AndroidRuntime( 7280): Calling main entry com.android.commands.input.Input
+12-31 17:48:41.464 D/AndroidRuntime( 7280): Shutting down VM
+12-31 17:48:42.896 D/AndroidRuntime( 7293): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:48:42.898 I/AndroidRuntime( 7293): Using default boot image
+12-31 17:48:42.898 I/AndroidRuntime( 7293): Leaving lock profiling enabled
+12-31 17:48:42.961 D/AndroidRuntime( 7293): Calling main entry com.android.commands.input.Input
+12-31 17:48:42.965 D/AndroidRuntime( 7293): Shutting down VM
+12-31 17:48:59.801 D/AndroidRuntime( 7346): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:48:59.802 I/AndroidRuntime( 7346): Using default boot image
+12-31 17:48:59.802 I/AndroidRuntime( 7346): Leaving lock profiling enabled
+12-31 17:48:59.857 D/AndroidRuntime( 7346): Calling main entry com.android.commands.input.Input
+12-31 17:48:59.861 D/AndroidRuntime( 7346): Shutting down VM
+12-31 17:49:01.575 D/AndroidRuntime( 7359): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:49:01.576 I/AndroidRuntime( 7359): Using default boot image
+12-31 17:49:01.576 I/AndroidRuntime( 7359): Leaving lock profiling enabled
+12-31 17:49:01.630 D/AndroidRuntime( 7359): Calling main entry com.android.commands.input.Input
+12-31 17:49:01.633 D/AndroidRuntime( 7359): Shutting down VM
+12-31 17:49:02.992 D/AndroidRuntime( 7372): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:49:02.994 I/AndroidRuntime( 7372): Using default boot image
+12-31 17:49:02.994 I/AndroidRuntime( 7372): Leaving lock profiling enabled
+12-31 17:49:03.051 D/AndroidRuntime( 7372): Calling main entry com.android.commands.input.Input
+12-31 17:49:03.054 D/AndroidRuntime( 7372): Shutting down VM
+12-31 17:49:04.411 D/AndroidRuntime( 7390): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:49:04.413 I/AndroidRuntime( 7390): Using default boot image
+12-31 17:49:04.413 I/AndroidRuntime( 7390): Leaving lock profiling enabled
+12-31 17:49:04.469 D/AndroidRuntime( 7390): Calling main entry com.android.commands.input.Input
+12-31 17:49:04.472 D/AndroidRuntime( 7390): Shutting down VM
+12-31 17:49:04.956 E/chromium( 7137): [ERROR:aw_browser_terminator.cc(125)] Renderer process (7167) crash detected (code -1).
+12-31 17:49:04.958 I/ActivityManager(  495): Killing 7167:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i4 (adj 0): isolated not needed
+12-31 17:49:05.861 I/ActivityManager(  495): Start proc 7417:com.android.carrierdefaultapp/u0a94 for broadcast {com.android.carrierdefaultapp/com.android.carrierdefaultapp.CarrierDefaultBroadcastReceiver}
+12-31 17:49:05.985 W/ActivityManager(  495): Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=6557 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-31 17:49:05.988 W/ActivityManager(  495): Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=6557 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-31 17:49:06.990 W/ActivityManager(  495): Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=6557 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-31 17:49:07.856 I/ActivityManager(  495): Force stopping com.baitalmaqdis.app appid=10167 user=0: from pid 7469
+12-31 17:49:07.856 I/ActivityManager(  495): Killing 7137:com.baitalmaqdis.app/u0a167 (adj 900): stop com.baitalmaqdis.app due to from pid 7469
+12-31 17:49:07.870 W/ActivityManager(  495): setHasOverlayUi called on unknown pid: 7137
+12-31 17:49:07.918 D/AndroidRuntime( 7472): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:49:07.919 I/AndroidRuntime( 7472): Using default boot image
+12-31 17:49:07.919 I/AndroidRuntime( 7472): Leaving lock profiling enabled
+12-31 17:49:07.976 D/AndroidRuntime( 7472): Calling main entry com.android.commands.monkey.Monkey
+12-31 17:49:08.056 I/AndroidRuntime( 7472): VM exiting with result code 0.
+12-31 17:49:08.090 W/ActivityManager(  495): Slow operation: 97ms so far, now at startProcess: returned from zygote!
+12-31 17:49:08.090 W/ActivityManager(  495): Slow operation: 97ms so far, now at startProcess: done updating battery stats
+12-31 17:49:08.090 W/ActivityManager(  495): Slow operation: 97ms so far, now at startProcess: building log message
+12-31 17:49:08.090 I/ActivityManager(  495): Start proc 7491:com.baitalmaqdis.app/u0a167 for pre-top-activity {com.baitalmaqdis.app/com.baitalmaqdis.app.BrandBam}
+12-31 17:49:08.090 W/ActivityManager(  495): Slow operation: 97ms so far, now at startProcess: starting to update pids map
+12-31 17:49:08.095 W/ActivityManager(  495): Slow operation: 102ms so far, now at startProcess: done updating pids map
+12-31 17:49:08.310 I/WebViewFactory( 7491): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-31 17:49:08.359 D/nativeloader( 7491): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:49:08.384 D/nativeloader( 7491): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:49:08.535 W/chromium( 7491): [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-31 17:49:08.594 I/ActivityManager(  495): Start proc 7545:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.baitalmaqdis.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 17:49:08.977 I/chromium( 7491): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:49:09.491 I/chromium( 7491): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:49:18.250 D/AndroidRuntime( 7602): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:49:18.252 I/AndroidRuntime( 7602): Using default boot image
+12-31 17:49:18.252 I/AndroidRuntime( 7602): Leaving lock profiling enabled
+12-31 17:49:18.309 D/AndroidRuntime( 7602): Calling main entry com.android.commands.input.Input
+12-31 17:49:18.317 D/AndroidRuntime( 7602): Shutting down VM
+12-31 17:49:21.936 I/chromium( 7491): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:49:22.068 I/chromium( 7491): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:49:30.850 D/AndroidRuntime( 7643): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:49:30.851 I/AndroidRuntime( 7643): Using default boot image
+12-31 17:49:30.851 I/AndroidRuntime( 7643): Leaving lock profiling enabled
+12-31 17:49:30.908 D/AndroidRuntime( 7643): Calling main entry com.android.commands.input.Input
+12-31 17:49:30.914 D/AndroidRuntime( 7643): Shutting down VM
+12-31 17:49:34.522 I/chromium( 7491): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:49:34.636 I/chromium( 7491): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:49:39.838 D/AndroidRuntime( 7675): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:49:39.840 I/AndroidRuntime( 7675): Using default boot image
+12-31 17:49:39.840 I/AndroidRuntime( 7675): Leaving lock profiling enabled
+12-31 17:49:39.896 D/AndroidRuntime( 7675): Calling main entry com.android.commands.input.Input
+12-31 17:49:39.899 D/AndroidRuntime( 7675): Shutting down VM
+12-31 17:49:44.346 I/ActivityManager(  495): Force stopping com.baitalmaqdis.app appid=10167 user=0: from pid 7708
+12-31 17:49:44.346 I/ActivityManager(  495): Killing 7491:com.baitalmaqdis.app/u0a167 (adj 700): stop com.baitalmaqdis.app due to from pid 7708
+12-31 17:49:44.352 I/ActivityManager(  495): Killing 7545:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i5 (adj 0): isolated not needed
+12-31 17:49:44.362 W/ActivityManager(  495): setHasOverlayUi called on unknown pid: 7491
+12-31 17:49:44.450 D/AndroidRuntime( 7714): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:49:44.451 I/AndroidRuntime( 7714): Using default boot image
+12-31 17:49:44.451 I/AndroidRuntime( 7714): Leaving lock profiling enabled
+12-31 17:49:44.505 D/AndroidRuntime( 7714): Calling main entry com.android.commands.monkey.Monkey
+12-31 17:49:44.548 I/ActivityManager(  495): Start proc 7733:com.baitalmaqdis.app/u0a167 for pre-top-activity {com.baitalmaqdis.app/com.baitalmaqdis.app.BrandBam}
+12-31 17:49:44.552 I/AndroidRuntime( 7714): VM exiting with result code 0.
+12-31 17:49:44.632 I/WebViewFactory( 7733): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-31 17:49:44.635 D/nativeloader( 7733): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:49:44.641 D/nativeloader( 7733): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:49:44.699 I/ActivityManager(  495): Start proc 7765:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.baitalmaqdis.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 17:49:44.765 W/chromium( 7733): [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-31 17:49:45.375 I/chromium( 7733): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:49:45.988 I/chromium( 7733): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:49:51.536 I/chromium( 7733): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:49:51.658 I/chromium( 7733): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:49:56.878 D/AndroidRuntime( 7841): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:49:56.880 I/AndroidRuntime( 7841): Using default boot image
+12-31 17:49:56.880 I/AndroidRuntime( 7841): Leaving lock profiling enabled
+12-31 17:49:56.941 D/AndroidRuntime( 7841): Calling main entry com.android.commands.input.Input
+12-31 17:49:56.952 D/AndroidRuntime( 7841): Shutting down VM
+12-31 17:50:01.403 I/ActivityManager(  495): Force stopping com.baitalmaqdis.app appid=10167 user=0: from pid 7874
+12-31 17:50:01.403 I/ActivityManager(  495): Killing 7733:com.baitalmaqdis.app/u0a167 (adj 700): stop com.baitalmaqdis.app due to from pid 7874
+12-31 17:50:01.411 I/AndroidRuntime( 7765): VM exiting with result code 0, cleanup skipped.
+12-31 17:50:01.413 I/ActivityManager(  495): Killing 7765:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i6 (adj 0): isolated not needed
+12-31 17:50:01.434 W/ActivityManager(  495): setHasOverlayUi called on unknown pid: 7733
+12-31 17:50:01.513 D/AndroidRuntime( 7880): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:50:01.515 I/AndroidRuntime( 7880): Using default boot image
+12-31 17:50:01.515 I/AndroidRuntime( 7880): Leaving lock profiling enabled
+12-31 17:50:01.570 D/AndroidRuntime( 7880): Calling main entry com.android.commands.monkey.Monkey
+12-31 17:50:01.615 I/ActivityManager(  495): Start proc 7899:com.baitalmaqdis.app/u0a167 for pre-top-activity {com.baitalmaqdis.app/com.baitalmaqdis.app.BrandBam}
+12-31 17:50:01.661 I/AndroidRuntime( 7880): VM exiting with result code 0.
+12-31 17:50:01.703 I/WebViewFactory( 7899): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+12-31 17:50:01.704 D/nativeloader( 7899): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:50:01.711 D/nativeloader( 7899): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-31 17:50:01.847 W/ActivityManager(  495): Slow operation: 81ms so far, now at startProcess: returned from zygote!
+12-31 17:50:01.847 W/ActivityManager(  495): Slow operation: 81ms so far, now at startProcess: done updating battery stats
+12-31 17:50:01.847 W/ActivityManager(  495): Slow operation: 81ms so far, now at startProcess: building log message
+12-31 17:50:01.847 I/ActivityManager(  495): Start proc 7929:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.baitalmaqdis.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 17:50:01.847 W/ActivityManager(  495): Slow operation: 81ms so far, now at startProcess: starting to update pids map
+12-31 17:50:01.849 W/ActivityManager(  495): Slow operation: 82ms so far, now at startProcess: done updating pids map
+12-31 17:50:01.872 W/chromium( 7899): [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-31 17:50:02.445 I/chromium( 7899): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:50:03.107 I/chromium( 7899): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:50:08.078 W/ActivityManager(  495): Slow operation: 61ms so far, now at startProcess: returned from zygote!
+12-31 17:50:08.078 W/ActivityManager(  495): Slow operation: 61ms so far, now at startProcess: done updating battery stats
+12-31 17:50:08.078 W/ActivityManager(  495): Slow operation: 61ms so far, now at startProcess: building log message
+12-31 17:50:08.078 I/ActivityManager(  495): Start proc 8031:com.google.android.apps.photos/u0a138 for broadcast {com.google.android.apps.photos/com.google.android.apps.photos.experiments.phenotype.full.PhenotypeUpdateBroadcastReceiver}
+12-31 17:50:08.078 W/ActivityManager(  495): Slow operation: 61ms so far, now at startProcess: starting to update pids map
+12-31 17:50:08.079 W/ActivityManager(  495): Slow operation: 61ms so far, now at startProcess: done updating pids map
+12-31 17:50:09.388 I/chromium( 7899): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:50:09.496 I/chromium( 7899): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:50:16.608 I/chromium( 7899): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:50:22.756 I/chromium( 7899): [INFO:CONSOLE(5)] "The key "interactive-widget" is not recognized and ignored.", source: https://app.fakhri.local/index.html (5)
+12-31 17:50:22.882 I/chromium( 7899): [INFO:CONSOLE(0)] "An <img> element was lazyloaded with loading=lazy, but had no dimensions specified. Specifying dimensions improves performance. See https://crbug.com/954323", source: https://app.fakhri.local/index.html (0)
+12-31 17:50:33.626 I/ActivityManager(  495): Start proc 8162:com.google.android.tts/u0a128 for service {com.google.android.tts/com.google.android.tts.service.GoogleTTSService}
+12-31 17:50:35.177 I/ActivityManager(  495): Killing 6068:com.google.android.syncadapters.contacts/u0a143 (adj 975): empty #17
+12-31 17:50:36.589 D/AndroidRuntime( 8220): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:50:36.590 I/AndroidRuntime( 8220): Using default boot image
+12-31 17:50:36.590 I/AndroidRuntime( 8220): Leaving lock profiling enabled
+12-31 17:50:36.644 D/AndroidRuntime( 8220): Calling main entry com.android.commands.input.Input
+12-31 17:50:36.652 D/AndroidRuntime( 8220): Shutting down VM
+12-31 17:50:38.068 D/AndroidRuntime( 8233): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 17:50:38.086 I/AndroidRuntime( 8233): Using default boot image
+12-31 17:50:38.086 I/AndroidRuntime( 8233): Leaving lock profiling enabled
+12-31 17:50:38.231 D/AndroidRuntime( 8233): Calling main entry com.android.commands.input.Input
+12-31 17:50:38.287 D/AndroidRuntime( 8233): Shutting down VM
