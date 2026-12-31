@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#c8102e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Al Quoz stock count</title>
+<style>
+:root{--red:#c8102e;--ink:#15181d;--mut:#5d6470;--line:#e2e5ea;--bg:#f4f5f7;--ok:#13824a;--warn:#b45309}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;min-height:56px}
+header .back{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;width:44px;height:44px;font-size:24px;flex:none}
+header h1{font-size:19px;margin:0;flex:1;line-height:1.15}
+header h1 small{display:block;font-weight:400;font-size:13px;opacity:.9}
+header .cnt{background:#fff;color:var(--red);border-radius:20px;padding:4px 11px;font-weight:700;font-size:15px;border:0}
+main{padding:12px 12px 120px;max-width:820px;margin:0 auto}
+.hi{display:block;font-size:.82em;color:var(--mut);font-weight:400}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px 14px;font-weight:700;font-size:18px;background:var(--red);color:#fff;margin:8px 0;text-align:center;flex-direction:column}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.ok{background:var(--ok)}
+.btn.dark{background:var(--ink)}
+.btn .hi{color:inherit;opacity:.85}
+.place{background:#fff;border:2px solid var(--red);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.place b{font-size:22px}
+.place button{margin-left:auto;border:0;background:var(--bg);border-radius:10px;padding:9px 12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;text-align:left;display:flex;flex-direction:column}
+.tile img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block}
+.tile .ph{width:100%;aspect-ratio:4/3;background:#eef0f3;display:flex;align-items:center;justify-content:center;font-size:40px}
+.tile span{padding:8px 10px 10px;font-weight:600;font-size:15px;line-height:1.2}
+.tile em{font-style:normal;color:var(--ok);font-size:13px;padding:0 10px 9px;font-weight:700}
+.search{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--line);margin-bottom:10px;font-size:17px}
+.prodhead{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px;border:1px solid var(--line)}
+.prodhead img{width:92px;height:92px;object-fit:contain;flex:none}
+.prodhead b{font-size:18px}
+h2{font-size:16px;margin:16px 2px 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-weight:700;font-size:18px;min-width:64px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.done{border-color:var(--ok);color:var(--ok)}
+.chip.done.on{background:var(--ok);color:#fff}
+.chip small{display:block;font-size:12px;font-weight:600}
+.qty{font-size:44px;font-weight:800;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px;min-height:72px;letter-spacing:.02em}
+.qty.empty{color:#b8bdc6}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.pad button{border:0;background:#fff;border-radius:14px;font-size:30px;font-weight:700;padding:14px 0;box-shadow:0 1px 0 #d4d8de}
+.pad button.x{background:#ffe8ea;color:var(--red)}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.savebar .btn{margin:0;max-width:796px;margin:0 auto}
+.savebar .btn[disabled]{background:#c9ced6}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;font-size:18px;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.2);display:none;max-width:92vw;text-align:center}
+.toast.bad{background:var(--red)}
+.row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.row img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block}
+.row .t span{color:var(--mut);font-size:14px}
+.row .q{font-size:22px;font-weight:800;white-space:nowrap}
+.row .del{border:0;background:var(--bg);border-radius:10px;width:42px;height:42px;font-size:18px;flex:none}
+.note{background:#fff7e6;border:1px solid #f3d9a4;border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0}
+label.f{display:block;font-weight:700;margin:12px 2px 6px}
+input.f{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--line);font-size:18px;background:#fff}
+.photo{width:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+.hide{display:none!important}
+.muted{color:var(--mut);font-size:14px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <button class="back hide" id="back" aria-label="Back">‹</button>
+  <h1 id="title">Stock count<small>Fakhri Tools Al Quoz</small></h1>
+  <button class="cnt" id="cnt" aria-label="My counts">0</button>
+</header>
+<main id="app"></main>
+<div class="savebar hide" id="savebar"><button class="btn ok" id="savebtn" disabled>Save count<span class="hi">सेव करें</span></button></div>
+<div class="toast" id="toast"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/choices.js"></script>
+<script src="sizes.js"></script>
+<script>
+(function () {
+'use strict';
+var KEY = 'aq_count_v1';
+var IMG = (window.FT_IMG ? '../' + window.FT_IMG : '');
+var CATS = window.FT_CATS || [];
+var S = window.AQ_SIZES;
+var app = document.getElementById('app');
+var st = load();
+var view = [];            // stack of screens: {k:'home'} ...
+var cur = null;           // the count being typed
+
+function load() {
+  var d = null;
+  try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!d || !d.v) d = { v: 1, name: '', place: '', recs: [], dev: Math.random().toString(36).slice(2, 8), sentAt: 0, sentN: 0 };
+  return d;
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); return true; }
+  catch (e) { toast('Phone memory is full. Send counts to boss now.', true); return false; }
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function el(id) { return document.getElementById(id); }
+var tt;
+function toast(msg, bad) { var t = el('toast'); t.textContent = msg; t.className = 'toast' + (bad ? ' bad' : ''); t.style.display = 'block'; clearTimeout(tt); tt = setTimeout(function () { t.style.display = 'none'; }, bad ? 4000 : 1800); }
+function live() { return st.recs.filter(function (r) { return !r.del; }); }
+function prodKey(ci, pi) { return CATS[ci].slug + '#' + pi; }
+function unitsFor(name, cat) {
+  var n = (name + ' ' + cat).toUpperCase();
+  if (/HOSE|TUBE/.test(n) && !/CLAMP|CONNECTOR|FITTING|COUPL/.test(n)) return ['m', 'roll', 'pcs'];
+  if (/SHEET/.test(n)) return ['sheet', 'kg', 'pcs'];
+  if (/PIPE\b|PIPES/.test(n) && !/FITTING|NIPPLE|ELBOW|TEE/.test(n)) return ['length', 'm', 'pcs'];
+  return ['pcs', 'box', 'set'];
+}
+var UNIT_HI = { pcs: 'पीस', box: 'डिब्बा', set: 'सेट', m: 'मीटर', roll: 'रोल', sheet: 'शीट', kg: 'किलो', length: 'लंबाई' };
+
+/* ---------- screens ---------- */
+function go(v) { view.push(v); render(); window.scrollTo(0, 0); }
+function back() { if (view.length > 1) { view.pop(); render(); window.scrollTo(0, 0); } }
+el('back').onclick = back;
+el('cnt').onclick = function () { go({ k: 'list' }); };
+window.addEventListener('popstate', function () { back(); history.pushState(null, ''); });
+history.pushState(null, '');
+
+function head(t, sub) {
+  el('title').innerHTML = esc(t) + (sub ? '<small>' + esc(sub) + '</small>' : '');
+  el('back').classList.toggle('hide', view.length <= 1);
+  el('cnt').textContent = live().length;
+}
+function render() {
+  var v = view[view.length - 1];
+  el('savebar').classList.add('hide');
+  if (!st.name && v.k !== 'name') { view = [{ k: 'name' }]; v = view[0]; }
+  else if (st.name && !st.place && v.k !== 'place' && v.k !== 'name') { view.push({ k: 'place', first: true }); v = view[view.length - 1]; }
+  ({ name: vName, place: vPlace, home: vHome, cat: vCat, prod: vProd, other: vOther, list: vList, send: vSend, search: vSearch })[v.k](v);
+}
+
+function vName() {
+  head('Stock count', 'Fakhri Tools Al Quoz');
+  app.innerHTML = '<label class="f">Your name <span class="hi">आपका नाम</span></label>' +
+    '<input class="f" id="nm" autocomplete="name" value="' + esc(st.name) + '" placeholder="e.g. Ramesh">' +
+    '<button class="btn" id="ok">Start<span class="hi">शुरू करें</span></button>' +
+    '<p class="muted">Use one phone per person. If you type in a paper sheet, write the name of the person who counted it, e.g. "Ramesh (paper)".</p>';
+  el('ok').onclick = function () {
+    var n = el('nm').value.trim();
+    if (!n) { toast('Type your name', true); return; }
+    st.name = n; save(); view = [{ k: 'home' }]; render();
+  };
+}
+
+function vPlace(v) {
+  head('Where are you counting?', 'आप कहाँ गिन रहे हैं?');
+  var spots = [];
+  for (var i = 1; i <= 30; i++) spots.push('Rack ' + i);
+  spots = spots.concat(['Floor', 'Store room', 'Outside', 'Counter', 'Office']);
+  app.innerHTML = '<div class="note">Count one place at a time. Finish the whole rack, then pick the next one. ' +
+    '<span class="hi">एक बार में एक जगह गिनें। पूरा रैक खत्म करें, फिर अगला।</span></div>' +
+    '<div class="chips">' + spots.map(function (s) { return '<button class="chip' + (st.place === s ? ' on' : '') + '" data-p="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>' +
+    '<label class="f">Or type the place <span class="hi">या जगह लिखें</span></label><input class="f" id="pl" placeholder="e.g. Rack 4 top shelf">' +
+    '<button class="btn" id="ok">OK</button>';
+  function pick(p) {
+    st.place = p; save();
+    view.pop(); if (!view.length) view = [{ k: 'home' }];
+    render(); toast('Counting at: ' + p);
+  }
+  [].forEach.call(app.querySelectorAll('[data-p]'), function (b) { b.onclick = function () { pick(b.getAttribute('data-p')); }; });
+  el('ok').onclick = function () { var p = el('pl').value.trim(); if (!p) { toast('Tap a place or type one', true); return; } pick(p); };
+}
+
+function placeBar() {
+  return '<div class="place"><div><span class="muted">Counting at <span class="hi">यहाँ गिन रहे हैं</span></span><b>' + esc(st.place) + '</b></div>' +
+    '<button id="chpl">Change<span class="hi">बदलें</span></button></div>';
+}
+function bindPlace() { var b = el('chpl'); if (b) b.onclick = function () { go({ k: 'place' }); }; }
+function countedIn(ci) {
+  var s = CATS[ci].slug + '#', n = 0;
+  live().forEach(function (r) { if (r.key && r.key.indexOf(s) === 0) n++; });
+  return n;
+}
+
+function vHome() {
+  head('Stock count', st.name + ' · Fakhri Tools Al Quoz');
+  var n = live().length, unsent = n - (st.sentN || 0);
+  var h = placeBar();
+  if (n && (unsent >= 40 || (st.sentAt && Date.now() - st.sentAt > 6 * 3600e3 && unsent > 0)))
+    h += '<div class="note"><b>' + unsent + ' counts not sent yet.</b> Send them to the boss now so nothing is lost. <span class="hi">गिनती बॉस को भेजें।</span></div>';
+  h += '<input class="search" id="q" placeholder="Search product… (e.g. ball valve, elbow)" autocomplete="off">';
+  h += '<button class="btn dark" id="oth">📷 Item not in this list<span class="hi">लिस्ट में नहीं है — फोटो लें</span></button>';
+  h += '<h2>Pick the group</h2><div class="grid">' + CATS.map(function (c, ci) {
+    var k = countedIn(ci);
+    return '<button class="tile" data-c="' + ci + '">' + (c.cover ? '<img loading="lazy" alt="" src="' + IMG + esc(c.cover) + '" onerror="this.outerHTML=\'<div class=ph>📦</div>\'">' : '<div class="ph">📦</div>') +
+      '<span>' + esc(c.name) + '</span>' + (k ? '<em>✓ ' + k + ' counted</em>' : '') + '</button>';
+  }).join('') + '</div>';
+  h += '<button class="btn" id="snd" style="margin-top:18px">📤 Send counts to boss<span class="hi">गिनती बॉस को भेजें</span></button>';
+  app.innerHTML = h; bindPlace();
+  el('oth').onclick = function () { go({ k: 'other' }); };
+  el('snd').onclick = function () { go({ k: 'send' }); };
+  el('q').oninput = function () { var q = this.value.trim(); if (q.length >= 2) { view.push({ k: 'search', q: q }); render(); var i = el('q'); i.focus(); i.setSelectionRange(q.length, q.length); } };
+  [].forEach.call(app.querySelectorAll('[data-c]'), function (b) { b.onclick = function () { go({ k: 'cat', ci: +b.getAttribute('data-c') }); }; });
+}
+
+function prodTiles(list) {
+  return '<div class="grid">' + list.map(function (x) {
+    var p = CATS[x.ci].items[x.pi], k = prodKey(x.ci, x.pi);
+    var n = live().filter(function (r) { return r.key === k; }).length;
+    return '<button class="tile" data-ci="' + x.ci + '" data-pi="' + x.pi + '">' + (p[3] ? '<img loading="lazy" alt="" src="' + IMG + esc(p[3]) + '" onerror="this.outerHTML=\'<div class=ph>📦</div>\'">' : '<div class="ph">📦</div>') +
+      '<span>' + esc(p[0]) + '</span>' + (n ? '<em>✓ ' + n + ' counted</em>' : '') + '</button>';
+  }).join('') + '</div>';
+}
+function bindProds() {
+  [].forEach.call(app.querySelectorAll('[data-pi]'), function (b) { b.onclick = function () { go({ k: 'prod', ci: +b.getAttribute('data-ci'), pi: +b.getAttribute('data-pi') }); }; });
+}
+function vCat(v) {
+  var c = CATS[v.ci];
+  head(c.name, st.place);
+  app.innerHTML = prodTiles(c.items.map(function (_, pi) { return { ci: v.ci, pi: pi }; })) +
+    '<button class="btn dark" id="oth" style="margin-top:14px">📷 Not here? Take a photo<span class="hi">यहाँ नहीं है? फोटो लें</span></button>';
+  bindProds();
+  el('oth').onclick = function () { go({ k: 'other', cat: c.name }); };
+}
+function vSearch(v) {
+  head('Search', st.place);
+  var words = v.q.toUpperCase().replace(/\bSS\b/g, 'S.S').replace(/\bCS\b/g, 'C.S').replace(/\bGI\b/g, 'G.I').split(/\s+/).filter(Boolean);
+  var out = [];
+  CATS.forEach(function (c, ci) { c.items.forEach(function (p, pi) {
+    var hay = (p[0] + ' ' + c.name + ' ' + (p[4] || '')).toUpperCase();
+    if (words.every(function (w) { return hay.indexOf(w) >= 0 || hay.replace(/\./g, '').indexOf(w.replace(/\./g, '')) >= 0; })) out.push({ ci: ci, pi: pi });
+  }); });
+  app.innerHTML = '<input class="search" id="q" value="' + esc(v.q) + '" autocomplete="off">' +
+    (out.length ? prodTiles(out) : '<p class="muted">Nothing found. Try one word, or take a photo.</p>') +
+    '<button class="btn dark" id="oth" style="margin-top:14px">📷 Item not in this list<span class="hi">लिस्ट में नहीं है — फोटो लें</span></button>';
+  bindProds();
+  el('oth').onclick = function () { go({ k: 'other' }); };
+  el('q').oninput = function () { var q = this.value.trim(); if (q.length < 2) { view.pop(); render(); return; } v.q = q; render(); var i = el('q'); i.focus(); i.setSelectionRange(q.length, q.length); };
+}
+
+/* number pad shared by product and other-item screens */
+function padHtml() {
+  return '<div class="qty empty" id="qv">0</div><div class="pad">' +
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button data-n="' + n + '">' + n + '</button>'; }).join('') +
+    '<button data-n="." aria-label="point">.</button><button data-n="0">0</button><button class="x" data-n="x" aria-label="delete">⌫</button></div>';
+}
+function bindPad(onchange) {
+  [].forEach.call(app.querySelectorAll('[data-n]'), function (b) { b.onclick = function () {
+    var n = b.getAttribute('data-n'), q = cur.q || '';
+    if (n === 'x') q = q.slice(0, -1);
+    else if (n === '.') { if (q.indexOf('.') < 0) q = (q || '0') + '.'; }
+    else if (q.replace('.', '').length < 6) q = (q === '0' ? '' : q) + n;
+    cur.q = q; showQty(); onchange();
+  }; });
+}
+function showQty() { var e = el('qv'); e.textContent = cur.q || '0'; e.classList.toggle('empty', !cur.q); }
+function qtyNum() { var n = parseFloat(cur.q); return isFinite(n) && n > 0 ? n : 0; }
+
+function vProd(v) {
+  var c = CATS[v.ci], p = c.items[v.pi], key = prodKey(v.ci, v.pi);
+  head(p[0], st.place);
+  var sizes = S.sizesFor(p[2]), red = /×/.test(String(p[2]).split('·')[0]) && sizes.length === 0;
+  var specs = (window.FT_CHOICES ? window.FT_CHOICES.specOpts(p[1]) : (p[1] || []));
+  var mats = (window.FT_CHOICES ? window.FT_CHOICES.matOpts(p[4]).opts : []);
+  var vars = [].concat(mats.length > 1 ? mats : [], specs).filter(function (x, i, a) { return a.indexOf(x) === i; });
+  var units = unitsFor(p[0], c.name);
+  if (!cur || cur.key !== key) cur = { key: key, size: '', big: '', small: '', vari: [], unit: units[0], q: '' };
+  var done = {};
+  live().forEach(function (r) { if (r.key === key && r.place === st.place) done[r.size] = (done[r.size] || 0) + r.qty; });
+
+  var h = '<div class="prodhead">' + (p[3] ? '<img alt="" src="' + IMG + esc(p[3]) + '" onerror="this.remove()">' : '') +
+    '<div><b>' + esc(p[0]) + '</b><div class="muted">' + esc(c.name) + (p[4] ? ' · ' + esc(p[4]) : '') + '</div></div></div>';
+  h += placeBar();
+  h += '<h2 id="hSize">1. Size <span class="hi">साइज़</span></h2>';
+  if (sizes.length) {
+    h += '<div class="chips">' + sizes.map(function (s) {
+      return '<button class="chip' + (done[s] ? ' done' : '') + (cur.size === s ? ' on' : '') + '" data-s="' + esc(s) + '">' + esc(s) + (done[s] ? '<small>✓ ' + done[s] + '</small>' : '') + '</button>';
+    }).join('') + '<button class="chip' + (cur.size && sizes.indexOf(cur.size) < 0 ? ' on' : '') + '" id="osz">Other size</button></div>';
+  } else if (red) {
+    h += '<div class="muted">Big side <span class="hi">बड़ा साइज़</span></div><div class="chips">' + S.bigsFor(p[2]).map(function (s) {
+      return '<button class="chip' + (cur.big === s ? ' on' : '') + '" data-b="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>';
+    if (cur.big) {
+      var bi = S.LADDER.indexOf(cur.big);
+      h += '<div class="muted" style="margin-top:10px">Small side <span class="hi">छोटा साइज़</span></div><div class="chips">' + S.LADDER.slice(0, bi).reverse().map(function (s) {
+        var full = cur.big + ' × ' + s;
+        return '<button class="chip' + (done[full] ? ' done' : '') + (cur.small === s ? ' on' : '') + '" data-m="' + esc(s) + '">' + esc(s) + (done[full] ? '<small>✓ ' + done[full] + '</small>' : '') + '</button>'; }).join('') + '</div>';
+    }
+    h += '<div class="chips" style="margin-top:10px"><button class="chip" id="osz">Type size</button></div>';
+  } else {
+    h += '<div class="chips"><button class="chip' + (cur.size ? ' on' : '') + '" id="osz">' + (cur.size ? esc(cur.size) : 'Type size') + '</button>' +
+      '<button class="chip' + (cur.size === '-' ? ' on' : '') + '" data-s="-">No size</button></div>';
+  }
+  if (cur.size && sizes.indexOf(cur.size) < 0 && cur.size !== '-' && !red) h += '<div class="muted" style="margin-top:6px">Size: <b>' + esc(cur.size) + '</b></div>';
+  if (vars.length) {
+    h += '<h2 id="hType">2. Type / class <span class="hi">किस्म</span> <span class="muted" style="text-transform:none">(tap if you know)</span></h2><div class="chips">' +
+      vars.map(function (x) { return '<button class="chip' + (cur.vari.indexOf(x) >= 0 ? ' on' : '') + '" data-v="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
+  }
+  h += '<h2 id="hQty">' + (vars.length ? '3' : '2') + '. How many? <span class="hi">कितने?</span></h2>';
+  h += '<div class="chips" style="margin-bottom:8px">' + units.map(function (u) { return '<button class="chip' + (cur.unit === u ? ' on' : '') + '" data-u="' + u + '">' + u + '<small>' + (UNIT_HI[u] || '') + '</small></button>'; }).join('') + '</div>';
+  h += padHtml();
+  app.innerHTML = h; bindPlace(); showQty();
+
+  function sizeNow() { return red ? (cur.big && cur.small ? cur.big + ' × ' + cur.small : (cur.size || '')) : cur.size; }
+  function check() { el('savebtn').disabled = !(sizeNow() && qtyNum()); }
+  [].forEach.call(app.querySelectorAll('[data-s]'), function (b) { b.onclick = function () { cur.size = b.getAttribute('data-s'); keepPad(); jump(vars.length ? 'hType' : 'hQty'); }; });
+  [].forEach.call(app.querySelectorAll('[data-b]'), function (b) { b.onclick = function () { cur.big = b.getAttribute('data-b'); cur.small = ''; cur.size = ''; keepPad(); }; });
+  [].forEach.call(app.querySelectorAll('[data-m]'), function (b) { b.onclick = function () { cur.small = b.getAttribute('data-m'); cur.size = ''; keepPad(); jump(vars.length ? 'hType' : 'hQty'); }; });
+  [].forEach.call(app.querySelectorAll('[data-v]'), function (b) { b.onclick = function () { var x = b.getAttribute('data-v'), i = cur.vari.indexOf(x); if (i >= 0) cur.vari.splice(i, 1); else cur.vari.push(x); keepPad(); }; });
+  [].forEach.call(app.querySelectorAll('[data-u]'), function (b) { b.onclick = function () { cur.unit = b.getAttribute('data-u'); keepPad(); }; });
+  var o = el('osz'); if (o) o.onclick = function () {
+    var s = prompt('Type the size (e.g. 3" × 2", 25 mm)', cur.size && cur.size !== '-' ? cur.size : '');
+    if (s && s.trim()) { cur.size = s.trim(); cur.big = ''; cur.small = ''; } keepPad();
+  };
+  function keepPad() { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  // after a size is picked, bring the number pad up; after saving, go back up to the sizes
+  function jump(id) { var e = el(id); if (!e) return; var top = e.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({ top: top, behavior: 'smooth' }); }
+  bindPad(check);
+  el('savebar').classList.remove('hide'); check();
+  el('savebtn').onclick = function () {
+    var size = sizeNow(), q = qtyNum();
+    if (!size || !q) return;
+    if (q > 5000 && !confirm(q + ' ' + cur.unit + '? Is this right?')) return;
+    var rec = { id: st.dev + '-' + Date.now().toString(36), t: Date.now(), by: st.name, place: st.place, key: key, group: c.name, item: p[0],
+      size: size === '-' ? '' : size, type: cur.vari.join(', '), qty: q, unit: cur.unit };
+    var same = live().filter(function (r) { return r.key === key && r.place === st.place && r.size === rec.size && r.type === rec.type && r.unit === rec.unit; });
+    if (same.length && !confirm('You already counted ' + same.reduce(function (a, r) { return a + r.qty; }, 0) + ' ' + rec.unit + ' of this size here.\n\nOK = add ' + q + ' more (different box/shelf)\nCancel = go back')) return;
+    st.recs.push(rec);
+    if (!save()) { st.recs.pop(); return; }
+    toast('✓ Saved: ' + q + ' ' + rec.unit + (rec.size ? ' · ' + rec.size : ''));
+    cur.q = ''; cur.size = ''; cur.small = '';
+    keepPad(); jump('hSize');
+  };
+}
+
+/* item not in the list: photo + optional name */
+function shrink(file, cb) {
+  var img = new Image(), url = URL.createObjectURL(file);
+  img.onload = function () {
+    var m = 640, w = img.width, h = img.height, k = Math.min(1, m / Math.max(w, h));
+    var cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url); cb(cv.toDataURL('image/jpeg', 0.62));
+  };
+  img.onerror = function () { URL.revokeObjectURL(url); toast('Could not read the photo', true); };
+  img.src = url;
+}
+function vOther(v) {
+  head('Item not in the list', st.place);
+  if (!cur || cur.key !== 'other') cur = { key: 'other', photo: '', name: '', size: '', unit: 'pcs', q: '' };
+  var h = placeBar();
+  h += '<label class="btn dark" for="cam" style="cursor:pointer">📷 ' + (cur.photo ? 'Take photo again' : 'Take a photo') + '<span class="hi">फोटो लें</span></label>' +
+    '<input type="file" accept="image/*" capture="environment" id="cam" class="hide">';
+  if (cur.photo) h += '<img class="photo" src="' + cur.photo + '" alt="">';
+  h += '<label class="f">Name (if you know) <span class="hi">नाम (अगर पता हो)</span></label><input class="f" id="nm" value="' + esc(cur.name) + '" placeholder="e.g. pipe wrench 14 inch">';
+  h += '<label class="f">Size (if you know) <span class="hi">साइज़</span></label><input class="f" id="sz" value="' + esc(cur.size) + '">';
+  h += '<h2>How many? <span class="hi">कितने?</span></h2><div class="chips" style="margin-bottom:8px">' + ['pcs', 'box', 'set', 'm', 'roll', 'kg'].map(function (u) {
+    return '<button class="chip' + (cur.unit === u ? ' on' : '') + '" data-u="' + u + '">' + u + '<small>' + (UNIT_HI[u] || '') + '</small></button>'; }).join('') + '</div>';
+  h += padHtml();
+  app.innerHTML = h; bindPlace(); showQty();
+  function check() { el('savebtn').disabled = !((cur.photo || cur.name) && qtyNum()); }
+  el('nm').oninput = function () { cur.name = this.value; check(); };
+  el('sz').oninput = function () { cur.size = this.value; };
+  el('cam').onchange = function () { var f = this.files && this.files[0]; if (f) shrink(f, function (d) { cur.photo = d; var y = window.scrollY; render(); window.scrollTo(0, y); }); };
+  [].forEach.call(app.querySelectorAll('[data-u]'), function (b) { b.onclick = function () { cur.unit = b.getAttribute('data-u'); var y = window.scrollY; render(); window.scrollTo(0, y); }; });
+  bindPad(check);
+  el('savebar').classList.remove('hide'); check();
+  el('savebtn').onclick = function () {
+    var q = qtyNum(); if (!q || !(cur.photo || cur.name.trim())) return;
+    var rec = { id: st.dev + '-' + Date.now().toString(36), t: Date.now(), by: st.name, place: st.place, key: 'other', group: v.cat || 'NOT IN LIST', item: cur.name.trim() || '(photo only)',
+      size: cur.size.trim(), type: '', qty: q, unit: cur.unit, photo: cur.photo || '' };
+    st.recs.push(rec);
+    if (!save()) { st.recs.pop(); return; }
+    toast('✓ Saved: ' + q + ' ' + rec.unit);
+    cur = null; var y = window.scrollY; render(); window.scrollTo(0, y);
+  };
+}
+
+function vList() {
+  head('My counts', live().length + ' saved on this phone');
+  var L = live().slice().reverse();
+  var h = L.length ? '' : '<p class="muted">Nothing counted yet.</p>';
+  h += L.map(function (r) {
+    return '<div class="row">' + (r.photo ? '<img src="' + r.photo + '" alt="">' : '') + '<div class="t"><b>' + esc(r.item) + '</b><span>' + esc([r.size, r.type].filter(Boolean).join(' · ')) +
+      ' — ' + esc(r.place) + '</span></div><div class="q">' + r.qty + ' <small>' + esc(r.unit) + '</small></div><button class="del" data-d="' + esc(r.id) + '" aria-label="Delete">🗑</button></div>';
+  }).join('');
+  if (L.length) h += '<button class="btn" id="snd">📤 Send counts to boss<span class="hi">गिनती बॉस को भेजें</span></button>';
+  h += '<button class="btn sec" id="nm" style="margin-top:20px">Change my name (' + esc(st.name) + ')</button>';
+  if (L.length) h += '<button class="btn sec" id="clr">Start a new count on this phone</button>';
+  app.innerHTML = h;
+  [].forEach.call(app.querySelectorAll('[data-d]'), function (b) { b.onclick = function () {
+    var r = st.recs.filter(function (x) { return x.id === b.getAttribute('data-d'); })[0];
+    if (r && confirm('Delete this count?\n' + r.item + ' ' + r.size + ' — ' + r.qty + ' ' + r.unit)) { r.del = Date.now(); r.photo = ''; save(); render(); }
+  }; });
+  var s = el('snd'); if (s) s.onclick = function () { go({ k: 'send' }); };
+  el('nm').onclick = function () { var n = prompt('Your name', st.name); if (n && n.trim()) { st.name = n.trim(); save(); render(); } };
+  var c = el('clr'); if (c) c.onclick = function () {
+    if (!st.sentAt) { alert('Send the counts to the boss first.'); return; }
+    if (confirm('Did the boss get your counts? This removes all ' + live().length + ' counts from this phone.')) {
+      st.recs = []; st.sentN = 0; st.sentAt = 0; save(); view = [{ k: 'home' }]; render();
+    }
+  };
+}
+
+/* ---------- export ---------- */
+function csvCell(x) { x = String(x == null ? '' : x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+function toCsv(recs) {
+  var rows = [['Group', 'Item', 'Size', 'Type / class', 'Qty', 'Unit', 'Place', 'Counted by', 'Date', 'Time', 'Has photo']];
+  recs.forEach(function (r) { var d = new Date(r.t);
+    rows.push([r.group, r.item, r.size, r.type, r.qty, r.unit, r.place, r.by, d.toLocaleDateString('en-GB'), d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), r.photo ? 'yes' : '']); });
+  return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+}
+function fileBase() { var d = new Date(); return 'stock-count-' + st.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() + '-' + d.toISOString().slice(0, 10) + '-' + ('0' + d.getHours()).slice(-2) + ('0' + d.getMinutes()).slice(-2); }
+function vSend() {
+  head('Send counts to boss', 'गिनती बॉस को भेजें');
+  var L = live();
+  var h = '<div class="note">This sends <b>' + L.length + ' counts</b> as one file. Pick WhatsApp and send it to the boss. Keep counting after: nothing is deleted. ' +
+    '<span class="hi">WhatsApp चुनें और बॉस को भेजें। गिनती फोन में भी रहेगी।</span></div>';
+  h += '<button class="btn ok" id="sh">📤 Send (WhatsApp)<span class="hi">भेजें</span></button>';
+  h += '<button class="btn sec" id="dl">⬇ Save file on this phone</button>';
+  h += '<p class="muted">The file opens in the boss page (count totals) and has an Excel copy inside. Photos of items not in the list go with it.</p>';
+  app.innerHTML = h;
+  function payload() {
+    return { kind: 'fakhri-alquoz-stock-count', v: 1, made: new Date().toISOString(), by: st.name, dev: st.dev, recs: st.recs, csv: toCsv(L) };
+  }
+  function done() { st.sentAt = Date.now(); st.sentN = L.length; save(); }
+  el('sh').onclick = function () {
+    var name = fileBase();
+    var f1 = new File([JSON.stringify(payload())], name + '.json', { type: 'application/json' });
+    var f2 = new File([toCsv(L)], name + '.csv', { type: 'text/csv' });
+    if (navigator.canShare && navigator.canShare({ files: [f1, f2] })) {
+      navigator.share({ files: [f1, f2], title: 'Stock count ' + st.name, text: 'Stock count from ' + st.name + ': ' + L.length + ' counts' })
+        .then(function () { done(); toast('✓ Sent'); }).catch(function (e) { if (e && e.name !== 'AbortError') toast('Could not send. Use "Save file".', true); });
+    } else if (navigator.canShare && navigator.canShare({ files: [f1] })) {
+      navigator.share({ files: [f1], title: 'Stock count ' + st.name }).then(function () { done(); toast('✓ Sent'); }).catch(function () {});
+    } else { toast('This phone can\'t send files from here. Use "Save file" and send it from WhatsApp.', true); }
+  };
+  el('dl').onclick = function () {
+    var name = fileBase();
+    [[JSON.stringify(payload()), name + '.json', 'application/json'], [toCsv(L), name + '.csv', 'text/csv']].forEach(function (x, i) {
+      setTimeout(function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([x[0]], { type: x[2] })); a.download = x[1]; document.body.appendChild(a); a.click(); a.remove(); }, i * 600);
+    });
+    done(); toast('✓ Saved in Downloads');
+  };
+}
+
+view = [{ k: 'home' }];
+render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+window.AQ_DEBUG = { st: function () { return st; } };
+})();
+</script>
+</body>
+</html>
