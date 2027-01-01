@@ -1,6 +1,6 @@
-/* Al Quoz Stock — staff count by voice or tap, rack by rack; the boss sees the shop fill up.
-   Everything is kept on the phone (localStorage). Counts travel between phones as files (Send / Open files).
-   Prices never come from the site: the boss opens a private prices file on his own phone. */
+/* Al Quoz Stock (v4, 2027-01-01): counting only. Search or say an item, pick size and unit, type the number, save.
+   Everything is kept on the phone first. With live sync each count also goes to the shop PC, and the boss phone sees it.
+   Prices never come from the website: the boss phone gets them from the shop PC after it is connected. */
 (function () {
 'use strict';
 
@@ -28,60 +28,80 @@ function fillPhotos(root) { (root || document).querySelectorAll('img[data-pid]')
 function photoTag(r, cls) { return r && r.pid ? `<img${cls ? ' class="' + cls + '"' : ''} data-pid="${esc(r.pid)}" alt="">` : ''; }
 function on(sel, ev, fn, root) { (root || document).querySelectorAll(sel).forEach(e => e.addEventListener(ev, fn)); }
 
+
+const unesc = x => String(x).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const ago = t => { const m = Math.round((now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; const d = new Date(t); return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+
 /* ---------------- stored data ---------------- */
-const KEY = 'aq_stock_v3', OLD = 'aq_count_v1', BKEY = 'aq_boss_v3', PKEY = 'aq_boss_prices';
-let st = load();
-let boss = loadBoss();
-let PRICES = null; try { const p = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (p && p.items) PRICES = p; } catch (e) {}
+const KEY = 'aq_stock_v3', BKEY = 'aq_boss_v3', PKEY = 'aq_boss_prices';
+let st = load(), boss = loadBoss(), PRICES = null;
+try { const p = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (p && p.items) PRICES = p; } catch (e) {}
 function load() {
   let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-  if (!d) {
-    d = { v: 3, name: '', dev: Math.random().toString(36).slice(2, 8), shopKey: '', noCode: false, racks: {}, recs: [], cur: null, sentAt: 0, sentN: 0, mins: {}, layout: {} };
-    // bring over counts made with the first version of the page
-    try { const o = JSON.parse(localStorage.getItem(OLD) || 'null');
-      if (o && o.recs) { d.name = o.name || ''; d.dev = o.dev || d.dev; d.shopKey = o.shopKey || ''; d.noCode = !!o.noCode;
-        d.recs = o.recs.map(r => Object.assign({ kind: 'count', rack: r.place || 'Old count', shelf: '' }, r)); d.sentN = o.sentN || 0; d.sentAt = o.sentAt || 0; } } catch (e) {}
-  }
-  d.racks = d.racks || {}; d.mins = d.mins || {}; d.layout = d.layout || {};
+  d = d || { v: 4, name: '', dev: Math.random().toString(36).slice(2, 8), shopKey: '', recs: [] };
+  d.recs = d.recs || []; d.racks = d.racks || {}; d.packs = d.packs || {}; d.mine = d.mine || []; d.recent = d.recent || [];
   return d;
 }
-function unesc(x) { return String(x).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { toast('Phone memory is full. Send counts to the boss now.', true); return false; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); if (st.sync && typeof syncSoon === 'function' && !SY.busy) syncSoon(); return true; } catch (e) { toast('Phone memory is full. Send the counts to the boss now.', true); return false; } }
 function loadBoss() { try { const b = JSON.parse(localStorage.getItem(BKEY) || 'null'); if (b && b.recs) return b; } catch (e) {} return { recs: {}, racks: {}, files: [] }; }
-function saveBoss() {
-  try { localStorage.setItem(BKEY, JSON.stringify(boss)); }
-  catch (e) { const lite = JSON.parse(JSON.stringify(boss)); Object.values(lite.recs).forEach(r => { if (r.photo) { r.photo = ''; r.hadPhoto = 1; } }); try { localStorage.setItem(BKEY, JSON.stringify(lite)); } catch (e2) {} }
-}
+function saveBoss() { try { localStorage.setItem(BKEY, JSON.stringify(boss)); } catch (e) {} }
 
-/* ---------------- item list ---------------- */
+/* ---------------- products: the website's catalogue + the shop's own list + ones added here ---------------- */
 const CATS = window.FT_CATS || [];
 const IMG = window.FT_IMG ? '../' + window.FT_IMG : '';
 const S = window.AQ_SIZES;
-const GICON = { 'Cable and electrical': '🔌', 'Fasteners': '🔩', 'Pipes and fittings': '🚰', 'Other': '📦', 'Cutting and abrasives': '💿', 'Hand tools': '🔧', 'Safety': '🦺', 'Power tools': '🛠️', 'Lifting, locks and hardware': '🔒', 'Welding': '⚡', 'Building materials': '🧱', 'Paint, chemicals, sealants': '🎨', 'Pumps and motors': '⚙️' };
-const UNIT_HI = { pcs: 'पीस', box: 'डिब्बा', set: 'सेट', m: 'मीटर', roll: 'रोल', sheet: 'शीट', kg: 'किलो', length: 'लंबाई', pkt: 'पैकेट', pair: 'जोड़ी', bag: 'बोरी', drum: 'ड्रम', gallon: 'गैलन', carton: 'कार्टन', bundle: 'बंडल' };
-let SHOP = null, ITEMS = [], BYKEY = {};
-function catUnits(name, cat) {
+let SHOP = null, ITEMS = [], BYKEY = {}, GROUPS = [];
+const UNITS = { pcs: ['Piece', 1], dozen: ['Dozen', 12], pair: ['Pair', 2], box: ['Box', 0], pkt: ['Packet', 0], carton: ['Carton', 0], set: ['Set', 0], m: ['Metre', 0], roll: ['Roll', 0], kg: ['Kg', 0], length: ['Length', 0], sheet: ['Sheet', 0], bag: ['Bag', 0], drum: ['Drum', 0], bundle: ['Bundle', 0], gallon: ['Gallon', 0], ltr: ['Litre', 0] };
+const PACKED = { box: 1, pkt: 1, carton: 1, bag: 1, bundle: 1, set: 1, roll: 1 };   // ask "how many pieces in one?"
+const uName = u => (UNITS[u] || [u])[0];
+const uShort = u => ({ pcs: 'pcs', dozen: 'dozen', pkt: 'packet', m: 'm', kg: 'kg', ltr: 'litre' })[u] || String(uName(u)).toLowerCase();
+const uWord = u => String(uName(u)).toLowerCase();
+function unitsFor(first) {
+  const base = ['pcs', 'dozen', 'box', 'pkt', 'carton', 'set'];
+  const n = String(first || 'pcs');
+  return [n].concat(n === 'm' || n === 'length' ? ['roll', 'pcs'] : n === 'kg' ? ['pcs', 'bag'] : base).filter((x, i, a) => a.indexOf(x) === i).slice(0, 7);
+}
+function catUnit(name, cat) {
   const n = (name + ' ' + cat).toUpperCase();
-  if (/HOSE|TUBE/.test(n) && !/CLAMP|CONNECTOR|FITTING|COUPL/.test(n)) return ['m', 'roll', 'pcs'];
-  if (/SHEET/.test(n)) return ['sheet', 'kg', 'pcs'];
-  if (/PIPE\b|PIPES/.test(n) && !/FITTING|NIPPLE|ELBOW|TEE/.test(n)) return ['length', 'm', 'pcs'];
-  return ['pcs', 'box', 'set'];
+  if (/HOSE|TUBE/.test(n) && !/CLAMP|CONNECTOR|FITTING|COUPL/.test(n)) return 'm';
+  if (/\bSHEET/.test(n)) return 'sheet';
+  if (/PIPE\b|PIPES/.test(n) && !/FITTING|NIPPLE|ELBOW|TEE/.test(n)) return 'length';
+  return 'pcs';
+}
+function shortGroup(g) {
+  let t = String(g).replace(/\s*&\s*/g, ' & ').replace(/\s+/g, ' ').trim();
+  if (t === t.toUpperCase()) t = t.split(' ').map((w, i) => w.length <= 3 || /[.\d]/.test(w) ? w : (i ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase())).join(' ').replace(/\((\w)/g, (m, a) => '(' + a.toUpperCase());
+  return t;
+}
+// pictures: the website's own photo where there is one; for a shop item, the website photo of the same kind of product
+// (every main word of that product in the name, e.g. "CHECK VALVE SWING"); otherwise a simple picture of the kind of thing
+const PSTOP = new Set('S.S M.S C.S G.I SS MS CS GI BRASS STAINLESS STEEL CARBON THREADED FORGED 1PCS 2PCS 3PCS PCS BODY NPT BSP BSPT AND WITH TYPE HEAVY DUTY CLASS SCH PSI INCH MM SIZE THE OF FOR'.split(' '));
+const KIND = [[/DRILL|\bBIT\b|BITS/, '🛠️'], [/SCREW ?DRIVER/, '🪛'], [/SCREW|BOLT|\bNUTS?\b|WASHER|ANCHOR|FASTENER|RIVET|STUD/, '🔩'], [/NAIL/, '📌'], [/HAMMER|MALLET/, '🔨'], [/SPANNER|WRENCH|PLIER|SOCKET SET|IMPACT SOCKET|SHORT SOCKET|ALLEN|KEY SET/, '🔧'],
+  [/CABLE|WIRE|LUG|FLEX/, '🔌'], [/BULB|LAMP|LIGHT|LED|TUBE LIGHT/, '💡'], [/SWITCH|PLUG|SOCKET OUTLET|BREAKER|MCB|DB BOX|ISOLATOR/, '🔌'], [/BATTERY|BATTERIES/, '🔋'], [/TAPE/, '🩹'], [/GLOVE/, '🧤'], [/HELMET|SAFETY|VEST|GOGGLE|MASK|EAR ?PLUG|HARNESS|BOOT|SHOE/, '🦺'],
+  [/BRUSH|ROLLER|PAINT|PRIMER|THINNER|SPRAY/, '🖌️'], [/SILICON|SEALANT|GLUE|ADHESIVE|EPOXY|FOAM|GREASE|OIL|WD.?40/, '🧴'], [/DISC|DISK|BLADE|CUTTING|GRINDING|WHEEL|SANDPAPER|ABRASIVE/, '💿'], [/LADDER/, '🪜'], [/LOCK|PADLOCK|HINGE|HANDLE|DOOR/, '🔒'],
+  [/CHAIN|SHACKLE|HOOK|ROPE|SLING|PULLEY|HOIST/, '⛓️'], [/WELD|ELECTRODE|ROD/, '⚡'], [/PUMP|MOTOR/, '⚙️'], [/\bTAP\b|MIXER|FAUCET|SHOWER/, '🚰'], [/HOSE|PIPE|ELBOW|\bTEE\b|SOCKET|NIPPLE|UNION|COUPLING|BUSH|REDUCER|FITTING|PLUG|CAP|FLANGE|CLAMP/, '🔧'],
+  [/CEMENT|BLOCK|SAND|GYPSUM|BOARD|MESH/, '🧱'], [/MEASURING|TAPE MEASURE|LEVEL|SQUARE|MARKER|PENCIL/, '📏'], [/KNIFE|CUTTER|SCISSOR/, '✂️'], [/BAG|SACK|BOX|CARTON|PLASTIC/, '📦']];
+const GKIND = { 'Cable and electrical': '🔌', 'Fasteners': '🔩', 'Pipes and fittings': '🔧', 'Cutting and abrasives': '💿', 'Hand tools': '🔨', 'Safety': '🦺', 'Power tools': '🛠️', 'Lifting, locks and hardware': '🔒', 'Welding': '⚡', 'Building materials': '🧱', 'Paint, chemicals, sealants': '🖌️', 'Pumps and motors': '⚙️' };
+function kindOf(name, group) { const n = String(name).toUpperCase(); for (const [re, e] of KIND) if (re.test(n)) return e; return GKIND[group] || '📦'; }
+let PHOTOS = null;
+function likePhoto(name) {
+  if (!PHOTOS) { PHOTOS = []; CATS.forEach(c => c.items.forEach(p => { if (!p[3]) return; const core = normName(p[0]).trim().split(' ').filter(w => w.length >= 3 && !PSTOP.has(w) && !/\d/.test(w)); if (core.length >= 2) PHOTOS.push({ core, photo: IMG + p[3] }); })); }
+  const h = ' ' + normName(String(name).replace(/\bBR\.\s*/gi, 'BRASS ')).trim() + ' '; let best = null;
+  for (const c of PHOTOS) if ((!best || c.core.length > best.core.length) && c.core.every(w => h.indexOf(' ' + w + ' ') >= 0)) best = c;
+  return best ? best.photo : '';
+}
+function buildItems() {
+  ITEMS = []; BYKEY = {}; const gs = {};
+  const add = (o) => { o.h = normName(o.name + ' ' + (o.group || '') + ' ' + (o.mat || '')); ITEMS.push(o); BYKEY[o.key] = o; gs[o.group] = (gs[o.group] || 0) + 1; };
+  CATS.forEach((c, ci) => c.items.forEach((p, pi) => add({ key: c.slug + '#' + pi, name: p[0], group: shortGroup(c.name), photo: p[3] ? IMG + p[3] : '', range: p[2], sizes: S.sizesFor(p[2]),
+    red: /×/.test(String(p[2]).split('·')[0]) && !S.sizesFor(p[2]).length, unit: catUnit(p[0], c.name), src: 'cat', mat: p[4] || '' })));
+  if (SHOP) SHOP.items.forEach(it => { const lp = likePhoto(it[0]); add({ key: 'L:' + it[0] + '|' + it[1], name: it[0], group: shortGroup(SHOP.groups[it[2]]), unit: it[1], f: it[3], src: 'shop', photo: lp, like: !!lp }); });
+  st.mine.forEach(m => { if (!BYKEY[m.key]) add({ key: m.key, name: m.name, group: 'Added here', unit: m.unit || 'pcs', src: 'new', size: m.size || '' }); });
+  GROUPS = Object.keys(gs).filter(g => g !== 'Added here').sort((a, b) => gs[b] - gs[a]);
 }
 const FRAC = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅛': '1/8', '⅜': '3/8' };
 function normName(s) { return ' ' + String(s).toUpperCase().replace(/(\d)\s*([½¼¾⅛⅜])/g, '$1-$2').replace(/[½¼¾⅛⅜]/g, c => FRAC[c]).replace(/\bDISC\b/g, 'DISK').replace(/\bINCHES\b/g, 'INCH').replace(/["”″]/g, ' INCH ').replace(/(\d)\s*(MM|MTR|M|KG|HP|V|W|A|PCS)\b/g, '$1$2').replace(/[^A-Z0-9.\/\s½¼¾⅛⅜]/g, ' ').replace(/(^|[^\d.\/])(\d)([1357]\/(?:2|4|8|16))(?!\d)/g, '$1$2-$3').replace(/(\d)\s+(\d+\/\d+)/g, '$1-$2').replace(/\s+/g, ' ').trim() + ' '; }
-function buildItems() {
-  ITEMS = []; BYKEY = {};
-  if (SHOP) SHOP.items.forEach((it, i) => {
-    const o = { key: 'L:' + it[0] + '|' + it[1], name: it[0], group: SHOP.groups[it[2]], unit: it[1], units: [it[1]].concat(['pcs', 'box', 'pkt', 'set', 'm', 'roll', 'kg'].filter(u => u !== it[1])).slice(0, 6), f: it[3], src: 'shop' };
-    o.h = normName(o.name); ITEMS.push(o); BYKEY[o.key] = o;
-  });
-  CATS.forEach((c, ci) => c.items.forEach((p, pi) => {
-    const o = { key: c.slug + '#' + pi, name: p[0], group: c.name, photo: p[3] ? IMG + p[3] : '', range: p[2], sizes: S.sizesFor(p[2]), red: /×/.test(String(p[2]).split('·')[0]) && !S.sizesFor(p[2]).length,
-      vars: [].concat((window.FT_CHOICES ? window.FT_CHOICES.matOpts(p[4]).opts : []).filter((x, i, a) => a.length > 1), window.FT_CHOICES ? window.FT_CHOICES.specOpts(p[1]) : []).filter((x, i, a) => a.indexOf(x) === i),
-      units: catUnits(p[0], c.name), src: 'cat', mat: p[4] || '' };
-    o.unit = o.units[0]; o.h = normName(o.name + ' ' + c.name + ' ' + o.mat); ITEMS.push(o); BYKEY[o.key] = o;
-  }));
-}
+
 const NUMW = { ZERO: 0, ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5, SIX: 6, SEVEN: 7, EIGHT: 8, NINE: 9, TEN: 10, ELEVEN: 11, TWELVE: 12, THIRTEEN: 13, FOURTEEN: 14, FIFTEEN: 15, SIXTEEN: 16, SEVENTEEN: 17, EIGHTEEN: 18, NINETEEN: 19, TWENTY: 20, THIRTY: 30, FORTY: 40, FIFTY: 50, SIXTY: 60, SEVENTY: 70, EIGHTY: 80, NINETY: 90, HUNDRED: 100 };
 const UNITW = { PIECE: 'pcs', PIECES: 'pcs', PCS: 'pcs', PC: 'pcs', NOS: 'pcs', BOX: 'box', BOXES: 'box', PACKET: 'pkt', PACKETS: 'pkt', PKT: 'pkt', ROLL: 'roll', ROLLS: 'roll', METER: 'm', METERS: 'm', METRE: 'm', METRES: 'm', MTR: 'm', SET: 'set', SETS: 'set', KG: 'kg', KILO: 'kg', KILOS: 'kg', PAIR: 'pair', PAIRS: 'pair', BAG: 'bag', BAGS: 'bag', CARTON: 'carton', LENGTH: 'length', LENGTHS: 'length' };
 /* "drill bit 10 mm 12 pieces" -> {q:"DRILL BIT 10MM", qty:12, unit:'pcs'} */
@@ -114,348 +134,24 @@ function search(q, limit) {
   return res.map(x => x.it);
 }
 
-/* ---------------- records, racks, stock ---------------- */
-function allRecs() {
-  const m = {};
-  Object.values(boss.recs).forEach(r => { m[r.id] = r; });
-  st.recs.forEach(r => { m[r.id] = r; });
-  return Object.values(m).filter(r => !r.del).sort((a, b) => a.t - b.t);
-}
-function myRecs() { return st.recs.filter(r => !r.del); }
-function rackNo(n) { const m = String(n).match(/(\d+)/); return m ? +m[1] : 999; }
-function allRacks() {
-  const m = {};
-  const add = (r, mine) => { if (!r || !r.name) return; const o = m[r.name] || (m[r.name] = { name: r.name, shelves: 1, done: {}, t: r.t || 0 });
-    o.shelves = Math.max(o.shelves, r.shelves || 1); Object.assign(o.done, r.done || {}); if (r.x != null && (mine || o.x == null)) { o.x = r.x; o.y = r.y; o.rot = r.rot; } };
-  Object.values(boss.racks || {}).forEach(r => add(r));
-  Object.values(st.racks).forEach(r => add(r, true));
-  allRecs().forEach(r => { if (r.kind === 'count' && r.rack && !m[r.rack]) add({ name: r.rack, shelves: Math.max(1, +r.shelf || 1) }); else if (r.kind === 'count' && m[r.rack] && +r.shelf > m[r.rack].shelves) m[r.rack].shelves = +r.shelf; });
-  Object.keys(st.layout).forEach(n => { if (m[n]) Object.assign(m[n], st.layout[n]); });
-  return Object.values(m).sort((a, b) => rackNo(a.name) - rackNo(b.name) || a.name.localeCompare(b.name));
-}
-function rackState(rk, recs) {
-  const lines = recs.filter(r => r.kind === 'count' && r.rack === rk.name);
-  const doneN = Object.keys(rk.done || {}).filter(k => +k >= 1 && +k <= rk.shelves).length;
-  const shelvesWith = new Set(lines.map(r => String(r.shelf)));
-  const pct = rk.shelves ? doneN / rk.shelves : 0;
-  return { lines: lines.length, doneN, pct, s: doneN >= rk.shelves ? 2 : (lines.length || doneN ? 1 : 0), shelvesWith };
-}
-function priceOf(r) { if (!PRICES || !r.key || r.key.indexOf('L:') !== 0) return 0; const b = PRICES.items[r.key.slice(2)]; return b && (r.unit === (r.listUnit || r.key.split('|').pop())) ? b[2] : 0; }
-function lineKey(r) { return [r.key, r.size || '', r.type || '', r.unit].join('|'); }
-/* stock per item line: counted + in - out, and where it is */
-function stockLines(recs) {
-  const m = {};
-  const lastCount = {};   // a move made before an item's latest count is already inside that count
-  recs.forEach(r => { if (r.kind === 'count') { const k = lineKey(r); lastCount[k] = Math.max(lastCount[k] || 0, r.t || 0); } });
-  recs.forEach(r => {
-    const k = lineKey(r);
-    const x = m[k] || (m[k] = { k, key: r.key, item: r.item, group: r.group, size: r.size || '', type: r.type || '', unit: r.unit, counted: 0, inQ: 0, outQ: 0, early: 0, where: {}, by: {}, n: 0, photo: '', listUnit: r.listUnit });
-    if (r.kind === 'in' || r.kind === 'out') { if (lastCount[k] && (r.t || 0) <= lastCount[k]) { x.early++; return; } if (r.kind === 'in') x.inQ += r.qty; else x.outQ += r.qty; }
-    else { x.counted += r.qty; const w = r.rack + (r.shelf ? ' · S' + r.shelf : ''); x.where[w] = r3((x.where[w] || 0) + r.qty); x.by[r.by] = 1; x.n++; }
-  });
-  return Object.values(m).map(x => { x.counted = r3(x.counted); x.inQ = r3(x.inQ); x.outQ = r3(x.outQ); x.bal = r3(x.counted + x.inQ - x.outQ); x.price = priceOf(x); x.value = Math.max(0, x.bal) * x.price; return x; });
-}
 
-/* ---------------- screens ---------------- */
-let tab = 'shop', sub = null, mapMode = 'progress', editMap = false;
-function bar(title, small, back, right) {
-  $('top').innerHTML = `<div class="bar">${back ? '<button class="bk" id="bk" aria-label="Back">‹</button>' : ''}<h1>${esc(title)}${small ? '<small>' + esc(small) + '</small>' : ''}</h1>${right || ''}</div>`;
-  if (back) $('bk').onclick = back;
-}
-function setTab(t, s) { tab = t; sub = s || null; render(); window.scrollTo(0, 0); }
-on('#tabs button', 'click', e => setTab(e.currentTarget.dataset.tab));
-function render() { render0(); fillPhotos(); }
-function render0() {
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  if (!st.name) { $('tabs').classList.add('hide'); return vWelcome(); }
-  $('tabs').classList.remove('hide');
-  ({ shop: vShop, count: vCount, find: vFind, moves: vMoves, boss: vBoss })[tab]();
-}
-
-/* welcome */
-function vWelcome() {
-  bar('Al Quoz Stock', 'Fakhri Tools · Al Quoz');
-  $('app').innerHTML = `<div class="card" style="text-align:center;padding:26px 18px">
-    <img src="icon-192.png" alt="" style="width:88px;height:88px;border-radius:22px;box-shadow:var(--sh)">
-    <h2 style="margin:14px 0 4px;font-size:24px;letter-spacing:-.02em">Count the shop, rack by rack</h2>
-    <p class="mut" style="margin:0 0 16px">Say the item and the number, or tap it. Everything is saved on this phone.</p>
-    <input class="f" id="nm" autocomplete="name" placeholder="Your name · आपका नाम" style="text-align:center">
-    <button class="btn" id="go">Start<span class="hi">शुरू करें</span></button></div>
-    ${SHOP ? '<div class="note blue">✓ Shop list is open on this phone: ' + SHOP.items.length.toLocaleString() + ' items.</div>' : (window.AQ_SHOP_ENC ? '<div class="note">Open the <b>staff link</b> from the boss once, so you can find all shop items by name.</div>' : '')}`;
-  $('go').onclick = () => { const n = $('nm').value.trim(); if (!n) return toast('Type your name', true); st.name = n; save(); setTab(tab === 'boss' ? 'boss' : 'shop'); };
-}
-
-/* SHOP: progress + map */
-function vShop() {
-  const recs = allRecs(), racks = allRacks();
-  if (sub && sub.rack) return vRack(sub.rack);
-  const stt = racks.map(r => rackState(r, recs)), done = stt.filter(s => s.s === 2).length;
-  const pct = racks.length ? Math.round(done / racks.length * 100) : 0;
-  const counts = recs.filter(r => r.kind === 'count');
-  const value = PRICES ? stockLines(recs).reduce((a, x) => a + x.value, 0) : 0;
-  bar('Al Quoz Stock', st.name + ' · Fakhri Tools Al Quoz', null, `<button class="pill" id="snd">📤 ${unsent() ? unsent() + ' to send' : 'Send'}</button>`);
-  let h = `<div class="hero">${ring(pct)}<div style="flex:1"><div class="k">Racks finished</div><div class="v">${done} of ${racks.length || 0}</div>
-    <div class="mut">${counts.length.toLocaleString()} counts · ${new Set(counts.map(r => r.key)).size.toLocaleString()} different items${PRICES ? ' · <b style="color:var(--ok2)">' + money(value) + '</b> on the shelves' : ''}</div></div></div>`;
-  if (!racks.length) h += `<div class="card"><h3>Start here</h3><p class="mut" style="margin:0 0 6px">Add the racks of the shop. Give each rack a number (stick a paper on it), and say how many shelves it has. It takes a few seconds.</p>
-    <button class="btn" id="add1">＋ Add the first rack</button></div>`;
-  else {
-    h += mapHtml(racks, recs);
-    h += `<div class="row2"><button class="btn dark" id="add">＋ Add rack</button><button class="btn" id="cnt">🎙️ Count</button></div>`;
-  }
-  if (!SHOP && window.AQ_SHOP_ENC) h += `<div class="note">Open the <b>staff link</b> the boss sent on WhatsApp once, to find all ${'4,000+'} shop items by name.</div>`;
-  $('app').innerHTML = h;
-  bindMap(racks);
-  $('snd').onclick = sendSheet;
-  const a = $('add') || $('add1'); if (a) a.onclick = () => addRackSheet();
-  const c = $('cnt'); if (c) c.onclick = () => setTab('count');
-}
-function ring(pct, size, color) {
-  size = size || 96; const r = size / 2 - 8, c = 2 * Math.PI * r;
-  return `<div class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="10"/>
-    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color || 'url(#g1)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct / 100)}" style="transition:stroke-dashoffset .8s"/>
-    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#059669"/></linearGradient></defs></svg><b>${pct}%</b></div>`;
-}
-/* map: 12 columns; a rack is 3 x 1 cells (or 1 x 3 turned) */
-const COLS = 12;
-function autoPlace(racks) {
-  let placed = 0;   // once a rack has been shown somewhere it keeps that spot (saved), so moving one rack never shuffles the others
-  const taken = new Set(); racks.forEach(r => { if (r.x != null) cells(r).forEach(c => taken.add(c)); });
-  racks.forEach(r => {
-    if (r.x != null) return;
-    for (let y = 0; y < 90; y += 3) for (let x = 0; x <= COLS - 3; x += 4) {
-      const t = { x, y, rot: 0 }; if (cells(t).every(c => !taken.has(c))) { r.x = x; r.y = y; r.rot = 0; cells(r).forEach(c => taken.add(c)); st.layout[r.name] = { x, y, rot: 0 }; placed = 1; return; }
-    }
-  });
-  if (placed) save();
-}
-function cells(r) { const w = r.rot ? 2 : 3, hh = r.rot ? 3 : 2, out = []; for (let i = 0; i < w; i++) for (let j = 0; j < hh; j++) out.push((r.x + i) + ',' + (r.y + j)); return out; }
-function mapHtml(racks, recs) {
-  autoPlace(racks);
-  const rows = Math.max(8, ...racks.map(r => r.y + (r.rot ? 3 : 2) + 2));
-  const val = {}; let maxV = 0;
-  if (PRICES) { stockLines(recs.filter(r => r.kind === 'count')).forEach(() => {}); recs.forEach(r => { if (r.kind !== 'count') return; const v = r.qty * priceOf(r); val[r.rack] = (val[r.rack] || 0) + v; }); maxV = Math.max(0, ...Object.values(val)); }
-  const tiles = racks.map(r => {
-    const s = rackState(r, recs), v = val[r.name] || 0;
-    const fillH = mapMode === 'value' && PRICES ? (maxV ? Math.max(6, v / maxV * 100) : 0) : Math.round(s.pct * 100) || (s.lines ? 12 : 0);
-    const style = mapMode === 'value' && PRICES ? `background:linear-gradient(0deg,rgba(124,58,237,${0.15 + 0.5 * (maxV ? v / maxV : 0)}),rgba(124,58,237,.05))` : '';
-    const lbl = mapMode === 'value' && PRICES ? (v ? money(v) : '—') : (s.s === 2 ? '✓ done' : s.lines ? s.lines + (s.lines === 1 ? ' count' : ' counts') : r.shelves + ' shelves');
-    return `<div class="rk st${s.s}${mapMode === 'value' && PRICES && v ? ' hot' : ''}" data-rk="${esc(r.name)}" data-x="${r.x}" data-y="${r.y}" data-rot="${r.rot ? 1 : 0}"
-      style="left:calc(${r.x} * var(--c));top:calc(${r.y} * var(--c));width:calc(${r.rot ? 2 : 3} * var(--c) - 6px);height:calc(${r.rot ? 3 : 2} * var(--c) - 6px)">
-      <div class="fill" style="height:${fillH}%;${style}"></div><b>${esc(r.name.replace(/^Rack\s*/i, 'Rack '))}</b><small>${esc(lbl)}</small></div>`;
-  }).join('');
-  return `<div class="mapwrap"><div class="maptools"><div class="seg"><button data-mm="progress" class="${mapMode === 'progress' ? 'on' : ''}">Progress</button>${PRICES ? `<button data-mm="value" class="${mapMode === 'value' ? 'on' : ''}">Money</button>` : ''}</div>
-    <button class="btn ghost sm" id="edm" style="margin:0">${editMap ? '✓ Done moving' : '✥ Move racks'}</button></div>
-    <div class="map" id="map" style="--rows:${rows}">${tiles}<div class="door">DOOR</div></div>
-    <div class="legend">${mapMode === 'value' && PRICES ? '<span><i style="background:#c4b5fd"></i>More money = darker</span>' : '<span><i style="background:#e2e8f0"></i>Not started</span><span><i style="background:#fcd34d"></i>Counting</span><span><i style="background:#6ee7b7"></i>Finished</span>'}<span>${editMap ? 'Drag a rack to move it. Tap to turn it.' : 'Tap a rack to open it.'}</span></div></div>`;
-}
-function bindMap(racks) {
-  const map = $('map'); if (!map) return;
-  const size = () => { const c = map.clientWidth / COLS; map.style.setProperty('--c', c + 'px'); map.style.height = (c * +map.style.getPropertyValue('--rows')) + 'px'; map.style.backgroundSize = c + 'px ' + c + 'px'; return c; };
-  let c = size(); window.onresize = () => { c = size(); };
-  on('[data-mm]', 'click', e => { mapMode = e.currentTarget.dataset.mm; render(); });
-  $('edm').onclick = () => { editMap = !editMap; render(); };
-  map.querySelectorAll('.rk').forEach(el => {
-    const name = el.dataset.rk;
-    if (!editMap) { el.onclick = () => { setTab('shop', { rack: name }); }; return; }
-    let sx, sy, ox, oy, moved = false;
-    el.onpointerdown = e => { e.preventDefault(); el.setPointerCapture(e.pointerId); sx = e.clientX; sy = e.clientY; ox = +el.dataset.x; oy = +el.dataset.y; moved = false; el.classList.add('drag'); };
-    el.onpointermove = e => { if (!el.classList.contains('drag')) return; const dx = Math.round((e.clientX - sx) / c), dy = Math.round((e.clientY - sy) / c); if (dx || dy) moved = true;
-      const rot = +el.dataset.rot, nx = Math.max(0, Math.min(COLS - (rot ? 2 : 3), ox + dx)), ny = Math.max(0, oy + dy); el.style.left = (nx * c) + 'px'; el.style.top = (ny * c) + 'px'; el.dataset.nx = nx; el.dataset.ny = ny; };
-    el.onpointerup = () => { el.classList.remove('drag');
-      const L = st.layout[name] = st.layout[name] || { x: ox, y: oy, rot: +el.dataset.rot };
-      const was = { x: L.x, y: L.y, rot: L.rot };
-      if (moved) { L.x = +el.dataset.nx; L.y = +el.dataset.ny; } else { L.rot = L.rot ? 0 : 1; if (L.x > COLS - (L.rot ? 2 : 3)) L.x = COLS - (L.rot ? 2 : 3); }
-      const mine = new Set(cells(L)), others = allRacks().filter(r => r.name !== name && r.x != null);
-      if (others.some(r => cells(r).some(c => mine.has(c)))) { Object.assign(L, was); toast('Another rack is there. Put it on an empty spot.', true); }
-      if (st.racks[name]) Object.assign(st.racks[name], L);
-      save(); render(); };
-  });
-}
-function addRackSheet(after) {
-  const names = allRacks().map(r => r.name), n = Math.max(0, ...names.map(rackNo).filter(x => x < 999)) + 1;
-  let shelves = 4;
-  openSheet(`<h3 style="margin:4px 2px 10px;font-size:20px">New rack</h3>
-    <div class="lbl">Rack name</div><input class="f" id="rn" value="Rack ${n}">
-    <div class="lbl">How many shelves? <span class="mut">(top to bottom)</span></div>
-    <div class="chips" id="sh">${[1, 2, 3, 4, 5, 6, 7, 8].map(i => `<button class="chip${i === shelves ? ' on' : ''}" data-s="${i}">${i}</button>`).join('')}</div>
-    <p class="mut">Floor, store room or a pile outside? Name it that way and pick 1.</p>
-    <button class="btn" id="ok">Add rack</button>`);
-  on('#sh .chip', 'click', e => { shelves = +e.currentTarget.dataset.s; document.querySelectorAll('#sh .chip').forEach(x => x.classList.toggle('on', +x.dataset.s === shelves)); });
-  $('ok').onclick = () => {
-    const name = $('rn').value.trim().replace(/\s+/g, ' '); if (!name) return toast('Type a name', true);
-    if (names.some(x => x.toLowerCase() === name.toLowerCase()) && !confirm(name + ' is already there. Change its shelves to ' + shelves + '?')) return;
-    st.racks[name] = Object.assign(st.racks[name] || { done: {} }, { name, shelves, t: now() }); save(); closeSheet(); buzz(); toast('✓ ' + name + ' added');
-    if (after) after(name); else render();
-  };
-}
-
-/* one rack: shelves top to bottom */
-function vRack(name) {
-  const recs = allRecs(), rk = allRacks().find(r => r.name === name);
-  if (!rk) { sub = null; return render(); }
-  const s = rackState(rk, recs);
-  bar(name, rk.shelves + ' shelves · ' + s.lines + ' counts', () => setTab('shop'));
-  let h = `<div class="rackview">`;
-  for (let i = 1; i <= rk.shelves; i++) {
-    const L = recs.filter(r => r.kind === 'count' && r.rack === name && String(r.shelf) === String(i)), d = rk.done && rk.done[i];
-    const v = PRICES ? L.reduce((a, r) => a + r.qty * priceOf(r), 0) : 0;
-    h += `<button class="shelf ${d ? 'done' : L.length ? 'part' : ''}" data-sh="${i}"><div class="n">${d ? '✓' : i}</div><div class="t"><b>Shelf ${i}${i === 1 ? ' (top)' : i === rk.shelves && rk.shelves > 1 ? ' (bottom)' : ''}</b>
-      <span class="mut">${L.length ? L.length + ' items counted' : 'Not counted yet'}${v ? ' · ' + money(v) : ''}${d ? ' · finished' : ''}</span></div><div class="go">›</div></button>`;
-  }
-  h += `</div><button class="btn" id="cnt">🎙️ Count ${esc(name)}</button>`;
-  const L = recs.filter(r => r.kind === 'count' && r.rack === name);
-  if (L.length) h += `<h2 class="sec">On this rack</h2>` + L.slice().reverse().slice(0, 80).map(r => recRow(r, true)).join('');
-  h += `<button class="btn ghost" id="shl" style="margin-top:18px">Change number of shelves</button>`;
-  $('app').innerHTML = h;
-  on('[data-sh]', 'click', e => { st.cur = { rack: name, shelf: +e.currentTarget.dataset.sh }; save(); setTab('count'); });
-  $('cnt').onclick = () => { const first = [...Array(rk.shelves).keys()].map(i => i + 1).find(i => !(rk.done && rk.done[i])) || 1; st.cur = { rack: name, shelf: first }; save(); setTab('count'); };
-  $('shl').onclick = () => { const n = prompt('How many shelves does ' + name + ' have?', rk.shelves); if (n && +n >= 1 && +n <= 20) { st.racks[name] = Object.assign(st.racks[name] || { name, done: {} }, { name, shelves: Math.max(+n, ...L.map(r => +r.shelf || 1)) }); save(); render(); } };
-  bindRecRows();
-}
-function recRow(r, mineOnly) {
-  const it = BYKEY[r.key], img = it && it.photo;
-  const del = r.by === st.name && st.recs.some(x => x.id === r.id);
-  return `<div class="item">${r.pid ? photoTag(r) : img ? `<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">` : `<div class="ic">${GICON[r.group] || '📦'}</div>`}
-    <div class="t"><b>${esc(r.item)}</b><span>${esc([r.size, r.type].filter(Boolean).join(' · '))}${r.size || r.type ? ' · ' : ''}${esc(r.rack)}${r.shelf ? ' · shelf ' + r.shelf : ''} · ${esc(r.by)}</span></div>
-    <div class="q">${r.kind === 'out' ? '−' : r.kind === 'in' ? '+' : ''}${fmt(r.qty)} <small>${esc(r.unit)}</small></div>${del ? `<button class="x" data-del="${esc(r.id)}" aria-label="Delete">🗑</button>` : ''}</div>`;
-}
-function bindRecRows() {
-  on('[data-del]', 'click', e => { const r = st.recs.find(x => x.id === e.currentTarget.dataset.del);
-    if (r && confirm('Delete this?\n' + r.item + ' ' + (r.size || '') + ' — ' + r.qty + ' ' + r.unit)) { r.del = now(); r.sent = 0; if (r.pid) { PDB.del(r.pid); r.pid = ''; } save(); render(); } });
-}
-
-/* COUNT: the shelf you are on, voice + search */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let heard = null, rec = null;
-function vCount() {
-  const racks = allRacks();
-  if (!st.cur || !racks.find(r => r.name === st.cur.rack)) {
-    bar('Count', 'Pick the rack you are at');
-    $('app').innerHTML = (racks.length ? `<h2 class="sec">Which rack are you at? <span class="hi">आप किस रैक पर हैं?</span></h2><div class="chips">${racks.map(r => `<button class="chip" data-r="${esc(r.name)}" style="min-width:90px;padding:14px">${esc(r.name)}</button>`).join('')}</div>` : '<div class="empty"><i>🗄️</i>No racks yet.</div>') +
-      `<button class="btn dark" id="add" style="margin-top:16px">＋ Add rack</button>`;
-    on('[data-r]', 'click', e => { st.cur = { rack: e.currentTarget.dataset.r, shelf: 1 }; save(); render(); });
-    $('add').onclick = () => addRackSheet(name => { st.cur = { rack: name, shelf: 1 }; save(); render(); });
-    return;
-  }
-  const rk = racks.find(r => r.name === st.cur.rack), shelf = st.cur.shelf || 1;
-  const recs = allRecs().filter(r => r.kind === 'count' && r.rack === rk.name && String(r.shelf) === String(shelf));
-  bar('Counting', st.name, null, `<button class="pill" id="snd">📤 ${unsent() ? unsent() + ' to send' : 'Send'}</button>`);
-  let h = `<div class="where"><div style="flex:1"><span class="mut" style="color:#94a3b8">You are at <span style="display:inline">· यहाँ गिन रहे हैं</span></span><b style="display:block">${esc(rk.name)} · Shelf ${shelf}<span style="font-size:14px;font-weight:600;opacity:.7"> of ${rk.shelves}</span></b></div><button id="chg">Change</button></div>`;
-  if (SR) h += `<button class="mic" id="mic"><i>🎙️</i><span>Tap and say item + number<span class="hi">आइटम और गिनती बोलें</span></span></button>`;
-  h += `<input class="search" id="q" placeholder="${SR ? 'Or type' : 'Type or tap 🎤 on the keyboard'}: e.g. cable lug 50mm 40" autocomplete="off" enterkeyhint="search">`;
-  h += `<div id="res">${heard ? resultsHtml(heard) : ''}</div>`;
-  h += `<h2 class="sec">On this shelf (${recs.length})</h2>` + (recs.length ? recs.slice().reverse().map(r => recRow(r)).join('') : '<p class="mut" style="margin:0 4px">Nothing yet. Start at the left of the shelf.</p>');
-  h += `<div class="row2" style="margin-top:12px"><button class="btn ghost" id="oth">📷 Not in list</button><button class="btn ok" id="done">✓ Shelf done</button></div>`;
-  $('app').innerHTML = h;
-  bindRecRows();
-  $('snd').onclick = sendSheet;
-  $('chg').onclick = () => openSheet(`<h3 style="margin:4px 2px 10px">Where are you?</h3><div class="lbl">Shelf of ${esc(rk.name)}</div><div class="chips">${[...Array(rk.shelves).keys()].map(i => `<button class="chip${i + 1 === shelf ? ' on' : ''}" data-s="${i + 1}">${i + 1}${rk.done && rk.done[i + 1] ? '<small>✓</small>' : ''}</button>`).join('')}</div>
-    <div class="lbl">Other rack</div><div class="chips">${racks.map(r => `<button class="chip${r.name === rk.name ? ' on' : ''}" data-r="${esc(r.name)}">${esc(r.name)}</button>`).join('')}</div><button class="btn dark" id="add2" style="margin-top:14px">＋ Add rack</button>`, box => {
-      on('[data-s]', 'click', e => { st.cur.shelf = +e.currentTarget.dataset.s; save(); closeSheet(); render(); }, box);
-      on('[data-r]', 'click', e => { st.cur = { rack: e.currentTarget.dataset.r, shelf: 1 }; save(); closeSheet(); render(); }, box);
-      $('add2').onclick = () => { closeSheet(); addRackSheet(name => { st.cur = { rack: name, shelf: 1 }; save(); render(); }); };
-    });
-  $('done').onclick = () => {
-    const R = st.racks[rk.name] = st.racks[rk.name] || { name: rk.name, shelves: rk.shelves, done: {} }; R.shelves = Math.max(R.shelves || 1, rk.shelves); R.done = Object.assign({}, rk.done, R.done); R.done[shelf] = now(); save(); buzz();
-    heard = null;
-    if (shelf < rk.shelves) { st.cur.shelf = shelf + 1; save(); toast('✓ Shelf ' + shelf + ' done. Now shelf ' + (shelf + 1)); render(); }
-    else { toast('🎉 ' + rk.name + ' finished!'); st.cur = null; save(); setTab('shop'); }
-  };
-  $('oth').onclick = () => otherSheet({ kind: 'count', rack: rk.name, shelf });
-  const q = $('q');
-  q.oninput = () => { const v = q.value.trim(); heard = v.length >= 2 ? Object.assign(parseSaid(v), { text: v, typed: true }) : null; $('res').innerHTML = heard ? resultsHtml(heard) : ''; bindResults({ kind: 'count', rack: rk.name, shelf }); };
-  q.onkeydown = e => { if (e.key === 'Enter') { const b = document.querySelector('#res [data-k]'); if (b && !$('nosize')) b.click(); else if ($('nosize')) toast('No exact match: tap the right item', true); } };
-  bindResults({ kind: 'count', rack: rk.name, shelf });
-  const mic = $('mic'); if (mic) mic.onclick = () => listen(mic, txt => { heard = Object.assign(parseSaid(txt), { text: txt }); q.value = ''; $('res').innerHTML = resultsHtml(heard); bindResults({ kind: 'count', rack: rk.name, shelf }); });
-}
 function listen(btn, done) {
   if (rec) { try { rec.stop(); } catch (e) {} rec = null; btn.classList.remove('live'); return; }
   rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = true; rec.maxAlternatives = 3; rec.continuous = false;
-  const span = btn.querySelector('span'), orig = span.innerHTML; let final = '', best = '';
-  btn.classList.add('live'); span.innerHTML = 'Listening… say item + number';
+  let final = '', best = '';
+  const show = t => { const el = $('res'); if (el) el.innerHTML = `<div class="listening"><i></i><b>${t ? '“' + esc(t) + '”' : 'Listening…'}</b><span>Say the item and the number, like “drill bit 10 mm 25”</span></div>`; };
+  btn.classList.add('live'); show('');
   rec.onresult = e => {
     let t = ''; for (let i = 0; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) {
-      // pick the alternative that matches an item best
-      let top = r[0].transcript, ts = -1; for (let a = 0; a < r.length; a++) { const p = parseSaid(r[a].transcript), s = search(p.q, 1).length ? 10 + (p.qty ? 5 : 0) : (p.qty ? 1 : 0); if (s > ts) { ts = s; top = r[a].transcript; } }
+      let top = r[0].transcript, ts = -1; for (let a = 0; a < r.length; a++) { const p = parseSaid(r[a].transcript), sc = search(p.q, 1).length ? 10 + (p.qty ? 5 : 0) : (p.qty ? 1 : 0); if (sc > ts) { ts = sc; top = r[a].transcript; } }
       final += ' ' + top; } else t += r[0].transcript; }
-    best = (final + ' ' + t).trim(); span.innerHTML = '“' + esc(best) + '”';
+    best = (final + ' ' + t).trim(); show(best);
   };
-  rec.onerror = e => { btn.classList.remove('live'); span.innerHTML = orig; rec = null;
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Allow the microphone for this page, or tap 🎤 on the keyboard.', true); else if (e.error !== 'aborted' && e.error !== 'no-speech') toast('Did not hear it. Try again.', true); };
-  rec.onend = () => { btn.classList.remove('live'); span.innerHTML = orig; rec = null; const txt = (final || best).trim(); if (txt) { buzz(); done(txt); } };
-  try { rec.start(); } catch (e) { rec = null; btn.classList.remove('live'); span.innerHTML = orig; }
+  rec.onerror = e => { btn.classList.remove('live'); rec = null; results();
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Allow the microphone, or use the mic on the keyboard.', true); else if (e.error !== 'aborted' && e.error !== 'no-speech') toast('Did not hear it. Try again.', true); };
+  rec.onend = () => { btn.classList.remove('live'); rec = null; const txt = (final || best).trim(); if (txt) { buzz(); done(txt); } else results(); };
+  try { rec.start(); } catch (e) { rec = null; btn.classList.remove('live'); results(); }
 }
-function resultsHtml(hd) {
-  const L = hd.q ? search(hd.q, 8) : [];
-  let h = hd.typed ? '' : `<div class="heard"><em>I heard</em>“${esc(hd.text)}”${hd.qty ? ` → <b>${fmt(hd.qty)}${hd.unit ? ' ' + hd.unit : ''}</b>` : ''}</div>`;
-  if (!L.length) return h + `<div class="note">No item found for “${esc(hd.q || hd.text)}”. Say it another way, or use 📷 Not in list.</div>`;
-  const miss = search.partial;
-  if (miss) h += `<div class="note" id="nosize">No exact match for every word (maybe that size is not in the list). Tap the right item below, or use 📷 Not in list.</div>`;
-  h += (hd.typed || miss ? '' : '<p class="mut" style="margin:4px 4px 8px">Tap the right one:</p>') + L.map((it, i) => itemRow(it, i === 0 && !hd.typed && !miss, hd.qty ? `<div class="q">${fmt(hd.qty)} <small>${esc(hd.unit || it.unit)}</small></div>` : '')).join('');
-  return h;
-}
-function itemRow(it, best, right) {
-  return `<button class="item${best ? ' best' : ''}" data-k="${esc(it.key)}">${it.photo ? `<img src="${esc(it.photo)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ic>📦</div>'">` : `<div class="ic">${GICON[it.group] || '📦'}</div>`}
-    <div class="t"><b>${it.f ? '⭐ ' : ''}${esc(it.name)}</b><span>${esc(it.group)}${it.src === 'cat' && it.range ? ' · ' + esc(it.range) : ''}</span></div>${right || ''}</button>`;
-}
-function bindResults(ctx) { on('#res [data-k]', 'click', e => itemSheet(BYKEY[e.currentTarget.dataset.k], Object.assign({ qty: heard && heard.qty, unit: heard && heard.unit }, ctx))); }
-
-/* item sheet: size, type, unit, number pad */
-function itemSheet(it, ctx) {
-  if (!it) return;
-  const c = { size: '', big: '', small: '', vari: [], unit: ctx.unit && it.units.indexOf(ctx.unit) >= 0 ? ctx.unit : it.unit, q: ctx.qty ? String(ctx.qty) : '' };
-  const kind = ctx.kind || 'count';
-  function draw() {
-    const where = kind === 'count' ? allRecs().filter(r => r.kind === 'count' && r.key === it.key && r.rack === ctx.rack && String(r.shelf) === String(ctx.shelf)) : [];
-    const doneS = {}; where.forEach(r => { doneS[r.size || ''] = (doneS[r.size || ''] || 0) + r.qty; });
-    let h = `<div class="ph">${it.photo ? `<img src="${esc(it.photo)}" alt="" onerror="this.remove()">` : `<div class="ic">${GICON[it.group] || '📦'}</div>`}<div><b>${it.f ? '⭐ ' : ''}${esc(it.name)}</b><span class="mut">${esc(it.group)}</span>
-      ${kind !== 'count' ? `<div><span class="badge ${kind === 'in' ? 'g' : 'r'}">${kind === 'in' ? 'STOCK IN' : 'STOCK OUT'}</span></div>` : `<div class="mut">${esc(ctx.rack)} · shelf ${ctx.shelf}</div>`}
-      ${it.f ? '<div class="mut" style="color:#b45309">Costly item: count carefully</div>' : ''}</div></div>`;
-    if (it.src === 'cat') {
-      h += `<div class="lbl">Size · साइज़</div>`;
-      if (it.sizes.length) h += `<div class="chips">${it.sizes.map(s => `<button class="chip${c.size === s ? ' on' : ''}${doneS[s] ? ' done' : ''}" data-sz="${esc(s)}">${esc(s)}${doneS[s] ? '<small>✓ ' + fmt(doneS[s]) + '</small>' : ''}</button>`).join('')}<button class="chip" id="osz">Other</button></div>`;
-      else if (it.red) { h += `<div class="mut">Big side</div><div class="chips">${S.bigsFor(it.range).map(s => `<button class="chip${c.big === s ? ' on' : ''}" data-bg="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
-        if (c.big) h += `<div class="mut" style="margin-top:8px">Small side</div><div class="chips">${S.LADDER.slice(0, S.LADDER.indexOf(c.big)).reverse().map(s => `<button class="chip${c.small === s ? ' on' : ''}" data-sm="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
-        h += `<div class="chips" style="margin-top:8px"><button class="chip" id="osz">Type size</button></div>`; }
-      else h += `<div class="chips"><button class="chip${c.size && c.size !== '-' ? ' on' : ''}" id="osz">${c.size && c.size !== '-' ? esc(c.size) : 'Type size'}</button><button class="chip${c.size === '-' ? ' on' : ''}" data-sz="-">No size</button></div>`;
-      if (c.size && it.sizes.indexOf(c.size) < 0 && c.size !== '-' && it.sizes.length) h += `<div class="mut" style="margin-top:6px">Size: <b>${esc(c.size)}</b></div>`;
-      if (it.vars.length) h += `<div class="lbl">Type / class <span class="mut">(tap if you know)</span></div><div class="chips">${it.vars.map(x => `<button class="chip${c.vari.indexOf(x) >= 0 ? ' on' : ''}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
-    } else if (where.length) h += `<div class="note blue">Already counted here: <b>${fmt(where.reduce((a, r) => a + r.qty, 0))}</b>. A new count adds to it.</div>`;
-    h += `<div class="lbl">How many? · कितने?</div><div class="chips" style="margin-bottom:8px">${it.units.map(u => `<button class="chip${c.unit === u ? ' on' : ''}" data-u="${esc(u)}">${esc(u)}<small>${UNIT_HI[u] || ''}</small></button>`).join('')}</div>`;
-    if (it.src === 'shop' && c.unit !== it.unit) h += `<div class="note">The shop buys this in <b>${esc(it.unit)}</b>. Use ${esc(c.unit)} only if it is really kept that way.</div>`;
-    h += `<div class="qty${c.q ? '' : ' e'}" id="qv">${esc(c.q || '0')}</div><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<button data-n=".">.</button><button data-n="0">0</button><button class="x" data-n="x">⌫</button></div>
-      <button class="btn ${kind === 'out' ? '' : 'ok'}" id="sv" style="margin-top:12px">${kind === 'in' ? 'Add to stock' : kind === 'out' ? 'Take out of stock' : 'Save count'}<span class="hi">सेव करें</span></button>`;
-    return h;
-  }
-  function size() { return it.red ? (c.big && c.small ? c.big + ' × ' + c.small : c.size) : c.size; }
-  function qn() { const n = parseFloat(c.q); return isFinite(n) && n > 0 ? n : 0; }
-  function wire(box) {
-    const y = box.scrollTop; box.innerHTML = draw(); box.scrollTop = y;
-    const ok = () => { $('sv').disabled = !(qn() && (it.src === 'shop' || size())); };
-    on('[data-sz]', 'click', e => { c.size = e.currentTarget.dataset.sz; wire(box); }, box);
-    on('[data-bg]', 'click', e => { c.big = e.currentTarget.dataset.bg; c.small = ''; c.size = ''; wire(box); }, box);
-    on('[data-sm]', 'click', e => { c.small = e.currentTarget.dataset.sm; c.size = ''; wire(box); }, box);
-    on('[data-v]', 'click', e => { const x = e.currentTarget.dataset.v, i = c.vari.indexOf(x); if (i >= 0) c.vari.splice(i, 1); else c.vari.push(x); wire(box); }, box);
-    on('[data-u]', 'click', e => { c.unit = e.currentTarget.dataset.u; wire(box); }, box);
-    const o = $('osz'); if (o) o.onclick = () => { const s = prompt('Type the size (e.g. 3" × 2", 25 mm)', c.size && c.size !== '-' ? c.size : ''); if (s && s.trim()) { c.size = s.trim(); c.big = c.small = ''; } wire(box); };
-    on('[data-n]', 'click', e => { const n = e.currentTarget.dataset.n; let q = c.q || '';
-      if (n === 'x') q = q.slice(0, -1); else if (n === '.') { if (q.indexOf('.') < 0) q = (q || '0') + '.'; } else if (q.replace('.', '').length < 6) q = (q === '0' ? '' : q) + n;
-      c.q = q; const e2 = $('qv'); e2.textContent = q || '0'; e2.classList.toggle('e', !q); ok(); }, box);
-    ok();
-    $('sv').onclick = () => {
-      const q = qn(), sz = size(); if (!q || (it.src === 'cat' && !sz)) return;
-      if (q > 5000 && !confirm(q + ' ' + c.unit + '? Is this right?')) return;
-      const r = { id: uid(), t: now(), by: st.name, kind, rack: ctx.rack || '', shelf: ctx.shelf || '', key: it.key, group: it.group, item: it.name, size: sz === '-' ? '' : (sz || ''), type: c.vari.join(', '), qty: q, unit: c.unit, note: ctx.note || '' };
-      if (it.src === 'shop') r.listUnit = it.unit;
-      st.recs.push(r); if (!save()) { st.recs.pop(); return; }
-      buzz(); toast((kind === 'out' ? '✓ Out: ' : kind === 'in' ? '✓ In: ' : '✓ Saved: ') + fmt(q) + ' ' + r.unit + (r.size ? ' · ' + r.size : ''));
-      heard = null; closeSheet(); render();
-      if (it.src === 'cat' && kind === 'count' && it.sizes.length) setTimeout(() => itemSheet(it, Object.assign({}, ctx, { qty: 0, unit: '' })), 250);   // next size of the same product
-    };
-  }
-  openSheet('', wire);
-}
-/* item not on any list: photo + name */
 function shrink(file, cb) {
   const img = new Image(), url = URL.createObjectURL(file);
   img.onload = () => { const m = 520, k = Math.min(1, m / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
@@ -463,171 +159,309 @@ function shrink(file, cb) {
   img.onerror = () => { URL.revokeObjectURL(url); toast('Could not read the photo', true); };
   img.src = url;
 }
-function otherSheet(ctx) {
-  const c = { photo: '', name: '', size: '', unit: 'pcs', q: '' };
+/* ---------------- records ---------------- */
+function allRecs() {
+  const m = {};
+  Object.values(boss.recs).forEach(r => { m[r.id] = r; });
+  st.recs.forEach(r => { m[r.id] = r; });
+  return Object.values(m).filter(r => !r.del && (r.kind || 'count') === 'count').sort((a, b) => a.t - b.t);
+}
+const myRecs = () => st.recs.filter(r => !r.del && (r.kind || 'count') === 'count');
+const perOf = r => +r.per > 0 ? +r.per : (UNITS[r.unit] || [0, 0])[1] || 0;   // pieces in one of this unit, if known
+function priceOf(key) { if (!PRICES || !key || key.indexOf('L:') !== 0) return null; return PRICES.items[key.slice(2)] || null; }
+/* one line per item + size: all the counts of everybody added up (in pieces when the unit says how many) */
+function lines(recs) {
+  const m = {};
+  recs.forEach(r => {
+    const k = r.key + '|' + (r.size || '');
+    const x = m[k] || (m[k] = { k, key: r.key, item: r.item, group: r.group, size: r.size || '', units: {}, pcs: 0, allPcs: true, by: {}, n: 0, last: 0, pid: '' });
+    const per = perOf(r);
+    x.units[r.unit] = r3((x.units[r.unit] || 0) + r.qty);
+    if (per) x.pcs = r3(x.pcs + r.qty * per); else x.allPcs = false;
+    x.by[r.by || '?'] = 1; x.n++; x.last = Math.max(x.last, r.t); if (r.pid) x.pid = r.pid;
+  });
+  return Object.values(m).map(x => {
+    x.total = x.allPcs && x.pcs ? fmt(x.pcs) + ' pcs' : Object.entries(x.units).map(([u, q]) => fmt(q) + ' ' + uShort(u)).join(' + ');
+    const p = priceOf(x.key); x.value = 0; x.bought = p ? p[0] : 0;
+    if (p) { const lu = x.key.split('|').pop(); if (x.allPcs && /^(pcs|nos)$/i.test(lu)) x.value = x.pcs * p[2]; else if (x.units[lu]) x.value = x.units[lu] * p[2]; }
+    return x;
+  });
+}
+
+/* ---------------- screens ---------------- */
+let tab = 'count', q = '', group = '', heard = null;
+function top(title, sub, right) {
+  $('top').innerHTML = `<header class="hd"><div class="tt"><h1>${esc(title)}</h1>${sub ? `<p>${sub}</p>` : ''}</div><span id="sy" class="sypill" hidden></span>${right || ''}</header>`;
+  pill();
+}
+function render() { ({ count: vCount, boss: vBoss, mine: vMine })[tab](); fillPhotos(); }
+
+function vWelcome() {
+  $('top').innerHTML = '';
+  $('app').innerHTML = `<div class="welcome"><img src="icon-192.png" alt="" class="logo"><h1>Stock count</h1><p class="mut">Fakhri Tools Al Quoz</p>
+    <label class="lbl" for="nm">Your name</label><input class="f big" id="nm" autocomplete="name" placeholder="e.g. Suresh" value="${esc(st.name)}">
+    <button class="btn" id="go">Start counting</button>
+    <p class="mut small">Your counts stay on this phone until they reach the boss.</p></div>`;
+  const go = () => { const v = $('nm').value.trim(); if (!v) return toast('Type your name', true); st.name = v.slice(0, 40); save(); render(); };
+  $('go').onclick = go; $('nm').onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function vCount() {
+  if (!st.name) return vWelcome();
+  const mine = myRecs(), today = mine.filter(r => new Date(r.t).toDateString() === new Date().toDateString()).length;
+  top('Stock count', `${esc(st.name)} · <b>${mine.length}</b> counted${today && today !== mine.length ? ' · ' + today + ' today' : ''}`, `<button class="iconbtn" id="menu" aria-label="Menu">⋯</button>`);
+  $('app').innerHTML = `<div class="searchbar"><div class="sfield"><svg viewBox="0 0 24 24" class="si"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Search or say an item" value="${esc(q)}">
+      ${SR ? '<button class="mic" id="mic" aria-label="Say it"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : ''}</div></div>
+    <div id="res"></div>`;
+  const inp = $('q');
+  inp.oninput = () => { q = inp.value; heard = q.trim().length >= 2 ? Object.assign(parseSaid(q), { typed: true }) : null; group = ''; results(); };
+  inp.onkeydown = e => { if (e.key === 'Enter') { inp.blur(); const b = document.querySelector('#res [data-k]'); if (b && !$('partial')) b.click(); } };
+  const mic = $('mic'); if (mic) mic.onclick = () => listen(mic, txt => { q = ''; inp.value = ''; heard = Object.assign(parseSaid(txt), { text: txt }); results(); });
+  $('menu').onclick = menuSheet;
+  results();
+}
+function results() {
+  const el = $('res'); if (!el) return;
+  let h = '';
+  if (heard && heard.q) {
+    const L = search(heard.q, 30), part = search.partial;
+    if (heard.text) h += `<div class="heard">“${esc(heard.text)}”${heard.qty ? ` <b>→ ${fmt(heard.qty)}${heard.unit ? ' ' + esc(uShort(heard.unit)) : ''}</b>` : ''}</div>`;
+    if (!L.length) h += `<div class="empty">Nothing found for “${esc(heard.q)}”.<br>Try fewer words, or add it as a new product.</div>`;
+    else { if (part) h += `<div class="hint" id="partial">No exact match. Pick the right one:</div>`; h += `<div class="list">${L.map(itemRow).join('')}</div>`; }
+    h += `<button class="rowbtn add" id="addp"><span>＋</span>Add “${esc(heard.q.toLowerCase())}” as a new product</button>`;
+  } else if (group) {
+    const L = ITEMS.filter(it => it.group === group).slice(0, 300);
+    h += `<div class="crumb"><button class="link" id="allg">‹ All groups</button><b>${esc(group)}</b></div><div class="list">${L.map(itemRow).join('')}</div>`;
+  } else {
+    const mine = myRecs().slice().reverse();
+    h += `<button class="rowbtn add" id="addp"><span>＋</span>Add a product that is not in the list</button>`;
+    if (mine.length) h += `<h2 class="sec">Just counted<button class="link" id="seeall">See all ${mine.length}</button></h2><div class="list">${mine.slice(0, 6).map(recRow).join('')}</div>`;
+    h += `<h2 class="sec">Or pick a group</h2><div class="groups">${GROUPS.map(g => `<button data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>`;
+    if (!SHOP) h += `<p class="mut small center">Open the staff link once to add the shop's own list of ${'4,000'} items.</p>`;
+  }
+  el.innerHTML = h; fillPhotos(el);
+  on('[data-k]', 'click', e => itemSheet(BYKEY[e.currentTarget.dataset.k], heard || {}), el);
+  on('[data-g]', 'click', e => { group = e.currentTarget.dataset.g; results(); window.scrollTo(0, 0); }, el);
+  on('[data-r]', 'click', e => recSheet(e.currentTarget.dataset.r), el);
+  const a = $('allg'); if (a) a.onclick = () => { group = ''; results(); };
+  const s = $('seeall'); if (s) s.onclick = () => { tab = 'mine'; render(); };
+  const ad = $('addp'); if (ad) ad.onclick = () => newSheet(heard && heard.q ? heard.q : '', heard || {});
+}
+function thumb(it) { const k = kindOf((it && it.name) || '', it && it.group); return it && it.photo ? `<img class="th" src="${esc(it.photo)}" alt="" loading="lazy" data-kind="${k}">` : `<div class="th ph">${k}</div>`; }
+document.addEventListener('error', e => { const im = e.target; if (im && im.tagName === 'IMG' && im.classList.contains('th') && im.dataset.kind) { const d = document.createElement('div'); d.className = 'th ph'; d.textContent = im.dataset.kind; im.replaceWith(d); } }, true);
+function itemRow(it) {
+  const done = myRecs().filter(r => r.key === it.key).length;
+  return `<button class="row" data-k="${esc(it.key)}">${thumb(it)}<div class="tx"><b>${esc(it.name)}</b><span>${esc(it.group)}${it.sizes && it.sizes.length ? ' · ' + it.sizes.length + ' sizes' : ''}</span></div>${done ? `<em class="tick">✓ ${done}</em>` : ''}</button>`;
+}
+function recRow(r) {
+  const it = BYKEY[r.key];
+  return `<button class="row" data-r="${esc(r.id)}">${r.pid ? `<img class="th" data-pid="${esc(r.pid)}" alt="">` : thumb(it || { name: r.item })}<div class="tx"><b>${esc(r.item)}${r.size ? ' <i>' + esc(r.size) + '</i>' : ''}</b><span>${ago(r.t)}${r.by && r.by !== st.name ? ' · ' + esc(r.by) : ''}${r.sy || !st.sync ? '' : ' · waiting to send'}</span></div><em class="qty">${fmt(r.qty)} <small>${esc(uShort(r.unit))}${perOf(r) > 1 && r.unit !== 'dozen' ? ' of ' + perOf(r) : ''}</small></em></button>`;
+}
+
+/* the count: size, unit, number */
+function itemSheet(it, hint) {
+  if (!it) return;
+  const c = { size: it.src === 'new' ? it.size || '' : '', big: '', small: '', unit: hint.unit && UNITS[hint.unit] ? hint.unit : (st.recent.find(x => x.k === it.key) || {}).u || it.unit || 'pcs', per: '', q: hint.qty ? String(hint.qty) : '' };
+  c.per = st.packs[it.key + '|' + c.unit] || '';
+  const needSize = () => it.src === 'cat';
+  const size = () => it.red ? (c.big && c.small ? c.big + ' × ' + c.small : c.size) : c.size;
+  const qn = () => { const n = parseFloat(c.q); return isFinite(n) && n > 0 ? n : 0; };
+  function draw() {
+    const before = allRecs().filter(r => r.key === it.key && (!needSize() || !size() || (r.size || '') === size()));
+    let h = `<div class="sh-hd">${thumb(it)}<div><h3>${esc(it.name)}</h3><p class="mut">${esc(it.group)}${it.like ? ' · picture shows the kind' : ''}${it.f ? ' · <span class="warn">costly, count carefully</span>' : ''}</p></div><button class="x" id="cl" aria-label="Close">✕</button></div>`;
+    if (needSize()) {
+      h += `<div class="lbl">Size</div>`;
+      if (it.sizes.length) h += `<div class="chips">${it.sizes.map(s => `<button class="chip${c.size === s ? ' on' : ''}" data-sz="${esc(s)}">${esc(s)}</button>`).join('')}<button class="chip" id="osz">Other…</button></div>`;
+      else if (it.red) { h += `<div class="chips">${S.bigsFor(it.range).map(s => `<button class="chip${c.big === s ? ' on' : ''}" data-bg="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+        if (c.big) h += `<div class="lbl sm">× small side</div><div class="chips">${S.LADDER.slice(0, S.LADDER.indexOf(c.big)).reverse().map(s => `<button class="chip${c.small === s ? ' on' : ''}" data-sm="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+        h += `<div class="chips"><button class="chip" id="osz">Type the size</button></div>`; }
+      else h += `<div class="chips"><button class="chip${c.size && c.size !== '-' ? ' on' : ''}" id="osz">${c.size && c.size !== '-' ? esc(c.size) : 'Type the size'}</button><button class="chip${c.size === '-' ? ' on' : ''}" data-sz="-">No size</button></div>`;
+      if (c.size && it.sizes.length && it.sizes.indexOf(c.size) < 0 && c.size !== '-') h += `<p class="mut small">Size: <b>${esc(c.size)}</b></p>`;
+    }
+    if (before.length) h += `<div class="already">Already counted${needSize() && size() ? ' in this size' : ''}: ${before.slice(-3).map(r => `<b>${fmt(r.qty)} ${esc(uShort(r.unit))}</b> by ${esc(r.by === st.name ? 'you' : r.by)}`).join(', ')}${before.length > 3 ? ' …' : ''}. A new count is added on top.</div>`;
+    h += `<div class="lbl">Counted in</div><div class="chips">${unitsFor(it.unit).concat(UNITS[c.unit] && unitsFor(it.unit).indexOf(c.unit) < 0 ? [c.unit] : []).map(u => `<button class="chip${c.unit === u ? ' on' : ''}" data-u="${u}">${uName(u)}</button>`).join('')}<button class="chip" id="mu">More…</button></div>`;
+    if (PACKED[c.unit]) h += `<div class="perrow"><span>Pieces in one ${esc(uShort(c.unit))}</span><input class="f sm" id="per" inputmode="numeric" placeholder="if you know" value="${esc(c.per)}"></div>`;
+    if (it.src === 'shop' && c.unit !== it.unit && !(c.unit === 'dozen' && /pcs/i.test(it.unit))) h += `<p class="mut small">The shop buys this in ${esc(uShort(it.unit))}.</p>`;
+    h += `<div class="qbox"><div class="qv${c.q ? '' : ' e'}" id="qv">${esc(c.q || '0')}</div><div class="qu">${esc(uShort(c.unit))}</div></div>
+      <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<button data-n=".">.</button><button data-n="0">0</button><button data-n="x" aria-label="Delete">⌫</button></div>
+      <button class="btn" id="sv">Save</button>`;
+    return h;
+  }
   function wire(box) {
-    box.innerHTML = `<h3 style="margin:4px 2px 8px;font-size:20px">Item not in the list</h3>
-      <label class="btn dark" for="cam">📷 ${c.photo ? 'Take photo again' : 'Take a photo'}<span class="hi">फोटो लें</span></label><input type="file" accept="image/*" capture="environment" id="cam" class="hide">
-      ${c.photo ? `<img class="photo" src="${c.photo}" alt="">` : ''}
-      <div class="lbl">Name (if you know)</div><input class="f" id="on" value="${esc(c.name)}" placeholder="e.g. pipe wrench 14 inch">
-      <div class="lbl">Size (if you know)</div><input class="f" id="os" value="${esc(c.size)}">
-      <div class="lbl">How many?</div><div class="chips" style="margin-bottom:8px">${['pcs', 'box', 'pkt', 'set', 'm', 'roll', 'kg'].map(u => `<button class="chip${c.unit === u ? ' on' : ''}" data-u="${u}">${u}<small>${UNIT_HI[u] || ''}</small></button>`).join('')}</div>
-      <div class="qty${c.q ? '' : ' e'}" id="qv">${esc(c.q || '0')}</div><div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<button data-n=".">.</button><button data-n="0">0</button><button class="x" data-n="x">⌫</button></div>
-      <button class="btn ok" id="sv" style="margin-top:12px">Save</button>`;
-    const qn = () => { const n = parseFloat(c.q); return isFinite(n) && n > 0 ? n : 0; };
-    const ok = () => { $('sv').disabled = !(qn() && (c.photo || c.name.trim())); };
-    $('on').oninput = e => { c.name = e.target.value; ok(); }; $('os').oninput = e => { c.size = e.target.value; };
-    $('cam').onchange = e => { const f = e.target.files && e.target.files[0]; if (f) shrink(f, d => { c.photo = d; wire(box); }); };
-    on('[data-u]', 'click', e => { c.unit = e.currentTarget.dataset.u; wire(box); }, box);
-    on('[data-n]', 'click', e => { const n = e.currentTarget.dataset.n; let q = c.q || ''; if (n === 'x') q = q.slice(0, -1); else if (n === '.') { if (q.indexOf('.') < 0) q = (q || '0') + '.'; } else if (q.replace('.', '').length < 6) q = (q === '0' ? '' : q) + n; c.q = q; $('qv').textContent = q || '0'; $('qv').classList.toggle('e', !q); ok(); }, box);
+    const y = box.scrollTop; box.innerHTML = draw(); box.scrollTop = y;
+    const ok = () => { $('sv').disabled = !(qn() && (!needSize() || size())); };
+    $('cl').onclick = closeSheet;
+    on('[data-sz]', 'click', e => { c.size = e.currentTarget.dataset.sz; wire(box); }, box);
+    on('[data-bg]', 'click', e => { c.big = e.currentTarget.dataset.bg; c.small = ''; c.size = ''; wire(box); }, box);
+    on('[data-sm]', 'click', e => { c.small = e.currentTarget.dataset.sm; c.size = ''; wire(box); }, box);
+    on('[data-u]', 'click', e => { c.unit = e.currentTarget.dataset.u; c.per = st.packs[it.key + '|' + c.unit] || ''; wire(box); }, box);
+    $('mu').onclick = () => unitPick(u => { c.unit = u; c.per = st.packs[it.key + '|' + u] || ''; wire(box); });
+    const pe = $('per'); if (pe) pe.oninput = () => { c.per = pe.value.replace(/[^\d.]/g, ''); };
+    const o = $('osz'); if (o) o.onclick = () => { const s = prompt('Type the size (e.g. 3" × 2", 25 mm)', c.size && c.size !== '-' ? c.size : ''); if (s && s.trim()) { c.size = s.trim().slice(0, 40); c.big = c.small = ''; } wire(box); };
+    on('[data-n]', 'click', e => { const n = e.currentTarget.dataset.n; let v = c.q || '';
+      if (n === 'x') v = v.slice(0, -1); else if (n === '.') { if (v.indexOf('.') < 0) v = (v || '0') + '.'; } else if (v.replace('.', '').length < 6) v = (v === '0' ? '' : v) + n;
+      c.q = v; const e2 = $('qv'); e2.textContent = v || '0'; e2.classList.toggle('e', !v); ok(); }, box);
     ok();
-    $('sv').onclick = () => { const q = qn(); if (!q) return;
-      const r = { id: uid(), t: now(), by: st.name, kind: ctx.kind || 'count', rack: ctx.rack || '', shelf: ctx.shelf || '', key: 'other:' + (c.name.trim().toUpperCase() || uid()), group: 'NOT IN LIST', item: c.name.trim() || '(photo only)', size: c.size.trim(), type: '', qty: q, unit: c.unit };
-      const fin = () => { st.recs.push(r); if (!save()) { st.recs.pop(); return; } buzz(); toast('✓ Saved: ' + fmt(q) + ' ' + c.unit); closeSheet(); render(); };
-      if (c.photo) PDB.put(r.id, c.photo).then(() => { r.pid = r.id; fin(); }).catch(() => { toast('Could not keep the photo. Saved without it.', true); fin(); }); else fin(); };
+    $('sv').onclick = () => {
+      const n = qn(), sz = size(); if (!n || (needSize() && !sz)) return;
+      if (n > 5000 && !confirm(fmt(n) + ' ' + uShort(c.unit) + '? Is that right?')) return;
+      const per = c.unit === 'dozen' ? 12 : c.unit === 'pair' ? 2 : c.unit === 'pcs' ? 1 : (+c.per > 0 ? +c.per : 0);
+      const r = { id: uid(), t: now(), by: st.name, kind: 'count', rack: '', shelf: '', key: it.key, group: it.group, item: it.name, size: sz === '-' ? '' : (sz || ''), type: '', qty: n, unit: c.unit };
+      if (per) r.per = per;
+      if (it.src === 'shop') r.listUnit = it.unit;
+      if (PACKED[c.unit] && per) st.packs[it.key + '|' + c.unit] = per;
+      st.recent = [{ k: it.key, u: c.unit }].concat(st.recent.filter(x => x.k !== it.key)).slice(0, 200);
+      st.recs.push(r); if (!save()) { st.recs.pop(); return; }
+      buzz(); toast('✓ ' + fmt(n) + ' ' + uShort(c.unit) + ' · ' + it.name.slice(0, 30) + (r.size ? ' ' + r.size : ''));
+      closeSheet(); heard = null; q = ''; render();
+      if (needSize() && it.sizes.length > 1) setTimeout(() => itemSheet(it, {}), 250);   // next size of the same product
+    };
   }
   openSheet('', wire);
 }
-
-/* FIND: where is it + how many */
-function vFind() {
-  bar('Find', 'Where is it? How many?');
-  $('app').innerHTML = `<input class="search" id="q" placeholder="Item name… (e.g. smoke detector)" autocomplete="off" value="${esc(sub && sub.q || '')}"><div id="res"></div>`;
-  const q = $('q');
-  const run = () => {
-    const v = q.value.trim(); sub = { q: v };
-    if (v.length < 2) { $('res').innerHTML = '<div class="empty"><i>🔎</i>Type an item to see which rack and shelf it is on.</div>'; return; }
-    const lines = stockLines(allRecs()), words = normName(v).trim().split(' ');
-    const hits = lines.filter(x => words.every(w => normName(x.item + ' ' + x.size).indexOf(w) >= 0)).sort((a, b) => b.bal - a.bal).slice(0, 40);
-    let h = hits.length ? hits.map(x => `<div class="card" style="padding:13px"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1"><b>${esc(x.item)}</b>${x.size ? ' <span class="badge b">' + esc(x.size) + '</span>' : ''}${x.type ? ' <span class="mut">' + esc(x.type) + '</span>' : ''}
-      <div class="mut" style="margin-top:4px">📍 ${Object.keys(x.where).length ? Object.entries(x.where).map(([w, n]) => esc(w) + ': <b>' + fmt(n) + '</b>').join(' · ') : 'not on a shelf yet'}</div>
-      ${x.inQ || x.outQ || x.early ? `<div class="mut">${x.n ? 'Counted ' + fmt(x.counted) : 'Not counted yet'}${x.inQ ? ' · in +' + fmt(x.inQ) : ''}${x.outQ ? ' · out −' + fmt(x.outQ) : ''}${x.early ? ' · ' + x.early + ' move' + (x.early === 1 ? '' : 's') + ' before the count left out' : ''}</div>` : ''}</div>
-      <div style="text-align:right"><div style="font-size:24px;font-weight:850">${fmt(x.bal)}</div><div class="mut">${esc(x.unit)}</div>${x.price ? '<div class="mut">' + money(x.value) + '</div>' : ''}</div></div></div>`).join('') : '';
-    const notYet = search(v, 6).filter(it => !lines.some(x => x.key === it.key));
-    if (notYet.length) h += `<h2 class="sec">Not counted yet</h2>` + notYet.map(it => itemRow(it, false, '<span class="badge">0 counted</span>')).join('');
-    $('res').innerHTML = h || '<div class="empty"><i>🤷</i>Nothing found.</div>';
-    on('#res [data-k]', 'click', e => { const it = BYKEY[e.currentTarget.dataset.k]; if (it) toast(it.name + ': not counted yet'); });
-  };
-  q.oninput = run; run();
+function unitPick(done) {
+  openSheet(`<div class="sh-hd"><div><h3>Counted in</h3></div><button class="x" id="cl">✕</button></div><div class="chips">${Object.keys(UNITS).map(u => `<button class="chip" data-u="${u}">${uName(u)}</button>`).join('')}</div>`, box => {
+    $('cl').onclick = closeSheet; on('[data-u]', 'click', e => { const u = e.currentTarget.dataset.u; closeSheet(); setTimeout(() => done(u), 50); }, box); });
 }
-
-/* IN / OUT after the count */
-function vMoves() {
-  const k = (sub && sub.k) || 'out';
-  bar('Stock in / out', 'After the count: keep stock right');
-  const recent = allRecs().filter(r => r.kind === 'in' || r.kind === 'out').slice().reverse().slice(0, 40);
-  $('app').innerHTML = `<div class="seg" style="display:flex;margin-bottom:10px"><button style="flex:1" data-k="out" class="${k === 'out' ? 'on' : ''}">⬆ Out (sold / used)</button><button style="flex:1" data-k="in" class="${k === 'in' ? 'on' : ''}">⬇ In (goods came)</button></div>
-    ${SR ? `<button class="mic" id="mic" style="padding:16px"><i>🎙️</i><span>Say item + number</span></button>` : ''}
-    <input class="search" id="q" placeholder="Item… e.g. cutting disc 4 inch 20" autocomplete="off"><div id="res"></div>
-    <h2 class="sec">Last moves</h2>${recent.length ? recent.map(r => recRow(r)).join('') : '<p class="mut" style="margin:0 4px">No moves yet. Use this after the count, when goods are sold or arrive.</p>'}`;
-  on('.seg [data-k]', 'click', e => { sub = { k: e.currentTarget.dataset.k }; render(); });
-  bindRecRows();
-  const ctx = { kind: k, rack: '', shelf: '' }, q = $('q');
-  q.oninput = () => { const v = q.value.trim(); heard = v.length >= 2 ? Object.assign(parseSaid(v), { text: v, typed: true }) : null; $('res').innerHTML = heard ? resultsHtml(heard) : ''; bindResults(ctx); };
-  const mic = $('mic'); if (mic) mic.onclick = () => listen(mic, txt => { heard = Object.assign(parseSaid(txt), { text: txt }); $('res').innerHTML = resultsHtml(heard); bindResults(ctx); });
-}
-
-/* BOSS: put the phones together, money, what to check */
-let bossTab = 'next';
-function vBoss() {
-  const recs = allRecs(), lines = stockLines(recs), racks = allRacks();
-  const counted = lines.filter(x => x.counted > 0);
-  const value = lines.reduce((a, x) => a + x.value, 0);
-  const todo = checks(recs, lines, racks);
-  bar('Boss', (boss.files.length ? boss.files.length + ' files opened · ' : '') + recs.length + ' records', null);
-  let h = `<div class="stats">
-    <div class="stat money"><b>${PRICES ? money(value) : '—'}</b><span>${PRICES ? 'stock value counted (last price, no VAT)' : 'open the prices file to see money'}</span></div>
-    <div class="stat"><b>${racks.filter(r => rackState(r, recs).s === 2).length}/${racks.length}</b><span>racks finished</span></div>
-    <div class="stat"><b>${counted.length.toLocaleString()}</b><span>item lines counted</span></div>
-    <div class="stat warn"><b>${todo.length}</b><span>things to check</span></div></div>`;
-  h += `<div class="row2"><label class="btn dark" for="fi" style="margin:0">📂 Open staff files</label><button class="btn ghost" id="xl" style="margin:0">⬇ Excel</button></div><input type="file" id="fi" accept=".json,application/json" multiple class="hide">`;
-  h += PRICES ? `<p class="mut" style="margin:8px 4px">🔑 Prices file open on this phone · <a href="#" id="pl">remove</a></p>` : `<div class="card" style="margin-top:10px"><b>🔑 Money and "bought vs counted"</b><p class="mut" style="margin:4px 0 8px">Open the private prices file (al-quoz-bought-and-prices.json). It stays on this phone and is never online.</p><label class="btn sm" for="pf">Open prices file</label><input type="file" id="pf" accept=".json,application/json" class="hide"></div>`;
-  h += `<div class="seg" style="display:flex;margin:14px 0 10px;overflow:auto">${[['next', 'Check next'], ['stock', 'Stock'], ['value', 'Bought vs counted'], ['reorder', 'Reorder'], ['people', 'People']].map(([k, t]) => `<button style="flex:1;white-space:nowrap" data-bt="${k}" class="${bossTab === k ? 'on' : ''}">${t}</button>`).join('')}</div><div id="bv"></div>`;
-  $('app').innerHTML = h;
-  on('[data-bt]', 'click', e => { bossTab = e.currentTarget.dataset.bt; vBoss(); });
-  $('fi').onchange = e => { readFiles(e.target.files); e.target.value = ''; };
-  const pf = $('pf'); if (pf) pf.onchange = e => readPrices(e.target.files[0]);
-  const pl = $('pl'); if (pl) pl.onclick = e => { e.preventDefault(); if (confirm('Remove the prices from this phone?')) { localStorage.removeItem(PKEY); PRICES = null; render(); } };
-  $('xl').onclick = () => excel(recs, lines, todo);
-  const bv = $('bv');
-  if (bossTab === 'next') bv.innerHTML = todo.length ? todo.slice(0, 120).map(t => `<div class="todo"><i>${t.i}</i><div style="flex:1"><b>${esc(t.t)}</b><span class="mut">${t.d}</span>${t.rec ? photoTag(t.rec, 'photo') : ''}</div></div>`).join('') : `<div class="empty"><i>✅</i>Nothing to check right now.${recs.length ? '' : '<br>Open the files the staff send on WhatsApp.'}</div>`;
-  fillPhotos(bv);
-  if (bossTab === 'stock') {
-    const L = lines.filter(x => x.counted || x.inQ || x.outQ).sort((a, b) => a.group.localeCompare(b.group) || a.item.localeCompare(b.item));
-    bv.innerHTML = `<input class="search" id="bq" placeholder="Search…"><div class="tw"><table id="bt"></table></div>`;
-    const draw = () => { const w = normName($('bq').value).trim().split(' ').filter(Boolean);
-      $('bt').innerHTML = '<tr><th>Item</th><th>Size</th><th style="text-align:right">Stock</th><th>Unit</th><th>Where</th>' + (PRICES ? '<th style="text-align:right">AED</th>' : '') + '</tr>' +
-        L.filter(x => !w.length || w.every(t => normName(x.item + ' ' + x.size + ' ' + Object.keys(x.where).join(' ')).indexOf(t) >= 0)).slice(0, 600).map(x => `<tr><td>${esc(x.item)}<div class="mut">${esc(x.group)}</div></td><td>${esc(x.size)}${x.type ? '<div class="mut">' + esc(x.type) + '</div>' : ''}</td><td class="n">${fmt(x.bal)}</td><td>${esc(x.unit)}</td><td class="mut">${esc(Object.entries(x.where).map(([a, b]) => a + ': ' + fmt(b)).join(', '))}</td>${PRICES ? '<td class="n">' + (x.value ? fmt(x.value) : '') + '</td>' : ''}</tr>`).join(''); };
-    $('bq').oninput = draw; draw();
-  } else if (bossTab === 'value') {
-    if (!PRICES) bv.innerHTML = '<div class="empty"><i>🔑</i>Open the prices file first.</div>';
-    else {
-      const V = valueRows(recs);
-      bv.innerHTML = `<p class="mut">"Bought" = everything on the Al Quoz LPOs (Jun 2025 to Feb 2026). Some was sold, so counted should be less. More than bought = a count or unit mistake, or an LPO we don't have.</p><div class="tw"><table><tr><th>Item</th><th style="text-align:right">Counted</th><th style="text-align:right">Bought</th><th style="text-align:right">Price</th><th style="text-align:right">Value</th></tr>` +
-        V.slice(0, 800).map(x => `<tr><td>${esc(x.item)}<div class="mut">${esc(x.unit)}${x.over ? ' · <span class="badge r">more than bought</span>' : ''}${!x.b ? ' · not on LPOs' : ''}</div></td><td class="n">${fmt(x.qty)}</td><td class="n" style="font-weight:500">${fmt(x.bought)}</td><td class="n" style="font-weight:500">${fmt(x.price)}</td><td class="n">${fmt(x.value)}</td></tr>`).join('') + `</table></div>`;
-    }
-  } else if (bossTab === 'reorder') {
-    const L = lines.filter(x => x.counted || x.inQ || x.outQ);
-    const low = L.filter(x => st.mins[x.k] != null && x.bal <= st.mins[x.k]);
-    bv.innerHTML = `<p class="mut">Set a minimum for items you never want to run out of. When stock (count + in − out) drops to it, the item shows here.</p>` +
-      (low.length ? '<h2 class="sec">Order now</h2>' + low.map(x => `<div class="todo"><i>🛒</i><div style="flex:1"><b>${esc(x.item)} ${esc(x.size)}</b><span class="mut">Stock ${fmt(x.bal)} ${esc(x.unit)} · minimum ${fmt(st.mins[x.k])}${x.price ? ' · last price AED ' + fmt(x.price) : ''}</span></div></div>`).join('') : '<div class="note blue">Nothing to reorder yet.</div>') +
-      `<h2 class="sec">Set minimums</h2><input class="search" id="mq" placeholder="Find item…"><div id="ml"></div>`;
-    const drawM = () => { const w = normName($('mq').value).trim().split(' ').filter(Boolean);
-      $('ml').innerHTML = L.filter(x => !w.length || w.every(t => normName(x.item).indexOf(t) >= 0)).slice(0, 60).map(x => `<div class="item"><div class="t"><b>${esc(x.item)} ${esc(x.size)}</b><span>Stock ${fmt(x.bal)} ${esc(x.unit)}</span></div><button class="btn ghost sm" data-min="${esc(x.k)}">${st.mins[x.k] != null ? 'Min ' + fmt(st.mins[x.k]) : 'Set min'}</button></div>`).join('');
-      on('[data-min]', 'click', e => { const k = e.currentTarget.dataset.min, v = prompt('Minimum to keep (empty = none)', st.mins[k] != null ? st.mins[k] : ''); if (v === null) return; if (v.trim() === '') delete st.mins[k]; else if (isFinite(+v)) st.mins[k] = +v; save(); vBoss(); }); };
-    $('mq').oninput = drawM; drawM();
-  } else if (bossTab === 'people') {
-    const P = {}; recs.forEach(r => { const p = P[r.by] || (P[r.by] = { n: 0, racks: new Set(), first: r.t, last: r.t }); p.n++; if (r.rack) p.racks.add(r.rack); p.first = Math.min(p.first, r.t); p.last = Math.max(p.last, r.t); });
-    bv.innerHTML = Object.keys(P).length ? Object.entries(P).map(([n, p]) => `<div class="item"><div class="ic">👤</div><div class="t"><b>${esc(n)}</b><span>${esc([...p.racks].join(', '))}</span><span style="display:block">${new Date(p.first).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} → ${new Date(p.last).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span></div><div class="q">${p.n}</div></div>`).join('') : '<div class="empty"><i>👥</i>No counts yet.</div>';
-  }
-}
-function valueRows(recs) {
-  const m = {};
-  recs.forEach(r => { if (r.kind !== 'count' || !r.key || r.key.indexOf('L:') !== 0) return; const k = r.key.slice(2), b = PRICES.items[k], u = r.listUnit || k.split('|').pop();
-    const x = m[k] || (m[k] = { item: r.item, unit: u, qty: 0, b, other: [] }); if (r.unit === u) x.qty += r.qty; else x.other.push(r.qty + ' ' + r.unit); });
-  return Object.values(m).map(x => { x.qty = r3(x.qty); x.price = x.b ? x.b[2] : 0; x.bought = x.b ? x.b[0] : 0; x.value = Math.round(x.qty * x.price * 100) / 100; x.over = x.b && x.qty > x.bought + 1e-9; return x; }).sort((a, b) => b.value - a.value);
-}
-function checks(recs, lines, racks) {
-  const out = [];
-  racks.forEach(r => { const s = rackState(r, recs); if (s.s === 1) out.push({ i: '🟨', t: r.name + ': ' + s.doneN + ' of ' + r.shelves + ' shelves finished', d: s.lines + ' counts so far' }); });
-  const seen = {}; recs.filter(r => r.kind === 'count').forEach(r => { const k = [lineKey(r), r.rack, r.shelf].join('|'); (seen[k] = seen[k] || []).push(r); });
-  Object.values(seen).forEach(g => { const p = {}; g.forEach(r => { p[r.by] = (p[r.by] || 0) + r.qty; }); if (Object.keys(p).length > 1) out.push({ i: '👥', t: 'Counted twice? ' + g[0].item + ' ' + (g[0].size || ''), d: esc(g[0].rack + (g[0].shelf ? ' · shelf ' + g[0].shelf : '') + ' — ' + Object.entries(p).map(([a, b]) => a + ': ' + b).join(', ')) }); });
-  recs.forEach(r => {
-    if (r.qty >= 2000) out.push({ i: '🔢', t: 'Very big number: ' + fmt(r.qty) + ' ' + r.unit, d: esc(r.item + ' · ' + r.rack + ' · ' + r.by) });
-    if (r.item === '(photo only)') out.push({ i: '📷', t: 'Name this item (' + fmt(r.qty) + ' ' + r.unit + ')', d: esc(r.rack + ' · ' + r.by), rec: r });
-    if (r.listUnit && r.unit !== r.listUnit) out.push({ i: '📏', t: 'Different unit: ' + r.item, d: esc('Counted ' + r.qty + ' ' + r.unit + ', bought in ' + r.listUnit + ' · ' + r.rack) });
+/* a product that is not in any list: name (and size, photo), then counted like the others; it stays in the search */
+function newSheet(name, hint) {
+  const c = { name: String(name || '').replace(/\b\d+(\.\d+)?\s*$/, '').trim(), size: '', unit: 'pcs', photo: '' };
+  openSheet('', function wire(box) {
+    box.innerHTML = `<div class="sh-hd"><div><h3>New product</h3><p class="mut">Not in the list? Add it once. Next time it shows in the search.</p></div><button class="x" id="cl">✕</button></div>
+      <label class="lbl" for="pn">Name</label><input class="f" id="pn" value="${esc(c.name)}" placeholder="e.g. Pipe wrench 14 inch">
+      <label class="lbl" for="ps">Size <span class="mut">(if any)</span></label><input class="f" id="ps" value="${esc(c.size)}" placeholder='e.g. 1/2" or 25 mm'>
+      <div class="lbl">Usually counted in</div><div class="chips">${['pcs', 'dozen', 'box', 'pkt', 'set', 'm', 'roll', 'kg'].map(u => `<button class="chip${c.unit === u ? ' on' : ''}" data-u="${u}">${uName(u)}</button>`).join('')}</div>
+      <label class="btn ghost" for="cam">${c.photo ? 'Change the photo' : 'Add a photo (helps the boss)'}</label><input type="file" accept="image/*" capture="environment" id="cam" class="hide">
+      ${c.photo ? `<img class="photo" src="${c.photo}" alt="">` : ''}
+      <button class="btn" id="nx">Next: count it</button>`;
+    $('cl').onclick = closeSheet;
+    $('pn').oninput = e => { c.name = e.target.value; }; $('ps').oninput = e => { c.size = e.target.value; };
+    on('[data-u]', 'click', e => { c.unit = e.currentTarget.dataset.u; wire(box); }, box);
+    $('cam').onchange = e => { const f = e.target.files && e.target.files[0]; if (f) shrink(f, d => { c.photo = d; wire(box); }); };
+    $('nx').onclick = () => {
+      const nm = c.name.trim().replace(/\s+/g, ' ').slice(0, 80); if (!nm) return toast('Type the name', true);
+      const key = 'new:' + (nm + (c.size.trim() ? ' ' + c.size.trim() : '')).toUpperCase().slice(0, 120);
+      if (!st.mine.some(m => m.key === key)) st.mine.push({ key, name: nm, size: c.size.trim().slice(0, 40), unit: c.unit });
+      save(); buildItems();
+      const it = BYKEY[key];
+      if (c.photo) { const pid = 'n:' + key; PDB.put(pid, c.photo).catch(() => {}); it.pendingPid = pid; }
+      closeSheet(); setTimeout(() => itemSheet(it, { qty: hint && hint.qty, unit: c.unit }), 120);
+    };
   });
-  if (PRICES) {
-    valueRows(recs).filter(x => x.over).forEach(x => out.push({ i: '⚠️', t: 'More than bought: ' + x.item, d: 'Counted ' + fmt(x.qty) + ', bought ' + fmt(x.bought) + ' ' + esc(x.unit) }));
-    const have = new Set(recs.map(r => r.key));
-    const cm = Object.entries(PRICES.items).filter(([k, b]) => b[4] && !have.has('L:' + k)).sort((a, b) => b[1][0] * b[1][2] - a[1][0] * a[1][2]);
-    if (cm.length) out.push({ i: '⭐', t: cm.length + ' costly items not counted yet', d: 'Make sure each one is found and counted (zero is fine). Biggest first:<br>' +
-      cm.slice(0, 12).map(([k, b]) => '• ' + esc(k.slice(0, k.lastIndexOf('|'))) + ' <span style="opacity:.7">(bought ' + fmt(b[0]) + ' ' + esc(k.split('|').pop()) + ' · AED ' + fmt(b[2]) + ')</span>').join('<br>') + (cm.length > 12 ? '<br>…and ' + (cm.length - 12) + ' more in Excel' : ''), all: cm });
-  }
+}
+/* one count: fix it (delete, then count again) */
+function recSheet(id) {
+  const r = st.recs.find(x => x.id === id) || boss.recs[id]; if (!r) return;
+  const mine = st.recs.indexOf(r) >= 0;
+  openSheet(`<div class="sh-hd">${thumb(BYKEY[r.key] || { name: r.item })}<div><h3>${esc(r.item)}${r.size ? ' ' + esc(r.size) : ''}</h3><p class="mut">${fmt(r.qty)} ${esc(uShort(r.unit))}${perOf(r) > 1 ? ' (' + fmt(r.qty * perOf(r)) + ' pcs)' : ''} · ${esc(r.by || '')} · ${ago(r.t)}</p></div><button class="x" id="cl">✕</button></div>
+    ${r.pid ? `<img class="photo" data-pid="${esc(r.pid)}" alt="">` : ''}
+    ${mine ? `<button class="btn ghost" id="again">Count this item again</button><button class="btn danger" id="del">Delete this count</button>` : '<p class="mut">Counted on another phone.</p>'}`, box => {
+    fillPhotos(box); $('cl').onclick = closeSheet;
+    if (!mine) return;
+    $('again').onclick = () => { closeSheet(); setTimeout(() => itemSheet(BYKEY[r.key] || { key: r.key, name: r.item, group: r.group, unit: r.unit, src: 'new', size: r.size }, { unit: r.unit }), 120); };
+    $('del').onclick = () => { if (!confirm('Delete this count?\n' + r.item + ' ' + (r.size || '') + ' — ' + fmt(r.qty) + ' ' + uShort(r.unit))) return;
+      r.del = now(); r.sent = 0; save(); closeSheet(); toast('Deleted'); render(); };
+  });
+}
+
+/* all my counts */
+function vMine() {
+  const L = myRecs().slice().reverse();
+  top('My counts', `${L.length} saved on this phone`, `<button class="iconbtn" id="bk" aria-label="Back">✕</button>`);
+  $('app').innerHTML = `<div class="searchbar"><div class="sfield"><svg viewBox="0 0 24 24" class="si"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" placeholder="Search my counts"></div></div><div class="list" id="ml"></div>`;
+  const draw = () => { const w = normName($('mq').value).trim().split(' ').filter(Boolean);
+    $('ml').innerHTML = L.filter(r => !w.length || w.every(t => normName(r.item + ' ' + r.size).indexOf(t) >= 0)).slice(0, 400).map(recRow).join('') || '<div class="empty">Nothing yet.</div>';
+    fillPhotos($('ml')); on('[data-r]', 'click', e => recSheet(e.currentTarget.dataset.r), $('ml')); };
+  $('mq').oninput = draw; draw();
+  $('bk').onclick = () => { tab = 'count'; render(); };
+}
+
+/* menu */
+function menuSheet() {
+  const un = unsent();
+  openSheet(`<div class="sh-hd"><div><h3>${esc(st.name)}</h3><p class="mut">${myRecs().length} counts on this phone</p></div><button class="x" id="cl">✕</button></div>
+    ${st.sync ? `<div class="conn ${st.sync.off ? 'bad' : toSync() || refusedN() ? 'wait' : 'ok'}"><b>${st.sync.off ? 'Not connected' : toSync() ? toSync() + ' waiting to reach the boss' : refusedN() ? refusedN() + ' not accepted' : 'Live: every count reaches the boss'}</b>
+       <span>${st.sync.off ? 'This phone was cancelled on the shop PC. Ask the boss for a new link.' : refusedN() ? 'Made with an older link. Ask the boss to press "New link" next to your name.' : toSync() ? 'They go by themselves when there is internet.' : st.sync.at ? 'Last sent ' + ago(st.sync.at) : ''}</span></div>` : ''}
+    <button class="rowbtn" id="m1"><span>☰</span>My counts</button>
+    <button class="rowbtn" id="m2"><span>↗</span>${st.sync ? 'Send a spare copy on WhatsApp' : 'Send counts to the boss (WhatsApp)'}${!st.sync && un ? ` <em class="badge">${un} new</em>` : ''}</button>
+    <button class="rowbtn" id="m3"><span>▦</span>Boss view</button>
+    <button class="rowbtn" id="m4"><span>✎</span>Change my name</button>
+    ${st.sync ? '<button class="rowbtn" id="m5"><span>↻</span>Send now</button>' : ''}`, box => {
+    $('cl').onclick = closeSheet;
+    $('m1').onclick = () => { closeSheet(); tab = 'mine'; render(); };
+    $('m2').onclick = () => { closeSheet(); setTimeout(sendSheet, 120); };
+    $('m3').onclick = () => { closeSheet(); tab = 'boss'; render(); };
+    $('m4').onclick = () => { const v = prompt('Your name', st.name); if (v && v.trim()) { st.name = v.trim().slice(0, 40); save(); closeSheet(); render(); } };
+    const m5 = $('m5'); if (m5) m5.onclick = () => { toast('Sending…'); syncNow().then(() => { closeSheet(); toast(SY.state === 'live' && !toSync() ? '✓ All with the boss' : st.sync.off ? 'This phone was cancelled' : 'No internet: it goes later', !(SY.state === 'live' && !toSync())); render(); }); };
+  });
+}
+
+/* boss view: what is counted, what it is worth, what needs a look */
+let bq = '';
+function vBoss() {
+  const recs = allRecs(), L = lines(recs), people = {};
+  recs.forEach(r => { people[r.by || '?'] = (people[r.by || '?'] || 0) + 1; });
+  const value = L.reduce((a, x) => a + x.value, 0), pcs = L.reduce((a, x) => a + (x.allPcs ? x.pcs : 0), 0);
+  const look = checks(recs, L);
+  top('Boss view', `${recs.length} counts · ${Object.keys(people).length} ${Object.keys(people).length === 1 ? 'person' : 'people'}`, `<button class="iconbtn" id="bk" aria-label="Back">✕</button>`);
+  $('app').innerHTML = `<div class="stats"><div><b>${L.length.toLocaleString()}</b><span>items counted</span></div><div><b>${pcs ? Math.round(pcs).toLocaleString() : '—'}</b><span>pieces</span></div>
+      <div class="${PRICES ? 'money' : ''}"><b>${PRICES ? money(value) : '—'}</b><span>${PRICES ? 'stock value' : st.sync && st.sync.role === 'boss' ? 'value: after the PC update' : 'value: needs the shop PC'}</span></div></div>
+    ${Object.keys(people).length ? `<div class="people">${Object.entries(people).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span>${esc(p)} <b>${n}</b></span>`).join('')}</div>` : ''}
+    ${look.length ? `<h2 class="sec">Needs a look <em class="badge">${look.length}</em></h2><div class="list">${look.slice(0, 8).map(x => `<div class="row static"><div class="tx"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join('')}</div>` : ''}
+    <h2 class="sec">Everything counted</h2>
+    <div class="searchbar"><div class="sfield"><svg viewBox="0 0 24 24" class="si"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="bq" type="search" placeholder="Search" value="${esc(bq)}"></div></div>
+    <div class="list" id="bl"></div>
+    ${PRICES ? notCounted(L) : ''}
+    <div class="two"><button class="btn ghost" id="xl">Download Excel</button><label class="btn ghost" for="bf">Open staff files</label><input type="file" id="bf" accept=".json,application/json" multiple class="hide"></div>
+    ${PRICES ? '' : `<label class="btn ghost" for="pf">Open the prices file</label><input type="file" id="pf" accept=".json,application/json" class="hide">`}
+    <p class="mut small center">${st.sync ? 'Counts arrive here live from the shop PC.' : 'Staff files come on WhatsApp: tap “Open staff files” and pick them.'}${PRICES ? '' : ' The prices file (al-quoz-bought-and-prices.json) shows what the stock is worth; it stays on this phone only.'}</p>`;
+  const draw = () => { const w = normName(bq).trim().split(' ').filter(Boolean);
+    const F = L.filter(x => !w.length || w.every(t => normName(x.item + ' ' + x.size + ' ' + x.group).indexOf(t) >= 0)).sort((a, b) => b.last - a.last).slice(0, 300);
+    $('bl').innerHTML = F.map(x => `<div class="row static">${x.pid ? `<img class="th" data-pid="${esc(x.pid)}" alt="">` : thumb(BYKEY[x.key] || { name: x.item })}<div class="tx"><b>${esc(x.item)}${x.size ? ' <i>' + esc(x.size) + '</i>' : ''}</b><span>${esc(Object.keys(x.by).join(', '))} · ${ago(x.last)}</span></div><em class="qty">${esc(x.total)}${x.value ? `<small>${money(x.value)}</small>` : ''}</em></div>`).join('') || '<div class="empty">No counts yet.</div>';
+    fillPhotos($('bl')); };
+  $('bq').oninput = e => { bq = e.target.value; draw(); }; draw();
+  $('bk').onclick = () => { tab = 'count'; render(); };
+  $('xl').onclick = () => excel(recs, L, look);
+  $('bf').onchange = e => readFiles(e.target.files);
+  const pf = $('pf'); if (pf) pf.onchange = e => readPrices(e.target.files && e.target.files[0]);
+}
+function notCounted(L) {
+  const have = new Set(L.map(x => x.key));
+  const miss = Object.entries(PRICES.items).filter(([k, b]) => !have.has('L:' + k) && b[0] > 0 && b[2] > 0).map(([k, b]) => ({ k, v: b[0] * b[2], b })).sort((a, b) => b.v - a.v).slice(0, 10);
+  return miss.length ? `<h2 class="sec">Bought a lot, not counted yet</h2><div class="list">${miss.map(m => `<div class="row static"><div class="tx"><b>${esc(m.k.slice(0, m.k.lastIndexOf('|')))}</b><span>bought ${fmt(m.b[0])} ${esc(m.k.split('|').pop().toLowerCase())} · last price AED ${fmt(m.b[2])}</span></div></div>`).join('')}</div>` : '';
+}
+function checks(recs, L) {
+  const out = [];
+  L.forEach(x => { const by = Object.keys(x.by); if (by.length > 1) out.push({ t: x.item + (x.size ? ' ' + x.size : ''), d: 'Counted by ' + by.join(' and ') + ' (' + x.total + '). Two places, or the same stock twice?' }); });
+  recs.forEach(r => { if (r.qty >= 2000) out.push({ t: r.item + (r.size ? ' ' + r.size : ''), d: fmt(r.qty) + ' ' + uShort(r.unit) + ' by ' + r.by + '. A typing slip?' }); });
+  recs.forEach(r => { if (r.listUnit && r.unit !== r.listUnit && !(perOf(r) && /^(pcs|nos)$/i.test(r.listUnit))) out.push({ t: r.item, d: 'Counted in ' + uShort(r.unit) + ', bought in ' + r.listUnit.toLowerCase() + '.' }); });
+  recs.forEach(r => { if (String(r.key).indexOf('new:') === 0) out.push({ t: 'New product: ' + r.item, d: fmt(r.qty) + ' ' + uShort(r.unit) + ', added by ' + r.by + '.' }); });
   return out;
 }
 
-/* files: send (staff) and open (boss) */
+/* ---------------- files (spare copy / no internet): send and open ---------------- */
 function payload() {
   return Promise.all(st.recs.map(r => r.pid && !r.del ? PDB.get(r.pid).then(p => { const o = Object.assign({}, r); delete o.pid; delete o.sent; if (safePhoto(p)) o.photo = p; return o; }) : Promise.resolve((({ sent, pid, ...o }) => o)(r))))
-    .then(recs => JSON.stringify({ kind: 'fakhri-alquoz-stock-count', v: 3, made: new Date().toISOString(), by: st.name, dev: st.dev, recs, racks: Object.values(st.racks).map(r => Object.assign({}, r, st.layout[r.name] || {})) }));
+    .then(recs => JSON.stringify({ kind: 'fakhri-alquoz-stock-count', v: 4, made: new Date().toISOString(), by: st.name, dev: st.dev, recs, racks: [] }));
 }
-function unsent() { return st.recs.filter(r => !r.sent && !(r.del && !r.wasSent)).length; }
+function unsent() { return st.recs.filter(r => !r.sent && !(st.sync && synced(r)) && !(r.del && !r.wasSent)).length; }
 function fileBase() { const d = new Date(); return 'stock-' + st.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() + '-' + d.toISOString().slice(0, 10) + '-' + ('0' + d.getHours()).slice(-2) + ('0' + d.getMinutes()).slice(-2); }
 function sendSheet() {
-  const n = myRecs().length, un = unsent();
-  openSheet(`<h3 style="margin:4px 2px 6px;font-size:20px">Send counts to the boss</h3><p class="mut" style="margin:0 2px 10px">${un ? '<b>' + un + ' new since the last send.</b> ' : ''}All ${n} records from this phone go in one file. Pick WhatsApp and send it to the boss. Nothing is deleted here.<span class="hi">WhatsApp चुनें और बॉस को भेजें।</span></p>
-    <button class="btn ok" id="sh">📤 Send (WhatsApp)</button><button class="btn ghost" id="dl">⬇ Save file on this phone</button>
-    <button class="btn ghost" id="nm" style="margin-top:16px">Change my name (${esc(st.name)})</button>`, () => {
-    let ids = st.recs.map(r => r.id), text = null;
+  const n = myRecs().length;
+  openSheet(`<div class="sh-hd"><div><h3>Send to the boss</h3><p class="mut">All ${n} counts from this phone go in one file. Pick WhatsApp and send it to the boss. Nothing is deleted here.</p></div><button class="x" id="cl">✕</button></div>
+    <button class="btn" id="sh">Send on WhatsApp</button><button class="btn ghost" id="dl">Save the file on this phone</button>`, () => {
+    $('cl').onclick = closeSheet;
+    const ids = st.recs.map(r => r.id); let text = null;
     payload().then(t => { text = t; });   // ready before the tap, so the share keeps the tap
-    const done = () => { const set = new Set(ids); st.recs.forEach(r => { if (set.has(r.id)) { r.sent = 1; r.wasSent = 1; } }); st.sentAt = now(); save(); };
+    const done = () => { const set = new Set(ids); st.recs.forEach(r => { if (set.has(r.id)) { r.sent = 1; r.wasSent = 1; } }); save(); };
     $('sh').onclick = () => { if (!text) return toast('One moment…');
       const f = new File([text], fileBase() + '.json', { type: 'application/json' });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: 'Stock count ' + st.name, text: 'Stock count from ' + st.name + ': ' + n + ' records' }).then(() => { done(); closeSheet(); toast('✓ Sent'); render(); }).catch(e => { if (e && e.name !== 'AbortError') toast('Could not send. Use "Save file".', true); });
-      else toast('This phone can\'t send files from here. Use "Save file" and send it from WhatsApp.', true); };
+      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: 'Stock count ' + st.name, text: 'Stock count from ' + st.name + ': ' + n + ' counts' }).then(() => { done(); closeSheet(); toast('✓ Sent'); render(); }).catch(e => { if (e && e.name !== 'AbortError') toast('Could not send. Use "Save the file".', true); });
+      else toast('This phone can\'t send files from here. Save the file and send it from WhatsApp.', true); };
     $('dl').onclick = () => { if (!text) return toast('One moment…'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = fileBase() + '.json'; document.body.appendChild(a); a.click(); a.remove(); done(); toast('✓ Saved in Downloads'); };
-    $('nm').onclick = () => { const v = prompt('Your name', st.name); if (v && v.trim()) { st.name = v.trim(); save(); closeSheet(); render(); } };
   });
 }
 function readFiles(list) {
@@ -635,39 +469,144 @@ function readFiles(list) {
   if (!left) return;
   files.forEach(f => { const rd = new FileReader();
     rd.onload = () => { let d; try { d = JSON.parse(rd.result); } catch (e) {}
-      if (!d || d.kind !== 'fakhri-alquoz-stock-count' || !Array.isArray(d.recs)) errs.push(f.name + (/\.csv$/i.test(f.name) ? ': open the .json file (the .csv is only for Excel)' : ': not a count file'));
-      else {
-        d.recs.forEach(r => { if (!r || !r.id || typeof r.id !== 'string' || !(+r.qty >= 0)) return; r = Object.assign({ kind: 'count' }, r); if (!r.rack) r.rack = r.place || 'Old count';
-          ['item', 'group', 'size', 'type', 'unit', 'rack', 'by', 'key', 'listUnit'].forEach(k => { if (r[k] != null) r[k] = String(r[k]); }); r.qty = +r.qty; r.shelf = r.shelf == null ? '' : String(r.shelf);
-          if (['count', 'in', 'out'].indexOf(r.kind) < 0) r.kind = 'count';
-          const ph = r.photo; delete r.photo; delete r.pid;
-          if (safePhoto(ph)) { r.pid = 'b:' + r.id; PDB.put(r.pid, ph).catch(() => {}); }
-          const o = boss.recs[r.id]; if (!o) added++; if (!o || (r.del && !o.del) || (r.pid && !o.pid)) boss.recs[r.id] = r; });
-        (Array.isArray(d.racks) ? d.racks : []).filter(r => r && typeof r.name === 'string').forEach(r => { r.shelves = Math.min(20, Math.max(1, +r.shelves || 1)); const o = boss.racks[r.name] || (boss.racks[r.name] = { name: r.name, shelves: 1, done: {} }); o.shelves = Math.max(o.shelves, r.shelves || 1); Object.assign(o.done, r.done || {}); });
-        boss.files.push(f.name);
-      }
-      if (!--left) { saveBoss(); render(); toast(errs.length ? errs.join(' · ') : '✓ ' + added + ' new records', !!errs.length); } };
+      if (!d || d.kind !== 'fakhri-alquoz-stock-count' || !Array.isArray(d.recs)) errs.push(f.name + ': not a count file');
+      else d.recs.forEach(r => { if (!r || !r.id || typeof r.id !== 'string' || !(+r.qty >= 0)) return; r = Object.assign({ kind: 'count' }, r);
+        ['item', 'group', 'size', 'type', 'unit', 'rack', 'by', 'key', 'listUnit', 'shelf'].forEach(k => { r[k] = r[k] == null ? '' : String(r[k]); }); r.qty = +r.qty; r.per = +r.per > 0 ? +r.per : undefined;
+        if (['count', 'in', 'out'].indexOf(r.kind) < 0) r.kind = 'count';
+        const ph = r.photo; delete r.photo; delete r.pid;
+        if (safePhoto(ph)) { r.pid = 'b:' + r.id; PDB.put(r.pid, ph).catch(() => {}); }
+        const o = boss.recs[r.id]; if (!o) added++; if (!o || (r.del && !o.del) || (r.pid && !o.pid)) boss.recs[r.id] = r; });
+      if (!--left) { saveBoss(); render(); toast(errs.length ? errs.join(' · ') : '✓ ' + added + ' new counts', !!errs.length); } };
     rd.readAsText(f); });
 }
 function readPrices(f) {
   if (!f) return; const rd = new FileReader();
   rd.onload = () => { let o; try { o = JSON.parse(rd.result); } catch (e) {}
     if (!o || o.kind !== 'fakhri-alquoz-boss-prices' || !o.items) return toast('That is not the prices file', true);
-    try { localStorage.setItem(PKEY, rd.result); } catch (e) {} PRICES = o; toast('✓ Prices open on this phone'); render(); };
+    PRICES = { items: o.items }; try { localStorage.setItem(PKEY, JSON.stringify(PRICES)); } catch (e) {} toast('✓ Prices open on this phone'); render(); };
   rd.readAsText(f);
 }
-function excel(recs, lines, todo) {
+function excel(recs, L, look) {
   const d = new Date(), sh = [
-    { name: 'Stock', widths: [28, 44, 14, 18, 10, 8, 10, 10, 40], rows: [['Group', 'Item', 'Size', 'Type', 'Stock', 'Unit', 'Counted', 'In − out', 'Where']].concat(lines.filter(x => x.counted || x.inQ || x.outQ).sort((a, b) => a.group.localeCompare(b.group) || a.item.localeCompare(b.item)).map(x => [x.group, x.item, x.size, x.type, x.bal, x.unit, x.counted, x.inQ - x.outQ, Object.entries(x.where).map(([a, b]) => a + ': ' + b).join(', ')])) },
-    { name: 'Every record', widths: [12, 7, 16, 8, 14, 6, 28, 44, 14, 9, 8], rows: [['Date', 'Time', 'By', 'Kind', 'Rack', 'Shelf', 'Group', 'Item', 'Size', 'Qty', 'Unit']].concat(recs.map(r => { const t = new Date(r.t); return [t.toLocaleDateString('en-GB'), t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), r.by, r.kind, r.rack, r.shelf, r.group, r.item, r.size, r.qty, r.unit]; })) },
-    { name: 'Check', widths: [70, 70], rows: [['What', 'Details']].concat(todo.filter(t => !t.all).map(t => [t.t, unesc(String(t.d).replace(/<[^>]+>/g, ''))])) }
+    { name: 'Stock', widths: [28, 50, 14, 22, 12, 24], rows: [['Group', 'Item', 'Size', 'Counted', 'Pieces', 'Counted by']].concat(L.slice().sort((a, b) => a.group.localeCompare(b.group) || a.item.localeCompare(b.item)).map(x => [x.group, x.item, x.size, x.total, x.allPcs ? x.pcs : '', Object.keys(x.by).join(', ')])) },
+    { name: 'Every count', widths: [12, 7, 16, 28, 44, 14, 9, 10, 8], rows: [['Date', 'Time', 'By', 'Group', 'Item', 'Size', 'Qty', 'Unit', 'Pieces']].concat(recs.map(r => { const t = new Date(r.t); return [t.toLocaleDateString('en-GB'), t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), r.by, r.group, r.item, r.size, r.qty, uName(r.unit), perOf(r) ? r.qty * perOf(r) : '']; })) },
+    { name: 'Needs a look', widths: [50, 80], rows: [['What', 'Details']].concat(look.map(x => [x.t, x.d])) }
   ];
-  const cm = todo.find(t => t.all); if (cm) sh.push({ name: 'Costly not counted', widths: [50, 10, 8, 12], rows: [['Item', 'Bought', 'Unit', 'Last price']].concat(cm.all.map(([k, b]) => [k.slice(0, k.lastIndexOf('|')), b[0], k.split('|').pop(), b[2]])) });
-  if (PRICES) sh.splice(1, 0, { name: 'Value (boss)', widths: [46, 10, 8, 10, 11, 13], rows: [['Item', 'Counted', 'Unit', 'Bought', 'Last price', 'Value AED']].concat(valueRows(recs).map(x => [x.item, x.qty, x.unit, x.bought, x.price, Math.round(x.value * 100) / 100])) });
+  if (PRICES) sh.splice(1, 0, { name: 'Value (boss)', widths: [50, 14, 20, 10, 11, 13], rows: [['Item', 'Size', 'Counted', 'Bought', 'Last price', 'Value AED']].concat(L.filter(x => x.value).map(x => { const p = priceOf(x.key); return [x.item, x.size, x.total, x.bought, p ? p[2] : '', Math.round(x.value * 100) / 100]; })) });
   const a = document.createElement('a'); a.href = URL.createObjectURL(AQ_XLSX.make(sh)); a.download = 'al-quoz-stock-' + d.toISOString().slice(0, 10) + '.xlsx'; document.body.appendChild(a); a.click(); a.remove();
 }
 
-/* bottom sheet */
+/* ---------------- live sync ---------------- */
+var SY = { busy: false, timer: 0, state: '', err: '' };
+// Only the shop PC: its host name is kept as a SHA-256 (not written here), so a made-up link can't send counts anywhere else.
+const SYNC_HOSTS = [];   // live sync is switched on after the shop PC update
+const SYNC_HTTP_OK = false;   // https only (tests on a copy flip this for their local server)
+function sha256hex(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('')); }
+function hostOk(u) {
+  let x; try { x = new URL(u); } catch (e) { return Promise.resolve(false); }
+  if (x.pathname !== '/' || x.search || x.hash || x.username || x.password) return Promise.resolve(false);
+  if (x.protocol !== 'https:' && !(SYNC_HTTP_OK && x.protocol === 'http:')) return Promise.resolve(false);
+  if (!window.crypto || !crypto.subtle) return Promise.resolve(false);
+  return sha256hex(x.host.toLowerCase()).then(h => SYNC_HOSTS.indexOf(h) >= 0, () => false);
+}
+function syncFrom(hash) {
+  const m = String(hash || '').match(/[#&]j=([A-Za-z0-9_-]{20,400})/); if (!m) return null;
+  try { const o = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (!o || typeof o.u !== 'string' || typeof o.t !== 'string' || !/^[A-Za-z0-9_-]{40,60}$/.test(o.t)) return null;
+    return { u: o.u.replace(/\/+$/, ''), t: o.t };
+  } catch (e) { return null; }
+}
+// a connect link: checked against the shop PC, then the person says yes before anything is saved
+function connectSync(c) {
+  hostOk(c.u).then(ok => {
+    if (!ok) { toast('This link is not from the shop PC. Nothing was changed.', true); return; }
+    const tmp = { u: c.u, t: c.t };
+    return api('GET', '/aq/v1/me', null, tmp).then(me => {
+      const who = String(me.name || '').slice(0, 40), role = me.role === 'boss' ? 'boss' : 'staff';
+      if (st.sync && st.sync.t === c.t) { toast('Already connected as ' + (st.sync.who || who)); return; }
+      const q = (st.sync ? 'This phone is already connected to the shop PC' + (st.sync.who ? ' as ' + st.sync.who : '') + '.\nReplace that with ' : 'Connect this phone to the shop PC as ') + who + (role === 'boss' ? ' (boss)' : '') + '?\n\nIts counts will go to the shop PC over the internet.';
+      if (!confirm(q)) { toast('Not connected. Nothing was changed.'); return; }
+      SY.state = ''; st.sync = { u: c.u, t: c.t, seq: 0, at: 0, role, who }; st.recs.forEach(r => { delete r.sy; delete r.photoSent; delete r.refused; });
+      save(); toast('✓ Connected to the shop PC as ' + who); if (role === 'boss') tab = 'boss'; render(); syncNow();
+    }, e => toast(e.status === 401 ? 'This connect link was cancelled. Ask the boss for a new one.' : 'No internet now. Open the connect link again when there is internet.', true));
+  });
+}
+function api(method, path, body, use) {
+  const s = use || st.sync; if (!s) return Promise.reject(new Error('off'));
+  const ctl = 'AbortController' in window ? new AbortController() : null; const to = setTimeout(() => ctl && ctl.abort(), 25000);
+  return fetch(s.u + path, { method, headers: Object.assign({ Authorization: 'Bearer ' + s.t }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined, cache: 'no-store', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+    .then(r => { clearTimeout(to); if (!r.ok) { const e = new Error('http ' + r.status); e.status = r.status; throw e; } return r.json(); }, e => { clearTimeout(to); throw e; });
+}
+const synced = r => r.sy === (r.del ? 2 : 1);
+function toSync() { return st.sync ? st.recs.filter(r => !synced(r) && r.refused !== (r.del ? 2 : 1)).length : 0; }
+function refusedN() { return st.sync ? st.recs.filter(r => !synced(r) && r.refused === (r.del ? 2 : 1)).length : 0; }
+function syncNow() {
+  if (!st.sync || SY.busy || st.sync.off) { if (st.sync && st.sync.off) { SY.state = 'cancelled'; pill(); } return Promise.resolve(); }
+  if (navigator.onLine === false) { SY.state = 'off'; pill(); return Promise.resolve(); }
+  SY.busy = true;
+  return pushAll().then(pullAll).then(() => { SY.state = 'live'; SY.err = ''; st.sync.at = now(); save(); },
+    e => { SY.state = e && e.status === 401 ? 'cancelled' : 'off'; SY.err = e && e.message || ''; if (SY.state === 'cancelled') { st.sync.off = 1; save(); } })
+    .then(() => { SY.busy = false; pill(); });
+}
+// in batches: at most 300 records and about 1.5 MB (photos travel with their record, once)
+function pushAll() {
+  const todo = st.recs.filter(r => !synced(r) && r.refused !== (r.del ? 2 : 1)); const racks = Object.values(st.racks).map(r => ({ name: r.name, shelves: r.shelves, done: r.done || {} }));
+  let i = 0, first = true;
+  const next = () => {
+    if (i >= todo.length && !first) return Promise.resolve();
+    const batch = []; let size = 0;
+    const take = () => { if (i >= todo.length || batch.length >= 300 || size > 1.5e6) return Promise.resolve();
+      const r = todo[i++]; const o = (({ sent, wasSent, pid, sy, ...x }) => x)(r);
+      return (r.pid && !r.del && !r.photoSent ? PDB.get(r.pid) : Promise.resolve('')).then(ph => { if (safePhoto(ph) && ph.length < 300000) { o.photo = ph; size += ph.length; } size += 300; batch.push(o); return take(); }); };
+    return take().then(() => api('POST', '/aq/v1/push', { recs: batch, racks: first ? racks : [] })).then(res => {
+      first = false;
+      // a refused record is never shown as sent: it waits, marked, until this phone gets a link that may change it
+      const ok = new Set(res.ok || []), no = new Set(res.refused || []);
+      st.recs.forEach(r => { if (ok.has(r.id)) { r.sy = r.del ? 2 : 1; delete r.refused; if (!r.del && r.pid) r.photoSent = 1; } else if (no.has(r.id)) r.refused = r.del ? 2 : 1; });
+      save(); pill();
+      return i < todo.length ? next() : null;
+    });
+  };
+  return next();
+}
+// everyone else's records come into the same place as opened files (boss.recs), so all screens just work
+function pullAll() {
+  const step = () => api('GET', '/aq/v1/pull?since=' + (st.sync.seq || 0)).then(res => {
+    const mine = new Set(st.recs.map(r => r.id)); let n = 0;
+    (res.recs || []).forEach(r => { if (!r || typeof r.id !== 'string' || mine.has(r.id)) return;
+      ['item', 'group', 'size', 'type', 'unit', 'rack', 'by', 'key', 'listUnit', 'shelf'].forEach(k => { r[k] = r[k] == null ? '' : String(r[k]); }); r.qty = +r.qty || 0;
+      if (['count', 'in', 'out'].indexOf(r.kind) < 0) r.kind = 'count';
+      const o = boss.recs[r.id]; if (o && o.pid) r.pid = o.pid; r.live = 1; delete r.photo; boss.recs[r.id] = r; n++; });
+    (res.racks || []).forEach(r => { if (!r || typeof r.name !== 'string') return; const o = boss.racks[r.name] || (boss.racks[r.name] = { name: r.name, shelves: 1, done: {} }); o.shelves = Math.min(20, Math.max(o.shelves, +r.shelves || 1)); Object.assign(o.done, r.done || {}); });
+    if (typeof res.seq === 'number' && res.seq >= (st.sync.seq || 0)) st.sync.seq = res.seq;
+    if (n || (res.racks || []).length) { saveBoss(); save(); if (!document.querySelector('#sheet:not(.hide)') && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) render(); }
+    return res.more ? step() : (st.sync.role === 'boss' ? photos().then(getPrices) : null);
+  });
+  return step();
+}
+// the boss phone fetches the photos of "not in list" items (a few at a time)
+function photos() {
+  const want = Object.values(boss.recs).filter(r => r.live && r.hasPhoto && !r.pid && !r.del).slice(0, 12);
+  return want.reduce((p, r) => p.then(() => api('GET', '/aq/v1/photo?id=' + encodeURIComponent(r.id)).then(o => { if (safePhoto(o.photo)) { r.pid = 'b:' + r.id; return PDB.put(r.pid, o.photo).then(() => saveBoss()); } }).catch(() => {})), Promise.resolve());
+}
+function pill() {
+  const el = $('sy'); if (!el) return;
+  const n = toSync();
+  const [cls, txt] = !st.sync ? ['', ''] : SY.state === 'cancelled' || st.sync.off ? ['bad', 'Not connected'] : refusedN() ? ['bad', refusedN() + ' not accepted'] : SY.state === 'live' && !n ? ['ok', 'Live'] : SY.state === 'off' ? ['wait', n ? n + ' waiting' : 'Offline'] : ['wait', n ? 'Sending ' + n : 'Connecting'];
+  el.className = 'sypill ' + cls; el.textContent = txt; el.hidden = !st.sync;
+}
+function syncSoon(ms) { if (!st.sync || st.sync.off || SY.state === 'cancelled') return;   // a cancelled phone stops calling the PC until a new link is opened
+ clearTimeout(SY.timer); SY.timer = setTimeout(() => { syncNow().then(() => syncSoon(document.hidden ? 120000 : 20000)); }, ms == null ? 1500 : ms); }
+window.addEventListener('online', () => syncSoon(300));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncSoon(300); });
+
+
+// the boss phone gets the buying prices from the shop PC (never from the website, never a file to open)
+function getPrices() {
+  return api('GET', '/aq/v1/prices').then(o => { if (o && o.items && typeof o.items === 'object') { PRICES = { items: o.items }; try { localStorage.setItem(PKEY, JSON.stringify(PRICES)); } catch (e) {} if (tab === 'boss') render(); } }).catch(() => {});
+}
+
+/* ---------------- bottom sheet ---------------- */
 function openSheet(html, wire) {
   const s = $('sheet'), box = $('sheetBox'); box.innerHTML = html; s.classList.remove('hide'); box.scrollTop = 0; document.body.style.overflow = 'hidden';
   if (wire) wire(box);
@@ -675,22 +614,23 @@ function openSheet(html, wire) {
 function closeSheet() { $('sheet').classList.add('hide'); document.body.style.overflow = ''; }
 document.querySelector('.sheet-bg').addEventListener('click', closeSheet);
 
+
 /* ---------------- start ---------------- */
 function start() {
-  st.recs.forEach(r => { if (r.photo) { const p = r.photo; delete r.photo; if (safePhoto(p)) { r.pid = r.id; PDB.put(r.id, p).catch(() => {}); } } }); save();
-  if (/[?&]mode=boss/.test(location.search)) tab = 'boss';
   buildItems(); render();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 function openShop(k, fromLink) {
-  return AQ_LOCK.openKey(window.AQ_SHOP_ENC, k).then(o => { SHOP = o; st.shopKey = k; st.noCode = false; save(); buildItems(); render(); if (fromLink) toast('✓ Shop list open: ' + o.items.length.toLocaleString() + ' items'); })
+  return AQ_LOCK.openKey(window.AQ_SHOP_ENC, k).then(o => { SHOP = o; st.shopKey = k; save(); buildItems(); render(); if (fromLink) toast('✓ Shop list open: ' + o.items.length.toLocaleString() + ' items'); })
     .catch(() => { if (fromLink) toast('This link does not open the list. Ask the boss for the new link.', true); });
 }
-const hk = window.AQ_LOCK && AQ_LOCK.keyFrom(location.hash);
-if (hk) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-window.addEventListener('hashchange', () => { const k = AQ_LOCK.keyFrom(location.hash); if (!k) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} openShop(k, true); });
+if (/[?&]mode=boss/.test(location.search) || (st.sync && st.sync.role === 'boss')) tab = 'boss';
+const hk = window.AQ_LOCK && AQ_LOCK.keyFrom(location.hash), hj = syncFrom(location.hash);
+if (hk || hj) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+window.addEventListener('hashchange', () => { const k = AQ_LOCK.keyFrom(location.hash), j = syncFrom(location.hash); if (!k && !j) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} if (k) openShop(k, true); if (j) connectSync(j); });
+if (hj) setTimeout(() => connectSync(hj), 0); else if (st.sync) hostOk(st.sync.u).then(ok => { if (ok) syncSoon(500); else { delete st.sync; save(); render(); } });
 const key = hk || st.shopKey;
-if (key && window.AQ_SHOP_ENC) openShop(key, !!hk).finally(() => { if (!SHOP) { if (!hk) { st.shopKey = ''; save(); } start(); } else if (!ITEMS.length) start(); else start(); });
+if (key && window.AQ_SHOP_ENC) openShop(key, !!hk).finally(() => { if (!SHOP && !hk) { st.shopKey = ''; save(); } start(); });
 else start();
-window.AQ_DEBUG = { st: () => st, boss: () => boss, parse: parseSaid, search: (q) => search(q, 5).map(i => i.name), stock: () => stockLines(allRecs()) };
+window.AQ_DEBUG = { st: () => st, boss: () => boss, parse: parseSaid, search: (x) => search(x, 5).map(i => i.name), lines: () => lines(allRecs()), save: () => save(), sync: () => syncNow(), sy: () => SY, prices: () => PRICES };
 })();
