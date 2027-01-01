@@ -1,5 +1,5 @@
 /* Al Quoz Stock: works with no internet after the first visit. Network first, cached copy when offline. */
-var C = 'aq-stock-v5';
+var C = 'aq-stock-v6';
 var FILES = ['./', 'index.html', 'app.css', 'app.js', 'sizes.js', 'xlsx.js', 'lock.js', 'shop.enc.js', 'manifest.json', 'icon-192.png', 'icon-180.png', '../js/data.js', '../js/choices.js'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
