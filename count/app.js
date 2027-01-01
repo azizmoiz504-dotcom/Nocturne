@@ -54,6 +54,7 @@ let SHOP = null, ITEMS = [], BYKEY = {}, GROUPS = [];
 const UNITS = { pcs: ['Piece', 1], dozen: ['Dozen', 12], pair: ['Pair', 2], box: ['Box', 0], pkt: ['Packet', 0], carton: ['Carton', 0], set: ['Set', 0], m: ['Metre', 0], roll: ['Roll', 0], kg: ['Kg', 0], length: ['Length', 0], sheet: ['Sheet', 0], bag: ['Bag', 0], drum: ['Drum', 0], bundle: ['Bundle', 0], gallon: ['Gallon', 0], ltr: ['Litre', 0] };
 const PACKED = { box: 1, pkt: 1, carton: 1, bag: 1, bundle: 1, set: 1, roll: 1 };   // ask "how many pieces in one?"
 const uName = u => (UNITS[u] || [u])[0];
+const unitKey = u => { const x = String(u || '').toLowerCase(); return ({ nos: 'pcs', pc: 'pcs', pce: 'pcs', piece: 'pcs', kgs: 'kg', mtr: 'm', meter: 'm', pkts: 'pkt', packet: 'pkt', boxes: 'box', doz: 'dozen', rolls: 'roll', sets: 'set', ctn: 'carton', ltr: 'ltr' })[x] || x; };
 const uShort = u => ({ pcs: 'pcs', dozen: 'dozen', pkt: 'packet', m: 'm', kg: 'kg', ltr: 'litre' })[u] || String(uName(u)).toLowerCase();
 const uWord = u => String(uName(u)).toLowerCase();
 function unitsFor(first) {
@@ -84,10 +85,18 @@ const KIND = [[/DRILL|\bBIT\b|BITS/, '🛠️'], [/SCREW ?DRIVER/, '🪛'], [/SC
 const GKIND = { 'Cable and electrical': '🔌', 'Fasteners': '🔩', 'Pipes and fittings': '🔧', 'Cutting and abrasives': '💿', 'Hand tools': '🔨', 'Safety': '🦺', 'Power tools': '🛠️', 'Lifting, locks and hardware': '🔒', 'Welding': '⚡', 'Building materials': '🧱', 'Paint, chemicals, sealants': '🖌️', 'Pumps and motors': '⚙️' };
 function kindOf(name, group) { const n = String(name).toUpperCase(); for (const [re, e] of KIND) if (re.test(n)) return e; return GKIND[group] || '📦'; }
 let PHOTOS = null;
+function matOf(t) {
+  const n = ' ' + String(t).toUpperCase().replace(/\bBR\.\s*/g, 'BRASS ').replace(/[^A-Z0-9.\/]+/g, ' ') + ' ';
+  const m = [[/ (U?PVC|CPVC) /, 'pvc'], [/ PPR? /, 'ppr'], [/ PNEUMATIC /, 'pneu'], [/ BRASS | BRONZE /, 'brass'], [/ S\.?S\.? | STAINLESS | SS316 | SS304 /, 'ss'], [/ G\.?I\.? | GALV/, 'gi'], [/ C\.?I\.? | CAST IRON | D\.?I\.? /, 'ci'], [/ C\.?S\.? | M\.?S\.? | CARBON | MILD /, 'cs'], [/ HDPE | POLY /, 'pe'], [/ TYRE | TIRE /, 'tyre'], [/ CP | CHROME /, 'cp']];
+  for (const [re, k] of m) if (re.test(n)) return k;
+  return '';
+}
 function likePhoto(name) {
-  if (!PHOTOS) { PHOTOS = []; CATS.forEach(c => c.items.forEach(p => { if (!p[3]) return; const core = normName(p[0]).trim().split(' ').filter(w => w.length >= 3 && !PSTOP.has(w) && !/\d/.test(w)); if (core.length >= 2) PHOTOS.push({ core, photo: IMG + p[3] }); })); }
+  if (!PHOTOS) { PHOTOS = []; CATS.forEach(c => c.items.forEach(p => { if (!p[3]) return; const core = normName(p[0]).trim().split(' ').filter(w => w.length >= 3 && !PSTOP.has(w) && !/\d/.test(w)); if (core.length >= 2) PHOTOS.push({ core, photo: IMG + p[3], mat: matOf(p[0] + ' ' + (p[4] || '')) }); })); }
   const h = ' ' + normName(String(name).replace(/\bBR\.\s*/gi, 'BRASS ')).trim() + ' '; let best = null;
-  for (const c of PHOTOS) if ((!best || c.core.length > best.core.length) && c.core.every(w => h.indexOf(' ' + w + ' ') >= 0)) best = c;
+  const mat = matOf(name);
+  // never borrow a photo of another material or kind (a PVC cap must not show a steel cap, a pneumatic elbow not a brass one)
+  for (const c of PHOTOS) if ((!best || c.core.length > best.core.length) && c.core.every(w => h.indexOf(' ' + w + ' ') >= 0) && mat === c.mat) best = c;
   return best ? best.photo : '';
 }
 function buildItems() {
@@ -174,16 +183,22 @@ function lines(recs) {
   const m = {};
   recs.forEach(r => {
     const k = r.key + '|' + (r.size || '');
-    const x = m[k] || (m[k] = { k, key: r.key, item: r.item, group: r.group, size: r.size || '', units: {}, pcs: 0, allPcs: true, by: {}, n: 0, last: 0, pid: '' });
+    const x = m[k] || (m[k] = { k, key: r.key, item: r.item, group: r.group, size: r.size || '', units: {}, perOf: {}, pcs: 0, allPcs: true, by: {}, byN: {}, n: 0, last: 0, pid: '' });
     const per = perOf(r);
     x.units[r.unit] = r3((x.units[r.unit] || 0) + r.qty);
     if (per) x.pcs = r3(x.pcs + r.qty * per); else x.allPcs = false;
-    x.by[r.by || '?'] = 1; x.n++; x.last = Math.max(x.last, r.t); if (r.pid) x.pid = r.pid;
+    if (+r.per > 0) x.perOf[r.unit] = +r.per;
+    x.by[r.by || '?'] = 1; x.byN[r.by || '?'] = (x.byN[r.by || '?'] || 0) + 1; x.n++; x.last = Math.max(x.last, r.t); if (r.pid) x.pid = r.pid;
   });
   return Object.values(m).map(x => {
     x.total = x.allPcs && x.pcs ? fmt(x.pcs) + ' pcs' : Object.entries(x.units).map(([u, q]) => fmt(q) + ' ' + uShort(u)).join(' + ');
     const p = priceOf(x.key); x.value = 0; x.bought = p ? p[0] : 0;
-    if (p) { const lu = x.key.split('|').pop(); if (x.allPcs && /^(pcs|nos)$/i.test(lu)) x.value = x.pcs * p[2]; else if (x.units[lu]) x.value = x.units[lu] * p[2]; }
+    // quantity in the unit the shop buys it in (e.g. 3 packets of 10 + 5 pcs = 3.5 packets), so the value is right
+    const lu = String(x.key).indexOf('L:') === 0 ? x.key.split('|').pop() : '';
+    const luU = unitKey(lu), luPer = luU === 'pcs' ? 1 : (UNITS[luU] || [0, 0])[1] || x.perOf[luU] || 0;
+    x.inList = x.allPcs && luPer ? r3(x.pcs / luPer) : (x.units[luU] != null && Object.keys(x.units).length === 1 ? x.units[luU] : null);
+    if (x.inList != null && x.allPcs && luU && luU !== 'pcs') x.total += ' (' + fmt(x.inList) + ' ' + uShort(luU) + ')';
+    if (p && x.inList != null) x.value = x.inList * p[2];
     return x;
   });
 }
@@ -264,11 +279,12 @@ function recRow(r) {
 /* the count: size, unit, number */
 function itemSheet(it, hint) {
   if (!it) return;
-  const c = { size: it.src === 'new' ? it.size || '' : '', big: '', small: '', unit: hint.unit && UNITS[hint.unit] ? hint.unit : (st.recent.find(x => x.k === it.key) || {}).u || it.unit || 'pcs', per: '', q: hint.qty ? String(hint.qty) : '' };
+  const c = { mode: hint.replace ? 'replace' : '', size: it.src === 'new' ? it.size || '' : (hint.size || ''), big: '', small: '', unit: hint.unit && UNITS[hint.unit] ? hint.unit : (st.recent.find(x => x.k === it.key) || {}).u || it.unit || 'pcs', per: '', q: hint.qty ? String(hint.qty) : '' };
   c.per = st.packs[it.key + '|' + c.unit] || '';
   const needSize = () => it.src === 'cat';
   const size = () => it.red ? (c.big && c.small ? c.big + ' × ' + c.small : c.size) : c.size;
   const qn = () => { const n = parseFloat(c.q); return isFinite(n) && n > 0 ? n : 0; };
+  const mineBefore = () => hint.replace || (needSize() && !size()) ? [] : myRecs().filter(r => r.key === it.key && (r.size || '') === (size() === '-' ? '' : (size() || '')));
   function draw() {
     const before = allRecs().filter(r => r.key === it.key && (!needSize() || !size() || (r.size || '') === size()));
     let h = `<div class="sh-hd">${thumb(it)}<div><h3>${esc(it.name)}</h3><p class="mut">${esc(it.group)}${it.like ? ' · picture shows the kind' : ''}${it.f ? ' · <span class="warn">costly, count carefully</span>' : ''}</p></div><button class="x" id="cl" aria-label="Close">✕</button></div>`;
@@ -281,7 +297,10 @@ function itemSheet(it, hint) {
       else h += `<div class="chips"><button class="chip${c.size && c.size !== '-' ? ' on' : ''}" id="osz">${c.size && c.size !== '-' ? esc(c.size) : 'Type the size'}</button><button class="chip${c.size === '-' ? ' on' : ''}" data-sz="-">No size</button></div>`;
       if (c.size && it.sizes.length && it.sizes.indexOf(c.size) < 0 && c.size !== '-') h += `<p class="mut small">Size: <b>${esc(c.size)}</b></p>`;
     }
-    if (before.length) h += `<div class="already">Already counted${needSize() && size() ? ' in this size' : ''}: ${before.slice(-3).map(r => `<b>${fmt(r.qty)} ${esc(uShort(r.unit))}</b> by ${esc(r.by === st.name ? 'you' : r.by)}`).join(', ')}${before.length > 3 ? ' …' : ''}. A new count is added on top.</div>`;
+    const mineB = mineBefore();
+    if (hint.replace) { const o = st.recs.find(x => x.id === hint.replace); h += `<div class="fixing">Fixing the count${o ? ': <b>' + fmt(o.qty) + ' ' + esc(uShort(o.unit)) + '</b> will be replaced by the new number' : ''}.</div>`; }
+    else if (mineB.length) h += `<div class="lbl">You already counted this: ${mineB.map(r => fmt(r.qty) + ' ' + esc(uShort(r.unit))).join(' + ')}</div><div class="seg2"><button class="${c.mode === 'add' ? 'on' : ''}" data-mode="add"><b>＋</b>Add more<small>more stock in another place</small></button><button class="${c.mode === 'replace' ? 'on' : ''}" data-mode="replace"><b>↺</b>Replace<small>the old number was wrong</small></button></div>`;
+    if (before.length && !hint.replace && !mineB.length) h += `<div class="already">Already counted${needSize() && size() ? ' in this size' : ''}: ${before.slice(-3).map(r => `<b>${fmt(r.qty)} ${esc(uShort(r.unit))}</b> by ${esc(r.by === st.name ? 'you' : r.by)}`).join(', ')}${before.length > 3 ? ' …' : ''}. A new count is added on top.</div>`;
     h += `<div class="lbl">Counted in</div><div class="chips">${unitsFor(it.unit).concat(UNITS[c.unit] && unitsFor(it.unit).indexOf(c.unit) < 0 ? [c.unit] : []).map(u => `<button class="chip${c.unit === u ? ' on' : ''}" data-u="${u}">${uName(u)}</button>`).join('')}<button class="chip" id="mu">More…</button></div>`;
     if (PACKED[c.unit]) h += `<div class="perrow"><span>Pieces in one ${esc(uShort(c.unit))}</span><input class="f sm" id="per" inputmode="numeric" placeholder="if you know" value="${esc(c.per)}"></div>`;
     if (it.src === 'shop' && c.unit !== it.unit && !(c.unit === 'dozen' && /pcs/i.test(it.unit))) h += `<p class="mut small">The shop buys this in ${esc(uShort(it.unit))}.</p>`;
@@ -292,9 +311,10 @@ function itemSheet(it, hint) {
   }
   function wire(box) {
     const y = box.scrollTop; box.innerHTML = draw(); box.scrollTop = y;
-    const ok = () => { $('sv').disabled = !(qn() && (!needSize() || size())); };
+    const ok = () => { $('sv').disabled = !(qn() && (!needSize() || size()) && (c.mode || !mineBefore().length)); };
+    on('[data-mode]', 'click', e => { c.mode = e.currentTarget.dataset.mode; wire(box); }, box);
     $('cl').onclick = closeSheet;
-    on('[data-sz]', 'click', e => { c.size = e.currentTarget.dataset.sz; wire(box); }, box);
+    on('[data-sz]', 'click', e => { c.size = e.currentTarget.dataset.sz; if (!hint.replace) c.mode = ''; wire(box); }, box);
     on('[data-bg]', 'click', e => { c.big = e.currentTarget.dataset.bg; c.small = ''; c.size = ''; wire(box); }, box);
     on('[data-sm]', 'click', e => { c.small = e.currentTarget.dataset.sm; c.size = ''; wire(box); }, box);
     on('[data-u]', 'click', e => { c.unit = e.currentTarget.dataset.u; c.per = st.packs[it.key + '|' + c.unit] || ''; wire(box); }, box);
@@ -314,10 +334,12 @@ function itemSheet(it, hint) {
       if (it.src === 'shop') r.listUnit = it.unit;
       if (PACKED[c.unit] && per) st.packs[it.key + '|' + c.unit] = per;
       st.recent = [{ k: it.key, u: c.unit }].concat(st.recent.filter(x => x.k !== it.key)).slice(0, 200);
-      st.recs.push(r); if (!save()) { st.recs.pop(); return; }
-      buzz(); toast('✓ ' + fmt(n) + ' ' + uShort(c.unit) + ' · ' + it.name.slice(0, 30) + (r.size ? ' ' + r.size : ''));
+      const gone = c.mode === 'replace' ? (hint.replace ? st.recs.filter(x => x.id === hint.replace) : mineBefore()) : [];
+      gone.forEach(x => { x.del = now(); x.sent = 0; });
+      st.recs.push(r); if (!save()) { st.recs.pop(); gone.forEach(x => { delete x.del; }); return; }
+      buzz(); toast((gone.length ? '✓ Replaced: ' : '✓ ') + fmt(n) + ' ' + uShort(c.unit) + ' · ' + it.name.slice(0, 30) + (r.size ? ' ' + r.size : ''));
       closeSheet(); heard = null; q = ''; render();
-      if (needSize() && it.sizes.length > 1) setTimeout(() => itemSheet(it, {}), 250);   // next size of the same product
+      if (needSize() && it.sizes.length > 1 && !hint.replace) setTimeout(() => itemSheet(it, {}), 250);   // next size of the same product
     };
   }
   openSheet('', wire);
@@ -358,10 +380,10 @@ function recSheet(id) {
   const mine = st.recs.indexOf(r) >= 0;
   openSheet(`<div class="sh-hd">${thumb(BYKEY[r.key] || { name: r.item })}<div><h3>${esc(r.item)}${r.size ? ' ' + esc(r.size) : ''}</h3><p class="mut">${fmt(r.qty)} ${esc(uShort(r.unit))}${perOf(r) > 1 ? ' (' + fmt(r.qty * perOf(r)) + ' pcs)' : ''} · ${esc(r.by || '')} · ${ago(r.t)}</p></div><button class="x" id="cl">✕</button></div>
     ${r.pid ? `<img class="photo" data-pid="${esc(r.pid)}" alt="">` : ''}
-    ${mine ? `<button class="btn ghost" id="again">Count this item again</button><button class="btn danger" id="del">Delete this count</button>` : '<p class="mut">Counted on another phone.</p>'}`, box => {
+    ${mine ? `<button class="btn" id="again">Fix the number</button><button class="btn danger" id="del">Delete this count</button>` : '<p class="mut">Counted on another phone.</p>'}`, box => {
     fillPhotos(box); $('cl').onclick = closeSheet;
     if (!mine) return;
-    $('again').onclick = () => { closeSheet(); setTimeout(() => itemSheet(BYKEY[r.key] || { key: r.key, name: r.item, group: r.group, unit: r.unit, src: 'new', size: r.size }, { unit: r.unit }), 120); };
+    $('again').onclick = () => { closeSheet(); setTimeout(() => itemSheet(BYKEY[r.key] || { key: r.key, name: r.item, group: r.group, unit: r.unit, src: 'new', size: r.size }, { unit: r.unit, replace: r.id, size: r.size }), 120); };
     $('del').onclick = () => { if (!confirm('Delete this count?\n' + r.item + ' ' + (r.size || '') + ' — ' + fmt(r.qty) + ' ' + uShort(r.unit))) return;
       r.del = now(); r.sent = 0; save(); closeSheet(); toast('Deleted'); render(); };
   });
@@ -435,6 +457,7 @@ function notCounted(L) {
 }
 function checks(recs, L) {
   const out = [];
+  L.forEach(x => { Object.entries(x.byN).forEach(([p, n]) => { if (n > 1) out.push({ t: x.item + (x.size ? ' ' + x.size : ''), d: p + ' counted it ' + n + ' times (' + x.total + ' in all). More stock in another place, or counted twice?' }); }); });
   L.forEach(x => { const by = Object.keys(x.by); if (by.length > 1) out.push({ t: x.item + (x.size ? ' ' + x.size : ''), d: 'Counted by ' + by.join(' and ') + ' (' + x.total + '). Two places, or the same stock twice?' }); });
   recs.forEach(r => { if (r.qty >= 2000) out.push({ t: r.item + (r.size ? ' ' + r.size : ''), d: fmt(r.qty) + ' ' + uShort(r.unit) + ' by ' + r.by + '. A typing slip?' }); });
   recs.forEach(r => { if (r.listUnit && r.unit !== r.listUnit && !(perOf(r) && /^(pcs|nos)$/i.test(r.listUnit))) out.push({ t: r.item, d: 'Counted in ' + uShort(r.unit) + ', bought in ' + r.listUnit.toLowerCase() + '.' }); });
@@ -499,7 +522,7 @@ function excel(recs, L, look) {
 /* ---------------- live sync ---------------- */
 var SY = { busy: false, timer: 0, state: '', err: '' };
 // Only the shop PC: its host name is kept as a SHA-256 (not written here), so a made-up link can't send counts anywhere else.
-const SYNC_HOSTS = [];   // live sync is switched on after the shop PC update
+const SYNC_HOSTS = [];
 const SYNC_HTTP_OK = false;   // https only (tests on a copy flip this for their local server)
 function sha256hex(t) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('')); }
 function hostOk(u) {
